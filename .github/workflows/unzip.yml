@@ -1,0 +1,23 @@
+name: Unzip AMIC
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract zip
+        run: |
+          unzip -o amic-app.zip
+          if [ -f amic-app/index.html ]; then cp -r amic-app/. .; fi
+          if [ -f amic-app/amic-app/index.html ]; then cp -r amic-app/amic-app/. .; fi
+          find . -path ./.git -prune -o -type f -print | sort
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Extract amic-app.zip contents"
+          git push
