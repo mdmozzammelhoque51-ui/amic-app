@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#0b4c84">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AMIC App">
@@ -36,6 +36,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--navy);box-shadow:0 0 
 .trunc{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .face{width:100%;height:100%;object-fit:cover;object-position:center 18%;}
 .quran-ar{font-family:'Amiri',serif;font-size:23px;line-height:2.15;direction:rtl;text-align:right;color:#041e38;}
+.tasbeeh-ar{font-family:'Amiri',serif;direction:rtl;text-align:center!important;width:100%;line-height:1.9;}
+.svc-head{display:flex;align-items:center;gap:10px;margin:4px 2px 0;}.svc-head:before,.svc-head:after{content:"";flex:1;border-top:2px dashed #cbd5e1;}
+.idc-row{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;border-bottom:1px solid #e2e8f0;text-align:left;}.idc-row:last-child{border-bottom:none;}
+.set-head{font-size:13px;font-weight:800;color:var(--navy);margin:2px 2px 0;}
 .islamic-bg{background:radial-gradient(circle at 18% 12%,rgba(251,191,36,.22),transparent 42%),radial-gradient(circle at 86% 88%,rgba(21,101,192,.6),transparent 52%),radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px),var(--navy-d);background-size:100% 100%,100% 100%,22px 22px;}
 .royal{background:linear-gradient(135deg,#041e38 0%,#0b4c84 55%,#1565c0 100%);}
 .gold-grad{background:linear-gradient(135deg,#92400e 0%,#d97706 50%,#fbbf24 100%);}
@@ -100,7 +104,76 @@ input:focus,select:focus,textarea:focus{border-color:var(--navy);box-shadow:0 0 
 .seal{border:2px solid var(--navy);color:var(--navy);background:rgba(11,76,132,.04);padding:5px 9px;border-radius:6px;text-align:center;line-height:1.25;transform:rotate(-2deg);}
 .switch-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #e2e8f0;font-size:13px;}
 @media print{body *{visibility:hidden!important;}.print-me,.print-me *{visibility:visible!important;}.print-me{position:fixed!important;left:0!important;top:0!important;width:100%!important;max-width:100%!important;margin:0!important;box-shadow:none!important;}.no-print{display:none!important;}}
-details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-style:none}details.card-3d>summary::-webkit-details-marker{display:none}details.card-3d>summary:after{content:" ▾";float:left}html,body{overscroll-behavior-y:none}@keyframes pulseGlow{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}</style>
+details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-style:none}details.card-3d>summary::-webkit-details-marker{display:none}details.card-3d>summary:after{content:" ▾";float:left}html,body{overscroll-behavior-y:none}@keyframes pulseGlow{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
+/* ===== AMIC login one-page fit: clock pill -> dua/Ameen, no scroll/cut ===== */
+#auth-screen{height:100vh;height:100svh;height:100dvh;width:100%;max-width:100vw;overflow:hidden;overscroll-behavior:none;padding:clamp(4px,1dvh,10px) clamp(8px,3.5vw,14px) calc(clamp(4px,1dvh,10px) + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:center;box-sizing:border-box;}
+#auth-screen .auth-wrap{width:100%;max-width:min(435px,100%);height:auto;min-height:min(100%,900px);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(3px,.9dvh,9px);box-sizing:border-box;}
+#auth-screen .auth-wrap>*{flex:0 1 auto;min-height:0;min-width:0;margin-bottom:0!important;}
+#auth-screen .auth-clock-pill{padding:clamp(3px,.7dvh,7px) 10px!important;font-size:clamp(10px,1.7dvh,11.5px)!important;line-height:1.3;text-align:center;overflow-wrap:anywhere;}
+#auth-screen .auth-welcome{line-height:1.15;}
+#auth-screen .auth-welcome .arabic{font-size:clamp(21px,5dvh,38px);line-height:1.12;}
+#auth-screen .auth-welcome>div:last-child{font-size:clamp(13px,2.5dvh,18px)!important;line-height:1.2;}
+#auth-screen .auth-head h1{font-size:clamp(16px,3.1dvh,22px)!important;line-height:1.25;overflow-wrap:anywhere;}
+#auth-screen .auth-head p{line-height:1.3;}
+#auth-screen .auth-head p.t14{font-size:clamp(12px,2.1dvh,14px)!important;}
+#auth-screen .auth-head p.t11{font-size:clamp(10px,1.7dvh,11.5px)!important;margin-top:2px!important;}
+#auth-logo{width:clamp(38px,8.6dvh,62px)!important;height:clamp(38px,8.6dvh,62px)!important;margin:0 auto clamp(3px,.8dvh,8px)!important;border-width:3px!important;}
+#install-banner{padding:clamp(5px,1dvh,9px) 10px!important;gap:8px;}
+#install-banner .t12{font-size:clamp(11px,1.9dvh,12.5px)!important;line-height:1.3;min-width:0;}
+#auth-screen .auth-card{padding:clamp(8px,1.9dvh,15px) clamp(10px,3.5vw,15px)!important;border-radius:clamp(16px,2.6dvh,22px);width:100%;box-sizing:border-box;}
+#auth-screen .auth-card h2{font-size:clamp(14px,2.4dvh,16px)!important;margin-bottom:clamp(4px,1dvh,9px)!important;line-height:1.25;}
+#auth-screen .auth-card form{gap:clamp(4px,1dvh,8px)!important;}
+#auth-screen .auth-card .lbl{font-size:clamp(11px,1.8dvh,12px);margin-bottom:2px;line-height:1.3;}
+#auth-screen .auth-card input{padding:clamp(6px,1.35dvh,10px) 12px;font-size:clamp(13px,2dvh,14px);border-radius:11px;line-height:1.3;}
+#auth-screen .auth-card .btn{padding:clamp(7px,1.45dvh,10px) 12px;font-size:clamp(12.5px,2dvh,13.5px);line-height:1.3;white-space:normal;text-align:center;}
+#auth-screen .auth-card .mt2{margin-top:clamp(4px,1dvh,8px)!important;}
+#auth-screen .auth-card .pt2{padding-top:clamp(4px,1dvh,8px)!important;}
+#auth-screen .auth-social{gap:7px!important;}
+#auth-screen .auth-social .btn{flex:1 1 0;min-width:0;padding:clamp(5px,1dvh,7px) 6px!important;font-size:clamp(10.5px,1.8dvh,12px)!important;}
+#auth-screen .auth-social svg{flex:0 0 auto;width:16px;height:16px;}
+#auth-screen .auth-director{padding:clamp(7px,1.6dvh,13px) clamp(10px,3.5vw,15px)!important;border-radius:clamp(15px,2.4dvh,20px);width:100%;box-sizing:border-box;}
+#auth-dir-photo{width:clamp(36px,7dvh,52px)!important;height:clamp(36px,7dvh,52px)!important;font-size:clamp(19px,3.6dvh,26px)!important;}
+#auth-screen .auth-director .t16{font-size:clamp(14px,2.4dvh,16px)!important;line-height:1.3;}
+#auth-screen .auth-director .pill{font-size:clamp(10px,1.7dvh,11px);padding:2px 9px;}
+#auth-screen .auth-dua{margin-top:clamp(4px,1dvh,8px)!important;padding-top:clamp(4px,1dvh,8px)!important;}
+#auth-screen .auth-dua-ar{font-size:clamp(13px,2.55dvh,17px)!important;line-height:1.5!important;overflow-wrap:anywhere;}
+#auth-screen .auth-dua-bn{font-size:clamp(10.5px,1.85dvh,12.5px)!important;line-height:1.4;margin-top:2px!important;}
+/* install banner visible -> squeeze header a little more so nothing is pushed out */
+#auth-screen:has(#install-banner:not(.hidden)) #auth-logo{width:clamp(32px,6.8dvh,52px)!important;height:clamp(32px,6.8dvh,52px)!important;}
+#auth-screen:has(#install-banner:not(.hidden)) .auth-welcome .arabic{font-size:clamp(19px,4.2dvh,32px);}
+@media (max-height:640px){
+ #auth-screen .auth-welcome .arabic{font-size:clamp(19px,4.4dvh,27px);}
+ #auth-logo{width:clamp(34px,7.4dvh,46px)!important;height:clamp(34px,7.4dvh,46px)!important;}
+ #auth-screen .auth-card input{padding-top:6px;padding-bottom:6px;}
+ #auth-screen .auth-card .btn{padding-top:7px;padding-bottom:7px;}
+ #auth-dir-photo{width:clamp(33px,6.2dvh,42px)!important;height:clamp(33px,6.2dvh,42px)!important;}
+}
+@media (max-height:540px){
+ #auth-screen{gap:2px;}
+ #auth-screen .auth-wrap{gap:3px;}
+ #auth-screen .auth-welcome .arabic{font-size:19px;}
+ #auth-screen .auth-welcome>div:last-child{font-size:12.5px!important;}
+ #auth-logo{width:32px!important;height:32px!important;margin-bottom:2px!important;}
+ #auth-screen .auth-head h1{font-size:15.5px!important;}
+ #auth-screen .auth-head p.t14{font-size:11.5px!important;}
+ #auth-screen .auth-head p.t11{font-size:10px!important;line-height:1.25;}
+ #auth-screen .auth-card{padding:7px 10px!important;}
+ #auth-screen .auth-card h2{font-size:13.5px!important;margin-bottom:3px!important;}
+ #auth-screen .auth-card .lbl{font-size:10.5px;}
+ #auth-screen .auth-card input{padding:5px 10px;font-size:12.5px;}
+ #auth-screen .auth-card .btn{padding:6px 8px;font-size:12px;}
+ #auth-screen .auth-social .btn{font-size:10px!important;padding:4px 4px!important;}
+ #auth-dir-photo{width:32px!important;height:32px!important;font-size:17px!important;}
+ #auth-screen .auth-director{padding:6px 10px!important;}
+ #auth-screen .auth-dua-ar{font-size:12px!important;line-height:1.45!important;}
+ #auth-screen .auth-dua-bn{font-size:10px!important;line-height:1.35;}
+}
+@media (max-width:360px){
+ #auth-screen{padding-left:8px;padding-right:8px;}
+ #auth-screen .auth-clock-pill{font-size:10px!important;}
+ #auth-screen .auth-social .btn{font-size:10px!important;}
+}
+</style>
 </head>
 <body>
 <div id="amic-splash" style="position:fixed;inset:0;z-index:99999;background:linear-gradient(160deg,#062646,#0b4c84);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .6s ease,visibility .6s">
@@ -116,11 +189,11 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
 <div id="toast" class="toast hidden"><span id="t-ico">✅</span><span id="t-msg" class="f1"></span></div>
 
 <!-- 1. WELCOME & LOGIN SCREEN -->
-<section id="auth-screen" class="islamic-bg" style="height:100dvh;overflow:hidden;padding:6px 13px;display:flex;align-items:center;justify-content:center;">
-  <div style="width:100%;max-width:435px;" class="anim">
-    <div class="glass-3d p2 tc mb2 t11 b" style="border-radius:99px;color:#fde68a;"><span id="auth-clock">📅 লোড হচ্ছে...</span></div>
-    <div class="tc mb2"><div class="arabic">أهلاً وسهلاً</div><div class="t18 b" style="color:#fde68a;">স্বাগতম</div></div>
-    <div class="tc mb3">
+<section id="auth-screen" class="islamic-bg">
+  <div class="auth-wrap anim">
+    <div class="glass-3d auth-clock-pill tc t11 b" style="border-radius:99px;color:#fde68a;"><span id="auth-clock">📅 লোড হচ্ছে...</span></div>
+    <div class="tc auth-welcome"><div class="arabic">أهلاً وسهلاً</div><div class="t18 b" style="color:#fde68a;">স্বাগতম</div></div>
+    <div class="tc auth-head">
       <div id="auth-logo" style="width:62px;height:62px;margin:0 auto 8px;border-radius:50%;background:#fff;padding:4px;border:3.5px solid #fbbf24;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.35);">
         <img src="logo.png" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" style="width:100%;height:100%;object-fit:contain;">
         <span style="display:none;font-weight:800;color:#0b4c84;font-size:19px;">AMIC</span>
@@ -135,7 +208,7 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
       <button onclick="triggerInstall()" class="btn bsm" style="background:#fff;color:#15803d;">ইনস্টল</button>
     </div>
 
-    <div class="card-3d mb3" style="border-top:4px solid #f59e0b;">
+    <div class="card-3d auth-card" style="border-top:4px solid #f59e0b;">
       <h2 class="t16 eb navy tc mb2">সদস্য লগইন (AMIC)</h2>
       <form onsubmit="submitLogin(event)" class="flex col g2" method="post">
         <div><label class="lbl">আপনার হোয়াটসঅ্যাপ নম্বর <span class="req">*</span></label><input type="tel" id="l-phone" name="username" autocomplete="username" required placeholder="018XXXXXXXX"></div>
@@ -144,24 +217,67 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
       </form>
       <div class="mt2 pt2" style="border-top:1px dashed #cbd5e1;"><button onclick="openRegister()" class="btn b-gold w100">প্রথমবার হলে এখানে অ্যাকাউন্ট রেজিস্ট্রেশন করুন</button></div>
       <div class="flex jcb mt2 t12 b"><button onclick="openForgot()" class="red">পাসওয়ার্ড ভুলে গেছেন?</button></div>
-      <div class="flex jcc g2 mt2">
+      <div class="flex jcc g2 mt2 auth-social">
         <a href="https://www.facebook.com/profile.php?id=61576482110669" target="_blank" class="btn bsm b-soft"><svg width="18" height="18" viewBox="0 0 24 24" fill="#1877f2"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3v-3.5h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg> ফেসবুক পেজ</a>
         <a href="https://wa.me/8801855748441" target="_blank" class="btn bsm b-green"><svg width="18" height="18" viewBox="0 0 24 24" fill="#25d366"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg> WhatsApp-এ যোগাযোগ</a>
       </div>
     </div>
 
-    <div class="glass-3d p3" style="border-radius:20px;border:1.5px solid rgba(251,191,36,.6);">
+    <div class="glass-3d auth-director" style="border:1.5px solid rgba(251,191,36,.6);">
       <div class="flex aic g3">
         <div id="auth-dir-photo" class="avatar" style="width:52px;height:52px;border:2.5px solid #fbbf24;background:#0b4c84;color:#fbbf24;font-size:26px;text-shadow:0 3px 8px rgba(251,191,36,.8);box-shadow:0 6px 18px rgba(251,191,36,.45);">👑</div>
-        <div><span class="pill" style="background:#fbbf24;color:#062646;"><svg width="22" height="22" viewBox="0 0 24 24" fill="#92400e" stroke="#fff7ed" stroke-width="1" style="vertical-align:-3px"><path d="M3 18h18l-1.5-9L14 13l-2-7-2 7-5.5-4z"/><rect x="3" y="19" width="18" height="2"/></svg> পরিচালনায়</span><div class="t16 eb mt1" style="color:#fff;">মোজাম্মেল হক</div></div>
+        <div><span class="pill" style="background:#fbbf24;color:#062646;"><svg width="22" height="22" viewBox="0 0 24 24" fill="#92400e" stroke="#fff7ed" stroke-width="1" style="vertical-align:-3px"><path d="M3 18h18l-1.5-9L14 13l-2-7-2 7-5.5-4z"/><rect x="3" y="19" width="18" height="2"/></svg> পরিচালনায়</span><div class="t16 eb mt1" style="color:#fff;"><span style="filter:drop-shadow(0 2px 4px rgba(251,191,36,.9));">👑</span> মোজাম্মেল হক</div></div>
       </div>
-      <div class="mt2 pt2 tc" style="border-top:1px dashed rgba(251,191,36,.35);">
-        <div style="font-family:'Amiri',serif;font-size:17px;color:#fde68a;line-height:1.6;" dir="rtl">تَقَبَّلَ اللَّهُ سَعْيَهُ، وَغَفَرَ لَهُ، وَجَزَاهُ خَيْرًا، وَوَفَّقَهُ فِي الدُّنْيَا وَالْآخِرَةِ</div>
-        <div class="t12 b mt1" style="color:#e0f2fe;">আল্লাহ তাঁর এই শ্রম ও খেদমত কবুল করুন, তাঁকে ক্ষমা করুন এবং দুনিয়া ও আখিরাতে উত্তম প্রতিদান ও সফলতা দান করুন—আমীন।</div>
+      <div class="mt2 pt2 tc auth-dua" style="border-top:1px dashed rgba(251,191,36,.35);">
+        <div class="auth-dua-ar" style="font-family:'Amiri',serif;color:#fde68a;" dir="rtl">تَقَبَّلَ اللَّهُ سَعْيَهُ، وَغَفَرَ لَهُ، وَجَزَاهُ خَيْرًا، وَوَفَّقَهُ فِي الدُّنْيَا وَالْآخِرَةِ</div>
+        <div class="t12 b mt1 auth-dua-bn" style="color:#e0f2fe;">আল্লাহ তাঁর এই শ্রম ও খেদমত কবুল করুন, তাঁকে ক্ষমা করুন এবং দুনিয়া ও আখিরাতে উত্তম প্রতিদান ও সফলতা দান করুন—আমীন।</div>
       </div>
     </div>
   </div>
 </section>
+
+
+<script>
+/* AMIC login auto-fit: scale the whole login column so clock pill -> dua/Ameen
+   always fits one screen (no scroll, no cut top/bottom/sides) on any phone. */
+(function(){
+  var sec=document.getElementById('auth-screen');
+  if(!sec) return;
+  var wrap=sec.querySelector('.auth-wrap');
+  if(!wrap) return;
+  var cur=1, raf=0;
+  function fit(){
+    raf=0;
+    if(sec.classList.contains('hidden')||!sec.clientHeight) return;
+    var cs=getComputedStyle(sec);
+    var availH=sec.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+    var availW=sec.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+    if(availH<=0||availW<=0) return;
+    var rect=wrap.getBoundingClientRect();
+    var contentH=rect.height/cur;           /* unscaled content height */
+    if(!contentH) return;
+    var scale=Math.min(1,availH/contentH);
+    if(Math.abs(scale-cur)<0.002) return;
+    cur=scale;
+    if(scale>=0.999){ wrap.style.transform=''; wrap.style.width=''; wrap.style.maxWidth=''; }
+    else{
+      wrap.style.width=(availW/scale)+'px';
+      wrap.style.maxWidth=(435/scale)+'px';
+      wrap.style.transformOrigin='center center';
+      wrap.style.transform='scale('+scale+')';
+    }
+  }
+  function queue(){ if(!raf) raf=requestAnimationFrame(fit); }
+  window.addEventListener('resize',queue);
+  window.addEventListener('orientationchange',function(){setTimeout(queue,60);});
+  window.addEventListener('load',queue);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(queue);
+  /* banner show/hide, clock text, login<->logout visibility */
+  new MutationObserver(queue).observe(sec,{attributes:true,attributeFilter:['class'],childList:true,subtree:true,characterData:true});
+  setTimeout(queue,50); setTimeout(queue,400); setTimeout(queue,1200);
+  queue();
+})();
+</script>
 
 <!-- 2. MAIN APP SHELL -->
 <div id="app-screen" class="hidden" style="padding-bottom:86px;">
@@ -294,10 +410,16 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
         <button onclick="goView('passbook')" class="tile"><div class="tile-ico" style="background:linear-gradient(135deg,#d1fae5,#ecfdf5);">📒</div><span class="tile-txt">পাসবুক ও পয়েন্ট</span></button>
         <button onclick="goView('members')" class="tile"><div class="tile-ico" style="background:linear-gradient(135deg,#ede9fe,#f5f3ff);">👥</div><span class="tile-txt">সদস্য ও সার্চ</span></button>
         <button onclick="goView('invest')" class="tile"><div class="tile-ico" style="background:linear-gradient(135deg,#fef3c7,#fffbeb);">💼</div><span class="tile-txt">বিনিয়োগ ও কিস্তি</span></button>
-        <button onclick="goView('islamic')" class="tile"><div class="tile-ico" style="background:linear-gradient(135deg,#ccfbf1,#f0fdfa);">🕌</div><span class="tile-txt">দ্বীনি আমল ও কুরআন</span></button>
         <button onclick="goView('funds')" class="tile"><div class="tile-ico" style="background:linear-gradient(135deg,#dcfce7,#f0fdf4);">🤲</div><span class="tile-txt">ডোনেশন ও ব্যয়</span></button>
+        <button onclick="goView('islamic')" class="tile"><div class="tile-ico" style="background:linear-gradient(135deg,#ccfbf1,#f0fdfa);">🕌</div><span class="tile-txt">দ্বীনি আমল ও কুরআন</span></button>
+      </div>
+
+      <div class="svc-head"><h3 class="t14 eb navy">🤝 সমিতির সেবা</h3></div>
+      <div class="bkash-grid">
         <button onclick="goView('community')" class="tile"><div class="tile-ico" style="background:linear-gradient(135deg,#ffe4e6,#fff1f2);">📣</div><span class="tile-txt">কমিউনিটি ও চাকরি</span></button>
         <button onclick="goView('blood')" class="tile"><div class="tile-ico" style="background:linear-gradient(135deg,#fee2e2,#fef2f2);">🩸</div><span class="tile-txt">রক্ত ও জরুরি সেবা</span></button>
+        <a href="https://www.facebook.com/profile.php?id=61576482110669" target="_blank" class="tile" style="text-decoration:none;"><div class="tile-ico" style="background:linear-gradient(135deg,#dbeafe,#eff6ff);"><svg width="24" height="24" viewBox="0 0 24 24" fill="#1877f2"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3v-3.5h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg></div><span class="tile-txt">ফেসবুক পেজ</span></a>
+        <a href="tel:+8801855748441" class="tile" style="text-decoration:none;"><div class="tile-ico" style="background:linear-gradient(135deg,#dcfce7,#f0fdf4);"><svg width="24" height="24" viewBox="0 0 24 24" fill="#16a34a"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></div><span class="tile-txt">পরিচালককে কল</span></a>
       </div>
 
       <div id="home-spotlight" class="hidden flex col g2">
@@ -311,7 +433,7 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
         <div class="flex aic jcb g2">
           <div class="flex aic g3">
             <div id="home-dir-photo" class="avatar" style="width:52px;height:52px;border:2.5px solid #fbbf24;background:rgba(255,255,255,.15);color:#fbbf24;font-size:26px;text-shadow:0 3px 8px rgba(251,191,36,.8);box-shadow:0 6px 18px rgba(251,191,36,.45);">👑</div>
-            <div><span class="pill" style="background:#fbbf24;color:#041e38;"><svg width="22" height="22" viewBox="0 0 24 24" fill="#92400e" stroke="#fff7ed" stroke-width="1" style="vertical-align:-3px"><path d="M3 18h18l-1.5-9L14 13l-2-7-2 7-5.5-4z"/><rect x="3" y="19" width="18" height="2"/></svg> পরিচালনায়</span><div class="t16 eb mt1">মোজাম্মেল হক</div></div>
+            <div><span class="pill" style="background:#fbbf24;color:#041e38;"><svg width="22" height="22" viewBox="0 0 24 24" fill="#92400e" stroke="#fff7ed" stroke-width="1" style="vertical-align:-3px"><path d="M3 18h18l-1.5-9L14 13l-2-7-2 7-5.5-4z"/><rect x="3" y="19" width="18" height="2"/></svg> পরিচালনায়</span><div class="t16 eb mt1"><span style="filter:drop-shadow(0 2px 4px rgba(251,191,36,.9));">👑</span> মোজাম্মেল হক</div></div>
           </div>
           <a href="https://wa.me/8801855748441" target="_blank" class="btn bsm b-green">💬 কথা বলুন</a>
         </div>
@@ -324,6 +446,23 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
 
     <!-- VIEW 2: PAYMENT FORM & DIRECT PDF VOUCHERS -->
     <section id="view-pay" class="hidden anim flex col g3">
+      <div id="cash-entry-card" class="card-3d hidden" style="border:2px solid #fbbf24;background:linear-gradient(145deg,#fffbeb,#fff);">
+        <h3 class="t16 eb gold mb1">💵 সদস্যের নামে নগদ এন্ট্রি (অ্যাডমিন)</h3>
+        <p class="t12 mut mb3">সদস্য হাতে টাকা দিলে এখানে তাঁর নাম বেছে এন্ট্রি করুন—স্ক্রিনশট লাগবে না। এন্ট্রি অনুমোদনের অপেক্ষায় যাবে, রশিদ অনুমোদনের পর তৈরি হবে।</p>
+        <form onsubmit="submitCashEntry(event)" class="flex col g2">
+          <div><label class="lbl">সদস্যের নাম <span class="req">*</span></label><select id="ce-member" required></select></div>
+          <div class="grid c2 mc1 g2">
+            <div><label class="lbl">খাত <span class="req">*</span></label><select id="ce-cat"><option value="সদস্যদের মাসিক কিস্তি">সদস্য মাসিক কিস্তি</option><option value="বিনিয়োগ কিস্তি">বিনিয়োগ কিস্তি</option></select></div>
+            <div><label class="lbl">মাস <span class="req">*</span></label><select id="ce-month"></select></div>
+          </div>
+          <div class="grid c2 mc1 g2">
+            <div><label class="lbl">সাল <span class="req">*</span></label><select id="ce-year"></select></div>
+            <div><label class="lbl">টাকার পরিমাণ (৳) <span class="req">*</span></label><input type="number" id="ce-amt" required min="1" style="font-weight:800;color:var(--navy);font-size:16px;"></div>
+          </div>
+          <div><label class="lbl">মন্তব্য (ঐচ্ছিক)</label><input type="text" id="ce-note" placeholder="যেমন: হাতে নগদ পেয়েছি"></div>
+          <button type="submit" class="btn b-gold w100">নগদ এন্ট্রি জমা দিন →</button>
+        </form>
+      </div>
       <div class="card-3d">
         <h3 class="t16 eb navy mb1">💸 অনলাইন টাকা জমা ফর্ম</h3>
         <p class="t12 mut mb3"><span class="req">*</span> চিহ্নিত সব ঘর ও পেমেন্ট স্ক্রিনশট বাধ্যতামূলক। TrxID ঐচ্ছিক।</p>
@@ -374,7 +513,7 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
         <div class="card-3d" style="color:#fff;background:linear-gradient(150deg,#041e38,#0b4c84 55%,#065f46);border:1.5px solid rgba(251,191,36,.55);">
           <div class="flex aic jcb wrap g2 mb2">
             <div><span id="pr-loc-badge" class="pill" style="background:#fbbf24;color:#041e38;">📍 নেত্রকোণা</span><h3 class="t16 eb mt1">৫ ওয়াক্ত নামাজের শুরু ও শেষ সময়</h3><p id="pr-hijri" class="t12 eb" style="color:#fbbf24;"></p></div>
-            <button onclick="detectLocationPrayer()" class="btn bsm b-gold">📍 আমার লোকেশন দিন</button>
+            <button id="loc-btn" onclick="detectLocationPrayer()" class="btn bsm b-gold">📍 আমার লোকেশন দিন</button>
           </div>
           <div id="pr-active-waqt" class="p2 tc t12 eb mb2" style="background:rgba(251,191,36,.18);border:1px solid #fbbf24;border-radius:10px;color:#fde68a;"></div>
           <div id="pr-table" class="grid c2 mc1 g2 t12"></div>
@@ -389,8 +528,8 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
             <button onclick="setZikr(2)" id="zk-2" class="btn bsm b-gray">আল্লাহু আকবার (৩৪)</button>
             <button onclick="setZikr(3)" id="zk-3" class="btn bsm b-gray">লা ইলাহা ইল্লাল্লাহ (১০০)</button>
           </div>
-          <div id="zk-ar" class="quran-ar tc mb1" style="font-size:28px;color:var(--navy);">سُبْحَانَ اللَّهِ</div>
-          <div id="zk-bn" class="t12 mut mb2">সুবহানাল্লাহ (আল্লাহ পবিত্র) — লক্ষ্য: ৩৩ বার</div>
+          <div id="zk-ar" class="tasbeeh-ar mb1" dir="rtl" style="font-size:32px;color:var(--navy);text-align:center;">سُبْحَانَ اللَّهِ</div>
+          <div id="zk-bn" class="t12 mut mb2 tc">সুবহানাল্লাহ (আল্লাহ পবিত্র) — লক্ষ্য: ৩৩ বার</div>
           <div onclick="tapTasbeeh()" style="width:126px;height:126px;margin:0 auto;border-radius:50%;background:linear-gradient(135deg,#041e38,#0b4c84);color:#fbbf24;border:5px solid #fbbf24;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 25px rgba(11,76,132,.35);user-select:none;">
             <span id="tsb-num" style="font-size:32px;font-weight:800;line-height:1;">০</span><span class="t11" style="color:#fff;margin-top:4px;">ট্যাপ করুন</span>
           </div>
@@ -554,15 +693,21 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
 
     <!-- VIEW 10: SETTINGS & ADMIN CONTROL -->
     <section id="view-profile" class="hidden anim flex col g3">
+      <div class="set-head">👤 আমার অ্যাকাউন্ট</div>
       <div class="card-3d">
         <div class="flex aic jcb mb2"><h3 class="t14 eb navy">🪪 ডিজিটাল মেম্বার আইডি কার্ড</h3><button onclick="downloadCard()" class="btn bsm b-navy">⬇️ কার্ড ডাউনলোড</button></div>
         <div id="idc-el" style="max-width:340px;margin:0 auto;border:3px solid #fbbf24;border-radius:20px;overflow:hidden;background:linear-gradient(160deg,#fff,#eff6ff);box-shadow:0 12px 30px rgba(4,30,56,.25);">
           <div class="royal p3 tc" style="color:#fff;"><div class="t11" style="color:#fbbf24;">উম্মাহর স্বার্থে সততা নিষ্ঠার সাথে</div><div class="t14 eb">আল মিসবাহ ইসলামিক সোসাইটি (AMIC)</div><div class="t11" style="color:#bfdbfe;">অস্থায়ী কার্যালয়: ছোট কাইলাটি, নেত্রকোণা</div></div>
           <div class="p3 tc flex col aic g1">
             <div id="idc-ph" class="avatar" style="width:80px;height:80px;border:3px solid #fbbf24;font-size:28px;">👤</div>
-            <span id="idc-dg" class="pill b-soft">সদস্য</span><h3 id="idc-nm" class="t16 eb"></h3><p id="idc-ad" class="t11 mut"></p>
-            <div class="grid c3 g2 w100 p2 mt1" style="background:#f8fafc;border-radius:10px;"><div><div class="t11 mut">শেয়ার</div><b id="idc-sh" class="t12 navy"></b></div><div><div class="t11 mut">লেভেল</div><b id="idc-lv" class="t12"></b></div><div><div class="t11 mut">পয়েন্ট</div><b id="idc-pt" class="t12 green"></b></div></div>
-            <div id="idc-wa" class="t11 mut b mt1"></div>
+            <span id="idc-dg" class="pill b-soft">সদস্য</span><h3 id="idc-nm" class="t16 eb"></h3>
+            <div class="w100 mt1" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;">
+              <div class="idc-row"><span class="t11 mut">সদস্য আইডি</span><b id="idc-id" class="t12 navy"></b></div>
+              <div class="idc-row"><span class="t11 mut">ঠিকানা</span><b id="idc-ad" class="t12" style="text-align:right;"></b></div>
+              <div class="idc-row"><span class="t11 mut">শেয়ার</span><b id="idc-sh" class="t12 navy"></b></div>
+              <div class="idc-row"><span class="t11 mut">লেভেল / পয়েন্ট</span><b class="t12"><span id="idc-lv"></span> • <span id="idc-pt" class="green"></span></b></div>
+              <div class="idc-row"><span class="t11 mut">মোবাইল</span><b class="t12 green"><svg width="15" height="15" viewBox="0 0 24 24" fill="#16a34a" style="vertical-align:-2px"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg> <span id="idc-wa"></span></b></div>
+            </div>
           </div>
         </div>
       </div>
@@ -589,7 +734,6 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
               <button type="submit" class="btn b-green bsm">নম্বর আপডেট করুন</button>
             </form>
           </div>
-          <div class="pt2 mt2" style="border-top:1px dashed #fecaca;"><button onclick="doLogout()" class="btn b-red w100">🚪 অ্যাকাউন্ট থেকে লগআউট করুন</button></div>
         </div>
       </div>
 
@@ -603,6 +747,13 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
         </form>
       </div>
 
+      <div class="card-3d">
+        <h3 class="t14 eb navy mb2">📜 সমিতির নিয়মাবলী ও সাহায্য</h3>
+        <p id="my-rules" class="t12 mut mb2" style="white-space:pre-wrap;">নিয়মাবলী এখনো দেওয়া হয়নি।</p>
+        <div class="grid c2 g2"><a href="tel:+8801855748441" class="btn bsm b-navy">📞 পরিচালককে কল</a><a href="https://wa.me/8801855748441" target="_blank" class="btn bsm b-green">💬 WhatsApp-এ যোগাযোগ</a></div>
+      </div>
+
+      <div class="set-head" id="admin-hub-head">👑 পরিচালনা প্যানেল (শুধু অ্যাডমিন)</div>
       <div id="admin-hub" class="hidden flex col g3" style="border-top:4px solid #f59e0b;padding-top:14px;">
         <div class="flex aic jcb wrap g2">
           <div><span class="pill" style="background:#fbbf24;color:#041e38;"><svg width="22" height="22" viewBox="0 0 24 24" fill="#92400e" stroke="#fff7ed" stroke-width="1" style="vertical-align:-3px"><path d="M3 18h18l-1.5-9L14 13l-2-7-2 7-5.5-4z"/><rect x="3" y="19" width="18" height="2"/></svg> পরিচালনায়: মোজাম্মেল হক</span><h3 class="t18 eb navy mt1">পরিচালক ও এডমিন কন্ট্রোল প্যানেল</h3></div>
@@ -1004,12 +1155,12 @@ function renderApp() {
   if (appData.publicInfo) applyPub(appData.publicInfo);
   const isAdmin = isUserAdmin(), isCom = isAdmin || String(currentUser.Committee).toUpperCase() === "YES";
   $("h-name").textContent = currentUser.Name;
-  $("h-badge").textContent = isSuperDirector() ? "👑 পরিচালনায়" : isAdmin ? "👑 এডমিন" : (currentUser.Designation || "সদস্য");
+  $("h-badge").textContent = isSuperDirector() ? "👑 পরিচালক" : isAdmin ? "👑 এডমিন" : (currentUser.Designation || "সদস্য");
   $("h-meta").textContent = `${currentUser.MemberID} • শেয়ার: ${bn(currentUser.Shares)}টি (মাসিক ৳${bn(currentUser.Shares * 1000)})`;
 
   $("brand-alert").classList.toggle("hidden", !(isAdmin && (!appData.publicInfo.logoUrl || !appData.publicInfo.adminPhotoUrl)));
   $("admin-quick-bar").classList.toggle("hidden", !isCom);
-  $("admin-hub").classList.toggle("hidden", !isAdmin);
+  $("admin-hub").classList.toggle("hidden", !isAdmin); const _ah=$("admin-hub-head"); if(_ah) _ah.classList.toggle("hidden", !isAdmin); const _ce=$("cash-entry-card"); if(_ce) _ce.classList.toggle("hidden", !isAdmin); if(isAdmin && typeof renderCashEntry === "function") renderCashEntry();
   $("cm-opt-talk").classList.toggle("hidden", !isCom);
 
   const notices = (appData.community || []).filter(c => c.Type === "NOTICE" && c.Status === "ACTIVE");
@@ -1137,6 +1288,33 @@ async function submitPayment(e) {
   });
   hideLoad(); if (!res.ok) return toast(res.error, true);
   toast(res.message); $("p-trx").value = ""; $("p-shot").value = ""; $("p-sprev").classList.add("hidden"); payShot = ""; syncLive(true);
+}
+function renderCashEntry() {
+  const sel = $("ce-member"); if (!sel || !appData) return;
+  const cur = sel.value;
+  sel.innerHTML = (appData.members || []).map(m => `<option value="${esc(m.MemberID)}">${esc(m.Name)} (${esc(m.MemberID)} • ${bn(m.Shares)} শেয়ার)</option>`).join("");
+  if (cur) sel.value = cur;
+  if (!$("ce-month").options.length) $("ce-month").innerHTML = MONTHS_BN.map((m, i) => `<option value="${m}" ${i === new Date().getMonth() ? "selected" : ""}>${m}</option>`).join("");
+  if (!$("ce-year").options.length) { const cy = new Date().getFullYear(); let yh = ""; for (let y = 2022; y <= 2035; y++) yh += `<option value="${y}" ${y === cy ? "selected" : ""}>${bn(y)} ইং</option>`; $("ce-year").innerHTML = yh; }
+}
+async function submitCashEntry(e) {
+  e.preventDefault();
+  if (!isUserAdmin()) return toast("শুধু অ্যাডমিন নগদ এন্ট্রি করতে পারবেন।", true);
+  const m = (appData.members || []).find(x => x.MemberID === $("ce-member").value);
+  if (!m) return toast("সদস্য বেছে নিন।", true);
+  const cat = $("ce-cat").value, month = $("ce-month").value, year = $("ce-year").value, amt = Number($("ce-amt").value);
+  if (!amt || amt < 1) return toast("টাকার পরিমাণ ঠিকমতো দিন।", true);
+  const dup = (appData.payments || []).find(x => (x.MemberID === m.MemberID || String(x.WhatsApp) === String(m.WhatsApp)) && x.Category === cat && String(x.Year) === String(year) && String(x.Detail || "").includes(month) && x.Status !== "REJECTED");
+  if (dup && !confirm(`সতর্কতা: ${m.Name}-এর ${month} ${year} ${cat} আগেই এন্ট্রি আছে (৳${bn(dup.Amount)}, ${dup.Status})। তবুও আবার এন্ট্রি করবেন?`)) return;
+  showLoad("নগদ এন্ট্রি জমা হচ্ছে...");
+  const res = await api({
+    action: "submitPayment", authPhone: currentUser.WhatsApp, authToken, memberId: m.MemberID,
+    name: m.Name, whatsapp: m.WhatsApp, email: m.Email || "", category: cat, detail: month, year,
+    method: "সরাসরি নগদ (Cash)", senderNo: "হাতে নগদ", amount: amt, trxId: "", deliveryPref: "WhatsApp",
+    screenshotBase64: "", cashEntry: true, enteredBy: currentUser.Name, note: $("ce-note").value.trim()
+  });
+  hideLoad(); if (!res.ok) return toast(res.error || "নগদ এন্ট্রি হয়নি।", true);
+  toast(res.message || "নগদ এন্ট্রি জমা হয়েছে—অনুমোদনের অপেক্ষায়।"); $("ce-amt").value = ""; $("ce-note").value = ""; syncLive(true);
 }
 function renderPayHist() {
   const list = appData.payments || [];
@@ -1275,10 +1453,12 @@ function renderProfile() {
   const me = appData.members.find(m => m.MemberID === currentUser.MemberID) || currentUser;
   const isDir = me.MemberID === "AM-07";
   $("idc-ph").innerHTML = me.PhotoURL ? `<img src="${esc(me.PhotoURL)}" class="face">` : `<span>${esc(me.Name.slice(0, 1))}</span>`;
-  $("idc-dg").textContent = isDir ? "👑 পরিচালনায়" : esc(me.Designation);
-  $("idc-nm").textContent = me.Name; $("idc-ad").textContent = [me.Village, me.Thana, me.District].filter(Boolean).join(", ");
+  $("idc-dg").textContent = isDir ? "👑 পরিচালক" : (me.Designation || "সদস্য");
+  $("idc-nm").textContent = me.Name; $("idc-ad").textContent = [me.Village, me.Thana, me.District].filter(Boolean).join(", ") || "—";
+  const _idEl = $("idc-id"); if (_idEl) _idEl.textContent = me.MemberID || "—";
   $("idc-sh").textContent = bn(me.Shares) + "টি"; $("idc-lv").textContent = "লেভেল " + bn(me.points ? me.points.level : 0);
-  $("idc-pt").textContent = bn(me.points ? me.points.net : 0); $("idc-wa").textContent = "📱 " + me.WhatsApp;
+  $("idc-pt").textContent = bn(me.points ? me.points.net : 0) + " পয়েন্ট"; $("idc-wa").textContent = me.WhatsApp || "—";
+  const _rl = $("my-rules"); if (_rl) _rl.textContent = (appData.publicInfo && appData.publicInfo.rules) || "নিয়মাবলী এখনো দেওয়া হয়নি।";
   $("op-bl").value = me.BloodGroup || ""; $("op-pr").value = me.Profession || "";
   $("op-nn").value = me.NomineeName || ""; $("op-nr").value = me.NomineeRelation || ""; $("op-np").value = me.NomineePhone || "";
   $("op-fb").value = me.FacebookURL || ""; $("op-yt").value = me.YouTubeURL || ""; $("op-wb").value = me.WebsiteURL || "";
@@ -1468,18 +1648,33 @@ function initIslamicHub() {
   $("tsb-tot").textContent = `মোট পাঠ: ${bn(zTot)} বার`;
   $("hadith-list").innerHTML = RIBA_HADITHS.map(h => `<div class="p2" style="background:#fffbeb;border-radius:10px;border:1px solid #fde68a;">${h}</div>`).join("");
   renderDuas(); renderAmalChecklist(); initQuranUI();
-  fetchPrayerTimes(24.875, 90.729, "নেত্রকোণা (ডিফল্ট)");
+  try { const _sv = JSON.parse(localStorage.getItem("amic_loc") || "null"); if (_sv && _sv.lat) fetchPrayerTimes(_sv.lat, _sv.lng, _sv.name || "আপনার লোকেশন"); else fetchPrayerTimes(24.875, 90.729, "নেত্রকোণা (ডিফল্ট)"); } catch(e) { fetchPrayerTimes(24.875, 90.729, "নেত্রকোণা (ডিফল্ট)"); }
 }
 
 function swIsl(s) { ["pray","duas","amal","quran"].forEach(k => { $("isp-" + k).classList.toggle("hidden", k !== s); $("isb-" + k).className = k === s ? "btn bsm b-navy" : "btn bsm b-gray"; }); }
 
 function detectLocationPrayer(auto) {
+  const btn = $("loc-btn");
   if (!navigator.geolocation) return toast("আপনার ব্রাউজারে লোকেশন সাপোর্ট নেই!", true);
-  if (!auto) toast("লোকেশন অনুমতি (Allow) দিন...");
+  if (btn) { btn.disabled = true; btn.textContent = "📍 লোকেশন নেওয়া হচ্ছে..."; }
+  const done = () => { if (btn) { btn.disabled = false; btn.textContent = "📍 আমার লোকেশন দিন"; } };
   navigator.geolocation.getCurrentPosition(
-    async pos => { let nm = "আপনার বর্তমান লোকেশন"; try { const g = await (await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${pos.coords.latitude}&longitude=${pos.coords.longitude}&localityLanguage=bn`)).json(); nm = g.city || g.locality || g.principalSubdivision || nm; } catch(e) {} fetchPrayerTimes(pos.coords.latitude, pos.coords.longitude, nm); },
-    () => { if (!auto) toast("লোকেশন অনুমতি দেওয়া হয়নি—নেত্রকোণার সময় দেখানো হচ্ছে।", true); },
-    { timeout: 15000, enableHighAccuracy: true }
+    async pos => {
+      done();
+      let nm = "আপনার বর্তমান লোকেশন";
+      try { const g = await (await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${pos.coords.latitude}&longitude=${pos.coords.longitude}&localityLanguage=bn`)).json(); nm = g.city || g.locality || g.principalSubdivision || nm; } catch(e) {}
+      try { localStorage.setItem("amic_loc", JSON.stringify({ lat: pos.coords.latitude, lng: pos.coords.longitude, name: nm })); } catch(e) {}
+      fetchPrayerTimes(pos.coords.latitude, pos.coords.longitude, nm);
+      if (!auto) toast("লোকেশন পাওয়া গেছে: " + nm);
+    },
+    err => {
+      done();
+      if (auto) return;
+      if (err && err.code === 1) toast("লোকেশন অনুমতি বন্ধ আছে। ফোনের লোকেশন (GPS) চালু করে আবার চাপ দিন, অনুমতি চাইলে Allow দিন।", true);
+      else if (err && err.code === 3) toast("লোকেশন পেতে দেরি হচ্ছে—আবার একবার চাপ দিন।", true);
+      else toast("লোকেশন পাওয়া যায়নি—ফোনের লোকেশন (GPS) চালু করে আবার চেষ্টা করুন।", true);
+    },
+    { timeout: 12000, enableHighAccuracy: false, maximumAge: 300000 }
   );
 }
 
@@ -1724,7 +1919,61 @@ function sendBotMsg(e) {
 
 document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll("#view-profile .card-3d").forEach((c,i)=>{if(i<1)return;const h=c.querySelector("h3,h4");if(!h)return;const d=document.createElement("details");d.className=c.className;d.style.cssText=c.style.cssText;if(c.id)d.id=c.id;const sm=document.createElement("summary");sm.innerHTML=h.innerHTML;d.appendChild(sm);[...c.childNodes].forEach(n=>{if(n!==h)d.appendChild(n)});c.replaceWith(d)});});
 
-function downloadCard(){const el=document.getElementById("idc-el");const c=document.createElement("canvas");c.width=680;c.height=860;const x=c.getContext("2d");x.fillStyle="#041e38";x.fillRect(0,0,680,860);x.fillStyle="#fbbf24";x.fillRect(0,0,680,14);x.textAlign="center";x.fillStyle="#fbbf24";x.font="bold 28px sans-serif";x.fillText("আল মিসবাহ ইসলামিক সোসাইটি (AMIC)",340,90);x.fillStyle="#fff";x.font="22px sans-serif";x.fillText(document.getElementById("idc-nm").textContent,340,220);x.font="20px sans-serif";x.fillText(document.getElementById("idc-dg").textContent,340,270);x.fillText(document.getElementById("idc-ad").textContent,340,330);x.fillText("শেয়ার: "+document.getElementById("idc-sh").textContent+"  লেভেল: "+document.getElementById("idc-lv").textContent+"  পয়েন্ট: "+document.getElementById("idc-pt").textContent,340,420);x.fillText(document.getElementById("idc-wa").textContent,340,490);const a=document.createElement("a");a.download="AMIC-card.png";a.href=c.toDataURL("image/png");a.click();}
+async function downloadCard() {
+  const me = (appData && appData.members || []).find(m => m.MemberID === (currentUser && currentUser.MemberID)) || currentUser || {};
+  const role = me.MemberID === "AM-07" ? "👑 পরিচালক" : (me.Designation || "সদস্য");
+  const addr = [me.Village, me.Thana, me.District].filter(Boolean).join(", ") || "—";
+  try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch(e) {}
+  const c = document.createElement("canvas"); c.width = 1080; c.height = 1080;
+  const x = c.getContext("2d");
+  const F = (w, sz) => `${w} ${sz}px 'Noto Sans Bengali', sans-serif`;
+  const grad = x.createLinearGradient(0, 0, 1080, 1080);
+  grad.addColorStop(0, "#041e38"); grad.addColorStop(.55, "#0b4c84"); grad.addColorStop(1, "#065f46");
+  x.fillStyle = grad; x.fillRect(0, 0, 1080, 1080);
+  x.strokeStyle = "#fbbf24"; x.lineWidth = 10; x.strokeRect(18, 18, 1044, 1044);
+  x.textAlign = "center";
+  x.fillStyle = "#fbbf24"; x.font = F(700, 34); x.fillText("উম্মাহর স্বার্থে সততা নিষ্ঠার সাথে", 540, 92);
+  x.fillStyle = "#ffffff"; x.font = F(800, 54); x.fillText("আল মিসবাহ ইসলামিক সোসাইটি (AMIC)", 540, 158);
+  x.fillStyle = "#bfdbfe"; x.font = F(500, 32); x.fillText("অস্থায়ী কার্যালয়: ছোট কাইলাটি, নেত্রকোণা", 540, 206);
+  // Photo (circle) with initials fallback
+  const cx = 540, cy = 392, r = 118;
+  const drawInitials = () => { x.save(); x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fillStyle = "#0b4c84"; x.fill(); x.clip(); x.fillStyle = "#fbbf24"; x.font = F(800, 96); x.textAlign = "center"; x.fillText((me.Name || "?").slice(0, 1), cx, cy + 34); x.restore(); };
+  let drewPhoto = false;
+  if (me.PhotoURL) {
+    try {
+      const img = await new Promise((res, rej) => { const im = new Image(); im.crossOrigin = "anonymous"; im.onload = () => res(im); im.onerror = rej; im.src = me.PhotoURL; });
+      x.save(); x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.clip();
+      const sc = Math.max((r * 2) / img.width, (r * 2) / img.height), w = img.width * sc, h = img.height * sc;
+      x.drawImage(img, cx - w / 2, cy - h / 2 - h * 0.08, w, h); x.restore(); drewPhoto = true;
+    } catch(e) {}
+  }
+  if (!drewPhoto) drawInitials();
+  x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.strokeStyle = "#fbbf24"; x.lineWidth = 8; x.stroke();
+  x.textAlign = "center"; x.fillStyle = "#ffffff"; x.font = F(800, 52); x.fillText(me.Name || "", 540, 588);
+  x.fillStyle = "#fbbf24"; x.font = F(800, 36); x.fillText(role, 540, 640);
+  // Info table: label column | value column
+  const rows = [
+    ["সদস্য আইডি", me.MemberID || "—"],
+    ["ঠিকানা", addr],
+    ["শেয়ার", bn(me.Shares || 0) + "টি"],
+    ["লেভেল / পয়েন্ট", "লেভেল " + bn(me.points ? me.points.level : 0) + " • " + bn(me.points ? me.points.net : 0) + " পয়েন্ট"],
+    ["মোবাইল", "☎ " + (me.WhatsApp || "—")]
+  ];
+  const tx = 140, tw = 800, ty = 682, rh = 62;
+  x.fillStyle = "rgba(255,255,255,.96)";
+  x.beginPath(); if (x.roundRect) x.roundRect(tx, ty, tw, rh * rows.length, 24); else x.rect(tx, ty, tw, rh * rows.length); x.fill();
+  rows.forEach((row, i) => {
+    const yy = ty + i * rh;
+    if (i > 0) { x.strokeStyle = "#e2e8f0"; x.lineWidth = 2; x.beginPath(); x.moveTo(tx + 24, yy); x.lineTo(tx + tw - 24, yy); x.stroke(); }
+    x.textAlign = "left"; x.fillStyle = "#64748b"; x.font = F(700, 30); x.fillText(row[0], tx + 36, yy + 42);
+    x.textAlign = "right"; x.fillStyle = "#041e38"; x.font = F(800, 32);
+    let val = String(row[1]); while (x.measureText(val).width > 470 && val.length > 4) val = val.slice(0, -2);
+    x.fillText(val, tx + tw - 36, yy + 42);
+  });
+  const a = document.createElement("a"); a.download = "AMIC-card-1080.png";
+  try { a.href = c.toDataURL("image/png"); } catch(e) { return toast("ছবির কারণে কার্ড তৈরি হয়নি—আবার চেষ্টা করুন।", true); }
+  a.click(); toast("কার্ড ডাউনলোড হচ্ছে (1080×1080)।");
+}
 
 </script>
 </body>
