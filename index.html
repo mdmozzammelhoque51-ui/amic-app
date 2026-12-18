@@ -7,6 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AMIC App">
 <link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://script.google.com" crossorigin><link rel="preconnect" href="https://script.googleusercontent.com" crossorigin><link rel="dns-prefetch" href="https://api.alquran.cloud"><link rel="dns-prefetch" href="https://cdn.islamic.network">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
 <title>AMIC — আল মিসবাহ ইসলামিক সোসাইটি</title>
@@ -85,6 +86,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--navy);box-shadow:0 0 
 .bnav-btn.active::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3.5px;background:#fbbf24;border-radius:0 0 6px 6px;}
 .bnav-dot{position:absolute;top:4px;right:calc(50% - 22px);background:#dc2626;color:#fff;font-size:9.5px;min-width:17px;height:17px;padding:0 4px;border-radius:99px;display:flex;align-items:center;justify-content:center;}
 .avatar{border-radius:50%;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:#dbeafe;color:var(--navy);font-weight:800;}
+.dash-welcome{text-align:center;font-family:'Aref Ruqaa',serif;font-size:22px;line-height:1.35;color:#fbbf24;padding:0 44px;}
+.dash-identity{display:flex;align-items:center;justify-content:center;gap:12px;text-align:left;margin-top:8px;}
+.dash-photo{position:relative;width:58px;height:58px;border:3px solid #fbbf24;background:linear-gradient(145deg,#fff,#dbeafe);box-shadow:0 6px 18px rgba(0,0,0,.28),0 0 0 3px rgba(251,191,36,.18);font-size:22px;}
+.dash-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block;}
 .bar-bg{width:100%;height:10px;background:#e2e8f0;border-radius:99px;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.12);}
 .bar-fill{height:100%;border-radius:99px;transition:width .9s cubic-bezier(.22,1,.36,1);}
 .chip{padding:7px 4px;border-radius:10px;font-size:11.5px;font-weight:700;border:1.5px solid #cbd5e1;background:#fff;color:#475569;text-align:center;}
@@ -103,7 +108,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--navy);box-shadow:0 0 
 .st-rej{border:4px double #dc2626;color:#dc2626;background:rgba(220,38,38,.07);padding:5px 14px;border-radius:8px;font-weight:800;font-size:15px;transform:rotate(-10deg);}
 .seal{border:2px solid var(--navy);color:var(--navy);background:rgba(11,76,132,.04);padding:5px 9px;border-radius:6px;text-align:center;line-height:1.25;transform:rotate(-2deg);}
 .switch-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #e2e8f0;font-size:13px;}
-@media print{body *{visibility:hidden!important;}.print-me,.print-me *{visibility:visible!important;}.print-me{position:fixed!important;left:0!important;top:0!important;width:100%!important;max-width:100%!important;margin:0!important;box-shadow:none!important;}.no-print{display:none!important;}}
+@page{size:A4;margin:12mm}@media print{body *{visibility:hidden!important;}#report-print{font-size:12px;color:#000}#report-print table{width:100%;border-collapse:collapse}#report-print th,#report-print td{border:1px solid #94a3b8;padding:5px 7px;text-align:left}#report-print th{background:#e2e8f0}.print-me,.print-me *{visibility:visible!important;}.print-me{position:fixed!important;left:0!important;top:0!important;width:100%!important;max-width:100%!important;margin:0!important;box-shadow:none!important;}.no-print{display:none!important;}}
 details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-style:none}details.card-3d>summary::-webkit-details-marker{display:none}details.card-3d>summary:after{content:" ▾";float:left}html,body{overscroll-behavior-y:none}@keyframes pulseGlow{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
 /* ===== AMIC login one-page fit: clock pill -> dua/Ameen, no scroll/cut ===== */
 #auth-screen{height:100vh;height:100svh;height:100dvh;width:100%;max-width:100vw;overflow:hidden;overscroll-behavior:none;padding:clamp(4px,1dvh,10px) clamp(8px,3.5vw,14px) calc(clamp(4px,1dvh,10px) + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:center;box-sizing:border-box;}
@@ -345,13 +350,16 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
     <!-- VIEW 1: 3D GRADIENT DASHBOARD -->
     <section id="view-home" class="anim flex col g3">
       <div class="islamic-bg p4" style="border-radius:24px;color:#fff;box-shadow:0 14px 32px rgba(4,30,56,.32);border:1px solid rgba(251,191,36,.3);">
-        <div class="flex aic jcb g2 mb2">
-          <div>
-            <div style="font-family:'Aref Ruqaa',serif;font-size:21px;color:#fbbf24;">أهلاً وسهلاً — স্বাগতম</div>
-            <div class="flex aic g2 wrap"><span id="h-name" class="t18 eb"></span><span id="h-badge" class="pill" style="background:#fbbf24;color:#041e38;">সদস্য</span></div>
-            <div id="h-meta" class="t11 mt1" style="color:#bfdbfe;"></div>
+        <div class="mb2" style="position:relative;">
+          <div class="dash-welcome">أهلاً وسهلاً — স্বাগতম</div>
+          <div class="dash-identity">
+            <div id="h-photo" class="avatar dash-photo" aria-label="আপনার ছবি"><span>স</span></div>
+            <div style="min-width:0;">
+              <div class="flex aic g2 wrap"><span id="h-name" class="t18 eb"></span><span id="h-badge" class="pill" style="background:#fbbf24;color:#041e38;">সদস্য</span></div>
+              <div id="h-meta" class="t11 mt1" style="color:#bfdbfe;"></div>
+            </div>
           </div>
-          <button onclick="togglePriv()" id="priv-btn" class="btn bsm" style="background:rgba(255,255,255,.16);color:#fff;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          <button onclick="togglePriv()" id="priv-btn" class="btn bsm" style="position:absolute;top:0;right:0;background:rgba(255,255,255,.16);color:#fff;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
         </div>
 
         <div id="fin-hero-wrap">
@@ -518,6 +526,7 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
         <button onclick="swIsl('duas')" id="isb-duas" class="btn bsm b-gray"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-3px"><path d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm2 5h8v2H8zm0 4h8v2H8zm0 4h5v2H8z"/></svg> মাসনূন আমল (৭টি)</button>
         <button onclick="swIsl('amal')" id="isb-amal" class="btn bsm b-gray">☑ দৈনিক রুটিন</button>
         <button onclick="swIsl('quran')" id="isb-quran" class="btn bsm b-gray"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-4px"><path d="M12 3c-2-1.8-4.7-2.6-8-2.6v11c3.3 0 6 .8 8 2.6 2-1.8 4.7-2.6 8-2.6V.4C16.7.4 14 1.2 12 3z" transform="translate(0 1)"/><path d="M4 16l8 5 8-5v3l-8 5-8-5z" transform="translate(0 -1)"/></svg> আল-কুরআন</button>
+        <button onclick="swIsl('books')" id="isb-books" class="btn bsm b-gray">📚 ইসলামিক বই</button>
       </div>
 
       <div id="isp-pray" class="flex col g3">
@@ -569,7 +578,7 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
       <div id="isp-quran" class="hidden flex col g3">
         <div class="card-3d flex col g2">
           <div class="flex aic jcb wrap g2"><h3 class="t16 eb navy"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-4px"><path d="M12 3c-2-1.8-4.7-2.6-8-2.6v11c3.3 0 6 .8 8 2.6 2-1.8 4.7-2.6 8-2.6V.4C16.7.4 14 1.2 12 3z" transform="translate(0 1)"/><path d="M4 16l8 5 8-5v3l-8 5-8-5z" transform="translate(0 -1)"/></svg> আল-কুরআনুল কারীম</h3><div class="flex g1"><button onclick="setQMode('surah')" id="qm-surah" class="btn bsm b-navy">১১৪ সূরা ও অর্থ</button><button onclick="setQMode('hafezi')" id="qm-hafezi" class="btn bsm b-gray">হাফেজী কুরআন (পৃষ্ঠা)</button></div></div>
-          <div class="t11 b gold mt1">⭐ ৫ ওয়াক্ত নামাজের পরের ৫টি বিশেষ সূরা:</div>
+          <div class="t11 mut">হাফেজী কুরআন অ্যাপের মতো সাজানো: সূরা, পারা, পৃষ্ঠা ও তিলাওয়াত। <a href="https://play.google.com/store/apps/details?id=com.hafeziquran.islamicapp" target="_blank" rel="noopener" class="b navy">মূল অ্যাপটি দেখুন</a></div><div class="t11 b gold mt1">⭐ ৫ ওয়াক্ত নামাজের পরের ৫টি বিশেষ সূরা:</div>
           <div class="flex wrap g1">
             <button onclick="loadSurah(36)" class="btn bsm b-soft">৩৬. ইয়াসিন (ফজর)</button>
             <button onclick="loadSurah(48)" class="btn bsm b-soft">৪৮. আল-ফাতহ (যোহর)</button>
@@ -587,6 +596,15 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
           </div>
         </div>
         <div id="q-reader" class="card-3d" style="background:#fffdf7;border:2px solid #d97706;min-height:240px;"></div>
+      </div>
+      <div id="isp-books" class="hidden flex col g3">
+        <div class="card-3d flex col g2">
+          <h3 class="t16 eb navy">📚 ইসলামিক বই</h3>
+          <p class="t11 mut">কুরআন আলাদা ট্যাবে আছে। এখানে শুধু প্রকাশক/ফ্রি বিতরণের বৈধ লিংক দেওয়া হয়েছে—কপিরাইট বইয়ের পাইরেটেড PDF নয়। লিংকে গিয়ে PDF পড়ুন/ডাউনলোড করুন।</p>
+          <input type="text" id="book-q" oninput="renderBooks()" placeholder="বই খুঁজুন...">
+          <div class="flex g1 wrap" id="book-cats"></div>
+        </div>
+        <div id="book-list" class="flex col g2"></div>
       </div>
     </section>
 
@@ -664,7 +682,9 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
       <div class="card-3d" id="fn-exp-card"><h3 class="t14 eb navy mb2">📊 ব্যয়ের খাত</h3><div id="fn-elist" class="flex col g2"></div></div>
       <div class="card-3d" id="fn-don-card"><h3 class="t14 eb green mb2">🤲 ডোনেশন বিবরণ</h3><div id="fn-dlist" class="flex col g2"></div></div>
       <div class="card-3d" id="fn-report-card"><h3 class="t14 eb navy mb2">📊 আয়-ব্যয় রিপোর্ট</h3>
-        <div class="flex g1 mb2"><button onclick="setReport('day')" id="rep-day" class="btn bsm b-soft rep-tab">দৈনিক</button><button onclick="setReport('month')" id="rep-month" class="btn bsm b-soft rep-tab">মাসিক</button><button onclick="setReport('year')" id="rep-year" class="btn bsm b-soft rep-tab">বার্ষিক</button></div>
+        <div class="flex g1 mb2 wrap"><button onclick="setReport('day')" id="rep-day" class="btn bsm b-soft rep-tab">দৈনিক</button><button onclick="setReport('month')" id="rep-month" class="btn bsm b-soft rep-tab">মাসিক</button><button onclick="setReport('year')" id="rep-year" class="btn bsm b-soft rep-tab">বার্ষিক</button><button onclick="setReport('custom')" id="rep-custom" class="btn bsm b-soft rep-tab">তারিখ বেছে</button></div>
+        <div class="grid c2 g2 mb2"><div><label class="lbl">তারিখ থেকে</label><input type="date" id="rep-from" onchange="setReport('custom')"></div><div><label class="lbl">তারিখ পর্যন্ত</label><input type="date" id="rep-to" onchange="setReport('custom')"></div></div>
+        <button onclick="printReport()" class="btn bsm b-navy mb2">🖨️ A4 প্রিন্ট / PDF</button><div id="report-print" class="hidden"></div>
         <div id="report-box" class="flex col g2 t12"></div></div>
     </section>
 
@@ -729,9 +749,9 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
         </div>
       </div>
 
-      <div class="grid c2 mc1 g3">
-        <div class="card-3d flex col g2">
-          <h3 class="t14 eb navy"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.6"/></svg></span>পাসওয়ার্ড</h3>
+      <div class="card-3d flex col g2">
+          <h3 class="t14 eb navy"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.6"/></svg></span>পাসওয়ার্ড ও WhatsApp নম্বর পরিবর্তন</h3>
+          <div class="t12 b navy">পাসওয়ার্ড পরিবর্তন</div>
           <form onsubmit="submitChgPass(event)" class="flex col g2">
             <div class="pw"><input type="password" id="cp-o" required placeholder="বর্তমান পাসওয়ার্ড"><button type="button" class="eye" onclick="toggleEye('cp-o',this)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
             <div class="pw"><input type="password" id="cp-n" required placeholder="নতুন পাসওয়ার্ড"><button type="button" class="eye" onclick="toggleEye('cp-n',this)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
@@ -741,22 +761,23 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
             <span class="t11 b mut">পাসওয়ার্ড ভুলে গেলে সরাসরি রিসেট করুন:</span>
             <div class="grid c2 g1"><button onclick="openForgot()" class="btn bsm b-soft"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>জিমেইলে কোড</button><button onclick="waResetDirect()" class="btn bsm b-green"><span class="set-ico green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></span>পরিচালকের WhatsApp</button></div>
           </div>
-        </div>
-        <div class="card-3d flex col jcb g2">
-          <div>
-            <h3 class="t14 eb navy mb2"><span class="set-ico green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>WhatsApp নম্বর</h3>
+          <div class="pt2 mt1" style="border-top:1px dashed #cbd5e1;">
+            <div class="t12 b navy mb2"><span class="set-ico green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>WhatsApp নম্বর পরিবর্তন</div>
             <form onsubmit="submitChgWA(event)" class="flex col g2">
               <input type="tel" id="cw-n" required placeholder="নতুন ১১ ডিজিটের নম্বর">
               <div class="pw"><input type="password" id="cw-p" required placeholder="পাসওয়ার্ড দিন"><button type="button" class="eye" onclick="toggleEye('cw-p',this)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
               <button type="submit" class="btn b-green bsm">নম্বর আপডেট করুন</button>
             </form>
           </div>
-        </div>
       </div>
 
       <div class="card-3d">
         <h3 class="t14 eb navy mb2"><span class="set-ico red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S3 15 3 8.8A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 2.8C21 15 12 20.5 12 20.5z"/></svg></span>আমার তথ্য</h3>
         <form onsubmit="submitOwnProfile(event)" class="flex col g2">
+          <div class="grid c2 mc1 g2"><div><label class="lbl">নাম</label><input type="text" id="op-nm" required placeholder="আপনার নাম"></div><div><label class="lbl">পিতার নাম</label><input type="text" id="op-fn" placeholder="পিতার নাম"></div></div>
+          <div><label class="lbl">পদবি (অ্যাডমিন দেবেন, নিজে বদলানো যাবে না)</label><input type="text" id="op-dg" readonly placeholder="সদস্য" style="background:#f1f5f9;color:#475569;"></div>
+          <div><label class="lbl">Gmail</label><input type="email" id="op-em" placeholder="example@gmail.com"></div>
+          <div class="grid c2 mc1 g2"><div><label class="lbl">গ্রাম</label><input type="text" id="op-vl" placeholder="গ্রাম"></div><div><label class="lbl">ডাকঘর</label><input type="text" id="op-po" placeholder="ডাকঘর"></div><div><label class="lbl">থানা / উপজেলা</label><input type="text" id="op-th" placeholder="থানা / উপজেলা"></div><div><label class="lbl">জেলা</label><input type="text" id="op-ds" placeholder="জেলা"></div></div>
           <div class="grid c2 g2"><select id="op-bl"><option value="">রক্তের গ্রুপ</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select><input type="text" id="op-pr" placeholder="পেশা / ব্যবসা"></div>
           <div class="grid c3 mc1 g2"><input type="text" id="op-nn" placeholder="নমিনির নাম"><input type="text" id="op-nr" placeholder="সম্পর্ক"><input type="tel" id="op-np" placeholder="নমিনির মোবাইল"></div>
           <input type="url" id="op-fb" placeholder="Facebook লিংক (URL)"><input type="url" id="op-yt" placeholder="YouTube লিংক (URL)"><input type="url" id="op-wb" placeholder="ওয়েবসাইট লিংক (URL)">
@@ -809,6 +830,7 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
             <div class="flex aic jcb mb2"><h4 class="t14 eb navy"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h8l10 10-8 8L3 11z"/><circle cx="8" cy="8" r="1.6"/></svg></span>পদবি ও লিংক</h4><button onclick="$('desig-3dot-box').classList.toggle('hidden')" class="btn bsm b-soft">⋮ পদবি ডিলিট</button></div>
             <div class="flex g2 mb2"><input type="text" id="new-desig" placeholder="নতুন পদবি..."><button onclick="addDesig()" class="btn bsm b-navy">যোগ</button></div>
             <div id="desig-tags" class="flex wrap g1 mb2"></div>
+            <div class="p2 mb2 flex col g2" style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;"><div class="t12 b navy">সদস্যকে পদবি দিন</div><div class="grid c2 mc1 g2"><select id="desig-mem"></select><select id="desig-val"></select></div><button onclick="assignDesig()" class="btn bsm b-navy">পদবি সেভ করুন</button></div>
             <div id="desig-3dot-box" class="hidden p2 mb3 flex col g1" style="background:#fef2f2;border:1.5px solid #fecaca;border-radius:12px;">
               <div class="t11 b red mb1">যেকোনো পদবি ডিলিট করতে পাশে ✕ চাপুন:</div>
               <div id="desig-del-list" class="flex col g1"></div>
@@ -1061,8 +1083,8 @@ if(!window.matchMedia("(display-mode: standalone)").matches && !localStorage.get
 async function triggerInstall() { if (!deferredPrompt) return toast("Chrome মেনু (⋮) থেকে 'Add to Home screen' চাপুন।"); deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; $("install-banner").classList.add("hidden"); }
 
 window.addEventListener("DOMContentLoaded", () => {
-  tickClock(); initPaySelects(); runCalc(); warmApi();
-  ["l-phone","l-pass"].forEach(id=>{const el=$(id); if(el){el.addEventListener("focus",warmApi); el.addEventListener("pointerdown",warmApi);}});
+  tickClock(); initPaySelects(); runCalc(); warmApi(); try{const _lp=localStorage.getItem("amic_last_phone"); if(_lp&&$("l-phone")) $("l-phone").value=_lp;}catch(e){}
+  ["l-phone","l-pass"].forEach(id=>{const el=$(id); if(el){el.addEventListener("focus",warmApi); el.addEventListener("pointerdown",warmApi); el.addEventListener("input",warmApi);}});
   if (typeof initIslamicHub === "function") initIslamicHub();
   try { const p = JSON.parse(localStorage.getItem(P_KEY) || "null"); if (p) applyPub(p); } catch (e) {}
   try {
@@ -1091,15 +1113,20 @@ function applyPub(info) {
 
 // ==================== AUTH & REGISTRATION ====================
 async function submitLogin(e) {
-  e.preventDefault(); showLoad("লগইন হচ্ছে...");
+  e.preventDefault(); warmApi();
+  const phone=$("l-phone").value.trim(), pass=$("l-pass").value; let optimistic=false;
+  try{ const s=JSON.parse(localStorage.getItem(S_KEY)||"null");
+    if(s&&s.user&&s.token&&s.dashboard&&String(s.user.WhatsApp)===phone){ currentUser=s.user; authToken=s.token; appData=s.dashboard; renderApp(); optimistic=true; toast("ঢুকছেন... তথ্য যাচাই হচ্ছে"); }
+  }catch(err){}
+  if(!optimistic) showLoad("লগইন হচ্ছে...");
   try {
-    const res = await api({ action: "login", whatsapp: $("l-phone").value.trim(), password: $("l-pass").value });
-    hideLoad(); if (!res.ok) return toast(res.error, true);
+    const res = await api({ action: "login", whatsapp: phone, password: pass });
+    hideLoad(); if (!res.ok) { if(optimistic) doLogout(); return toast(res.error, true); }
     currentUser = res.user; authToken = res.token; appData = res.dashboard; saveSess(); renderApp();
     toast("আহলান সাহলান! সফলভাবে প্রবেশ করেছেন।");
-  } catch (err) { hideLoad(); toast("ইন্টারনেট সংযোগ চেক করুন!", true); }
+  } catch (err) { hideLoad(); if(!optimistic) toast("ইন্টারনেট সংযোগ চেক করুন!", true); }
 }
-function saveSess() { try { localStorage.setItem(S_KEY, JSON.stringify({ user: currentUser, token: authToken, dashboard: appData })); if (appData && appData.publicInfo) localStorage.setItem(P_KEY, JSON.stringify(appData.publicInfo)); } catch (e) {} }
+function saveSess() { try { if(currentUser&&currentUser.WhatsApp) localStorage.setItem("amic_last_phone",String(currentUser.WhatsApp)); localStorage.setItem(S_KEY, JSON.stringify({ user: currentUser, token: authToken, dashboard: appData })); if (appData && appData.publicInfo) localStorage.setItem(P_KEY, JSON.stringify(appData.publicInfo)); } catch (e) {} }
 async function syncLive(show) {
   if (!currentUser || !authToken) return;
   $("sync-badge").classList.remove("hidden");
@@ -1172,8 +1199,11 @@ function renderApp() {
   $("auth-screen").classList.add("hidden"); $("app-screen").classList.remove("hidden");
   if (appData.publicInfo) applyPub(appData.publicInfo);
   const isAdmin = isUserAdmin(), isCom = isAdmin || String(currentUser.Committee).toUpperCase() === "YES";
-  $("h-name").textContent = currentUser.Name;
-  $("h-badge").textContent = isSuperDirector() ? "👑 পরিচালক" : isAdmin ? "👑 এডমিন" : (currentUser.Designation || "সদস্য");
+  const _me = (appData.members || []).find(m => m.MemberID === currentUser.MemberID) || currentUser;
+  $("h-name").textContent = _me.Name || currentUser.Name;
+  $("h-badge").textContent = isSuperDirector() ? "👑 পরিচালক" : ((_me.Designation || currentUser.Designation || "").trim() || "সদস্য");
+  const _photo = _me.PhotoURL || currentUser.PhotoURL || (isSuperDirector() && appData.publicInfo ? appData.publicInfo.adminPhotoUrl : "");
+  $("h-photo").innerHTML = `<span>${esc((_me.Name || currentUser.Name || "স").slice(0, 1))}</span>` + (_photo ? `<img src="${esc(_photo)}" alt="${esc(_me.Name || currentUser.Name || "")}" loading="lazy" onerror="this.remove()">` : "");
   $("h-meta").textContent = `আইডি: ${displayMemberId(currentUser)} • শেয়ার: ${bn(currentUser.Shares)}টি (মাসিক ৳${bn(currentUser.Shares * 1000)})`;
 
   $("brand-alert").classList.toggle("hidden", !(isAdmin && (!appData.publicInfo.logoUrl || !appData.publicInfo.adminPhotoUrl)));
@@ -1442,23 +1472,36 @@ function openVault(idx) {
 function setC(m, r) { cM = m; cR = r; $("cp-6").className = m === 6 ? "btn bsm b-soft" : "btn bsm b-gray"; $("cp-12").className = m === 12 ? "btn bsm b-soft" : "btn bsm b-gray"; runCalc(); }
 function runCalc() { const p = Number($("c-pr").value || 0), pr = Math.round(p * cR / 100), t = p + pr; $("cr-c").textContent = "৳ " + bn(p); $("cr-r").textContent = bn(cR); $("cr-p").textContent = "৳ " + bn(pr); $("cr-t").textContent = "৳ " + bn(t); $("cr-m").textContent = bn(cM); $("cr-i").textContent = "৳ " + bn(Math.round(t / cM)); }
 
-let reportMode="month";
-function setReport(m){ reportMode=m; renderReport(); }
-function _d10(v){ const s=String(v||""); const m=s.match(/(\d{4})-(\d{2})-(\d{2})/); if(m) return m[0]; const d=new Date(s); return isNaN(d)?"":d.toISOString().slice(0,10); }
-function renderReport(){
-  const box=$("report-box"); if(!box||!appData) return;
-  ["day","month","year"].forEach(k=>{ const b=$("rep-"+k); if(b) b.classList.toggle("on",k===reportMode); });
-  const now=new Date(), today=now.toISOString().slice(0,10);
-  const key=reportMode==="day"?today:reportMode==="month"?today.slice(0,7):today.slice(0,4);
-  const inP=v=>_d10(v).startsWith(key);
-  const inc=(appData.payments||[]).filter(p=>p.Status==="PAID"&&inP(p.ApprovedAt||p.SubmittedAt)).reduce((a,p)=>a+Number(p.Amount||0),0);
-  const exp=(appData.expenses||[]).filter(e=>inP(e.Date)).reduce((a,e)=>a+Number(e.Amount||0),0);
-  const donIn=(appData.donations||[]).filter(d=>d.Type!=="EXPENSE"&&inP(d.Date)).reduce((a,d)=>a+Number(d.Amount||0),0);
-  const donOut=(appData.donations||[]).filter(d=>d.Type==="EXPENSE"&&inP(d.Date)).reduce((a,d)=>a+Number(d.Amount||0),0);
-  const label=reportMode==="day"?"আজ":reportMode==="month"?MONTHS_BN[now.getMonth()]+" "+bnY(now.getFullYear()):bnY(now.getFullYear())+" সাল";
-  const row=(t,v,c)=>`<div class="flex jcb p2" style="background:#f8fafc;border-radius:10px;"><span>${t}</span><b class="${c}">৳ ${bn(v)}</b></div>`;
-  box.innerHTML=`<div class="t11 mut">${label} (অনুমোদিত জমা অনুযায়ী)</div>`+row("আয় (জমা)",inc,"green")+row("ব্যয়",exp,"red")+row("ডোনেশন আয়",donIn,"green")+row("ডোনেশন ব্যয়",donOut,"red")+row("নিট (আয় − ব্যয়)",inc-exp,inc-exp>=0?"navy":"red");
-}
+let reportMode="month"; function setReport(m){ reportMode=m; renderReport(); }
+function _d10(v){ const s=String(v||""); let m=s.match(/(\d{4})-(\d{2})-(\d{2})/); if(m) return m[0]; m=s.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/); if(m) return m[3]+"-"+m[2].padStart(2,"0")+"-"+m[1].padStart(2,"0"); const d=new Date(s); return isNaN(d)?"":d.toISOString().slice(0,10); }
+function reportRange(){ const now=new Date(),today=now.toISOString().slice(0,10); let from=today,to=today,label="আজ";
+ if(reportMode==="month"){from=today.slice(0,8)+"01";label=MONTHS_BN[now.getMonth()]+" "+bnY(now.getFullYear());}
+ else if(reportMode==="year"){from=today.slice(0,4)+"-01-01";label=bnY(now.getFullYear())+" সাল";}
+ else if(reportMode==="custom"){ const f=$("rep-from"),t=$("rep-to"); if(f&&!f.value)f.value=today.slice(0,8)+"01"; if(t&&!t.value)t.value=today; from=(f&&f.value)||today; to=(t&&t.value)||today; if(from>to){const x=from;from=to;to=x;} label=from+" থেকে "+to; }
+ return {from,to,label}; }
+function reportData(){ const {from,to,label}=reportRange(); const inP=v=>{const d=_d10(v);return d&&d>=from&&d<=to;};
+ const pays=(appData.payments||[]).filter(x=>x.Status==="PAID"&&inP(x.ApprovedAt||x.SubmittedAt));
+ const exps=(appData.expenses||[]).filter(x=>inP(x.Date));
+ const dons=(appData.donations||[]).filter(x=>inP(x.Date));
+ const sum=a=>a.reduce((x,y)=>x+Number(y.Amount||0),0);
+ return {from,to,label,pays,exps,dons,inc:sum(pays),exp:sum(exps),donIn:sum(dons.filter(d=>d.Type!=="EXPENSE")),donOut:sum(dons.filter(d=>d.Type==="EXPENSE"))}; }
+function renderReport(){ const box=$("report-box"); if(!box||!appData) return;
+ ["day","month","year","custom"].forEach(k=>{ const b=$("rep-"+k); if(b){b.classList.toggle("on",k===reportMode); b.className="btn bsm rep-tab "+(k===reportMode?"b-navy":"b-soft");} });
+ const r=reportData(); const row=(t,v,c)=>`<div class="flex jcb p2" style="background:#f8fafc;border-radius:10px;"><span>${t}</span><b class="${c}">৳ ${bn(v)}</b></div>`;
+ box.innerHTML=`<div class="t11 mut">${esc(r.label)} (অনুমোদিত জমা অনুযায়ী)</div>`+row("আয় (জমা)",r.inc,"green")+row("ব্যয়",r.exp,"red")+row("ডোনেশন আয়",r.donIn,"green")+row("ডোনেশন ব্যয়",r.donOut,"red")+row("নিট (আয় − ব্যয়)",r.inc-r.exp,r.inc-r.exp>=0?"navy":"red"); }
+function printReport(){ if(!appData) return; const r=reportData();
+ const rows=[...r.pays.map(x=>[_d10(x.ApprovedAt||x.SubmittedAt),"আয় — "+(x.Name||"")+" ("+(x.Category||"")+")",Number(x.Amount||0),""]),
+  ...r.exps.map(x=>[_d10(x.Date),"ব্যয় — "+(x.Title||""),"",Number(x.Amount||0)]),
+  ...r.dons.map(x=>[_d10(x.Date),(x.Type==="EXPENSE"?"ডোনেশন ব্যয় — ":"ডোনেশন আয় — ")+(x.DonorOrReceiver||""),x.Type==="EXPENSE"?"":Number(x.Amount||0),x.Type==="EXPENSE"?Number(x.Amount||0):""])]
+  .sort((a,b)=>String(a[0]).localeCompare(String(b[0])));
+ $("report-print").innerHTML=`<div style="text-align:center;border-bottom:2px solid #0b4c84;padding-bottom:8px;margin-bottom:10px"><h2 style="color:#0b4c84">আল মিসবাহ ইসলামিক সোসাইটি</h2><div>আয়-ব্যয় রিপোর্ট: ${esc(r.from)} থেকে ${esc(r.to)}</div><div style="font-size:11px">ছাপার তারিখ: ${new Date().toLocaleDateString("bn-BD")}</div></div>
+ <table><thead><tr><th>তারিখ</th><th>বিবরণ</th><th>আয় (৳)</th><th>ব্যয় (৳)</th></tr></thead><tbody>
+ ${rows.map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td><td>${x[2]===""?"":bn(x[2])}</td><td>${x[3]===""?"":bn(x[3])}</td></tr>`).join("")||'<tr><td colspan="4">এই সময়ে কোনো এন্ট্রি নেই</td></tr>'}
+ <tr><th colspan="2">মোট (জমা আয় / ব্যয়)</th><th>৳ ${bn(r.inc)}</th><th>৳ ${bn(r.exp)}</th></tr>
+ <tr><th colspan="2">ডোনেশন আয় / ব্যয়</th><th>৳ ${bn(r.donIn)}</th><th>৳ ${bn(r.donOut)}</th></tr>
+ <tr><th colspan="2">নিট (আয় − ব্যয়)</th><th colspan="2">৳ ${bn(r.inc-r.exp)}</th></tr></tbody></table>
+ <div style="margin-top:36px;display:flex;justify-content:space-between"><span>প্রস্তুতকারী: ____________</span><span>পরিচালক: ____________</span></div>`;
+ $("report-print").classList.remove("hidden"); printTarget("report-print"); setTimeout(()=>$("report-print").classList.add("hidden"),600); }
 async function addSeparate(kind,e){ e.preventDefault(); showLoad("সংরক্ষণ হচ্ছে..."); let r;
   if(kind==="EXPENSE") r=await api({action:"addOrEditExpense",authPhone:currentUser.WhatsApp,authToken,title:$("ex-tit").value.trim(),amount:$("ex-amt").value||0,note:$("ex-nt").value.trim()});
   else if(kind==="NOTICE") r=await api({action:"addCommunityPost",authPhone:currentUser.WhatsApp,authToken,type:"NOTICE",title:$("nt-tit").value.trim()});
@@ -1498,6 +1541,9 @@ function renderProfile() {
   $("idc-pt").textContent = bn(me.points ? me.points.net : 0); $("idc-wa").textContent = me.WhatsApp || "—";
   const _blRow = $("idc-bl-row"); if (_blRow) { _blRow.style.display = me.BloodGroup ? "grid" : "none"; if (me.BloodGroup) $("idc-bl").textContent = me.BloodGroup; }
   const _rl = $("my-rules"); if (_rl) _rl.textContent = (appData.publicInfo && appData.publicInfo.rules) || "নিয়মাবলী এখনো দেওয়া হয়নি।";
+  $("op-nm").value = me.Name || ""; $("op-fn").value = me.FatherName || "";
+  $("op-dg").value = isDir ? "👑 পরিচালক" : (me.Designation || "সদস্য");
+  $("op-em").value = me.Email || ""; $("op-vl").value = me.Village || ""; $("op-po").value = me.PostOffice || ""; $("op-th").value = me.Thana || ""; $("op-ds").value = me.District || "";
   $("op-bl").value = me.BloodGroup || ""; $("op-pr").value = me.Profession || "";
   $("op-nn").value = me.NomineeName || ""; $("op-nr").value = me.NomineeRelation || ""; $("op-np").value = me.NomineePhone || "";
   $("op-fb").value = me.FacebookURL || ""; $("op-yt").value = me.YouTubeURL || ""; $("op-wb").value = me.WebsiteURL || "";
@@ -1505,7 +1551,7 @@ function renderProfile() {
 
 async function submitOwnProfile(e) {
   e.preventDefault(); showLoad("সেভ হচ্ছে...");
-  const r = await api({ action: "updateOwnProfile", authPhone: currentUser.WhatsApp, authToken, bloodGroup: $("op-bl").value, profession: $("op-pr").value.trim(), nomineeName: $("op-nn").value.trim(), nomineeRelation: $("op-nr").value.trim(), nomineePhone: $("op-np").value.trim(), facebookUrl: $("op-fb").value.trim(), youtubeUrl: $("op-yt").value.trim(), websiteUrl: $("op-wb").value.trim() });
+  const r = await api({ action: "updateOwnProfile", authPhone: currentUser.WhatsApp, authToken, name: $("op-nm").value.trim(), fatherName: $("op-fn").value.trim(), email: $("op-em").value.trim(), village: $("op-vl").value.trim(), postOffice: $("op-po").value.trim(), thana: $("op-th").value.trim(), district: $("op-ds").value.trim(), bloodGroup: $("op-bl").value, profession: $("op-pr").value.trim(), nomineeName: $("op-nn").value.trim(), nomineeRelation: $("op-nr").value.trim(), nomineePhone: $("op-np").value.trim(), facebookUrl: $("op-fb").value.trim(), youtubeUrl: $("op-yt").value.trim(), websiteUrl: $("op-wb").value.trim() });
   hideLoad(); toast(r.message || r.error, !r.ok); if (r.ok) syncLive(true);
 }
 
@@ -1545,11 +1591,11 @@ function renderAdminHub() {
     `<div class="switch-row"><span>নতুন রেজিস্ট্রেশন চালু</span><input type="checkbox" id="pm-reg" ${perms.allowRegistration!==false?"checked":""} style="width:auto;"></div><div class="switch-row"><span>টাকা জমার ফর্ম চালু</span><input type="checkbox" id="pm-pay" ${perms.allowPaymentForm!==false?"checked":""} style="width:auto;"></div><div class="switch-row"><span>লেনদেনে ডকুমেন্ট বাধ্যতামূলক</span><input type="checkbox" id="pm-doc" ${perms.requireDocPhotos?"checked":""} style="width:auto;"></div><div class="switch-row"><span>হিসাব হালনাগাদ লক</span><input type="checkbox" id="pm-mnt" ${perms.maintenanceMode?"checked":""} style="width:auto;"></div>`;
 
   // Designations + 3-Dot Delete List
-  const desigs = (appData.publicInfo && appData.publicInfo.designations) || [];
+  const desigs = getDesigs();
   $("am-d").innerHTML = desigs.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join("");
   $("em-dg").innerHTML = $("am-d").innerHTML;
   $("desig-tags").innerHTML = desigs.map(d => `<span class="pill b-soft">${esc(d)}</span>`).join("");
-  $("desig-del-list").innerHTML = desigs.map((d, i) => `<div class="flex jcb aic p2 t12" style="background:#fff;border-radius:8px;"><b>${esc(d)}</b><button onclick="delDesig(${i})" class="btn bsm b-red" style="padding:2px 9px;">✕</button></div>`).join("");
+  fillDesigAssign(desigs); $("desig-del-list").innerHTML = desigs.map((d, i) => `<div class="flex jcb aic p2 t12" style="background:#fff;border-radius:8px;"><b>${esc(d)}</b><button onclick="delDesig(${i})" class="btn bsm b-red" style="padding:2px 9px;">✕</button></div>`).join("");
 
   const links = (appData.publicInfo && appData.publicInfo.customLinks) || [];
   $("links-mgr").innerHTML = links.map((l, i) => `<div class="flex jcb aic t11 p2" style="background:#f8fafc;border-radius:8px;"><span>${esc(l.title)}</span><button onclick="delLink(${i})" class="red b">✕</button></div>`).join("");
@@ -1587,8 +1633,12 @@ async function savePerms() {
   const p = { dashboardFinance:$("pm-dashboardFinance").value, membersInfo:$("pm-membersInfo").value, rewardPoints:$("pm-rewardPoints").value, investments:$("pm-investments").value, schedule1530:$("pm-schedule1530").value, customerQueue:$("pm-customerQueue").value, expenses:$("pm-expenses").value, donationFund:$("pm-donationFund").value, docVault:$("pm-docVault").value, allowRegistration:$("pm-reg").checked, allowPaymentForm:$("pm-pay").checked, requireDocPhotos:$("pm-doc").checked, maintenanceMode:$("pm-mnt").checked, coAdmins: oldCo };
   showLoad("পারমিশন সেভ হচ্ছে..."); const r = await api({ action: "updatePermissions", authPhone: currentUser.WhatsApp, authToken, permissions: p }); hideLoad(); toast(r.message || r.error, !r.ok); if (r.ok) syncLive(true);
 }
-async function addDesig() { const v = $("new-desig").value.trim(); if (!v) return; const list = [...((appData.publicInfo && appData.publicInfo.designations) || []), v]; showLoad("যোগ হচ্ছে..."); const r = await api({ action: "updateDesignations", authPhone: currentUser.WhatsApp, authToken, designations: list }); hideLoad(); $("new-desig").value = ""; toast(r.message || r.error, !r.ok); if (r.ok) syncLive(true); }
-async function delDesig(idx) { if (!confirm("এই পদবিটি ডিলিট করতে চান?")) return; const list = ((appData.publicInfo && appData.publicInfo.designations) || []).filter((_, i) => i !== idx); showLoad("ডিলিট হচ্ছে..."); const r = await api({ action: "updateDesignations", authPhone: currentUser.WhatsApp, authToken, designations: list }); hideLoad(); toast(r.ok ? "পদবি ডিলিট হয়েছে!" : r.error, !r.ok); if (r.ok) syncLive(true); }
+const DEFAULT_DESIGS=["পরিচালক","সভাপতি","সহ-সভাপতি","সাধারণ সম্পাদক","অর্থ সম্পাদক","প্রচার সম্পাদক","সদস্য"];
+function getDesigs(){ const l=(appData&&appData.publicInfo&&appData.publicInfo.designations)||[]; return l.length?[...new Set(l)]:[...DEFAULT_DESIGS]; }
+function fillDesigAssign(desigs){ const ms=$("desig-mem"),vs=$("desig-val"); if(!ms||!vs) return; const pm=ms.value,pv=vs.value; ms.innerHTML=(appData.members||[]).map((m,i)=>`<option value="${esc(m.MemberID)}">${memberLabel(m,i)} — ${esc(m.Designation||"সদস্য")}</option>`).join(""); vs.innerHTML=desigs.map(d=>`<option value="${esc(d)}">${esc(d)}</option>`).join(""); if(pm)ms.value=pm; if(pv)vs.value=pv; }
+async function assignDesig(){ const m=(appData.members||[]).find(x=>x.MemberID===$("desig-mem").value); if(!m) return toast("সদস্য বেছে নিন",true); showLoad("পদবি সেভ হচ্ছে..."); const r=await api({action:"editMember",authPhone:currentUser.WhatsApp,authToken,memberId:m.MemberID,name:m.Name,fatherName:m.FatherName||"",shares:Number(m.Shares||1),designation:$("desig-val").value,committee:String(m.Committee).toUpperCase()==="YES",whatsapp:m.WhatsApp||"",email:m.Email||"",village:m.Village||"",postOffice:m.PostOffice||"",thana:m.Thana||"",district:m.District||""}); hideLoad(); toast(r.message||r.error,!r.ok); if(r.ok) syncLive(true); }
+async function addDesig() { const v = $("new-desig").value.trim(); if (!v) return; if(getDesigs().includes(v)) return toast("এই পদবি আগেই আছে",true); const list = [...getDesigs(), v]; showLoad("যোগ হচ্ছে..."); const r = await api({ action: "updateDesignations", authPhone: currentUser.WhatsApp, authToken, designations: list }); hideLoad(); $("new-desig").value = ""; toast(r.message || r.error, !r.ok); if (r.ok) syncLive(true); }
+async function delDesig(idx) { if (!confirm("এই পদবিটি ডিলিট করতে চান?")) return; const list = getDesigs().filter((_, i) => i !== idx); showLoad("ডিলিট হচ্ছে..."); const r = await api({ action: "updateDesignations", authPhone: currentUser.WhatsApp, authToken, designations: list }); hideLoad(); toast(r.ok ? "পদবি ডিলিট হয়েছে!" : r.error, !r.ok); if (r.ok) syncLive(true); }
 async function addCustomLink() { const t = $("nl-tit").value.trim(), u = $("nl-url").value.trim(); if (!t || !u) return; const list = [...((appData.publicInfo && appData.publicInfo.customLinks) || []), { id: "L-" + Date.now(), title: t, url: u }]; showLoad("সেভ হচ্ছে..."); const r = await api({ action: "updateCustomLinks", authPhone: currentUser.WhatsApp, authToken, links: list }); hideLoad(); $("nl-tit").value = ""; $("nl-url").value = ""; toast(r.message || r.error, !r.ok); if (r.ok) syncLive(true); }
 async function delLink(idx) { const list = ((appData.publicInfo && appData.publicInfo.customLinks) || []).filter((_, i) => i !== idx); const r = await api({ action: "updateCustomLinks", authPhone: currentUser.WhatsApp, authToken, links: list }); if (r.ok) syncLive(true); }
 async function sendBroadcast(e) { e.preventDefault(); showLoad("পাঠানো হচ্ছে..."); const r = await api({ action: "sendEmailBroadcast", authPhone: currentUser.WhatsApp, authToken, target: $("bc-tgt").value, subject: $("bc-sub").value.trim(), message: $("bc-msg").value.trim() }); hideLoad(); toast(r.message || r.error, !r.ok); if (r.ok) e.target.reset(); }
@@ -1722,7 +1772,7 @@ function initIslamicHub() {
   } catch(e) { fetchPrayerTimes(24.875, 90.729, "নেত্রকোণা (ডিফল্ট)", 1); }
 }
 
-function swIsl(s) { ["pray","duas","amal","quran"].forEach(k => { $("isp-" + k).classList.toggle("hidden", k !== s); $("isb-" + k).className = k === s ? "btn bsm b-navy" : "btn bsm b-gray"; }); }
+function swIsl(s) { if(s==="books"&&typeof renderBooks==="function") renderBooks(); ["pray","duas","amal","quran","books"].forEach(k => { $("isp-" + k).classList.toggle("hidden", k !== s); $("isb-" + k).className = k === s ? "btn bsm b-navy" : "btn bsm b-gray"; }); }
 
 function detectLocationPrayer(auto) {
   const btn = $("loc-btn");
@@ -1918,6 +1968,33 @@ async function loadHafeziPage(pg) {
     $("q-reader").innerHTML = `<div class="flex jcb t11 b gold pb2 mb2" style="border-bottom:2px solid #d97706;"><span>পারা: ${bn(juz)}</span><span>হাফেজী কুরআন — পৃষ্ঠা ${bn(curHafeziPage)} / ৬০৪</span></div><div class="quran-ar" style="text-align:justify;">${body}</div>`;
   } catch (e) { $("q-reader").innerHTML = `<div class="tc p4 red t12">পৃষ্ঠা লোড করতে ইন্টারনেট সংযোগ প্রয়োজন।</div>`; }
 }
+
+
+// ==================== ISLAMIC BOOKS (legal free links only) ====================
+const BOOK_CATS=[["all","সব"],["sirah","সিরাত"],["history","ইতিহাস"],["khilafat","খেলাফত"],["hadith","হাদিস"],["juma","জুমার বয়ান"]];
+let bookCat="all";
+const BOOKS=[
+ {c:"sirah",t:"নবীজির (সা.) সংক্ষিপ্ত জীবনী ও গুণাবলি — বাংলা PDF",s:"IslamHouse (ফ্রি বিতরণ)",u:"https://islamhouse.com/en/category/398196/showall/bn/1"},
+ {c:"sirah",t:"রাসূলুল্লাহর (সা.) ঘরে একদিনসহ সিরাতের বাংলা বইসমূহ",s:"IslamHouse সিরাত ক্যাটাগরি — অনেক বই PDF",u:"https://islamhouse.com/en/category/398196/showall/bn/1"},
+ {c:"sirah",t:"সব বাংলা ইসলামিক বই (PDF)",s:"IslamHouse বাংলা সংগ্রহ",u:"https://islamhouse.com/en/showall/bn/1"},
+ {c:"history",t:"ইসলামিক ফাউন্ডেশন প্রকাশনা (সিরাত, ইতিহাস, হাদিস)",s:"সরকারি ইসলামিক ফাউন্ডেশন",u:"https://islamicfoundation.gov.bd/pages/static-pages/6922dd78933eb65569e15274"},
+ {c:"history",t:"History of the Muslim World — Khan Bahadur Ahsanullah (1931)",s:"Internet Archive (পুরনো বই)",u:"https://archive.org/stream/HistoryOfTheMuslimWorld-KhanBahadurAhsanullah/History+of+the+Muslim+World_djvu.txt"},
+ {c:"history",t:"Islam in Bengal (13th–19th Century)",s:"Internet Archive",u:"https://archive.org/stream/IslamInBengalThirteenthToNineteenthCentury-JagadishNarayanSarkar/119634121-islam-in-bengal-jagadish-narayan-sarkar_djvu.txt"},
+ {c:"khilafat",t:"খেলাফত: প্রথম খলিফা থেকে তুর্কি খেলাফত (অধ্যায়সহ)",s:"History of the Muslim World — Archive",u:"https://archive.org/stream/HistoryOfTheMuslimWorld-KhanBahadurAhsanullah/History+of+the+Muslim+World_djvu.txt"},
+ {c:"khilafat",t:"Islam under the Khalifs of Baghdad (1878)",s:"Internet Archive (পুরনো বই)",u:"https://archive.org/stream/islamunderkhalif00osbo/islamunderkhalif00osbo_djvu.txt"},
+ {c:"hadith",t:"আন-নওয়াবীর চল্লিশ হাদিস — বাংলা PDF",s:"IslamHouse (ফ্রি PDF)",u:"https://islamhouse.com/en/books/340528/"},
+ {c:"hadith",t:"রিয়াদুস সালেহীন — বাংলা হাদিস PDF",s:"HadithBD",u:"https://www.hadithbd.com/hadith/pdf/?id=22306"},
+ {c:"hadith",t:"হাদিসসহ সব বাংলা বই PDF",s:"IslamHouse বাংলা সংগ্রহ",u:"https://islamhouse.com/en/showall/bn/1"},
+ {c:"juma",t:"জুমার খুতবা ও বয়ান (অফলাইন অ্যাপ)",s:"Google Play — ফ্রি অ্যাপে পড়ুন",u:"https://play.google.com/store/apps/details?id=com.bangla.khutba"},
+ {c:"juma",t:"খুতবাতুল ইসলাম — ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (অ্যাপ)",s:"Google Play — ফ্রি অ্যাপে পড়ুন",u:"https://play.google.com/store/apps/details?id=com.pgappsbd.kutbatulislam&"},
+ {c:"juma",t:"বয়ান ও খুতবা ১-২-৩ খণ্ড (অ্যাপ)",s:"Google Play — ফ্রি অ্যাপে পড়ুন",u:"https://play.google.com/store/apps/details?id=com.ebooklibrary.bayankhutba"}
+];
+function setBookCat(c){ bookCat=c; renderBooks(); }
+function renderBooks(){ const list=$("book-list"),cats=$("book-cats"); if(!list||!cats) return;
+ cats.innerHTML=BOOK_CATS.map(x=>`<button onclick="setBookCat('${x[0]}')" class="btn bsm ${bookCat===x[0]?"b-navy":"b-gray"}">${x[1]}</button>`).join("");
+ const q=(($("book-q")||{}).value||"").trim();
+ const items=BOOKS.filter(b=>(bookCat==="all"||b.c===bookCat)&&(!q||b.t.includes(q)||b.s.includes(q)));
+ list.innerHTML=items.map(b=>`<a href="${b.u}" target="_blank" rel="noopener" class="card-3d flex aic jcb g2" style="text-decoration:none;color:inherit"><div><div class="t14 b navy">${esc(b.t)}</div><div class="t11 mut">${esc(b.s)}</div></div><span class="btn bsm b-gold">পড়ুন ↗</span></a>`).join("")||'<div class="card-3d t12 mut tc">বই পাওয়া যায়নি</div>'; }
 
 // ==================== SUPER-SMART FULL LIVE-DATA CONNECTED AI CHATBOT ====================
 function openBot() {
