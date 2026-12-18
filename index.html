@@ -882,9 +882,9 @@ function tickClock() {
   let hr = now.getHours(); const ampm = hr >= 12 ? "PM" : "AM"; hr = hr % 12 || 12;
   const pad = n => String(n).padStart(2, "0");
   const timeStr = `<svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='#fbbf24' stroke-width='2' style='vertical-align:-3px'><circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/></svg> ${pad(hr)}:${pad(now.getMinutes())}:${pad(now.getSeconds())} ${ampm}`;
-  if ($("top-date")) $("top-date").textContent = dateStr;
-  if ($("top-time")) $("top-time").textContent = timeStr;
-  if ($("auth-clock")) $("auth-clock").textContent = `${dateStr} • ${timeStr}`;
+  if ($("top-date")) $("top-date").innerHTML = dateStr;
+  if ($("top-time")) $("top-time").innerHTML = timeStr;
+  if ($("auth-clock")) $("auth-clock").innerHTML = `${dateStr} • ${timeStr}`;
 }
 setInterval(tickClock, 1000);
 
