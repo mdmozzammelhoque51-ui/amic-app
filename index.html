@@ -471,16 +471,21 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
         <form onsubmit="submitCashEntry(event)" class="flex col g2">
           <div><label class="lbl">সদস্যের নাম <span class="req">*</span></label><select id="ce-member" required></select></div>
           <div class="grid c2 mc1 g2">
-            <div><label class="lbl">খাত <span class="req">*</span></label><select id="ce-cat"><option value="সদস্যদের মাসিক কিস্তি">সদস্য মাসিক কিস্তি</option><option value="বিনিয়োগ কিস্তি">বিনিয়োগ কিস্তি</option></select></div>
+            <div><label class="lbl">খাত <span class="req">*</span></label><select id="ce-cat"><option value="সদস্যদের মাসিক কিস্তি">সদস্য মাসিক কিস্তি</option><option value="বিনিয়োগ কিস্তি">বিনিয়োগ কিস্তি</option><option value="জরিমানা">জরিমানা</option><option value="অন্যান্য আয়">অন্যান্য আয়</option></select></div>
             <div><label class="lbl">মাস <span class="req">*</span></label><select id="ce-month"></select></div>
           </div>
           <div class="grid c2 mc1 g2">
             <div><label class="lbl">সাল <span class="req">*</span></label><select id="ce-year"></select></div>
-            <div><label class="lbl">টাকার পরিমাণ (৳) <span class="req">*</span></label><input type="number" id="ce-amt" required min="1" style="font-weight:800;color:var(--navy);font-size:16px;"></div>
+            <div><label class="lbl">কিস্তি / আয়ের টাকা (৳)</label><input type="number" id="ce-amt" min="0" placeholder="যেমন: ১০০০" style="font-weight:800;color:var(--navy);font-size:16px;"></div>
+          </div>
+          <div class="grid c2 mc1 g2">
+            <div><label class="lbl">জরিমানা (৳, থাকলে)</label><input type="number" id="ce-fine" min="0" placeholder="না থাকলে খালি রাখুন" style="font-weight:800;color:#dc2626;font-size:16px;"></div>
+            <div><label class="lbl">জমার তারিখ</label><input type="date" id="ce-date"></div>
           </div>
           <div><label class="lbl">মন্তব্য (ঐচ্ছিক)</label><input type="text" id="ce-note" placeholder="যেমন: হাতে নগদ পেয়েছি"></div>
           <button type="submit" class="btn b-gold w100">নগদ এন্ট্রি জমা দিন →</button>
         </form>
+        <div class="mt3 pt2" style="border-top:1px dashed #f59e0b;"><div class="t12 eb navy mb2">📅 আজকের হাতে জমা ও আজকের মোট আয়</div><div id="ce-today" class="flex col g1"></div></div>
       </div>
       <div class="card-3d">
         <h3 class="t16 eb navy mb1"><span class="set-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7a2 2 0 0 1 2-2h13v3"/><path d="M3 7v11a2 2 0 0 0 2 2h16a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1.2" fill="currentColor"/></svg></span>অনলাইন টাকা জমা ফর্ম</h3>
@@ -652,13 +657,13 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
       <div class="flex g2" style="overflow-x:auto;padding-bottom:2px;">
         <button onclick="swInv('s15')" id="ib-s15" class="btn bsm b-navy">📅 ১৫ তারিখ কিস্তি</button>
         <button onclick="swInv('s30')" id="ib-s30" class="btn bsm b-gray">📅 ৩০ তারিখ কিস্তি</button>
-        <button onclick="swInv('act')" id="ib-act" class="btn bsm b-gray">💼 ডকুমেন্ট ও লেনদেন</button>
+        <button onclick="swInv('act')" id="ib-act" class="btn bsm b-gray">👥 বিনিয়োগ গ্রহীতা</button>
         <button onclick="swInv('que')" id="ib-que" class="btn bsm b-gray">📋 গ্রাহক সিরিয়াল</button>
         <button onclick="swInv('cal')" id="ib-cal" class="btn bsm b-gray">🧮 ক্যালকুলেটর</button>
       </div>
       <div id="ip-s15" class="flex col g2"></div>
       <div id="ip-s30" class="hidden flex col g2"></div>
-      <div id="ip-act" class="hidden flex col g2"></div>
+      <div id="ip-act-wrap" class="hidden flex col g2"><div class="card-3d"><h3 class="t14 eb navy mb1">👥 বিনিয়োগ গ্রহীতা</h3><p class="t11 mut mb2">আজ পর্যন্ত যারা বিনিয়োগ নিয়েছেন—নামে চাপ দিলে সাক্ষী, জামিনদার, স্ট্যাম্পসহ পুরো বিবরণ আসবে।</p><input type="search" id="inv-search" placeholder="নাম / মোবাইল / পণ্য খুঁজুন..." oninput="renderInvestViews()"></div><div id="ip-act" class="flex col g2"></div></div>
       <div id="ip-que" class="hidden flex col g2"></div>
       <div id="ip-cal" class="hidden card-3d flex col g3">
         <h3 class="t14 eb navy">🧮 মুরাবাহা কিস্তি ক্যালকুলেটর</h3>
@@ -855,8 +860,8 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
           <h4 class="t14 eb gold mb2"><span class="set-ico gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 3-3 3 3 0 0 1 3 3v2"/><path d="M3 13h18"/></svg></span>মুরাবাহা</h4>
           <form onsubmit="addInvSubmit(event)" class="flex col g2">
             <div class="grid c2 mc1 g2"><input type="text" id="ai-cn" required placeholder="গ্রাহকের নাম"><input type="tel" id="ai-cp" required placeholder="মোবাইল"><input type="text" id="ai-ca" placeholder="ঠিকানা"><input type="text" id="ai-pr" required placeholder="পণ্যের নাম"></div>
-            <div class="grid c3 g2"><input type="number" id="ai-cost" required placeholder="ক্রয়মূল্য"><select id="ai-mo" onchange="$('ai-rt').value=this.value=='12'?25:15"><option value="6">৬ মাস</option><option value="12">১২ মাস</option></select><input type="number" id="ai-rt" required value="15" placeholder="লাভ %"></div>
-            <div class="grid c2 mc1 g2"><select id="ai-day"><option value="১৫ তারিখ">১৫ তারিখের কিস্তি</option><option value="৩০ তারিখ">৩০ তারিখের কিস্তি</option></select><input type="text" id="ai-wk" required placeholder="উকিলের নাম"><input type="text" id="ai-w1" placeholder="সাক্ষী ১"><input type="text" id="ai-w2" placeholder="সাক্ষী ২"></div>
+            <div class="grid c3 g2"><input type="number" id="ai-cost" required placeholder="ক্রয়মূল্য"><select id="ai-mo" onchange="$('ai-rt').value=this.value=='12'?25:15"><option value="3">৩ মাস</option><option value="6" selected>৬ মাস</option><option value="9">৯ মাস</option><option value="12">১২ মাস</option><option value="18">১৮ মাস</option><option value="24">২৪ মাস</option></select><input type="number" id="ai-rt" required value="15" placeholder="লাভ %"></div>
+            <div class="grid c2 mc1 g2"><select id="ai-day"><option value="১৫ তারিখ">১৫ তারিখের কিস্তি</option><option value="৩০ তারিখ">৩০ তারিখের কিস্তি</option></select><input type="text" id="ai-wk" required placeholder="উকিলের নাম"><input type="text" id="ai-w1" placeholder="সাক্ষী ১"><input type="text" id="ai-w2" placeholder="সাক্ষী ২"><input type="text" id="ai-guar" placeholder="জামিনদারের নাম"></div>
             <div class="p2 grid c2 mc1 g2 t11" style="background:#f8fafc;border-radius:12px;">
               <div>স্ট্যাম্প: <input type="file" accept="image/*" onchange="readImg(event,b=>dImgs.stamp=b,900)"></div>
               <div>NID/ফরম: <input type="file" accept="image/*" onchange="readImg(event,b=>dImgs.nid=b,900)"></div>
@@ -1342,25 +1347,46 @@ function renderCashEntry() {
   if (cur) sel.value = cur;
   if (!$("ce-month").options.length) $("ce-month").innerHTML = MONTHS_BN.map((m, i) => `<option value="${m}" ${i === new Date().getMonth() ? "selected" : ""}>${m}</option>`).join("");
   const _cy=$("ce-year").value; $("ce-year").innerHTML = yearOptions(_cy?Number(_cy):new Date().getFullYear());
+  if ($("ce-date") && !$("ce-date").value) $("ce-date").value = new Date().toISOString().slice(0,10);
+  renderCashToday();
+}
+function renderCashToday() {
+  const box = $("ce-today"); if (!box || !appData) return;
+  const today = new Date().toISOString().slice(0,10);
+  const list = (appData.payments || []).filter(x => _d10(x.SubmittedAt || x.ApprovedAt || x.Date) === today && x.Status !== "REJECTED");
+  const tot = list.filter(x => x.Status === "PAID").reduce((a,b) => a + Number(b.Amount || 0), 0);
+  const fineTot = list.filter(x => String(x.Category||"").includes("জরিমানা")).reduce((a,b) => a + Number(b.Amount || 0), 0);
+  box.innerHTML = `<div class="flex jcb p2 t12" style="background:#ecfdf5;border-radius:10px;"><span>আজকের অনুমোদিত আয়</span><b class="green">৳ ${bn(tot)}</b></div>`
+    + (fineTot ? `<div class="flex jcb p2 t12" style="background:#fef2f2;border-radius:10px;"><span>আজকের জরিমানা</span><b class="red">৳ ${bn(fineTot)}</b></div>` : "")
+    + (list.length ? list.map(x => `<div class="flex aic jcb p2 t12" style="background:#f8fafc;border-radius:10px;"><span><b>${esc(x.Name)}</b> <span class="mut">• ${esc(x.Category)} • ${esc(x.Detail || "")} ${esc(x.Year || "")} • ${x.Status === "PAID" ? "অনুমোদিত" : "অপেক্ষায়"}</span></span><b class="navy">৳ ${bn(x.Amount)}</b></div>`).join("") : `<p class="t11 mut tc p2">আজ এখনো কোনো জমা এন্ট্রি হয়নি।</p>`);
 }
 async function submitCashEntry(e) {
   e.preventDefault();
   if (!isUserAdmin()) return toast("শুধু অ্যাডমিন নগদ এন্ট্রি করতে পারবেন।", true);
   const m = (appData.members || []).find(x => x.MemberID === $("ce-member").value);
   if (!m) return toast("সদস্য বেছে নিন।", true);
-  const cat = $("ce-cat").value, month = $("ce-month").value, year = $("ce-year").value, amt = Number($("ce-amt").value);
-  if (!amt || amt < 1) return toast("টাকার পরিমাণ ঠিকমতো দিন।", true);
-  const dup = (appData.payments || []).find(x => (x.MemberID === m.MemberID || String(x.WhatsApp) === String(m.WhatsApp)) && x.Category === cat && String(x.Year) === String(year) && String(x.Detail || "").includes(month) && x.Status !== "REJECTED");
-  if (dup && !confirm(`সতর্কতা: ${m.Name}-এর ${month} ${year} ${cat} আগেই এন্ট্রি আছে (৳${bn(dup.Amount)}, ${dup.Status})। তবুও আবার এন্ট্রি করবেন?`)) return;
-  showLoad("নগদ এন্ট্রি জমা হচ্ছে...");
-  const res = await api({
+  const cat = $("ce-cat").value, month = $("ce-month").value, year = $("ce-year").value;
+  const amt = Number($("ce-amt").value || 0), fine = Number(($("ce-fine") && $("ce-fine").value) || 0);
+  const entryDate = ($("ce-date") && $("ce-date").value) || new Date().toISOString().slice(0,10);
+  if (amt < 0 || fine < 0 || (amt < 1 && fine < 1)) return toast("কিস্তির টাকা অথবা জরিমানার টাকা—অন্তত একটি দিন।", true);
+  if (amt >= 1 && (cat === "সদস্যদের মাসিক কিস্তি" || cat === "বিনিয়োগ কিস্তি")) {
+    const dup = (appData.payments || []).find(x => (x.MemberID === m.MemberID || String(x.WhatsApp) === String(m.WhatsApp)) && x.Category === cat && String(x.Year) === String(year) && String(x.Detail || "").includes(month) && x.Status !== "REJECTED");
+    if (dup && !confirm(`সতর্কতা: ${m.Name}-এর ${month} ${year} ${cat} আগেই এন্ট্রি আছে (৳${bn(dup.Amount)}, ${dup.Status})। তবুও আবার এন্ট্রি করবেন?`)) return;
+  }
+  const note = [$("ce-note").value.trim(), "জমার তারিখ: " + entryDate].filter(Boolean).join(" • ");
+  const sendOne = (category, detail, amount, extra) => api({
     action: "submitPayment", authPhone: currentUser.WhatsApp, authToken, memberId: m.MemberID,
-    name: m.Name, whatsapp: m.WhatsApp, email: m.Email || "", category: cat, detail: month, year,
-    method: "সরাসরি নগদ (Cash)", senderNo: "হাতে নগদ", amount: amt, trxId: "", deliveryPref: "WhatsApp",
-    screenshotBase64: "", cashEntry: true, enteredBy: currentUser.Name, note: $("ce-note").value.trim()
+    name: m.Name, whatsapp: m.WhatsApp, email: m.Email || "", category, detail, year,
+    method: "সরাসরি নগদ (Cash)", senderNo: "হাতে নগদ", amount, trxId: "", deliveryPref: "WhatsApp",
+    screenshotBase64: "", cashEntry: true, enteredBy: currentUser.Name, note, entryDate, fineAmount: fine, ...extra
   });
-  hideLoad(); if (!res.ok) return toast(res.error || "নগদ এন্ট্রি হয়নি।", true);
-  toast(res.message || "নগদ এন্ট্রি জমা হয়েছে—অনুমোদনের অপেক্ষায়।"); $("ce-amt").value = ""; $("ce-note").value = ""; syncLive(true);
+  showLoad("নগদ এন্ট্রি জমা হচ্ছে...");
+  let done = [];
+  if (amt >= 1) { const r = await sendOne(cat, month, amt, {}); if (!r.ok) { hideLoad(); return toast(r.error || "নগদ এন্ট্রি হয়নি।", true); } done.push(cat + " ৳" + bn(amt)); }
+  if (fine >= 1) { const r2 = await sendOne("জরিমানা", month + " জরিমানা", fine, { isFine: true }); if (!r2.ok) { hideLoad(); toast((done.length ? done.join(", ") + " জমা হয়েছে, কিন্তু " : "") + (r2.error || "জরিমানা এন্ট্রি হয়নি।"), true); syncLive(true); return; } done.push("জরিমানা ৳" + bn(fine)); }
+  hideLoad();
+  toast(m.Name + " — " + done.join(" + ") + " হাতে নগদ এন্ট্রি হয়েছে, অনুমোদনের অপেক্ষায়।");
+  $("ce-amt").value = ""; if ($("ce-fine")) $("ce-fine").value = ""; $("ce-note").value = ""; syncLive(true);
 }
 function renderPayHist() {
   const list = appData.payments || [];
@@ -1451,7 +1477,7 @@ function openMem(mId) {
   openModal("m-modal");
 }
 
-function swInv(s) { ["s15","s30","act","que","cal"].forEach(k => { $("ip-" + k).classList.toggle("hidden", k !== s); $("ib-" + k).className = k === s ? "btn bsm b-navy" : "btn bsm b-gray"; }); }
+function swInv(s) { ["s15","s30","act","que","cal"].forEach(k => { const el = k === "act" ? $("ip-act-wrap") : $("ip-" + k); if (el) el.classList.toggle("hidden", k !== s); $("ib-" + k).className = k === s ? "btn bsm b-navy" : "btn bsm b-gray"; }); }
 function renderInvestViews() {
   const isAdmin = isUserAdmin(), isCom = isAdmin || String(currentUser.Committee).toUpperCase() === "YES", sch = appData.schedules || [];
   const renderSch = (day, target) => {
@@ -1459,15 +1485,64 @@ function renderInvestViews() {
     $(target).innerHTML = `<div class="card-3d flex aic jcb wrap g2"><div><b class="t14 navy">${bn(day)} তারিখের কিস্তি (${bn(list.length)}টি)</b><div class="t12 mut">আদায়: <b class="green">৳${bn(paid)}</b> / মোট <b>৳${bn(tot)}</b></div></div>${isAdmin ? `<button onclick="resetSch('${day}')" class="btn bsm b-soft">🔄 নতুন মাসের রিসেট</button>` : ""}</div>` + list.map(x => `<div class="card p3 flex aic jcb g2" style="background:${x.Status === "PAID" ? "#f0fdf4" : "#fff"};"><b class="t12">${bn(x.Serial)}. ${esc(x.Title)}</b><div class="flex aic g2"><b class="t14 navy">৳ ${bn(x.Amount)}</b>${isCom ? `<button onclick="togSch('${esc(x.ID)}')" class="btn bsm ${x.Status === "PAID" ? "b-green" : "b-gray"}">${x.Status === "PAID" ? "✓ আদায়" : "বাকি"}</button>` : `<span class="pill ${x.Status === "PAID" ? "b-green" : "b-gray"}">${x.Status === "PAID" ? "✓" : "বাকি"}</span>`}</div></div>`).join("");
   };
   renderSch("15", "ip-s15"); renderSch("30", "ip-s30");
-  const invs = appData.investments || [];
-  $("ip-act").innerHTML = invs.length === 0 ? `<div class="card tc mut t12">নতুন মুরাবাহা লেনদেন এখান থেকে দেখা যাবে।</div>` : invs.map((i, idx) => `<div class="card-3d flex col g2"><div class="flex jcb"><div><span class="pill b-soft">${esc(i.InvestID)}</span> <b class="t14">${esc(i.CustomerName)}</b><div class="t11 mut">পণ্য: ${esc(i.ProductName)} • উকিল: ${esc(i.WakeelName)}</div></div><div class="tr"><span class="pill b-soft">${esc(i.InstallmentDay)}</span><div class="t14 eb navy">৳ ${bn(i.MonthlyInstallment)}/মাস</div></div></div><div class="t11 mut">ক্রয়: ৳${bn(i.PurchasePrice)} • মোট বিক্রয়: ৳${bn(i.TotalSellPrice)} • কিস্তি: ${bn(i.PaidInstallments)}/${bn(i.Months)}</div><div class="flex g2"><button onclick="openVault(${idx})" class="btn bsm b-soft f1">📂 ডকুমেন্ট ভল্ট ও সাক্ষী</button>${isAdmin && i.Status !== "COMPLETED" ? `<button onclick="recInv('${esc(i.InvestID)}',${i.MonthlyInstallment})" class="btn bsm b-green">+১ কিস্তি</button>` : ""}</div></div>`).join("");
+  const invsAll = appData.investments || [];
+  const q = (($("inv-search") && $("inv-search").value) || "").trim().toLowerCase();
+  const invs = invsAll.map((i, idx) => ({ i, idx })).filter(({ i }) => !q || [i.CustomerName, i.CustomerPhone, i.ProductName, i.InvestID, i.Guarantor, i.GuarantorName].join(" ").toLowerCase().includes(q));
+  $("ip-act").innerHTML = invs.length === 0 ? `<div class="card tc mut t12">${q ? "খোঁজে কেউ মিলল না।" : "এখনো কেউ বিনিয়োগ নেননি—নতুন বিনিয়োগ দিলে এখানে নাম আসবে।"}</div>` : invs.map(({ i, idx }) => { const rem = Math.max(0, Number(i.Months || 0) - Number(i.PaidInstallments || 0)); return `<div class="card-3d flex col g2" onclick="openVault(${idx})" style="cursor:pointer;"><div class="flex jcb"><div><span class="pill b-soft">${esc(i.InvestID)}</span> <b class="t14">${esc(i.CustomerName)}</b><div class="t11 mut">পণ্য: ${esc(i.ProductName)} • জামিনদার: ${esc(i.Guarantor || i.GuarantorName || "দেওয়া নেই")}</div></div><div class="tr"><span class="pill b-soft">প্রতি মাসের ${esc(i.InstallmentDay || "—")}</span><div class="t14 eb navy">৳ ${bn(i.MonthlyInstallment)}/মাস</div></div></div><div class="t11 mut">নিয়েছেন: ৳${bn(i.PurchasePrice)} • মোট বিক্রয়: ৳${bn(i.TotalSellPrice)} • মেয়াদ: ${bn(i.Months)} মাস • কিস্তি: ${bn(i.PaidInstallments)}/${bn(i.Months)} (বাকি ${bn(rem)}টি) • ${i.Status === "COMPLETED" ? "সম্পন্ন" : "চলমান"}</div><div class="flex g2"><button onclick="event.stopPropagation();openVault(${idx})" class="btn bsm b-soft f1">👤 পুরো বিবরণ, সাক্ষী ও স্ট্যাম্প</button>${isAdmin && i.Status !== "COMPLETED" ? `<button onclick="event.stopPropagation();recInv('${esc(i.InvestID)}',${i.MonthlyInstallment})" class="btn bsm b-green">+১ কিস্তি</button>` : ""}</div></div>`; }).join("");
   $("ip-que").innerHTML = (appData.customerQueue || []).map(c => `<div class="card-3d flex col g1"><div class="flex jcb"><b class="t14">${esc(c.Name)} (${esc(c.Product)})</b><b class="t14 navy">৳ ${bn(c.Amount)}</b></div><div class="t11 mut">📍 ${esc(c.Address)} • জামিনদার: ${esc(c.Guarantor)} • মেয়াদ: ${esc(c.Duration)} • প্রয়োজন: ${esc(c.WhenNeeded)}</div><div class="flex aic jcb mt1"><span class="pill" style="background:${c.Decision.includes("দেওয়া") ? "#dcfce7;color:#15803d" : "#fef3c7;color:#b45309"};">${esc(c.Decision)}</span>${isCom ? `<div class="flex g1"><button onclick="qDec('${esc(c.ID)}','দেওয়া হবে')" class="btn bsm b-green">✓ দেওয়া হবে</button><button onclick="qDec('${esc(c.ID)}','বাতিল')" class="btn bsm b-red">✕</button></div>` : ""}</div></div>`).join("");
+}
+function invDueText(i) {
+  const day = parseInt(String(i.InstallmentDay || "").replace(/[^0-9]/g, ""), 10);
+  if (!day) return "তারিখ দেওয়া নেই";
+  const now = new Date(); let d = new Date(now.getFullYear(), now.getMonth(), Math.min(day, 28));
+  if (d < new Date(now.getFullYear(), now.getMonth(), now.getDate())) d = new Date(now.getFullYear(), now.getMonth() + 1, Math.min(day, 28));
+  return "প্রতি মাসের " + bn(day) + " তারিখে • পরের কিস্তি: " + d.toLocaleDateString("bn-BD", { day: "numeric", month: "long", year: "numeric" });
 }
 function openVault(idx) {
   const i = appData.investments[idx]; if (!i) return;
-  const docs = [["📜 স্ট্যাম্প", i.DocStampURL],["🪪 NID/ফরম", i.DocNidURL],["📦 পণ্য/মেমো", i.DocProductURL],["🤝 হস্তান্তর", i.DocHandoverURL],["📄 অতিরিক্ত", i.DocExtraURL]];
-  $("m-mbody").innerHTML = `<div class="t14 eb navy">${esc(i.InvestID)} — ${esc(i.CustomerName)}</div><div class="t12"><b>পণ্য:</b> ${esc(i.ProductName)} • <b>ঠিকানা:</b> ${esc(i.CustomerAddress || "নেই")}</div><div class="p3 t12" style="background:#f8fafc;border-radius:12px;"><b>উকিল:</b> ${esc(i.WakeelName)}<br><b>সাক্ষী ১:</b> ${esc(i.Witness1 || "নেই")}<br><b>সাক্ষী ২:</b> ${esc(i.Witness2 || "নেই")}</div><div class="grid c2 g2">${docs.map(d => d[1] ? `<a href="${esc(d[1])}" target="_blank" class="card p2 tc t11 b navy" style="text-decoration:none;"><img src="${esc(d[1])}" style="width:100%;height:90px;object-fit:cover;border-radius:8px;margin-bottom:4px;">${d[0]}</a>` : `<div class="card p3 tc t11 mut">${d[0]}<br>(নেই)</div>`).join("")}</div>`;
+  const isAdmin = isUserAdmin();
+  const rem = Math.max(0, Number(i.Months || 0) - Number(i.PaidInstallments || 0));
+  const docs = [["📜 স্ট্যাম্প", i.DocStampURL],["🪪 NID/ফরম", i.DocNidURL],["📦 পণ্য/মেমো", i.DocProductURL],["🤝 হস্তান্তর", i.DocHandoverURL],["📄 অতিরিক্ত নথি", i.DocExtraURL]];
+  const row = (k, v) => `<div class="flex jcb g2 p2" style="background:#f8fafc;border-radius:10px;"><span class="mut">${k}</span><b class="tr">${v}</b></div>`;
+  $("m-mbody").innerHTML = `<div class="t14 eb navy">👥 বিনিয়োগ গ্রহীতা — ${esc(i.CustomerName)}</div>
+  <div class="t11 mut">${esc(i.InvestID)} • ${i.Status === "COMPLETED" ? "সম্পন্ন" : "চলমান"}${i.CustomerPhone ? " • 📱 " + esc(i.CustomerPhone) : ""}${i.CustomerAddress ? " • 📍 " + esc(i.CustomerAddress) : ""}</div>
+  <div class="flex col g1 t12">
+    ${row("পণ্য", esc(i.ProductName || "—"))}
+    ${row("বিনিয়োগের পরিমাণ (ক্রয়মূল্য)", "৳ " + bn(i.PurchasePrice))}
+    ${row("মোট বিক্রয়মূল্য", "৳ " + bn(i.TotalSellPrice))}
+    ${row("মেয়াদ", bn(i.Months) + " মাস")}
+    ${row("মাসিক কিস্তি", "৳ " + bn(i.MonthlyInstallment))}
+    ${row("কিস্তি দেওয়ার তারিখ", esc(invDueText(i)))}
+    ${row("দেওয়া / বাকি কিস্তি", bn(i.PaidInstallments) + "টি দেওয়া • " + bn(rem) + "টি বাকি (৳ " + bn(rem * Number(i.MonthlyInstallment || 0)) + ")")}
+    ${row("উকিল", esc(i.WakeelName || "নেই"))}
+    ${row("সাক্ষী ১", esc(i.Witness1 || "নেই"))}
+    ${row("সাক্ষী ২", esc(i.Witness2 || "নেই"))}
+    ${row("জামিনদার", esc(i.Guarantor || i.GuarantorName || "দেওয়া নেই"))}
+  </div>
+  <div class="t12 eb navy">📂 স্ট্যাম্প ও নথিপত্রের ছবি</div>
+  <div class="grid c2 g2">${docs.map(d => d[1] ? `<a href="${esc(d[1])}" target="_blank" class="card p2 tc t11 b navy" style="text-decoration:none;"><img src="${esc(d[1])}" style="width:100%;height:90px;object-fit:cover;border-radius:8px;margin-bottom:4px;">${d[0]}</a>` : `<div class="card p3 tc t11 mut">${d[0]}<br>(ছবি নেই)</div>`).join("")}</div>
+  ${isAdmin ? `<div class="p3 flex col g2" style="background:#fffbeb;border:1px solid #fcd34d;border-radius:12px;"><div class="t11 b gold">অ্যাডমিন: নথি / জামিনদার হালনাগাদ</div>
+    <label class="lbl">স্ট্যাম্পের ছবি তুলে দিন</label><input type="file" accept="image/*" onchange="uploadInvDoc(${idx},'stamp',event)" style="padding:6px;background:#fff;">
+    <label class="lbl">অন্য নথির ছবি</label><input type="file" accept="image/*" onchange="uploadInvDoc(${idx},'extra',event)" style="padding:6px;background:#fff;">
+    <div class="flex g2"><input type="text" id="inv-guar" placeholder="জামিনদারের নাম" value="${esc(i.Guarantor || i.GuarantorName || "")}" class="f1"><button onclick="saveInvGuar(${idx})" class="btn bsm b-gold">জামিনদার সেভ</button></div></div>` : ""}`;
   openModal("m-modal");
+}
+async function uploadInvDoc(idx, kind, ev) {
+  const i = appData.investments[idx]; if (!i) return;
+  readImg(ev, async b => {
+    showLoad("ছবি আপলোড হচ্ছে...");
+    const r = await api({ action: "updateInvestmentDoc", authPhone: currentUser.WhatsApp, authToken, investId: i.InvestID, docType: kind, docBase64: b, docStampBase64: kind === "stamp" ? b : "", docExtraBase64: kind === "extra" ? b : "" });
+    hideLoad(); toast(r.message || r.error || "ব্যাকএন্ডে ছবি সেভের ব্যবস্থা এখনো নেই—Apps Script-এ updateInvestmentDoc যোগ করতে হবে।", !r.ok);
+    if (r.ok) { closeModal("m-modal"); syncLive(true); }
+  }, 900);
+}
+async function saveInvGuar(idx) {
+  const i = appData.investments[idx]; if (!i) return;
+  const v = $("inv-guar").value.trim(); if (!v) return toast("জামিনদারের নাম লিখুন।", true);
+  showLoad("সেভ হচ্ছে...");
+  const r = await api({ action: "updateInvestmentGuarantor", authPhone: currentUser.WhatsApp, authToken, investId: i.InvestID, guarantor: v, guarantorName: v });
+  hideLoad(); toast(r.message || r.error || "ব্যাকএন্ডে জামিনদার সেভের ব্যবস্থা এখনো নেই—Apps Script-এ updateInvestmentGuarantor যোগ করতে হবে।", !r.ok);
+  if (r.ok) { closeModal("m-modal"); syncLive(true); }
 }
 function setC(m, r) { cM = m; cR = r; $("cp-6").className = m === 6 ? "btn bsm b-soft" : "btn bsm b-gray"; $("cp-12").className = m === 12 ? "btn bsm b-soft" : "btn bsm b-gray"; runCalc(); }
 function runCalc() { const p = Number($("c-pr").value || 0), pr = Math.round(p * cR / 100), t = p + pr; $("cr-c").textContent = "৳ " + bn(p); $("cr-r").textContent = bn(cR); $("cr-p").textContent = "৳ " + bn(pr); $("cr-t").textContent = "৳ " + bn(t); $("cr-m").textContent = bn(cM); $("cr-i").textContent = "৳ " + bn(Math.round(t / cM)); }
@@ -1642,7 +1717,7 @@ async function delDesig(idx) { if (!confirm("এই পদবিটি ডিল
 async function addCustomLink() { const t = $("nl-tit").value.trim(), u = $("nl-url").value.trim(); if (!t || !u) return; const list = [...((appData.publicInfo && appData.publicInfo.customLinks) || []), { id: "L-" + Date.now(), title: t, url: u }]; showLoad("সেভ হচ্ছে..."); const r = await api({ action: "updateCustomLinks", authPhone: currentUser.WhatsApp, authToken, links: list }); hideLoad(); $("nl-tit").value = ""; $("nl-url").value = ""; toast(r.message || r.error, !r.ok); if (r.ok) syncLive(true); }
 async function delLink(idx) { const list = ((appData.publicInfo && appData.publicInfo.customLinks) || []).filter((_, i) => i !== idx); const r = await api({ action: "updateCustomLinks", authPhone: currentUser.WhatsApp, authToken, links: list }); if (r.ok) syncLive(true); }
 async function sendBroadcast(e) { e.preventDefault(); showLoad("পাঠানো হচ্ছে..."); const r = await api({ action: "sendEmailBroadcast", authPhone: currentUser.WhatsApp, authToken, target: $("bc-tgt").value, subject: $("bc-sub").value.trim(), message: $("bc-msg").value.trim() }); hideLoad(); toast(r.message || r.error, !r.ok); if (r.ok) e.target.reset(); }
-async function addInvSubmit(e) { e.preventDefault(); showLoad("সেভ হচ্ছে..."); const r = await api({ action: "addInvestment", authPhone: currentUser.WhatsApp, authToken, customerName: $("ai-cn").value.trim(), customerPhone: $("ai-cp").value.trim(), customerAddress: $("ai-ca").value.trim(), productName: $("ai-pr").value.trim(), purchasePrice: $("ai-cost").value, months: $("ai-mo").value, profitRate: $("ai-rt").value, installmentDay: $("ai-day").value, wakeelName: $("ai-wk").value.trim(), witness1: $("ai-w1").value.trim(), witness2: $("ai-w2").value.trim(), docStampBase64: dImgs.stamp || "", docNidBase64: dImgs.nid || "", docProductBase64: dImgs.prod || "", docHandoverBase64: dImgs.hand || "", docExtraBase64: dImgs.extra || "" }); hideLoad(); toast(r.message || r.error, !r.ok); if (r.ok) { e.target.reset(); dImgs = {}; syncLive(true); } }
+async function addInvSubmit(e) { e.preventDefault(); showLoad("সেভ হচ্ছে..."); const r = await api({ action: "addInvestment", authPhone: currentUser.WhatsApp, authToken, customerName: $("ai-cn").value.trim(), customerPhone: $("ai-cp").value.trim(), customerAddress: $("ai-ca").value.trim(), productName: $("ai-pr").value.trim(), purchasePrice: $("ai-cost").value, months: $("ai-mo").value, profitRate: $("ai-rt").value, installmentDay: $("ai-day").value, wakeelName: $("ai-wk").value.trim(), guarantor: ($("ai-guar") ? $("ai-guar").value.trim() : ""), guarantorName: ($("ai-guar") ? $("ai-guar").value.trim() : ""), witness1: $("ai-w1").value.trim(), witness2: $("ai-w2").value.trim(), docStampBase64: dImgs.stamp || "", docNidBase64: dImgs.nid || "", docProductBase64: dImgs.prod || "", docHandoverBase64: dImgs.hand || "", docExtraBase64: dImgs.extra || "" }); hideLoad(); toast(r.message || r.error, !r.ok); if (r.ok) { e.target.reset(); dImgs = {}; syncLive(true); } }
 async function recInv(id, amt) { if (!confirm(`৳${bn(amt)} কিস্তি রেকর্ড করবেন?`)) return; const r = await api({ action: "recordInvestPayment", authPhone: currentUser.WhatsApp, authToken, investId: id, amount: amt }); toast(r.message || r.error, !r.ok); if (r.ok) syncLive(true); }
 async function togSch(id) { const r = await api({ action: "toggleScheduleStatus", authPhone: currentUser.WhatsApp, authToken, id }); if (r.ok) syncLive(true); }
 async function resetSch(d) { if (!confirm(`${d} তারিখের তালিকা নতুন মাসের জন্য রিসেট করবেন?`)) return; const r = await api({ action: "toggleScheduleStatus", authPhone: currentUser.WhatsApp, authToken, resetDay: d }); if (r.ok) syncLive(true); }
