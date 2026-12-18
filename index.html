@@ -116,12 +116,12 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
 <div id="toast" class="toast hidden"><span id="t-ico">✅</span><span id="t-msg" class="f1"></span></div>
 
 <!-- 1. WELCOME & LOGIN SCREEN -->
-<section id="auth-screen" class="islamic-bg" style="min-height:100vh;padding:16px 13px;display:flex;align-items:center;justify-content:center;">
+<section id="auth-screen" class="islamic-bg" style="min-height:100vh;padding:8px 13px;display:flex;align-items:center;justify-content:center;">
   <div style="width:100%;max-width:435px;" class="anim">
     <div class="glass-3d p2 tc mb2 t11 b" style="border-radius:99px;color:#fde68a;"><span id="auth-clock">📅 লোড হচ্ছে...</span></div>
     <div class="tc mb2"><div class="arabic">أهلاً وسهلاً</div><div class="t18 b" style="color:#fde68a;">স্বাগতম</div></div>
     <div class="tc mb3">
-      <div id="auth-logo" style="width:84px;height:84px;margin:0 auto 8px;border-radius:50%;background:#fff;padding:4px;border:3.5px solid #fbbf24;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.35);">
+      <div id="auth-logo" style="width:62px;height:62px;margin:0 auto 8px;border-radius:50%;background:#fff;padding:4px;border:3.5px solid #fbbf24;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.35);">
         <img src="logo.png" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" style="width:100%;height:100%;object-fit:contain;">
         <span style="display:none;font-weight:800;color:#0b4c84;font-size:19px;">AMIC</span>
       </div>
@@ -839,7 +839,7 @@ function toast(m, err = false) {
 }
 function openModal(id) { $(id).classList.remove("hidden"); }
 function closeModal(id) { $(id).classList.add("hidden"); }
-function toggleEye(id, b) { const i = $(id); i.type = i.type === "password" ? "text" : "password"; b.style.opacity=i.type==="password"?"1":".45"; }
+function toggleEye(id, b) { const i = $(id); i.type = i.type === "password" ? "text" : "password"; b.innerHTML=i.type==="password"?'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#606770" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg>':'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#606770" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'; }
 
 function isSuperDirector() { return currentUser && (currentUser.MemberID === "AM-07" || String(currentUser.WhatsApp).includes("1855748441")); }
 function isUserAdmin() {
