@@ -100,7 +100,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--navy);box-shadow:0 0 
 .seal{border:2px solid var(--navy);color:var(--navy);background:rgba(11,76,132,.04);padding:5px 9px;border-radius:6px;text-align:center;line-height:1.25;transform:rotate(-2deg);}
 .switch-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #e2e8f0;font-size:13px;}
 @media print{body *{visibility:hidden!important;}.print-me,.print-me *{visibility:visible!important;}.print-me{position:fixed!important;left:0!important;top:0!important;width:100%!important;max-width:100%!important;margin:0!important;box-shadow:none!important;}.no-print{display:none!important;}}
-details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-style:none}details.card-3d>summary::-webkit-details-marker{display:none}details.card-3d>summary:after{content:" ▾";float:left}html,body{overscroll-behavior-y:none}</style>
+details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-style:none}details.card-3d>summary::-webkit-details-marker{display:none}details.card-3d>summary:after{content:" ▾";float:left}html,body{overscroll-behavior-y:none}@keyframes pulseGlow{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}</style>
 </head>
 <body>
 <div id="amic-splash" style="position:fixed;inset:0;z-index:99999;background:linear-gradient(160deg,#062646,#0b4c84);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .6s ease,visibility .6s">
@@ -130,7 +130,7 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
       <p class="t11 mt1" style="color:#bfdbfe;">স্থাপিতঃ ২০২৫ ইং • অস্থায়ী কার্যালয়: ছোট কাইলাটি, নেত্রকোণা</p>
     </div>
 
-    <div id="install-banner" class="hidden mb3 p3 flex aic jcb g2" style="background:linear-gradient(135deg,#15803d,#16a34a);border-radius:16px;color:#fff;border:1.5px solid #86efac;">
+    <div id="install-banner" class="hidden mb3 p3 flex aic jcb g2" style="background:linear-gradient(135deg,#15803d,#16a34a);border-radius:16px;color:#fff;border:2px solid #fbbf24;box-shadow:0 10px 30px rgba(22,163,74,.45);animation:pulseGlow 1.6s ease-in-out infinite;">
       <div class="t12 b">📲 ফোনের স্ক্রিনে AMIC অ্যাপ ইনস্টল করুন</div>
       <button onclick="triggerInstall()" class="btn bsm" style="background:#fff;color:#15803d;">ইনস্টল</button>
     </div>
@@ -411,7 +411,7 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
           <div class="bar-bg mb3"><div id="amal-bar" class="bar-fill b-green" style="width:0%"></div></div>
           <div id="amal-checklist" class="flex col g2"></div>
           <button onclick="submitDailyAmal()" class="btn b-gold w100 mt3">✓ আজকের আমল রুটিন সাবমিট করুন</button>
-          <div id="amal-feedback" class="hidden mt3 p3 tc t12 b" style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:14px;color:#166534;"></div>
+          <div id="amal-feedback" class="hidden mt3 p3 tc t12 b" style="background:#f0fdf4;border:2px solid #fbbf24;box-shadow:0 10px 30px rgba(22,163,74,.45);animation:pulseGlow 1.6s ease-in-out infinite;border-radius:14px;color:#166534;"></div>
         </div>
       </div>
 
