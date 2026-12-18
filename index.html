@@ -140,9 +140,9 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
       <form onsubmit="submitLogin(event)" class="flex col g2" method="post">
         <div><label class="lbl">আপনার হোয়াটসঅ্যাপ নম্বর <span class="req">*</span></label><input type="tel" id="l-phone" name="username" autocomplete="username" required placeholder="018XXXXXXXX"></div>
         <div><label class="lbl">পাসওয়ার্ড <span class="req">*</span></label><div class="pw"><input type="password" id="l-pass" name="password" autocomplete="current-password" required placeholder="আপনার পাসওয়ার্ড দিন"><button type="button" class="eye" onclick="toggleEye('l-pass',this)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
-        <button type="submit" class="btn b-navy w100 mt1">প্রবেশ করুন →</button>
+        <button type="submit" class="btn b-navy w100 mt1">লগইন করুন</button>
       </form>
-      <div class="mt2 pt2" style="border-top:1px dashed #cbd5e1;"><button onclick="openRegister()" class="btn b-gold w100">👉 প্রথমবার হলে এখানে অ্যাকাউন্ট রেজিস্ট্রেশন করুন 👈</button></div>
+      <div class="mt2 pt2" style="border-top:1px dashed #cbd5e1;"><button onclick="openRegister()" class="btn b-gold w100">প্রথমবার হলে এখানে অ্যাকাউন্ট রেজিস্ট্রেশন করুন</button></div>
       <div class="flex jcb mt2 t12 b"><button onclick="openForgot()" class="red">পাসওয়ার্ড ভুলে গেছেন?</button></div>
       <div class="flex jcc g2 mt2">
         <a href="https://www.facebook.com/profile.php?id=61576482110669" target="_blank" class="btn bsm b-soft"><svg width="18" height="18" viewBox="0 0 24 24" fill="#1877f2"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3v-3.5h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg> ফেসবুক পেজ</a>
@@ -839,7 +839,7 @@ function toast(m, err = false) {
 }
 function openModal(id) { $(id).classList.remove("hidden"); }
 function closeModal(id) { $(id).classList.add("hidden"); }
-function toggleEye(id, b) { const i = $(id); i.type = i.type === "password" ? "text" : "password"; b.textContent = i.type === "password" ? "👁️" : "🙈"; }
+function toggleEye(id, b) { const i = $(id); i.type = i.type === "password" ? "text" : "password"; b.style.opacity=i.type==="password"?"1":".45"; }
 
 function isSuperDirector() { return currentUser && (currentUser.MemberID === "AM-07" || String(currentUser.WhatsApp).includes("1855748441")); }
 function isUserAdmin() {
@@ -1726,7 +1726,6 @@ document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll("#vi
 
 function downloadCard(){const el=document.getElementById("idc-el");const c=document.createElement("canvas");c.width=680;c.height=860;const x=c.getContext("2d");x.fillStyle="#041e38";x.fillRect(0,0,680,860);x.fillStyle="#fbbf24";x.fillRect(0,0,680,14);x.textAlign="center";x.fillStyle="#fbbf24";x.font="bold 28px sans-serif";x.fillText("আল মিসবাহ ইসলামিক সোসাইটি (AMIC)",340,90);x.fillStyle="#fff";x.font="22px sans-serif";x.fillText(document.getElementById("idc-nm").textContent,340,220);x.font="20px sans-serif";x.fillText(document.getElementById("idc-dg").textContent,340,270);x.fillText(document.getElementById("idc-ad").textContent,340,330);x.fillText("শেয়ার: "+document.getElementById("idc-sh").textContent+"  লেভেল: "+document.getElementById("idc-lv").textContent+"  পয়েন্ট: "+document.getElementById("idc-pt").textContent,340,420);x.fillText(document.getElementById("idc-wa").textContent,340,490);const a=document.createElement("a");a.download="AMIC-card.png";a.href=c.toDataURL("image/png");a.click();}
 
-let _sy=0;document.addEventListener("touchstart",e=>{_sy=e.touches[0].clientY},{passive:true});document.addEventListener("touchend",e=>{if(window.scrollY===0&&e.changedTouches[0].clientY-_sy>90){toast("রিফ্রেশ হচ্ছে...");setTimeout(()=>location.reload(),400)}},{passive:true});
 </script>
 </body>
 </html>
