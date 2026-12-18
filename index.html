@@ -175,7 +175,30 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
 }
 #view-profile h3,#view-profile h4,#view-profile summary{font-size:14px!important;font-weight:800;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #view-profile .btn,#view-profile button{font-size:13px}
-#view-profile select,#ce-member,#coadm-sel,#r-sel{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+#view-profile select,#ce-member,#coadm-sel,#r-sel{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+#view-profile .card-3d{padding:13px 15px}#view-profile{gap:10px}.rep-tab.on{background:var(--navy);color:#fff}
+/* ===== Settings professional icons + exclusive accordion + ID card ===== */
+.set-ico{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;flex:0 0 30px;border-radius:9px;margin-right:8px;vertical-align:-9px;color:#0b4c84;background:linear-gradient(145deg,#e0f2fe,#eff6ff);border:1px solid #bfdbfe;box-shadow:inset 0 1px 0 #fff,0 2px 6px rgba(11,76,132,.12)}
+.set-ico svg{width:18px;height:18px;display:block}
+.set-ico.gold{color:#92400e;background:linear-gradient(145deg,#fef3c7,#fffbeb);border-color:#fde68a}
+.set-ico.green{color:#15803d;background:linear-gradient(145deg,#dcfce7,#f0fdf4);border-color:#bbf7d0}
+.set-ico.red{color:#b91c1c;background:linear-gradient(145deg,#fee2e2,#fef2f2);border-color:#fecaca}
+.set-head{display:flex;align-items:center}
+.set-head .set-ico{width:26px;height:26px;flex-basis:26px;border-radius:8px;vertical-align:0}
+.set-head .set-ico svg{width:16px;height:16px}
+#view-profile details.card-3d>summary{display:block;padding:2px 0}
+#view-profile details.card-3d>summary:after{content:"▾";float:right;margin-left:8px;color:#64748b;font-size:15px;transition:transform .2s}
+#view-profile details.card-3d[open]>summary:after{transform:rotate(180deg)}
+#view-profile details.card-3d[open]>summary{margin-bottom:10px}
+.idc-row{display:grid;grid-template-columns:96px 12px 1fr;align-items:center;gap:4px;padding:7px 12px}
+.idc-row .idc-colon{color:#94a3b8;font-weight:800;text-align:center}
+.idc-row b{text-align:left;min-width:0;overflow-wrap:anywhere}
+#idc-ph{position:relative;background:#0b4c84}
+#idc-ph .idc-photo-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(9px) brightness(.92);transform:scale(1.25)}
+#idc-ph .idc-photo-fg{position:relative;width:100%;height:100%;object-fit:contain;object-position:center}
+.btn .set-ico{width:22px;height:22px;flex-basis:22px;border-radius:7px;margin-right:2px;vertical-align:-6px;background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35);color:inherit;box-shadow:none}
+.btn .set-ico svg{width:14px;height:14px}
+
 .tile-ico svg{width:26px;height:26px}
 </style>
 <link rel="preconnect" href="https://script.google.com" crossorigin><link rel="dns-prefetch" href="https://script.google.com"></head>
@@ -410,12 +433,12 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
       </div>
 
       <div class="bkash-grid">
-        <button onclick="goView('pay')" class="tile"><div class="tile-ico" style="background:linear-gradient(135deg,#dbeafe,#eff6ff);"><svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg></div><span class="tile-txt">টাকা জমা দিন</span></button>
         <button onclick="goView('passbook')" class="tile"><div class="tile-ico" style="background:linear-gradient(135deg,#d1fae5,#ecfdf5);"><svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2"><path d="M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 0 2 2h14"/></svg></div><span class="tile-txt">পাসবুক ও পয়েন্ট</span></button>
         <button onclick="goView('members')" class="tile"><div class="tile-ico" style="background:linear-gradient(135deg,#ede9fe,#f5f3ff);"><svg viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5M16 5a3.5 3.5 0 0 1 0 7M17.5 15.3c2 .6 3.5 2.2 4 4.7"/></svg></div><span class="tile-txt">সদস্য ও সার্চ</span></button>
         <button onclick="goView('invest')" class="tile"><div class="tile-ico" style="background:linear-gradient(135deg,#fef3c7,#fffbeb);"><svg viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 13h20"/></svg></div><span class="tile-txt">বিনিয়োগ ও কিস্তি</span></button>
-        <button onclick="goView('funds')" class="tile"><div class="tile-ico" style="background:linear-gradient(135deg,#dcfce7,#f0fdf4);"><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><path d="M12 21s-7-4.6-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.4 12 21 12 21z"/></svg></div><span class="tile-txt">ডোনেশন ও ব্যয়</span></button>
-        <button onclick="goView('islamic')" class="tile"><div class="tile-ico" style="background:linear-gradient(135deg,#ccfbf1,#f0fdfa);"><svg viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><path d="M12 2c2 2.5 5 4 5 7H7c0-3 3-4.5 5-7zM5 21V11M19 21V11M3 21h18M10 21v-4a2 2 0 0 1 4 0v4"/></svg></div><span class="tile-txt">দ্বীনি আমল ও কুরআন</span></button>
+        <button onclick="goFunds('expense')" class="tile"><div class="tile-ico" style="background:linear-gradient(135deg,#ffedd5,#fff7ed);"><svg viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg></div><span class="tile-txt">ব্যয়</span></button>
+        <button onclick="goFunds('donation')" class="tile"><div class="tile-ico" style="background:linear-gradient(135deg,#dcfce7,#f0fdf4);"><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><path d="M12 21s-7-4.6-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.4 12 21 12 21z"/></svg></div><span class="tile-txt">ডোনেশন</span></button>
+        <button onclick="goFunds('report')" class="tile"><div class="tile-ico" style="background:linear-gradient(135deg,#e0e7ff,#eef2ff);"><svg viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div><span class="tile-txt">রিপোর্ট</span></button>
       </div>
 
       <div class="svc-head"><h3 class="t14 eb navy">🤝 সমিতির সেবা</h3></div>
@@ -435,7 +458,7 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
     <!-- VIEW 2: PAYMENT FORM & DIRECT PDF VOUCHERS -->
     <section id="view-pay" class="hidden anim flex col g3">
       <div id="cash-entry-card" class="card-3d hidden" style="border:2px solid #fbbf24;background:linear-gradient(145deg,#fffbeb,#fff);">
-        <h3 class="t16 eb gold mb1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2" style="vertical-align:-3px"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg> সদস্যের নামে নগদ এন্ট্রি (অ্যাডমিন)</h3>
+        <h3 class="t16 eb gold mb1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2" style="vertical-align:-3px"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3.2"/><path d="M6 9h.01M18 15h.01M10.5 10h3M12 10v4"/></svg> সদস্যের নামে নগদ এন্ট্রি (অ্যাডমিন)</h3>
         <p class="t12 mut mb3">সদস্য হাতে টাকা দিলে এখানে তাঁর নাম বেছে এন্ট্রি করুন—স্ক্রিনশট লাগবে না। এন্ট্রি অনুমোদনের অপেক্ষায় যাবে, রশিদ অনুমোদনের পর তৈরি হবে।</p>
         <form onsubmit="submitCashEntry(event)" class="flex col g2">
           <div><label class="lbl">সদস্যের নাম <span class="req">*</span></label><select id="ce-member" required></select></div>
@@ -452,7 +475,7 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
         </form>
       </div>
       <div class="card-3d">
-        <h3 class="t16 eb navy mb1">💸 অনলাইন টাকা জমা ফর্ম</h3>
+        <h3 class="t16 eb navy mb1"><span class="set-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7a2 2 0 0 1 2-2h13v3"/><path d="M3 7v11a2 2 0 0 0 2 2h16a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1.2" fill="currentColor"/></svg></span>অনলাইন টাকা জমা ফর্ম</h3>
         <p class="t12 mut mb3"><span class="req">*</span> চিহ্নিত সব ঘর ও পেমেন্ট স্ক্রিনশট বাধ্যতামূলক। TrxID ঐচ্ছিক।</p>
         <form id="pay-form" onsubmit="submitPayment(event)" class="flex col g3">
           <div class="grid c2 g2">
@@ -501,7 +524,7 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
         <div class="card-3d" style="color:#fff;background:linear-gradient(150deg,#041e38,#0b4c84 55%,#065f46);border:1.5px solid rgba(251,191,36,.55);">
           <div class="flex aic jcb wrap g2 mb2">
             <div><span id="pr-loc-badge" class="pill" style="background:#fbbf24;color:#041e38;">📍 নেত্রকোণা</span><h3 class="t16 eb mt1">৫ ওয়াক্ত নামাজের শুরু ও শেষ সময়</h3><p id="pr-hijri" class="t12 eb" style="color:#fbbf24;"></p></div>
-            <button id="loc-btn" onclick="detectLocationPrayer()" class="btn bsm b-gold">📍 আমার লোকেশন দিন</button>
+            <button id="loc-btn" onclick="detectLocationPrayer()" class="btn bsm b-gold">📍 লোকেশন Allow করুন</button><div class="t11 mt1" style="color:#bfdbfe;">একবার Allow করলেই বিশ্বের যেকোনো জায়গার নামাজের সময় অটো আসবে</div>
           </div>
           <div id="pr-active-waqt" class="p2 tc t12 eb mb2" style="background:rgba(251,191,36,.18);border:1px solid #fbbf24;border-radius:10px;color:#fde68a;"></div>
           <div id="pr-table" class="grid c2 mc1 g2 t12"></div>
@@ -524,7 +547,8 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
           <div class="flex jcc g2 mt2"><span id="tsb-tot" class="pill b-soft">মোট পাঠ: ০ বার</span><button onclick="resetTasbeeh()" class="btn bsm b-gray">🔄 শূন্য করুন</button></div>
         </div>
 
-        <div class="card-3d" style="border-left:4px solid #d97706;"><h3 class="t14 eb gold mb2">📜 সুদ বর্জন ও হালাল ব্যবসার কুরআন-হাদিস বাণী</h3><div id="hadith-list" class="flex col g2 t12"></div></div>
+        <div class="card-3d" style="border-left:4px solid #059669;"><h3 class="t14 eb green mb2">🌙 আজকের হাদিস</h3><div id="daily-hadith" class="flex col g2 t12"></div></div>
+        <div class="card-3d" style="border-left:4px solid #d97706;"><h3 class="t14 eb gold mb2">📜 সুদ বর্জন ও হালাল ব্যবসা</h3><div id="hadith-list" class="flex col g2 t12"></div></div>
       </div>
 
       <div id="isp-duas" class="hidden flex col g3">
@@ -637,8 +661,11 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
         <div class="card-3d" style="background:linear-gradient(135deg,#ecfdf5,#f0fdf4);border-color:#86efac;"><div class="t12 b green">🤲 ডোনেশন ফান্ড উদ্বৃত্ত</div><div id="fn-dbal" class="t22 eb green mt1">৳ ০</div><div id="fn-dmeta" class="t11 mut mt1">মোট আয়: ৳ ০ • ব্যয়: ৳ ০</div></div>
         <div class="card-3d" style="background:#fff7ed;border-color:#fed7aa;"><div class="t12 b gold">📊 সমিতির মোট ব্যয়</div><div id="fn-etot" class="t22 eb red mt1">৳ ০</div><div class="t11 mut mt1">১৩টি এজমালি খাত</div></div>
       </div>
-      <div class="card-3d"><h3 class="t14 eb navy mb2">📊 এজমালি ব্যয়ের খাতসমূহ</h3><div id="fn-elist" class="flex col g2"></div></div>
-      <div class="card-3d"><h3 class="t14 eb green mb2">🤲 ডোনেশন ফান্ডের বিবরণ</h3><div id="fn-dlist" class="flex col g2"></div></div>
+      <div class="card-3d" id="fn-exp-card"><h3 class="t14 eb navy mb2">📊 ব্যয়ের খাত</h3><div id="fn-elist" class="flex col g2"></div></div>
+      <div class="card-3d" id="fn-don-card"><h3 class="t14 eb green mb2">🤲 ডোনেশন বিবরণ</h3><div id="fn-dlist" class="flex col g2"></div></div>
+      <div class="card-3d" id="fn-report-card"><h3 class="t14 eb navy mb2">📊 আয়-ব্যয় রিপোর্ট</h3>
+        <div class="flex g1 mb2"><button onclick="setReport('day')" id="rep-day" class="btn bsm b-soft rep-tab">দৈনিক</button><button onclick="setReport('month')" id="rep-month" class="btn bsm b-soft rep-tab">মাসিক</button><button onclick="setReport('year')" id="rep-year" class="btn bsm b-soft rep-tab">বার্ষিক</button></div>
+        <div id="report-box" class="flex col g2 t12"></div></div>
     </section>
 
     <!-- VIEW 8: COMMUNITY & JOBS -->
@@ -681,20 +708,22 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
 
     <!-- VIEW 10: SETTINGS & ADMIN CONTROL -->
     <section id="view-profile" class="hidden anim flex col g3">
-      <div class="set-head">👤 আমার অ্যাকাউন্ট</div>
+      <div class="set-head"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span>আমার অ্যাকাউন্ট</div>
       <div class="card-3d">
-        <div class="flex aic jcb mb2"><h3 class="t14 eb navy">🪪 ডিজিটাল মেম্বার আইডি কার্ড</h3><button onclick="downloadCard()" class="btn bsm b-navy">⬇️ কার্ড ডাউনলোড</button></div>
+        <div class="flex aic jcb mb2"><h3 class="t14 eb navy"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5.5 16c.6-1.4 1.5-2 2.5-2s1.9.6 2.5 2"/><path d="M14 9h5M14 13h5"/></svg></span>ডিজিটাল কার্ড</h3><button onclick="downloadCard()" class="btn bsm b-navy"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg></span>কার্ড ডাউনলোড</button></div>
         <div id="idc-el" style="max-width:340px;margin:0 auto;border:3px solid #fbbf24;border-radius:20px;overflow:hidden;background:linear-gradient(160deg,#fff,#eff6ff);box-shadow:0 12px 30px rgba(4,30,56,.25);">
-          <div class="royal p3 tc" style="color:#fff;"><div class="t11" style="color:#fbbf24;">উম্মাহর স্বার্থে সততা নিষ্ঠার সাথে</div><div class="t14 eb">আল মিসবাহ ইসলামিক সোসাইটি (AMIC)</div><div class="t11" style="color:#bfdbfe;">অস্থায়ী কার্যালয়: ছোট কাইলাটি, নেত্রকোণা</div></div>
-          <div class="p3 tc flex col aic g1">
-            <div id="idc-ph" class="avatar" style="width:80px;height:80px;border:3px solid #fbbf24;font-size:28px;">👤</div>
+          <div class="royal tc" style="color:#fff;padding:14px 12px 40px;"><div class="t11" style="color:#fbbf24;">উম্মাহর স্বার্থে সততা নিষ্ঠার সাথে</div><div class="t16 eb">আল মিসবাহ ইসলামিক সোসাইটি</div><div class="t11" style="color:#bfdbfe;">অস্থায়ী কার্যালয়: ছোট কাইলাটি, নেত্রকোণা</div></div>
+          <div class="tc flex col aic g1" style="padding:0 14px 16px;">
+            <div id="idc-ph" class="avatar" style="width:96px;height:96px;margin-top:-34px;border:3.5px solid #fbbf24;box-shadow:0 8px 20px rgba(4,30,56,.3);font-size:34px;color:#fbbf24;"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></div>
             <span id="idc-dg" class="pill b-soft">সদস্য</span><h3 id="idc-nm" class="t16 eb"></h3>
             <div class="w100 mt1" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;">
-              <div class="idc-row"><span class="t11 mut">সদস্য আইডি</span><b id="idc-id" class="t12 navy"></b></div>
-              <div class="idc-row"><span class="t11 mut">ঠিকানা</span><b id="idc-ad" class="t12" style="text-align:right;"></b></div>
-              <div class="idc-row"><span class="t11 mut">শেয়ার</span><b id="idc-sh" class="t12 navy"></b></div>
-              <div class="idc-row"><span class="t11 mut">লেভেল / পয়েন্ট</span><b class="t12"><span id="idc-lv"></span> • <span id="idc-pt" class="green"></span></b></div>
-              <div class="idc-row"><span class="t11 mut">মোবাইল</span><b class="t12 green"><svg width="15" height="15" viewBox="0 0 24 24" fill="#16a34a" style="vertical-align:-2px"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg> <span id="idc-wa"></span></b></div>
+              <div class="idc-row"><span class="t11 mut">সদস্য আইডি</span><span class="idc-colon">:</span><b id="idc-id" class="t12 navy"></b></div>
+              <div class="idc-row"><span class="t11 mut">ঠিকানা</span><span class="idc-colon">:</span><b id="idc-ad" class="t12"></b></div>
+              <div class="idc-row"><span class="t11 mut">শেয়ার</span><span class="idc-colon">:</span><b id="idc-sh" class="t12 navy"></b></div>
+              <div class="idc-row"><span class="t11 mut">লেভেল</span><span class="idc-colon">:</span><b id="idc-lv" class="t12"></b></div>
+              <div class="idc-row"><span class="t11 mut">পয়েন্ট</span><span class="idc-colon">:</span><b id="idc-pt" class="t12 green"></b></div>
+              <div class="idc-row" id="idc-bl-row" style="display:none;"><span class="t11 mut">রক্তের গ্রুপ</span><span class="idc-colon">:</span><b id="idc-bl" class="t12 red"></b></div>
+              <div class="idc-row"><span class="t11 mut">মোবাইল</span><span class="idc-colon">:</span><b class="t12 green"><svg width="15" height="15" viewBox="0 0 24 24" fill="#16a34a" style="vertical-align:-2px"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg> <span id="idc-wa"></span></b></div>
             </div>
           </div>
         </div>
@@ -702,7 +731,7 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
 
       <div class="grid c2 mc1 g3">
         <div class="card-3d flex col g2">
-          <h3 class="t14 eb navy">🔐 পাসওয়ার্ড পরিবর্তন ও রিসেট</h3>
+          <h3 class="t14 eb navy"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.6"/></svg></span>পাসওয়ার্ড</h3>
           <form onsubmit="submitChgPass(event)" class="flex col g2">
             <div class="pw"><input type="password" id="cp-o" required placeholder="বর্তমান পাসওয়ার্ড"><button type="button" class="eye" onclick="toggleEye('cp-o',this)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
             <div class="pw"><input type="password" id="cp-n" required placeholder="নতুন পাসওয়ার্ড"><button type="button" class="eye" onclick="toggleEye('cp-n',this)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
@@ -710,12 +739,12 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
           </form>
           <div class="pt2 mt1 flex col g1" style="border-top:1px dashed #cbd5e1;">
             <span class="t11 b mut">পাসওয়ার্ড ভুলে গেলে সরাসরি রিসেট করুন:</span>
-            <div class="grid c2 g1"><button onclick="openForgot()" class="btn bsm b-soft">📧 জিমেইলে কোড</button><button onclick="waResetDirect()" class="btn bsm b-green">💬 পরিচালকের WhatsApp</button></div>
+            <div class="grid c2 g1"><button onclick="openForgot()" class="btn bsm b-soft"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>জিমেইলে কোড</button><button onclick="waResetDirect()" class="btn bsm b-green"><span class="set-ico green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></span>পরিচালকের WhatsApp</button></div>
           </div>
         </div>
         <div class="card-3d flex col jcb g2">
           <div>
-            <h3 class="t14 eb navy mb2">📱 হোয়াটসঅ্যাপ নম্বর পরিবর্তন</h3>
+            <h3 class="t14 eb navy mb2"><span class="set-ico green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>WhatsApp নম্বর</h3>
             <form onsubmit="submitChgWA(event)" class="flex col g2">
               <input type="tel" id="cw-n" required placeholder="নতুন ১১ ডিজিটের নম্বর">
               <div class="pw"><input type="password" id="cw-p" required placeholder="পাসওয়ার্ড দিন"><button type="button" class="eye" onclick="toggleEye('cw-p',this)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
@@ -726,41 +755,41 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
       </div>
 
       <div class="card-3d">
-        <h3 class="t14 eb navy mb2">🌐 আমার রক্তের গ্রুপ, পেশা, নমিনি ও সোশ্যাল লিংক</h3>
+        <h3 class="t14 eb navy mb2"><span class="set-ico red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S3 15 3 8.8A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 2.8C21 15 12 20.5 12 20.5z"/></svg></span>আমার তথ্য</h3>
         <form onsubmit="submitOwnProfile(event)" class="flex col g2">
           <div class="grid c2 g2"><select id="op-bl"><option value="">রক্তের গ্রুপ</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select><input type="text" id="op-pr" placeholder="পেশা / ব্যবসা"></div>
           <div class="grid c3 mc1 g2"><input type="text" id="op-nn" placeholder="নমিনির নাম"><input type="text" id="op-nr" placeholder="সম্পর্ক"><input type="tel" id="op-np" placeholder="নমিনির মোবাইল"></div>
-          <input type="url" id="op-fb" placeholder="📘 Facebook লিংক (URL)"><input type="url" id="op-yt" placeholder="▶️ YouTube লিংক (URL)"><input type="url" id="op-wb" placeholder="🌐 ওয়েবসাইট লিংক (URL)">
+          <input type="url" id="op-fb" placeholder="Facebook লিংক (URL)"><input type="url" id="op-yt" placeholder="YouTube লিংক (URL)"><input type="url" id="op-wb" placeholder="ওয়েবসাইট লিংক (URL)">
           <button type="submit" class="btn b-navy bsm">তথ্য সেভ করুন</button>
         </form>
       </div>
 
       <div class="card-3d">
-        <h3 class="t14 eb navy mb2">📜 সমিতির নিয়মাবলী ও সাহায্য</h3>
+        <h3 class="t14 eb navy mb2"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h13v18H6z"/><path d="M6 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span>নিয়ম ও সাহায্য</h3>
         <p id="my-rules" class="t12 mut mb2" style="white-space:pre-wrap;">নিয়মাবলী এখনো দেওয়া হয়নি।</p>
-        <div class="grid c2 g2"><a href="tel:+8801855748441" class="btn bsm b-navy">📞 পরিচালককে কল</a><a href="https://wa.me/8801855748441" target="_blank" class="btn bsm b-green">💬 WhatsApp-এ যোগাযোগ</a></div>
+        <div class="grid c2 g2"><a href="tel:+8801855748441" class="btn bsm b-navy"><span class="set-ico green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>পরিচালককে কল</a><a href="https://wa.me/8801855748441" target="_blank" class="btn bsm b-green"><span class="set-ico green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></span>WhatsApp-এ যোগাযোগ</a></div>
       </div>
 
       <div class="set-head" id="admin-hub-head">👑 পরিচালনা প্যানেল (শুধু অ্যাডমিন)</div>
       <div id="admin-hub" class="hidden flex col g3" style="border-top:4px solid #f59e0b;padding-top:14px;">
         <div class="flex aic jcb wrap g2">
-          <div><span class="pill" style="background:#fbbf24;color:#041e38;"><svg width="22" height="22" viewBox="0 0 24 24" fill="#92400e" stroke="#fff7ed" stroke-width="1" style="vertical-align:-3px"><path d="M3 18h18l-1.5-9L14 13l-2-7-2 7-5.5-4z"/><rect x="3" y="19" width="18" height="2"/></svg> পরিচালনায়: মোজাম্মেল হক</span><h3 class="t18 eb navy mt1">পরিচালক ও এডমিন কন্ট্রোল প্যানেল</h3></div>
-          <button onclick="downloadBackup()" class="btn bsm b-soft">📦 ব্যাকআপ ডাউনলোড</button>
+          <div><span class="pill" style="background:#fbbf24;color:#041e38;"><svg width="22" height="22" viewBox="0 0 24 24" fill="#92400e" stroke="#fff7ed" stroke-width="1" style="vertical-align:-3px"><path d="M3 18h18l-1.5-9L14 13l-2-7-2 7-5.5-4z"/><rect x="3" y="19" width="18" height="2"/></svg> পরিচালনায়: মোজাম্মেল হক</span><h3 class="t18 eb navy mt1">পরিচালনা প্যানেল</h3></div>
+          <button onclick="downloadBackup()" class="btn bsm b-soft"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span>ব্যাকআপ ডাউনলোড</button>
         </div>
 
         <div class="card-3d" style="border:2px solid #fbbf24;background:linear-gradient(145deg,#fffbeb,#fff);">
-          <h4 class="t14 eb gold mb1">👑 এডমিন অনুমোদন ও নিয়ন্ত্রণ (মূল পরিচালকের ক্ষমতা)</h4>
+          <h4 class="t14 eb gold mb1"><span class="set-ico gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>অ্যাডমিন নিয়ন্ত্রণ</h4>
           <p class="t11 mut mb2">যেকোনো সদস্যকে এডমিন বানান অথবা বাদ দিন। মূল পরিচালক <b>মোজাম্মেল হক</b>-কে কেউ ডিলিট বা বাদ দিতে পারবে না।</p>
           <div id="super-admin-adder" class="flex g2 mb2"><select id="coadm-sel" class="f1"></select><button onclick="promoteCoAdmin()" class="btn bsm b-gold">👑 এডমিন বানান</button></div>
           <div id="coadm-list" class="flex col g1"></div>
         </div>
 
-        <div id="adm-newmem" class="card-3d hidden" style="border:2px solid #f59e0b;"><h4 class="t14 eb gold mb2">🆕 নতুন সদস্য অনুমোদন</h4><div id="adm-nmlist" class="flex col g2"></div></div>
-        <div id="adm-posts" class="card-3d hidden" style="border:2px solid #93c5fd;"><h4 class="t14 eb navy mb2">📣 বিজ্ঞাপন/পোস্ট অনুমোদন</h4><div id="adm-plist" class="flex col g2"></div></div>
-        <div class="card-3d" style="border:2px solid #fecaca;"><h4 class="t14 eb red mb2">⏳ পেন্ডিং পেমেন্ট অ্যাপ্রুভাল (<span id="adm-pcnt">০</span>)</h4><div id="adm-paylist" class="flex col g2"></div></div>
+        <div id="adm-newmem" class="card-3d hidden" style="border:2px solid #f59e0b;"><h4 class="t14 eb gold mb2"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M2 21c0-4 3.6-6 8-6 1.5 0 2.9.2 4 .7"/><path d="M19 15v6M16 18h6"/></svg></span>নতুন সদস্য অনুমোদন</h4><div id="adm-nmlist" class="flex col g2"></div></div>
+        <div id="adm-posts" class="card-3d hidden" style="border:2px solid #93c5fd;"><h4 class="t14 eb navy mb2"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 14-5v12L3 13z"/><path d="M7 13v5a2 2 0 0 0 4 0v-3.5"/></svg></span>পোস্ট অনুমোদন</h4><div id="adm-plist" class="flex col g2"></div></div>
+        <div class="card-3d" style="border:2px solid #fecaca;"><h4 class="t14 eb red mb2"><span class="set-ico red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>পেমেন্ট অনুমোদন (<span id="adm-pcnt">০</span>)</h4><div id="adm-paylist" class="flex col g2"></div></div>
 
         <div class="card-3d" style="border-left:4px solid var(--green);">
-          <h4 class="t14 eb green mb2">💰 মূলধন, লাভ, ইনভেস্ট ও ব্যয় এডিট</h4>
+          <h4 class="t14 eb green mb2"><span class="set-ico green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h13v3"/><path d="M3 7v11a2 2 0 0 0 2 2h16a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1.2"/></svg></span>হিসাব এডিট</h4>
           <form onsubmit="saveFinBase(event)" class="flex col g2">
             <div class="grid c3 mc2 g2">
               <div><label class="lbl">মূলধন (৳)</label><input type="number" id="fb-cap"></div>
@@ -773,11 +802,11 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
           </form>
         </div>
 
-        <div class="card-3d"><h4 class="t14 eb navy mb2">🎛️ মাস্টার পারমিশন কন্ট্রোল</h4><div id="perm-switches" class="flex col"></div><button onclick="savePerms()" class="btn b-navy bsm w100 mt3">পারমিশন সেভ করুন</button></div>
+        <div class="card-3d"><h4 class="t14 eb navy mb2"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h9M18 7h1M5 17h3M12 17h7"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></span>অনুমতি</h4><div id="perm-switches" class="flex col"></div><button onclick="savePerms()" class="btn b-navy bsm w100 mt3">পারমিশন সেভ করুন</button></div>
 
         <div class="grid c2 mc1 g3">
           <div class="card-3d">
-            <div class="flex aic jcb mb2"><h4 class="t14 eb navy">🏷️ পদবি ও লিংক ম্যানেজার</h4><button onclick="$('desig-3dot-box').classList.toggle('hidden')" class="btn bsm b-soft">⋮ পদবি ডিলিট</button></div>
+            <div class="flex aic jcb mb2"><h4 class="t14 eb navy"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h8l10 10-8 8L3 11z"/><circle cx="8" cy="8" r="1.6"/></svg></span>পদবি ও লিংক</h4><button onclick="$('desig-3dot-box').classList.toggle('hidden')" class="btn bsm b-soft">⋮ পদবি ডিলিট</button></div>
             <div class="flex g2 mb2"><input type="text" id="new-desig" placeholder="নতুন পদবি..."><button onclick="addDesig()" class="btn bsm b-navy">যোগ</button></div>
             <div id="desig-tags" class="flex wrap g1 mb2"></div>
             <div id="desig-3dot-box" class="hidden p2 mb3 flex col g1" style="background:#fef2f2;border:1.5px solid #fecaca;border-radius:12px;">
@@ -786,22 +815,22 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
             </div>
             <div class="flex col g2 pt2" style="border-top:1px dashed #cbd5e1;">
               <input type="text" id="nl-tit" placeholder="লিংকের নাম"><input type="url" id="nl-url" placeholder="https://...">
-              <button onclick="addCustomLink()" class="btn bsm b-soft">🔗 লিংক যুক্ত করুন</button>
+              <button onclick="addCustomLink()" class="btn bsm b-soft"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 1 0-6-6l-1.5 1.5"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 1 0 6 6l1.5-1.5"/></svg></span>লিংক যুক্ত করুন</button>
               <div id="links-mgr" class="flex col g1"></div>
             </div>
           </div>
           <div class="card-3d">
-            <h4 class="t14 eb navy mb2">📣 একসাথে সবাইকে মেসেজ পাঠান</h4>
+            <h4 class="t14 eb navy mb2"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>সবাইকে মেসেজ</h4>
             <form onsubmit="sendBroadcast(event)" class="flex col g2">
               <select id="bc-tgt"><option value="ALL">সব সদস্য</option><option value="COMMITTEE">শুধু পরিচালনা কমিটি</option></select>
               <input type="text" id="bc-sub" required placeholder="বিষয় / শিরোনাম"><textarea id="bc-msg" rows="3" required placeholder="মেসেজ লিখুন..."></textarea>
-              <button type="submit" class="btn b-gold bsm">📧 সবার জিমেইলে পাঠান</button>
+              <button type="submit" class="btn b-gold bsm"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>সবার জিমেইলে পাঠান</button>
             </form>
           </div>
         </div>
 
         <div class="card-3d">
-          <h4 class="t14 eb gold mb2">💼 নতুন মুরাবাহা লেনদেন + ডকুমেন্ট ভল্ট</h4>
+          <h4 class="t14 eb gold mb2"><span class="set-ico gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 3-3 3 3 0 0 1 3 3v2"/><path d="M3 13h18"/></svg></span>মুরাবাহা</h4>
           <form onsubmit="addInvSubmit(event)" class="flex col g2">
             <div class="grid c2 mc1 g2"><input type="text" id="ai-cn" required placeholder="গ্রাহকের নাম"><input type="tel" id="ai-cp" required placeholder="মোবাইল"><input type="text" id="ai-ca" placeholder="ঠিকানা"><input type="text" id="ai-pr" required placeholder="পণ্যের নাম"></div>
             <div class="grid c3 g2"><input type="number" id="ai-cost" required placeholder="ক্রয়মূল্য"><select id="ai-mo" onchange="$('ai-rt').value=this.value=='12'?25:15"><option value="6">৬ মাস</option><option value="12">১২ মাস</option></select><input type="number" id="ai-rt" required value="15" placeholder="লাভ %"></div>
@@ -819,32 +848,26 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
 
         <div class="grid c2 mc1 g3">
           <div class="card-3d">
-            <h4 class="t14 eb navy mb2">➕ নতুন সদস্য যোগ করুন</h4>
+            <h4 class="t14 eb navy mb2"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M2 21c0-4 3.6-6 8-6 1.5 0 2.9.2 4 .7"/><path d="M19 15v6M16 18h6"/></svg></span>নতুন সদস্য যোগ করুন</h4>
             <form onsubmit="addMemberSubmit(event)" class="flex col g2">
               <input type="text" id="am-n" required placeholder="সদস্যের নাম"><input type="text" id="am-f" placeholder="পিতার নাম">
               <div class="grid c2 g2"><input type="number" id="am-s" required value="1" min="1" placeholder="শেয়ার"><select id="am-d"></select></div>
               <input type="tel" id="am-p" placeholder="মোবাইল (ঐচ্ছিক)"><button type="submit" class="btn b-navy bsm">সদস্য যুক্ত করুন</button>
             </form>
           </div>
-          <div class="card-3d">
-            <h4 class="t14 eb green mb2">💸 ব্যয় / 🤲 ডোনেশন / 📢 নোটিশ</h4>
-            <form onsubmit="addExpDonNot(event)" class="flex col g2">
-              <select id="ed-type"><option value="EXPENSE">💸 সমিতির ব্যয়</option><option value="DON_IN">🤲 ডোনেশন আয়</option><option value="DON_OUT">🤲 ডোনেশন ব্যয়</option><option value="NOTICE">📢 জরুরি নোটিশ</option></select>
-              <input type="text" id="ed-tit" required placeholder="বিবরণ / নাম / নোটিশ...">
-              <div class="grid c2 g2"><input type="number" id="ed-amt" placeholder="টাকা"><input type="text" id="ed-nt" placeholder="মন্তব্য"></div>
-              <button type="submit" class="btn b-green bsm">যুক্ত করুন</button>
-            </form>
-          </div>
+          <div class="card-3d"><h4 class="t14 eb red mb2">ব্যয়</h4><form onsubmit="addSeparate('EXPENSE',event)" class="flex col g2"><input type="text" id="ex-tit" required placeholder="ব্যয়ের বিবরণ"><div class="grid c2 g2"><input type="number" id="ex-amt" required placeholder="টাকা"><input type="text" id="ex-nt" placeholder="মন্তব্য"></div><button class="btn b-green bsm">ব্যয় যোগ করুন</button></form></div>
+          <div class="card-3d"><h4 class="t14 eb green mb2">ডোনেশন</h4><form onsubmit="addSeparate('DONATION',event)" class="flex col g2"><select id="dn-type"><option value="INCOME">ডোনেশন আয়</option><option value="EXPENSE">ডোনেশন ব্যয়</option></select><input type="text" id="dn-tit" required placeholder="দাতা / গ্রহীতার নাম"><div class="grid c2 g2"><input type="number" id="dn-amt" required placeholder="টাকা"><input type="text" id="dn-nt" placeholder="কারণ / মন্তব্য"></div><button class="btn b-green bsm">ডোনেশন যোগ করুন</button></form></div>
+          <div class="card-3d"><h4 class="t14 eb navy mb2">নোটিশ</h4><form onsubmit="addSeparate('NOTICE',event)" class="flex col g2"><input type="text" id="nt-tit" required placeholder="নোটিশের শিরোনাম"><button class="btn b-navy bsm">নোটিশ দিন</button></form></div>
         </div>
 
         <div class="card-3d">
-          <h4 class="t14 eb navy mb2">🖼️ ব্র্যান্ডিং, কোড ও নিয়মাবলী</h4>
-          <div class="grid c2 g2 mb2"><button onclick="openCrop('LOGO','')" class="btn bsm b-soft">🏛️ লোগো আপলোড</button><button onclick="openCrop('ADMIN_PHOTO',currentUser.MemberID)" class="btn bsm b-gold">👑 পরিচালকের ছবি</button></div>
+          <h4 class="t14 eb navy mb2"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 3 3 3-3 5 5"/></svg></span>ব্র্যান্ডিং</h4>
+          <div class="grid c2 g2 mb2"><button onclick="openCrop('LOGO','')" class="btn bsm b-soft"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 3 3 3-3 5 5"/></svg></span>লোগো আপলোড</button><button onclick="openCrop('ADMIN_PHOTO',currentUser.MemberID)" class="btn bsm b-gold">👑 পরিচালকের ছবি</button></div>
           <div class="flex g2 mb2"><input type="text" id="st-jc" value="2025" placeholder="জয়েন কোড"><button onclick="saveRules()" class="btn bsm b-navy">সেটিংস সেভ</button></div>
           <textarea id="st-rl" rows="3"></textarea>
         </div>
 
-        <div class="card-3d"><h4 class="t14 eb mut mb2">🕵️ গোপন অডিট লগ</h4><div id="audit-list" class="flex col g1 t11 mut" style="max-height:180px;overflow-y:auto;"></div></div>
+        <div class="card-3d"><h4 class="t14 eb mut mb2"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>অডিট লগ</h4><div id="audit-list" class="flex col g1 t11 mut" style="max-height:180px;overflow-y:auto;"></div></div>
       </div><button onclick="localStorage.clear();location.reload()" class="btn w100" style="background:#dc2626;color:#fff;">লগ আউট</button>
     </section>
   </main>
@@ -969,6 +992,10 @@ let latestPrayerTimes = null, latestPrayerLoc = "নেত্রকোণা";
 const $ = id => document.getElementById(id);
 const bn = n => Number(n || 0).toLocaleString("bn-BD");
 const bnY = y => String(y == null ? "" : y).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]); // সাল: কমা ছাড়া
+function yearOptions(sel){ const cy=new Date().getFullYear(), end=Math.max(cy+30,2055); let h=""; for(let y=2025;y<=end;y++) h+=`<option value="${y}" ${y===(sel||cy)?"selected":""}>${bnY(y)} ইং</option>`; return h; }
+function displayMemberId(m){ if(!m) return "—"; const n=parseInt(String(m.MemberID||"").replace(/\D/g,""),10); if(n>0) return bnY(2500+n); const i=(appData&&appData.members||[]).findIndex(x=>x.MemberID===m.MemberID); return i>=0?bnY(2501+i):"—"; }
+function memberLabel(m,i){ return `${memberLabel(m,i)}`; }
+function goFunds(tab){ goView('funds'); setTimeout(()=>{ const id=tab==='expense'?'fn-exp-card':tab==='donation'?'fn-don-card':'fn-report-card'; const el=$(id); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },80); }
 const esc = s => { const d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; };
 function showLoad(t = "অপেক্ষা করুন...") { $("l-txt").textContent = t; $("loader").classList.remove("hidden"); }
 function hideLoad() { $("loader").classList.add("hidden"); }
@@ -1093,7 +1120,7 @@ function fillRegDrop() {
   const sel = $("r-sel"); if (!sel) return;
   const list = (pubInfo && pubInfo.unclaimedMembers) || [];
   let h = `<option value="">— তালিকা থেকে আপনার নাম বেছে নিন —</option>`;
-  list.forEach((m,i) => h += `<option value="${esc(m.MemberID)}">${bn(i+1)}. ${esc(m.Name)} — ${bn(m.Shares)} শেয়ার</option>`);
+  list.forEach((m,i) => h += `<option value="${esc(m.MemberID)}">${memberLabel(m,i)}</option>`);
   h += `<option value="__NEW__">➕ আমার নাম তালিকায় নেই (নতুন নাম লিখব)</option>`;
   const prev = sel.value; sel.innerHTML = h; if (prev && [...sel.options].some(o => o.value === prev)) sel.value = prev;
 }
@@ -1147,7 +1174,7 @@ function renderApp() {
   const isAdmin = isUserAdmin(), isCom = isAdmin || String(currentUser.Committee).toUpperCase() === "YES";
   $("h-name").textContent = currentUser.Name;
   $("h-badge").textContent = isSuperDirector() ? "👑 পরিচালক" : isAdmin ? "👑 এডমিন" : (currentUser.Designation || "সদস্য");
-  $("h-meta").textContent = `${currentUser.MemberID} • শেয়ার: ${bn(currentUser.Shares)}টি (মাসিক ৳${bn(currentUser.Shares * 1000)})`;
+  $("h-meta").textContent = `আইডি: ${displayMemberId(currentUser)} • শেয়ার: ${bn(currentUser.Shares)}টি (মাসিক ৳${bn(currentUser.Shares * 1000)})`;
 
   $("brand-alert").classList.toggle("hidden", !(isAdmin && (!appData.publicInfo.logoUrl || !appData.publicInfo.adminPhotoUrl)));
   $("admin-quick-bar").classList.toggle("hidden", !isCom);
@@ -1248,7 +1275,7 @@ function togglePriv() { hideM = !hideM; $("priv-btn").innerHTML = hideM ? `<svg 
 // ==================== PAYMENT & VOUCHER ====================
 function initPaySelects() {
   const cy = new Date().getFullYear(); let yh = "";
-  for (let y = 2022; y <= 2035; y++) yh += `<option value="${y}" ${y === cy ? "selected" : ""}>${bnY(y)} ইং</option>`;
+  yh = yearOptions(cy);
   $("p-year").innerHTML = yh;
   $("p-imonth").innerHTML = MONTHS_BN.map((m, i) => `<option value="${m}" ${i === new Date().getMonth() ? "selected" : ""}>${m}</option>`).join("");
   renderMChips();
@@ -1281,10 +1308,10 @@ async function submitPayment(e) {
 function renderCashEntry() {
   const sel = $("ce-member"); if (!sel || !appData) return;
   const cur = sel.value;
-  sel.innerHTML = (appData.members || []).map((m,i) => `<option value="${esc(m.MemberID)}">${bn(i+1)}. ${esc(m.Name)} — ${bn(m.Shares)} শেয়ার</option>`).join("");
+  sel.innerHTML = (appData.members || []).map((m,i) => `<option value="${esc(m.MemberID)}">${memberLabel(m,i)}</option>`).join("");
   if (cur) sel.value = cur;
   if (!$("ce-month").options.length) $("ce-month").innerHTML = MONTHS_BN.map((m, i) => `<option value="${m}" ${i === new Date().getMonth() ? "selected" : ""}>${m}</option>`).join("");
-  if (!$("ce-year").options.length) { const cy = new Date().getFullYear(); let yh = ""; for (let y = 2022; y <= 2035; y++) yh += `<option value="${y}" ${y === cy ? "selected" : ""}>${bnY(y)} ইং</option>`; $("ce-year").innerHTML = yh; }
+  const _cy=$("ce-year").value; $("ce-year").innerHTML = yearOptions(_cy?Number(_cy):new Date().getFullYear());
 }
 async function submitCashEntry(e) {
   e.preventDefault();
@@ -1347,7 +1374,7 @@ function renderPassbook() {
   $("pb-bar").style.width = (lvl >= 10 ? 100 : Math.min(100, Math.round(net % 100))) + "%";
   $("pb-hint").textContent = lvl >= 10 ? "সর্বোচ্চ লেভেল ১০ অর্জিত!" : `লেভেল ${bn(lvl + 1)}-এ উঠতে আর ${bn(Math.round((((lvl + 1) * 100) - net) * 10) / 10)} পয়েন্ট বাকি`;
   runDiscCalc();
-  $("pb-user-hdr").textContent = `${me.Name} (${me.MemberID}) • শেয়ার: ${bn(me.Shares)}টি`;
+  $("pb-user-hdr").textContent = `${me.Name} (আইডি: ${displayMemberId(me)}) • শেয়ার: ${bn(me.Shares)}টি`;
   const recs = me.savingsRecords || [];
   $("pb-rows").innerHTML = recs.length === 0 ? `<div class="mut tc">কোনো রেকর্ড নেই</div>` : recs.map(r => `<div class="flex jcb p2" style="background:#f8fafc;border-radius:8px;"><span>${esc(r.Year)} • ${esc(r.Month)}</span><b>৳ ${bn(r.PaidAmount)}</b></div>`).join("");
   const top = appData.members.slice().sort((a, b) => b.points.net - a.points.net).slice(0, 10);
@@ -1415,11 +1442,33 @@ function openVault(idx) {
 function setC(m, r) { cM = m; cR = r; $("cp-6").className = m === 6 ? "btn bsm b-soft" : "btn bsm b-gray"; $("cp-12").className = m === 12 ? "btn bsm b-soft" : "btn bsm b-gray"; runCalc(); }
 function runCalc() { const p = Number($("c-pr").value || 0), pr = Math.round(p * cR / 100), t = p + pr; $("cr-c").textContent = "৳ " + bn(p); $("cr-r").textContent = bn(cR); $("cr-p").textContent = "৳ " + bn(pr); $("cr-t").textContent = "৳ " + bn(t); $("cr-m").textContent = bn(cM); $("cr-i").textContent = "৳ " + bn(Math.round(t / cM)); }
 
+let reportMode="month";
+function setReport(m){ reportMode=m; renderReport(); }
+function _d10(v){ const s=String(v||""); const m=s.match(/(\d{4})-(\d{2})-(\d{2})/); if(m) return m[0]; const d=new Date(s); return isNaN(d)?"":d.toISOString().slice(0,10); }
+function renderReport(){
+  const box=$("report-box"); if(!box||!appData) return;
+  ["day","month","year"].forEach(k=>{ const b=$("rep-"+k); if(b) b.classList.toggle("on",k===reportMode); });
+  const now=new Date(), today=now.toISOString().slice(0,10);
+  const key=reportMode==="day"?today:reportMode==="month"?today.slice(0,7):today.slice(0,4);
+  const inP=v=>_d10(v).startsWith(key);
+  const inc=(appData.payments||[]).filter(p=>p.Status==="PAID"&&inP(p.ApprovedAt||p.SubmittedAt)).reduce((a,p)=>a+Number(p.Amount||0),0);
+  const exp=(appData.expenses||[]).filter(e=>inP(e.Date)).reduce((a,e)=>a+Number(e.Amount||0),0);
+  const donIn=(appData.donations||[]).filter(d=>d.Type!=="EXPENSE"&&inP(d.Date)).reduce((a,d)=>a+Number(d.Amount||0),0);
+  const donOut=(appData.donations||[]).filter(d=>d.Type==="EXPENSE"&&inP(d.Date)).reduce((a,d)=>a+Number(d.Amount||0),0);
+  const label=reportMode==="day"?"আজ":reportMode==="month"?MONTHS_BN[now.getMonth()]+" "+bnY(now.getFullYear()):bnY(now.getFullYear())+" সাল";
+  const row=(t,v,c)=>`<div class="flex jcb p2" style="background:#f8fafc;border-radius:10px;"><span>${t}</span><b class="${c}">৳ ${bn(v)}</b></div>`;
+  box.innerHTML=`<div class="t11 mut">${label} (অনুমোদিত জমা অনুযায়ী)</div>`+row("আয় (জমা)",inc,"green")+row("ব্যয়",exp,"red")+row("ডোনেশন আয়",donIn,"green")+row("ডোনেশন ব্যয়",donOut,"red")+row("নিট (আয় − ব্যয়)",inc-exp,inc-exp>=0?"navy":"red");
+}
+async function addSeparate(kind,e){ e.preventDefault(); showLoad("সংরক্ষণ হচ্ছে..."); let r;
+  if(kind==="EXPENSE") r=await api({action:"addOrEditExpense",authPhone:currentUser.WhatsApp,authToken,title:$("ex-tit").value.trim(),amount:$("ex-amt").value||0,note:$("ex-nt").value.trim()});
+  else if(kind==="NOTICE") r=await api({action:"addCommunityPost",authPhone:currentUser.WhatsApp,authToken,type:"NOTICE",title:$("nt-tit").value.trim()});
+  else r=await api({action:"addDonation",authPhone:currentUser.WhatsApp,authToken,type:$("dn-type").value,donorOrReceiver:$("dn-tit").value.trim(),amount:$("dn-amt").value||0,reason:$("dn-nt").value.trim()});
+  hideLoad(); toast(r.message||r.error,!r.ok); if(r.ok){ e.target.reset(); syncLive(true); } }
 function renderFunds() {
   const s = appData.summary, isAdmin = isUserAdmin();
   $("fn-dbal").textContent = "৳ " + bn(s.donationBalance || 0); $("fn-dmeta").textContent = `মোট আয়: ৳ ${bn(s.donIncome || 0)} • ব্যয়: ৳ ${bn(s.donExpense || 0)}`; $("fn-etot").textContent = "৳ " + bn(s.totalExpenses || 0);
   $("fn-elist").innerHTML = (appData.expenses || []).map(e => `<div class="flex aic jcb p2" style="background:#f8fafc;border-radius:10px;"><div class="t12"><b>${bn(e.Serial)}. ${esc(e.Title)}</b> <span class="t11 mut">${esc(e.Date)}</span></div><div class="flex aic g2"><b class="t12 red">৳ ${bn(e.Amount)}</b>${isAdmin ? `<button onclick="delRow('deleteExpense','${esc(e.ID)}')" class="t11 red">🗑️</button>` : ""}</div></div>`).join("");
-  $("fn-dlist").innerHTML = (appData.donations || []).map(d => `<div class="flex aic jcb p2" style="background:#f0fdf4;border-radius:10px;"><div class="t12"><b>${esc(d.DonorOrReceiver)}</b> <span class="t11 mut">(${esc(d.Reason)} • ${esc(d.Date)})</span></div><div class="flex aic g2"><b class="t12 ${d.Type === "EXPENSE" ? "red" : "green"}">৳ ${bn(d.Amount)}</b>${isAdmin ? `<button onclick="delRow('deleteDonation','${esc(d.ID)}')" class="t11 red">🗑️</button>` : ""}</div></div>`).join("");
+  renderReport(); $("fn-dlist").innerHTML = (appData.donations || []).map(d => `<div class="flex aic jcb p2" style="background:#f0fdf4;border-radius:10px;"><div class="t12"><b>${esc(d.DonorOrReceiver)}</b> <span class="t11 mut">(${esc(d.Reason)} • ${esc(d.Date)})</span></div><div class="flex aic g2"><b class="t12 ${d.Type === "EXPENSE" ? "red" : "green"}">৳ ${bn(d.Amount)}</b>${isAdmin ? `<button onclick="delRow('deleteDonation','${esc(d.ID)}')" class="t11 red">🗑️</button>` : ""}</div></div>`).join("");
 }
 
 function renderPostCard(c, compact = false) {
@@ -1441,12 +1490,13 @@ function renderBlood() {
 function renderProfile() {
   const me = appData.members.find(m => m.MemberID === currentUser.MemberID) || currentUser;
   const isDir = me.MemberID === "AM-07";
-  $("idc-ph").innerHTML = me.PhotoURL ? `<img src="${esc(me.PhotoURL)}" class="face">` : `<span>${esc(me.Name.slice(0, 1))}</span>`;
+  $("idc-ph").innerHTML = me.PhotoURL ? `<img src="${esc(me.PhotoURL)}" class="idc-photo-bg" alt=""><img src="${esc(me.PhotoURL)}" class="idc-photo-fg" alt="">` : `<span>${esc(me.Name.slice(0, 1))}</span>`;
   $("idc-dg").textContent = isDir ? "👑 পরিচালক" : (me.Designation || "সদস্য");
   $("idc-nm").textContent = me.Name; $("idc-ad").textContent = [me.Village, me.Thana, me.District].filter(Boolean).join(", ") || "—";
-  const _idEl = $("idc-id"); if (_idEl) _idEl.textContent = me.MemberID || "—";
-  $("idc-sh").textContent = bn(me.Shares) + "টি"; $("idc-lv").textContent = "লেভেল " + bn(me.points ? me.points.level : 0);
-  $("idc-pt").textContent = bn(me.points ? me.points.net : 0) + " পয়েন্ট"; $("idc-wa").textContent = me.WhatsApp || "—";
+  const _idEl = $("idc-id"); if (_idEl) _idEl.textContent = displayMemberId(me);
+  $("idc-sh").textContent = bn(me.Shares) + "টি"; $("idc-lv").textContent = bn(me.points ? me.points.level : 0);
+  $("idc-pt").textContent = bn(me.points ? me.points.net : 0); $("idc-wa").textContent = me.WhatsApp || "—";
+  const _blRow = $("idc-bl-row"); if (_blRow) { _blRow.style.display = me.BloodGroup ? "grid" : "none"; if (me.BloodGroup) $("idc-bl").textContent = me.BloodGroup; }
   const _rl = $("my-rules"); if (_rl) _rl.textContent = (appData.publicInfo && appData.publicInfo.rules) || "নিয়মাবলী এখনো দেওয়া হয়নি।";
   $("op-bl").value = me.BloodGroup || ""; $("op-pr").value = me.Profession || "";
   $("op-nn").value = me.NomineeName || ""; $("op-nr").value = me.NomineeRelation || ""; $("op-np").value = me.NomineePhone || "";
@@ -1467,7 +1517,7 @@ function renderAdminHub() {
   // Super Director Co-Admin Manager (Mozammel Haque is 100% Protected!)
   $("super-admin-adder").classList.toggle("hidden", !isSuper);
   const nonAdmins = (appData.members || []).filter(m => m.MemberID !== "AM-07" && !coAdmins.includes(m.MemberID));
-  $("coadm-sel").innerHTML = `<option value="">— সদস্য বেছে নিন —</option>` + nonAdmins.map((m,i) => `<option value="${esc(m.MemberID)}">${bn(i+1)}. ${esc(m.Name)} — ${bn(m.Shares||0)} শেয়ার</option>`).join("");
+  $("coadm-sel").innerHTML = `<option value="">— সদস্য বেছে নিন —</option>` + nonAdmins.map((m,i) => `<option value="${esc(m.MemberID)}">${memberLabel(m,i)}</option>`).join("");
   const coListHtml = `<div class="p2 flex aic jcb t12" style="background:#fff;border-radius:10px;border:1px solid #fbbf24;"><div><b>👑 মোজাম্মেল হক</b> <span class="t11 mut">(01855748441)</span></div><span class="pill" style="background:#fbbf24;color:#041e38;">🔒 মূল পরিচালক</span></div>` +
     coAdmins.map(id => {
       const m = (appData.members || []).find(x => x.MemberID === id); if (!m) return "";
@@ -1633,11 +1683,43 @@ const AMAL_ITEMS = [
 const PARA_START_PAGES = [1,22,42,62,82,102,121,142,162,182,201,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582];
 let qMode = "surah", curHafeziPage = Number(localStorage.getItem("amic_q_page") || 1);
 
+const HIJRI_MONTH_HADITH = [
+"মুহাররম: আশুরার রোজা বিগত এক বছরের গুনাহের কাফফারা। (সহীহ মুসলিম ১১৬২)",
+"সফর: কোনো মাসই অশুভ নয়; আল্লাহর ওপর ভরসা রাখুন। (সহীহ বুখারী ৫৭০৭)",
+"রবিউল আউয়াল: নবীজি (সা.)-এর প্রতি দরূদ পাঠে আল্লাহ দশটি রহমত দান করেন। (সহীহ মুসলিম ৪০৮)",
+"রবিউস সানি: প্রতিদিনের ছোট আমলও নিয়মিত হলে আল্লাহর কাছে প্রিয়। (সহীহ বুখারী ৬৪৬৪)",
+"জুমাদাল উলা: সত্যবাদিতা নেকির দিকে ও নেকি জান্নাতের দিকে নিয়ে যায়। (সহীহ বুখারী ৬০৯৪)",
+"জুমাদাস সানি: আমানত রক্ষা ঈমানের অংশ। (সহীহ বুখারী ৩৩)",
+"রজব: এটি সম্মানিত মাসগুলোর একটি; গুনাহ থেকে বেশি সতর্ক থাকুন। (সূরা তাওবা ৩৬)",
+"শাবান: নবীজি (সা.) শাবানে বেশি রোজা রাখতেন। (সহীহ বুখারী ১৯৬৯)",
+"রমজান: এ মাসে কুরআন নাজিল হয়েছে; রোজা ফরজ করা হয়েছে। (সূরা বাকারা ১৮৫)",
+"শাওয়াল: রমজানের পর শাওয়ালের ছয় রোজা সারা বছরের রোজার সমান। (সহীহ মুসলিম ১১৬৪)",
+"জিলকদ: এটি সম্মানিত মাস; জুলুম থেকে বেঁচে থাকুন। (সূরা তাওবা ৩৬)",
+"জিলহজ: প্রথম দশ দিনের নেক আমল আল্লাহর কাছে সবচেয়ে প্রিয়। (সহীহ বুখারী ৯৬৯)"];
+const FRIDAY_HADITH = [
+"জুমার দিনে এমন এক মুহূর্ত আছে, তাতে দুআ কবুল হয়। (সহীহ বুখারী ৯৩৫)",
+"জুমার দিন সূরা কাহফ পড়লে দুই জুমার মাঝে নূর হয়। (মুস্তাদরাক হাকিম ৩৩৯২)",
+"জুমার দিন নবীজি (সা.)-এর প্রতি বেশি দরূদ পড়ুন। (আবু দাউদ ১০৪৭)"];
+function renderDailyHadith(){
+  const box=$("daily-hadith"); if(!box) return;
+  let hm=new Date().getMonth(), hd=new Date().getDate();
+  try{ const parts=new Intl.DateTimeFormat("en-u-ca-islamic",{month:"numeric",day:"numeric"}).formatToParts(new Date());
+    hm=Number(parts.find(x=>x.type==="month").value)-1; hd=Number(parts.find(x=>x.type==="day").value); }catch(e){}
+  const names=["মুহাররম","সফর","রবিউল আউয়াল","রবিউস সানি","জুমাদাল উলা","জুমাদাস সানি","রজব","শাবান","রমজান","শাওয়াল","জিলকদ","জিলহজ"];
+  const dayIdx=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5);
+  const rows=[`<b>${bn(hd)} ${names[hm]||""}</b> — ${HIJRI_MONTH_HADITH[hm]||""}`,
+    RIBA_HADITHS[dayIdx % RIBA_HADITHS.length]];
+  if(new Date().getDay()===5) rows.unshift("🕌 <b>আজ শুক্রবার:</b> "+FRIDAY_HADITH[dayIdx % FRIDAY_HADITH.length]);
+  box.innerHTML=rows.map(h=>`<div class="p2" style="background:#f0fdf4;border-radius:10px;border:1px solid #bbf7d0;">${h}</div>`).join("");
+}
 function initIslamicHub() {
   $("tsb-tot").textContent = `মোট পাঠ: ${bn(zTot)} বার`;
   $("hadith-list").innerHTML = RIBA_HADITHS.map(h => `<div class="p2" style="background:#fffbeb;border-radius:10px;border:1px solid #fde68a;">${h}</div>`).join("");
   renderDuas(); renderAmalChecklist(); initQuranUI();
-  try { const _sv = JSON.parse(localStorage.getItem("amic_loc") || "null"); if (_sv && _sv.lat) fetchPrayerTimes(_sv.lat, _sv.lng, _sv.name || "আপনার লোকেশন"); else fetchPrayerTimes(24.875, 90.729, "নেত্রকোণা (ডিফল্ট)"); } catch(e) { fetchPrayerTimes(24.875, 90.729, "নেত্রকোণা (ডিফল্ট)"); }
+  renderDailyHadith();
+  try { const _sv = JSON.parse(localStorage.getItem("amic_loc") || "null"); if (_sv && _sv.lat) fetchPrayerTimes(_sv.lat, _sv.lng, _sv.name || "আপনার লোকেশন", _sv.method); else fetchPrayerTimes(24.875, 90.729, "নেত্রকোণা (ডিফল্ট)", 1);
+    if (navigator.permissions && navigator.permissions.query) navigator.permissions.query({name:"geolocation"}).then(st=>{ if(st.state==="granted") detectLocationPrayer(true); }).catch(()=>{});
+  } catch(e) { fetchPrayerTimes(24.875, 90.729, "নেত্রকোণা (ডিফল্ট)", 1); }
 }
 
 function swIsl(s) { ["pray","duas","amal","quran"].forEach(k => { $("isp-" + k).classList.toggle("hidden", k !== s); $("isb-" + k).className = k === s ? "btn bsm b-navy" : "btn bsm b-gray"; }); }
@@ -1646,14 +1728,18 @@ function detectLocationPrayer(auto) {
   const btn = $("loc-btn");
   if (!navigator.geolocation) return toast("আপনার ব্রাউজারে লোকেশন সাপোর্ট নেই!", true);
   if (btn) { btn.disabled = true; btn.textContent = "📍 লোকেশন নেওয়া হচ্ছে..."; }
-  const done = () => { if (btn) { btn.disabled = false; btn.textContent = "📍 আমার লোকেশন দিন"; } };
+  const done = () => { if (btn) { btn.disabled = false; btn.textContent = "📍 লোকেশন Allow করুন"; } };
   navigator.geolocation.getCurrentPosition(
     async pos => {
       done();
       let nm = "আপনার বর্তমান লোকেশন";
-      try { const g = await (await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${pos.coords.latitude}&longitude=${pos.coords.longitude}&localityLanguage=bn`)).json(); nm = g.city || g.locality || g.principalSubdivision || nm; } catch(e) {}
-      try { localStorage.setItem("amic_loc", JSON.stringify({ lat: pos.coords.latitude, lng: pos.coords.longitude, name: nm })); } catch(e) {}
-      fetchPrayerTimes(pos.coords.latitude, pos.coords.longitude, nm);
+      let method = 3;
+      try { const g = await (await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${pos.coords.latitude}&longitude=${pos.coords.longitude}&localityLanguage=bn`)).json();
+        nm = [g.locality || g.city, g.principalSubdivision, g.countryName].filter(Boolean).join(", ") || nm;
+        if (["BD","PK","IN"].includes(g.countryCode)) method = 1; else if (g.countryCode==="SA") method = 4; else if (g.countryCode==="EG") method = 5; else if (g.countryCode==="TR") method = 13;
+      } catch(e) {}
+      try { localStorage.setItem("amic_loc", JSON.stringify({ lat: pos.coords.latitude, lng: pos.coords.longitude, name: nm, method })); } catch(e) {}
+      fetchPrayerTimes(pos.coords.latitude, pos.coords.longitude, nm, method);
       if (!auto) toast("লোকেশন পাওয়া গেছে: " + nm);
     },
     err => {
@@ -1674,17 +1760,17 @@ function to12h(hhmm) {
   return `${bn(h12)}:${String(m).padStart(2,"0").replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d])} ${ap}`;
 }
 
-async function fetchPrayerTimes(lat, lng, label) {
+async function fetchPrayerTimes(lat, lng, label, method) { method = method || 1;
   latestPrayerLoc = label;
   $("pr-loc-badge").textContent = "📍 " + label;
   try {
-    const r = await fetch(`https://api.aladhan.com/v1/timings?latitude=${lat}&longitude=${lng}&method=1&school=1`);
+    const r = await fetch(`https://api.aladhan.com/v1/timings?latitude=${lat}&longitude=${lng}&method=${method}&school=1`);
     const j = await r.json();
     if (j.code === 200 && j.data) {
       const t = j.data.timings; let h = j.data.date.hijri;
       try { const mg = t.Maghrib.split(" ")[0].split(":").map(Number); const now = new Date();
         if (now.getHours()*60+now.getMinutes() >= mg[0]*60+mg[1]) { const tm = new Date(now.getTime()+864e5); const dd = String(tm.getDate()).padStart(2,"0")+"-"+String(tm.getMonth()+1).padStart(2,"0")+"-"+tm.getFullYear();
-          const j2 = await (await fetch(`https://api.aladhan.com/v1/timings/${dd}?latitude=${lat}&longitude=${lng}&method=1&school=1`)).json(); if (j2.data) h = j2.data.date.hijri; } } catch(e) {}
+          const j2 = await (await fetch(`https://api.aladhan.com/v1/timings/${dd}?latitude=${lat}&longitude=${lng}&method=${method}&school=1`)).json(); if (j2.data) h = j2.data.date.hijri; } } catch(e) {}
       latestPrayerTimes = t;
       $("pr-hijri").textContent = `হিজরি: ${bn(h.day)} ${["মুহাররম","সফর","রবিউল আউয়াল","রবিউস সানি","জুমাদাল উলা","জুমাদাস সানি","রজব","শাবান","রমজান","শাওয়াল","জিলকদ","জিলহজ"][h.month.number-1]||h.month.en} ${bnY(h.year)} হি.`;
       $("pr-sehri").textContent = to12h(t.Imsak || t.Fajr);
@@ -1919,7 +2005,21 @@ function sendBotMsg(e) {
   chat.scrollTop = chat.scrollHeight;
 }
 
-document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll("#view-profile .card-3d").forEach((c,i)=>{if(i<1)return;const h=c.querySelector("h3,h4");if(!h)return;const d=document.createElement("details");d.className=c.className;d.style.cssText=c.style.cssText;if(c.id)d.id=c.id;const sm=document.createElement("summary");sm.innerHTML=h.innerHTML;d.appendChild(sm);[...c.childNodes].forEach(n=>{if(n!==h)d.appendChild(n)});c.replaceWith(d)});});
+document.addEventListener("DOMContentLoaded",()=>{
+  document.querySelectorAll("#view-profile .card-3d").forEach((c,i)=>{
+    if(i<1)return; const h=c.querySelector("h3,h4"); if(!h)return;
+    const d=document.createElement("details"); d.className=c.className+" set-acc"; d.style.cssText=c.style.cssText; if(c.id)d.id=c.id;
+    const sm=document.createElement("summary"); sm.innerHTML=h.innerHTML; d.appendChild(sm);
+    [...c.childNodes].forEach(n=>{if(n!==h)d.appendChild(n)}); c.replaceWith(d);
+  });
+  // Exclusive accordion: opening one settings section closes every other one.
+  document.querySelectorAll("#view-profile details.set-acc").forEach(d=>{
+    d.addEventListener("toggle",()=>{
+      if(!d.open)return;
+      document.querySelectorAll("#view-profile details.set-acc[open]").forEach(o=>{if(o!==d)o.open=false;});
+    });
+  });
+});
 
 async function downloadCard() {
   const me = (appData && appData.members || []).find(m => m.MemberID === (currentUser && currentUser.MemberID)) || currentUser || {};
@@ -1934,43 +2034,60 @@ async function downloadCard() {
   x.fillStyle = grad; x.fillRect(0, 0, 1080, 1080);
   x.strokeStyle = "#fbbf24"; x.lineWidth = 10; x.strokeRect(18, 18, 1044, 1044);
   x.textAlign = "center";
-  x.fillStyle = "#fbbf24"; x.font = F(700, 34); x.fillText("উম্মাহর স্বার্থে সততা নিষ্ঠার সাথে", 540, 92);
-  x.fillStyle = "#ffffff"; x.font = F(800, 54); x.fillText("আল মিসবাহ ইসলামিক সোসাইটি (AMIC)", 540, 158);
-  x.fillStyle = "#bfdbfe"; x.font = F(500, 32); x.fillText("অস্থায়ী কার্যালয়: ছোট কাইলাটি, নেত্রকোণা", 540, 206);
+  x.fillStyle = "#fbbf24"; x.font = F(700, 34); x.fillText("উম্মাহর স্বার্থে সততা নিষ্ঠার সাথে", 540, 80);
+  x.fillStyle = "#ffffff"; x.font = F(800, 60); x.fillText("আল মিসবাহ ইসলামিক সোসাইটি", 540, 148);
+  x.fillStyle = "#bfdbfe"; x.font = F(500, 32); x.fillText("অস্থায়ী কার্যালয়: ছোট কাইলাটি, নেত্রকোণা", 540, 196);
   // Photo (circle) with initials fallback
-  const cx = 540, cy = 392, r = 118;
+  const cx = 540, cy = 332, r = 106;
   const drawInitials = () => { x.save(); x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fillStyle = "#0b4c84"; x.fill(); x.clip(); x.fillStyle = "#fbbf24"; x.font = F(800, 96); x.textAlign = "center"; x.fillText((me.Name || "?").slice(0, 1), cx, cy + 34); x.restore(); };
   let drewPhoto = false;
   if (me.PhotoURL) {
     try {
       const img = await new Promise((res, rej) => { const im = new Image(); im.crossOrigin = "anonymous"; im.onload = () => res(im); im.onerror = rej; im.src = me.PhotoURL; });
       x.save(); x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.clip();
-      const sc = Math.max((r * 2) / img.width, (r * 2) / img.height), w = img.width * sc, h = img.height * sc;
-      x.drawImage(img, cx - w / 2, cy - h / 2 - h * 0.08, w, h); x.restore(); drewPhoto = true;
+      // Blurred cover fill behind, then whole photo contained on top: nothing is cropped.
+      const scB = Math.max((r * 2) / img.width, (r * 2) / img.height) * 1.15, wB = img.width * scB, hB = img.height * scB;
+      try { x.filter = "blur(16px) brightness(0.92)"; } catch(e) {}
+      x.drawImage(img, cx - wB / 2, cy - hB / 2, wB, hB);
+      try { x.filter = "none"; } catch(e) {}
+      const sc = Math.min((r * 2) / img.width, (r * 2) / img.height), w = img.width * sc, h = img.height * sc;
+      x.drawImage(img, cx - w / 2, cy - h / 2, w, h); x.restore(); drewPhoto = true;
     } catch(e) {}
   }
   if (!drewPhoto) drawInitials();
   x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.strokeStyle = "#fbbf24"; x.lineWidth = 8; x.stroke();
-  x.textAlign = "center"; x.fillStyle = "#ffffff"; x.font = F(800, 52); x.fillText(me.Name || "", 540, 588);
-  x.fillStyle = "#fbbf24"; x.font = F(800, 36); x.fillText(role, 540, 640);
+  x.textAlign = "center"; x.fillStyle = "#ffffff"; x.font = F(800, 52); x.fillText(me.Name || "", 540, 500);
+  x.fillStyle = "#fbbf24"; x.font = F(800, 36); x.fillText(role, 540, 550);
   // Info table: label column | value column
   const rows = [
-    ["সদস্য আইডি", me.MemberID || "—"],
+    ["সদস্য আইডি", displayMemberId(me)],
     ["ঠিকানা", addr],
     ["শেয়ার", bn(me.Shares || 0) + "টি"],
-    ["লেভেল / পয়েন্ট", "লেভেল " + bn(me.points ? me.points.level : 0) + " • " + bn(me.points ? me.points.net : 0) + " পয়েন্ট"],
-    ["মোবাইল", "☎ " + (me.WhatsApp || "—")]
+    ["লেভেল", bn(me.points ? me.points.level : 0)],
+    ["পয়েন্ট", bn(me.points ? me.points.net : 0)],
+    ...(me.BloodGroup ? [["রক্তের গ্রুপ", me.BloodGroup]] : []),
+    ["মোবাইল", me.WhatsApp || "—", "phone"]
   ];
-  const tx = 140, tw = 800, ty = 682, rh = 62;
+  const tx = 120, tw = 840, rh = 60, ty = 578 + (7 - rows.length) * 30;
   x.fillStyle = "rgba(255,255,255,.96)";
   x.beginPath(); if (x.roundRect) x.roundRect(tx, ty, tw, rh * rows.length, 24); else x.rect(tx, ty, tw, rh * rows.length); x.fill();
   rows.forEach((row, i) => {
     const yy = ty + i * rh;
     if (i > 0) { x.strokeStyle = "#e2e8f0"; x.lineWidth = 2; x.beginPath(); x.moveTo(tx + 24, yy); x.lineTo(tx + tw - 24, yy); x.stroke(); }
-    x.textAlign = "left"; x.fillStyle = "#64748b"; x.font = F(700, 30); x.fillText(row[0], tx + 36, yy + 42);
-    x.textAlign = "right"; x.fillStyle = "#041e38"; x.font = F(800, 32);
-    let val = String(row[1]); while (x.measureText(val).width > 470 && val.length > 4) val = val.slice(0, -2);
-    x.fillText(val, tx + tw - 36, yy + 42);
+    x.textAlign = "left"; x.fillStyle = "#64748b"; x.font = F(700, 30); x.fillText(row[0], tx + 36, yy + 41);
+    x.textAlign = "center"; x.fillStyle = "#94a3b8"; x.font = F(800, 30); x.fillText(":", tx + 292, yy + 41);
+    let vx = tx + 328;
+    if (row[2] === "phone") {
+      x.save(); x.translate(vx, yy + 16); x.scale(1.25, 1.25); x.fillStyle = "#16a34a";
+      x.fill(new Path2D("M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"));
+      x.restore(); vx += 42;
+    }
+    x.textAlign = "left"; x.fillStyle = row[0] === "রক্তের গ্রুপ" ? "#dc2626" : "#041e38";
+    let val = String(row[1]), fs = 32; x.font = F(800, fs);
+    const maxW = tx + tw - 36 - vx;
+    while (x.measureText(val).width > maxW && fs > 23) { fs -= 1; x.font = F(800, fs); }
+    while (x.measureText(val).width > maxW && val.length > 4) val = val.slice(0, -2);
+    x.fillText(val, vx, yy + 41);
   });
   const a = document.createElement("a"); a.download = "AMIC-card-1080.png";
   try { a.href = c.toDataURL("image/png"); } catch(e) { return toast("ছবির কারণে কার্ড তৈরি হয়নি—আবার চেষ্টা করুন।", true); }
