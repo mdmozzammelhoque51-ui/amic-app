@@ -890,7 +890,7 @@ setInterval(tickClock, 1000);
 
 // ==================== BOOT & PWA ====================
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
-window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; $("install-banner").classList.remove("hidden"); });
+if(!window.matchMedia("(display-mode: standalone)").matches){$("install-banner").classList.remove("hidden");} window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; $("install-banner").classList.remove("hidden"); });
 async function triggerInstall() { if (!deferredPrompt) return toast("Chrome মেনু (⋮) থেকে 'Add to Home screen' চাপুন।"); deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; $("install-banner").classList.add("hidden"); }
 
 window.addEventListener("DOMContentLoaded", () => {
