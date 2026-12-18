@@ -1,0 +1,24 @@
+{
+  "name": "AMIC — আল মিসবাহ ইসলামিক সোসাইটি",
+  "short_name": "AMIC App",
+  "description": "উম্মাহর স্বার্থে সততা নিষ্ঠার সাথে — অস্থায়ী কার্যালয়: ছোট কাইলাটি, নেত্রকোণা",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#062646",
+  "theme_color": "#0b4c84",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
