@@ -173,8 +173,12 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
  #auth-screen .auth-clock-pill{font-size:10px!important;}
  #auth-screen .auth-social .btn{font-size:10px!important;}
 }
+#view-profile h3,#view-profile h4,#view-profile summary{font-size:14px!important;font-weight:800;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#view-profile .btn,#view-profile button{font-size:13px}
+#view-profile select,#ce-member,#coadm-sel,#r-sel{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.tile-ico svg{width:26px;height:26px}
 </style>
-</head>
+<link rel="preconnect" href="https://script.google.com" crossorigin><link rel="dns-prefetch" href="https://script.google.com"></head>
 <body>
 <div id="amic-splash" style="position:fixed;inset:0;z-index:99999;background:linear-gradient(160deg,#062646,#0b4c84);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .6s ease,visibility .6s">
 <img src="logo.png" alt="AMIC" style="width:170px;height:170px;object-fit:contain;border-radius:28px;background:#fff;padding:14px;box-sizing:border-box;box-shadow:0 0 0 0 rgba(255,201,60,.55);animation:amicPop 1.1s cubic-bezier(.2,1.4,.4,1) both,amicRing 1.6s ease-out .35s both">
@@ -406,18 +410,18 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
       </div>
 
       <div class="bkash-grid">
-        <button onclick="goView('pay')" class="tile"><div class="tile-ico" style="background:linear-gradient(135deg,#dbeafe,#eff6ff);">💸</div><span class="tile-txt">টাকা জমা দিন</span></button>
-        <button onclick="goView('passbook')" class="tile"><div class="tile-ico" style="background:linear-gradient(135deg,#d1fae5,#ecfdf5);">📒</div><span class="tile-txt">পাসবুক ও পয়েন্ট</span></button>
-        <button onclick="goView('members')" class="tile"><div class="tile-ico" style="background:linear-gradient(135deg,#ede9fe,#f5f3ff);">👥</div><span class="tile-txt">সদস্য ও সার্চ</span></button>
-        <button onclick="goView('invest')" class="tile"><div class="tile-ico" style="background:linear-gradient(135deg,#fef3c7,#fffbeb);">💼</div><span class="tile-txt">বিনিয়োগ ও কিস্তি</span></button>
-        <button onclick="goView('funds')" class="tile"><div class="tile-ico" style="background:linear-gradient(135deg,#dcfce7,#f0fdf4);">🤲</div><span class="tile-txt">ডোনেশন ও ব্যয়</span></button>
-        <button onclick="goView('islamic')" class="tile"><div class="tile-ico" style="background:linear-gradient(135deg,#ccfbf1,#f0fdfa);">🕌</div><span class="tile-txt">দ্বীনি আমল ও কুরআন</span></button>
+        <button onclick="goView('pay')" class="tile"><div class="tile-ico" style="background:linear-gradient(135deg,#dbeafe,#eff6ff);"><svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg></div><span class="tile-txt">টাকা জমা দিন</span></button>
+        <button onclick="goView('passbook')" class="tile"><div class="tile-ico" style="background:linear-gradient(135deg,#d1fae5,#ecfdf5);"><svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2"><path d="M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 0 2 2h14"/></svg></div><span class="tile-txt">পাসবুক ও পয়েন্ট</span></button>
+        <button onclick="goView('members')" class="tile"><div class="tile-ico" style="background:linear-gradient(135deg,#ede9fe,#f5f3ff);"><svg viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5M16 5a3.5 3.5 0 0 1 0 7M17.5 15.3c2 .6 3.5 2.2 4 4.7"/></svg></div><span class="tile-txt">সদস্য ও সার্চ</span></button>
+        <button onclick="goView('invest')" class="tile"><div class="tile-ico" style="background:linear-gradient(135deg,#fef3c7,#fffbeb);"><svg viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 13h20"/></svg></div><span class="tile-txt">বিনিয়োগ ও কিস্তি</span></button>
+        <button onclick="goView('funds')" class="tile"><div class="tile-ico" style="background:linear-gradient(135deg,#dcfce7,#f0fdf4);"><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><path d="M12 21s-7-4.6-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.4 12 21 12 21z"/></svg></div><span class="tile-txt">ডোনেশন ও ব্যয়</span></button>
+        <button onclick="goView('islamic')" class="tile"><div class="tile-ico" style="background:linear-gradient(135deg,#ccfbf1,#f0fdfa);"><svg viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><path d="M12 2c2 2.5 5 4 5 7H7c0-3 3-4.5 5-7zM5 21V11M19 21V11M3 21h18M10 21v-4a2 2 0 0 1 4 0v4"/></svg></div><span class="tile-txt">দ্বীনি আমল ও কুরআন</span></button>
       </div>
 
       <div class="svc-head"><h3 class="t14 eb navy">🤝 সমিতির সেবা</h3></div>
       <div class="bkash-grid">
-        <button onclick="goView('community')" class="tile"><div class="tile-ico" style="background:linear-gradient(135deg,#ffe4e6,#fff1f2);">📣</div><span class="tile-txt">কমিউনিটি ও চাকরি</span></button>
-        <button onclick="goView('blood')" class="tile"><div class="tile-ico" style="background:linear-gradient(135deg,#fee2e2,#fef2f2);">🩸</div><span class="tile-txt">রক্ত ও জরুরি সেবা</span></button>
+        <button onclick="goView('community')" class="tile"><div class="tile-ico" style="background:linear-gradient(135deg,#ffe4e6,#fff1f2);"><svg viewBox="0 0 24 24" fill="none" stroke="#e11d48" stroke-width="2"><path d="M3 11v3l4 1 2 5h2l-1.8-5L21 18V5L7 10H3z"/></svg></div><span class="tile-txt">কমিউনিটি ও চাকরি</span></button>
+        <button onclick="goView('blood')" class="tile"><div class="tile-ico" style="background:linear-gradient(135deg,#fee2e2,#fef2f2);"><svg viewBox="0 0 24 24" fill="#dc2626"><path d="M12 2s6 7 6 12a6 6 0 0 1-12 0c0-5 6-12 6-12z"/></svg></div><span class="tile-txt">রক্ত ও জরুরি সেবা</span></button>
         <a href="https://www.facebook.com/profile.php?id=61576482110669" target="_blank" class="tile" style="text-decoration:none;"><div class="tile-ico" style="background:linear-gradient(135deg,#dbeafe,#eff6ff);"><svg width="24" height="24" viewBox="0 0 24 24" fill="#1877f2"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3v-3.5h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg></div><span class="tile-txt">ফেসবুক পেজ</span></a>
         <a href="tel:+8801855748441" class="tile" style="text-decoration:none;"><div class="tile-ico" style="background:linear-gradient(135deg,#dcfce7,#f0fdf4);"><svg width="24" height="24" viewBox="0 0 24 24" fill="#16a34a"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></div><span class="tile-txt">পরিচালককে কল</span></a>
       </div>
@@ -426,28 +430,12 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
         <div class="flex aic jcb"><h3 class="t14 eb navy">✨ জরুরি চাকরি, শুভেচ্ছা ও বিজ্ঞাপন বোর্ড</h3><button onclick="goView('community')" class="t12 b navy">সব দেখুন →</button></div>
         <div id="home-spot-list" class="flex col g2"></div>
       </div>
-
-      <div class="card-3d p3"><div class="t12 b mut mb2">🔗 সমিতির অফিসিয়াল লিংকসমূহ</div><div id="home-links" class="flex wrap g2"></div></div>
-
-      <div class="royal p4" style="border-radius:22px;color:#fff;border-left:5px solid #fbbf24;box-shadow:0 10px 25px rgba(4,30,56,.25);">
-        <div class="flex aic jcb g2">
-          <div class="flex aic g3">
-            <div id="home-dir-photo" class="avatar" style="width:52px;height:52px;border:2.5px solid #fbbf24;background:rgba(255,255,255,.15);color:#fbbf24;font-size:26px;text-shadow:0 3px 8px rgba(251,191,36,.8);box-shadow:0 6px 18px rgba(251,191,36,.45);">👑</div>
-            <div><span class="pill" style="background:#fbbf24;color:#041e38;"><svg width="22" height="22" viewBox="0 0 24 24" fill="#92400e" stroke="#fff7ed" stroke-width="1" style="vertical-align:-3px"><path d="M3 18h18l-1.5-9L14 13l-2-7-2 7-5.5-4z"/><rect x="3" y="19" width="18" height="2"/></svg> পরিচালনায়</span><div class="t16 eb mt1"><span style="filter:drop-shadow(0 2px 4px rgba(251,191,36,.9));">👑</span> মোজাম্মেল হক</div></div>
-          </div>
-          <a href="https://wa.me/8801855748441" target="_blank" class="btn bsm b-green">💬 কথা বলুন</a>
-        </div>
-        <div class="mt2 pt2 tc" style="border-top:1px dashed rgba(251,191,36,.35);">
-          <div style="font-family:'Amiri',serif;font-size:21px;font-weight:700;color:#fde68a;text-shadow:0 2px 12px rgba(251,191,36,.8);line-height:1.6;" dir="rtl">تَقَبَّلَ اللَّهُ سَعْيَهُ، وَغَفَرَ لَهُ، وَجَزَاهُ خَيْرًا، وَوَفَّقَهُ فِي الدُّنْيَا وَالْآخِرَةِ</div>
-          <div class="t12 b mt1" style="color:#e0f2fe;">আল্লাহ তাঁর এই শ্রম ও খেদমত কবুল করুন, তাঁকে ক্ষমা করুন এবং দুনিয়া ও আখিরাতে উত্তম প্রতিদান ও সফলতা দান করুন—আমীন।</div>
-        </div>
-      </div>
     </section>
 
     <!-- VIEW 2: PAYMENT FORM & DIRECT PDF VOUCHERS -->
     <section id="view-pay" class="hidden anim flex col g3">
       <div id="cash-entry-card" class="card-3d hidden" style="border:2px solid #fbbf24;background:linear-gradient(145deg,#fffbeb,#fff);">
-        <h3 class="t16 eb gold mb1">💵 সদস্যের নামে নগদ এন্ট্রি (অ্যাডমিন)</h3>
+        <h3 class="t16 eb gold mb1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2" style="vertical-align:-3px"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg> সদস্যের নামে নগদ এন্ট্রি (অ্যাডমিন)</h3>
         <p class="t12 mut mb3">সদস্য হাতে টাকা দিলে এখানে তাঁর নাম বেছে এন্ট্রি করুন—স্ক্রিনশট লাগবে না। এন্ট্রি অনুমোদনের অপেক্ষায় যাবে, রশিদ অনুমোদনের পর তৈরি হবে।</p>
         <form onsubmit="submitCashEntry(event)" class="flex col g2">
           <div><label class="lbl">সদস্যের নাম <span class="req">*</span></label><select id="ce-member" required></select></div>
@@ -980,6 +968,7 @@ let latestPrayerTimes = null, latestPrayerLoc = "নেত্রকোণা";
 
 const $ = id => document.getElementById(id);
 const bn = n => Number(n || 0).toLocaleString("bn-BD");
+const bnY = y => String(y == null ? "" : y).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]); // সাল: কমা ছাড়া
 const esc = s => { const d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; };
 function showLoad(t = "অপেক্ষা করুন...") { $("l-txt").textContent = t; $("loader").classList.remove("hidden"); }
 function hideLoad() { $("loader").classList.add("hidden"); }
@@ -1045,7 +1034,8 @@ if(!window.matchMedia("(display-mode: standalone)").matches && !localStorage.get
 async function triggerInstall() { if (!deferredPrompt) return toast("Chrome মেনু (⋮) থেকে 'Add to Home screen' চাপুন।"); deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; $("install-banner").classList.add("hidden"); }
 
 window.addEventListener("DOMContentLoaded", () => {
-  tickClock(); initPaySelects(); runCalc();
+  tickClock(); initPaySelects(); runCalc(); warmApi();
+  ["l-phone","l-pass"].forEach(id=>{const el=$(id); if(el){el.addEventListener("focus",warmApi); el.addEventListener("pointerdown",warmApi);}});
   if (typeof initIslamicHub === "function") initIslamicHub();
   try { const p = JSON.parse(localStorage.getItem(P_KEY) || "null"); if (p) applyPub(p); } catch (e) {}
   try {
@@ -1057,6 +1047,7 @@ window.addEventListener("DOMContentLoaded", () => {
   if (qv) { $("vr-no").value = qv; openVerify(); runVerify(); }
 });
 
+let _warmAt=0; function warmApi(){ const n=Date.now(); if(n-_warmAt<20000) return; _warmAt=n; warmPub(false); }
 async function warmPub(force) {
   try {
     const r = await fetch(API_URL + "?action=getPublicInit" + (force ? "&force=1" : ""), { redirect: "follow" });
@@ -1067,7 +1058,7 @@ async function warmPub(force) {
 function applyPub(info) {
   pubInfo = info;
   if (info.logoUrl) { const h = `<img src="${esc(info.logoUrl)}" style="width:100%;height:100%;object-fit:contain;background:#fff;" loading="lazy">`; $("auth-logo").innerHTML = h; $("hdr-logo").innerHTML = h; $("v-logo").innerHTML = h; }
-  if (info.adminPhotoUrl) { const h = `<img src="${esc(info.adminPhotoUrl)}" class="face" loading="lazy">`; $("auth-dir-photo").innerHTML = h; $("home-dir-photo").innerHTML = h; }
+  if (info.adminPhotoUrl) { const h = `<img src="${esc(info.adminPhotoUrl)}" class="face" loading="lazy">`; $("auth-dir-photo").innerHTML = h; const _hd=$("home-dir-photo"); if(_hd) _hd.innerHTML = h; }
   fillRegDrop();
 }
 
@@ -1102,7 +1093,7 @@ function fillRegDrop() {
   const sel = $("r-sel"); if (!sel) return;
   const list = (pubInfo && pubInfo.unclaimedMembers) || [];
   let h = `<option value="">— তালিকা থেকে আপনার নাম বেছে নিন —</option>`;
-  list.forEach(m => h += `<option value="${esc(m.MemberID)}">${esc(m.Name)} (${bn(m.Shares)} শেয়ার)</option>`);
+  list.forEach((m,i) => h += `<option value="${esc(m.MemberID)}">${bn(i+1)}. ${esc(m.Name)} — ${bn(m.Shares)} শেয়ার</option>`);
   h += `<option value="__NEW__">➕ আমার নাম তালিকায় নেই (নতুন নাম লিখব)</option>`;
   const prev = sel.value; sel.innerHTML = h; if (prev && [...sel.options].some(o => o.value === prev)) sel.value = prev;
 }
@@ -1224,13 +1215,11 @@ function renderHome() {
   $("home-spotlight").classList.toggle("hidden", spots.length === 0);
   $("home-spot-list").innerHTML = spots.map(c => renderPostCard(c, true)).join("");
 
-  const links = (appData.publicInfo && appData.publicInfo.customLinks) || [];
-  $("home-links").innerHTML = links.map(l => `<a href="${esc(l.url)}" target="_blank" class="btn bsm b-soft">${esc(l.title)}</a>`).join("");
 }
 
 function renderMonthlyKistiCards() {
   const now = new Date(), day = now.getDate(), mBn = MONTHS_BN[now.getMonth()], yStr = String(now.getFullYear());
-  $("m-cur-month").textContent = `${mBn} ${bn(yStr)}`;
+  $("m-cur-month").textContent = `${mBn} ${bnY(yStr)}`;
 
   // 1. Member Monthly Kisti (Expected = totalShares * 1000)
   const totalShares = (appData.summary && appData.summary.totalShares) || 50;
@@ -1259,7 +1248,7 @@ function togglePriv() { hideM = !hideM; $("priv-btn").innerHTML = hideM ? `<svg 
 // ==================== PAYMENT & VOUCHER ====================
 function initPaySelects() {
   const cy = new Date().getFullYear(); let yh = "";
-  for (let y = 2022; y <= 2035; y++) yh += `<option value="${y}" ${y === cy ? "selected" : ""}>${bn(y)} ইং</option>`;
+  for (let y = 2022; y <= 2035; y++) yh += `<option value="${y}" ${y === cy ? "selected" : ""}>${bnY(y)} ইং</option>`;
   $("p-year").innerHTML = yh;
   $("p-imonth").innerHTML = MONTHS_BN.map((m, i) => `<option value="${m}" ${i === new Date().getMonth() ? "selected" : ""}>${m}</option>`).join("");
   renderMChips();
@@ -1292,10 +1281,10 @@ async function submitPayment(e) {
 function renderCashEntry() {
   const sel = $("ce-member"); if (!sel || !appData) return;
   const cur = sel.value;
-  sel.innerHTML = (appData.members || []).map(m => `<option value="${esc(m.MemberID)}">${esc(m.Name)} (${esc(m.MemberID)} • ${bn(m.Shares)} শেয়ার)</option>`).join("");
+  sel.innerHTML = (appData.members || []).map((m,i) => `<option value="${esc(m.MemberID)}">${bn(i+1)}. ${esc(m.Name)} — ${bn(m.Shares)} শেয়ার</option>`).join("");
   if (cur) sel.value = cur;
   if (!$("ce-month").options.length) $("ce-month").innerHTML = MONTHS_BN.map((m, i) => `<option value="${m}" ${i === new Date().getMonth() ? "selected" : ""}>${m}</option>`).join("");
-  if (!$("ce-year").options.length) { const cy = new Date().getFullYear(); let yh = ""; for (let y = 2022; y <= 2035; y++) yh += `<option value="${y}" ${y === cy ? "selected" : ""}>${bn(y)} ইং</option>`; $("ce-year").innerHTML = yh; }
+  if (!$("ce-year").options.length) { const cy = new Date().getFullYear(); let yh = ""; for (let y = 2022; y <= 2035; y++) yh += `<option value="${y}" ${y === cy ? "selected" : ""}>${bnY(y)} ইং</option>`; $("ce-year").innerHTML = yh; }
 }
 async function submitCashEntry(e) {
   e.preventDefault();
@@ -1478,7 +1467,7 @@ function renderAdminHub() {
   // Super Director Co-Admin Manager (Mozammel Haque is 100% Protected!)
   $("super-admin-adder").classList.toggle("hidden", !isSuper);
   const nonAdmins = (appData.members || []).filter(m => m.MemberID !== "AM-07" && !coAdmins.includes(m.MemberID));
-  $("coadm-sel").innerHTML = `<option value="">— সদস্য বেছে নিন —</option>` + nonAdmins.map(m => `<option value="${esc(m.MemberID)}">${esc(m.Name)} (${esc(m.WhatsApp || "নম্বর নেই")})</option>`).join("");
+  $("coadm-sel").innerHTML = `<option value="">— সদস্য বেছে নিন —</option>` + nonAdmins.map((m,i) => `<option value="${esc(m.MemberID)}">${bn(i+1)}. ${esc(m.Name)} — ${bn(m.Shares||0)} শেয়ার</option>`).join("");
   const coListHtml = `<div class="p2 flex aic jcb t12" style="background:#fff;border-radius:10px;border:1px solid #fbbf24;"><div><b>👑 মোজাম্মেল হক</b> <span class="t11 mut">(01855748441)</span></div><span class="pill" style="background:#fbbf24;color:#041e38;">🔒 মূল পরিচালক</span></div>` +
     coAdmins.map(id => {
       const m = (appData.members || []).find(x => x.MemberID === id); if (!m) return "";
@@ -1697,7 +1686,7 @@ async function fetchPrayerTimes(lat, lng, label) {
         if (now.getHours()*60+now.getMinutes() >= mg[0]*60+mg[1]) { const tm = new Date(now.getTime()+864e5); const dd = String(tm.getDate()).padStart(2,"0")+"-"+String(tm.getMonth()+1).padStart(2,"0")+"-"+tm.getFullYear();
           const j2 = await (await fetch(`https://api.aladhan.com/v1/timings/${dd}?latitude=${lat}&longitude=${lng}&method=1&school=1`)).json(); if (j2.data) h = j2.data.date.hijri; } } catch(e) {}
       latestPrayerTimes = t;
-      $("pr-hijri").textContent = `হিজরি: ${bn(h.day)} ${["মুহাররম","সফর","রবিউল আউয়াল","রবিউস সানি","জুমাদাল উলা","জুমাদাস সানি","রজব","শাবান","রমজান","শাওয়াল","জিলকদ","জিলহজ"][h.month.number-1]||h.month.en} ${bn(h.year)} হি.`;
+      $("pr-hijri").textContent = `হিজরি: ${bn(h.day)} ${["মুহাররম","সফর","রবিউল আউয়াল","রবিউস সানি","জুমাদাল উলা","জুমাদাস সানি","রজব","শাবান","রমজান","শাওয়াল","জিলকদ","জিলহজ"][h.month.number-1]||h.month.en} ${bnY(h.year)} হি.`;
       $("pr-sehri").textContent = to12h(t.Imsak || t.Fajr);
       $("pr-iftar").textContent = to12h(t.Maghrib);
       const waqts = [
@@ -1909,8 +1898,21 @@ function sendBotMsg(e) {
     ans = `💼 মোট ইনভেস্ট: <b>৳ ${bn(s.totalInvested||0)}</b>, গ্রাহক থেকে উসুল বাকি: <b>৳ ${bn(s.totalReceivable||0)}</b>। ১৫ ও ৩০ তারিখে কিস্তি আদায় হয়, ড্যাশবোর্ডে চলতি মাসের হিসাব দেখা যায়।`;
   } else if (lq.includes("শেয়ার") || lq.includes("share")) {
     ans = `💎 ১টি শেয়ারের বর্তমান দাম: <b>৳ ${bn(s.perShareValue||0)}</b> (মূল সঞ্চয় + অর্জিত নিট মুনাফা অনুযায়ী)। প্রতি শেয়ারে মাসে ৳১,০০০ কিস্তি দিতে হয়। আপনার শেয়ার ${bn(me.Shares)}টি, মূল্য ৳ ${bn((s.perShareValue||0)*me.Shares)}।`;
+  } else if (lq.includes("নিয়ম") || lq.includes("নিয়ম") || lq.includes("শর্ত")) {
+    const rules=(appData.publicInfo&&appData.publicInfo.rules)||""; ans = rules ? `📜 <b>সমিতির নিয়মাবলী:</b><br>${esc(rules).replace(/\n/g,"<br>")}` : "নিয়মাবলী এখনো অ্যাপে দেওয়া হয়নি। সেটিংস → নিয়মাবলী ও সাহায্য অংশে দেখুন।";
+  } else if (lq.includes("আজ") && (lq.includes("আয়")||lq.includes("ব্যয়")||lq.includes("খরচ")||lq.includes("জমা"))) {
+    const today=new Date().toISOString().slice(0,10); const inc=(appData.payments||[]).filter(p=>p.Status==="PAID"&&String(p.ApprovedAt||p.SubmittedAt||"").slice(0,10)===today).reduce((a,p)=>a+Number(p.Amount||0),0);
+    ans=`📊 <b>আজকের হিসাব (${bnY(today.slice(0,4))}):</b><br>• আজ অনুমোদিত জমা: <b>৳ ${bn(inc)}</b><br>• মোট ব্যয়: ৳ ${bn(s.totalExpenses||0)} • ডোনেশন ফান্ড: ৳ ${bn(s.donationBalance||0)}`;
+  } else if (lq.includes("বকেয়া") || lq.includes("বাকি")) {
+    ans=`📌 চলতি মাসের কিস্তির বাকি ড্যাশবোর্ডের <b>চলতি মাসের কিস্তি আদায়</b> অংশে লাইভ দেখা যায়। আপনার মাসিক কিস্তি ৳${bn(me.Shares*1000)} (${bn(me.Shares)} শেয়ার)।`;
+  } else if (lq.includes("পরিচালক") || lq.includes("এডমিন") || lq.includes("admin") || lq.includes("যোগাযোগ")) {
+    ans=`👑 পরিচালক: <b>মোজাম্মেল হক</b><br>WhatsApp: <a href="https://wa.me/${ADMIN_WA}" target="_blank"><b>01855748441</b></a>`;
+  } else if (lq.includes("সদস্য হব") || lq.includes("যোগ দ") || lq.includes("রেজিস্ট্রেশন") || lq.includes("join")) {
+    ans="✍️ লগইন পেজে <b>প্রথমবার হলে এখানে অ্যাকাউন্ট রেজিস্ট্রেশন করুন</b> বাটনে চাপ দিয়ে তালিকা থেকে নাম বেছে তথ্য ও ছবি দিন। অনুমোদনের পর লগইন করতে পারবেন।";
+  } else if (lq.includes("নোটিশ") || lq.includes("ঘোষণা")) {
+    const n=(appData.community||[]).filter(c=>c.Type==="NOTICE"&&c.Status==="ACTIVE").slice(0,3); ans=n.length?`📣 <b>সর্বশেষ নোটিশ:</b><br>`+n.map(c=>`• ${esc(c.Title)}`).join("<br>"):"এখন কোনো নোটিশ নেই। কমিউনিটি পেজে সর্বশেষ পোস্ট দেখুন।";
   } else {
-    ans = `দুঃখিত, এই বিষয়টি আমাদের AMIC অ্যাপের তথ্যের বাইরে। এই বিষয়ে বিস্তারিত জানার জন্য অনুগ্রহ করে আমাদের পরিচালক <b>মোজাম্মেল হক</b> ভাইয়ের সাথে যোগাযোগ করুন:<br><a href="https://wa.me/${ADMIN_WA}" target="_blank" class="btn bsm b-green mt2">💬 পরিচালকের সাথে যোগাযোগ করুন</a>`;
+    ans = `দুঃখিত, এই বিষয়ে আমাদের জানা নেই। অনুগ্রহ করে অ্যাডমিনের সাথে যোগাযোগ করুন — WhatsApp: <b>01855748441</b><br> এই বিষয়ে বিস্তারিত জানার জন্য অনুগ্রহ করে আমাদের পরিচালক <b>মোজাম্মেল হক</b> ভাইয়ের সাথে যোগাযোগ করুন:<br><a href="https://wa.me/${ADMIN_WA}" target="_blank" class="btn bsm b-green mt2">💬 পরিচালকের সাথে যোগাযোগ করুন</a>`;
   }
 
   chat.innerHTML += `<div class="p3 t12" style="background:#fff;border-radius:14px;border:1px solid #cbd5e1;align-self:flex-start;max-width:90%;line-height:1.55;">${ans}</div>`;
