@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#0b4c84">
-<meta name="amic-version" content="2026.12.19-notice-edit-form1">
+<meta name="amic-version" content="2026.12.19-dues-invest-app1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AMIC App">
 <link rel="manifest" href="manifest.json">
@@ -742,11 +742,15 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
         <button onclick="swInv('act')" id="ib-act" class="btn bsm b-gray">👥 বিনিয়োগ গ্রহীতা</button>
         <button onclick="swInv('que')" id="ib-que" class="btn bsm b-gray">📋 গ্রাহক সিরিয়াল</button>
         <button onclick="swInv('cal')" id="ib-cal" class="btn bsm b-gray">🧮 ক্যালকুলেটর</button>
+        <button onclick="swInv('due')" id="ib-due" class="btn bsm b-gray">📌 বকেয়া তালিকা</button>
+        <button onclick="swInv('app')" id="ib-app" class="btn bsm b-gray">📝 বিনিয়োগ আবেদন</button>
       </div>
       <div id="ip-s15" class="flex col g2"></div>
       <div id="ip-s30" class="hidden flex col g2"></div>
       <div id="ip-act-wrap" class="hidden flex col g2"><div class="card-3d"><h3 class="t14 eb navy mb1">👥 বিনিয়োগ গ্রহীতা</h3><p class="t11 mut mb2">আজ পর্যন্ত যারা বিনিয়োগ নিয়েছেন—নামে চাপ দিলে সাক্ষী, জামিনদার, স্ট্যাম্পসহ পুরো বিবরণ আসবে।</p><input type="search" id="inv-search" placeholder="নাম / মোবাইল / পণ্য খুঁজুন..." oninput="renderInvestViews()"></div><div id="ip-act" class="flex col g2"></div></div>
       <div id="ip-que" class="hidden flex col g2"></div>
+      <div id="ip-due" class="hidden flex col g2"></div>
+      <div id="ip-app" class="hidden flex col g2"></div>
       <div id="ip-cal" class="hidden card-3d flex col g3">
         <h3 class="t14 eb navy">🧮 মুরাবাহা কিস্তি ক্যালকুলেটর</h3>
         <input type="number" id="c-pr" value="50000" oninput="runCalc()" style="font-size:17px;font-weight:800;color:var(--navy);">
@@ -1692,7 +1696,124 @@ function openMem(mId) {
   openModal("m-modal");
 }
 
-function swInv(s) { ["s15","s30","act","que","cal"].forEach(k => { const el = k === "act" ? $("ip-act-wrap") : $("ip-" + k); if (el) el.classList.toggle("hidden", k !== s); $("ib-" + k).className = k === s ? "btn bsm b-navy" : "btn bsm b-gray"; }); }
+
+// ===== বকেয়া তালিকা + বিনিয়োগ আবেদন =====
+let _dueRows=[];
+function _dueSel(){ const now=new Date(); const t=($("due-type")||{}).value||"MEMBER"; const day=t==="MEMBER"?"15":(($("due-day")||{}).value||"15");
+ const mo=Number((($("due-month")||{}).value)||now.getMonth()); const yr=Number((($("due-year")||{}).value)||now.getFullYear()); return {t,day,mo,yr}; }
+function _memberPaid(m,mo,yr){ const rec=(m.savingsRecords||[]).filter(r=>String(r.Month)===MONTHS_BN[mo]&&String(r.Year)===String(yr)).reduce((a,r)=>a+Number(r.PaidAmount||0),0);
+ if(rec>0) return rec;
+ return (appData.payments||[]).filter(x=>x.Status==="PAID"&&(x.MemberID===m.MemberID||String(x.WhatsApp)===String(m.WhatsApp))&&String(x.Category||"").includes("মাসিক")&&String(x.Year)===String(yr)&&String(x.Detail||"").includes(MONTHS_BN[mo])).reduce((a,x)=>a+Number(x.Amount||0),0); }
+function computeDues(){ const {t,day,mo,yr}=_dueSel(); const now=new Date(); const dueDate=new Date(yr,mo,Number(day)); const overdue=now>new Date(yr,mo,Number(day),23,59,59);
+ let rows=[];
+ if(t==="MEMBER"){ rows=(appData.members||[]).map(m=>{ const exp=Number(m.Shares||1)*1000; const paid=_memberPaid(m,mo,yr); const unpaid=Math.max(0,exp-paid);
+   const fine=overdue?Math.round(unpaid/1000*5):0;
+   return {kind:"সদস্য কিস্তি",name:m.Name,phone:m.WhatsApp||"",email:m.Email||"",exp,paid,unpaid,fine,total:unpaid+fine,day:"15"}; }).filter(r=>r.unpaid>0); }
+ else { const isCur=(mo===now.getMonth()&&yr===now.getFullYear());
+   if(isCur && (appData.schedules||[]).some(x=>String(x.DayType)===day)){
+     rows=(appData.schedules||[]).filter(x=>String(x.DayType)===day&&x.Status!=="PAID").map(x=>{ const inv=(appData.investments||[]).find(i=>String(x.Title||"").includes(i.CustomerName||"###"));
+       return {kind:"বিনিয়োগ কিস্তি",name:x.Title,phone:(inv&&inv.CustomerPhone)||"",email:"",exp:Number(x.Amount||0),paid:0,unpaid:Number(x.Amount||0),fine:0,total:Number(x.Amount||0),day}; });
+   } else {
+     rows=(appData.investments||[]).filter(i=>i.Status!=="COMPLETED"&&parseInt(String(i.InstallmentDay||"").replace(/[^0-9]/g,""),10)===Number(day)&&Number(i.Months||0)>Number(i.PaidInstallments||0))
+       .map(i=>({kind:"বিনিয়োগ কিস্তি",name:i.CustomerName,phone:i.CustomerPhone||"",email:"",exp:Number(i.MonthlyInstallment||0),paid:0,unpaid:Number(i.MonthlyInstallment||0),fine:0,total:Number(i.MonthlyInstallment||0),day}));
+   } }
+ _dueRows=rows; return {rows,overdue,t,day,mo,yr}; }
+function _dueMsg(r,mo,yr){ return `আসসালামু আলাইকুম ${r.name}, আল মিসবাহ ইসলামিক সোসাইটি (AMIC) থেকে জানানো হচ্ছে—${MONTHS_BN[mo]} ${bnY(yr)}-এর ${r.kind} (প্রতি মাসের ${bn(r.day)} তারিখ) বকেয়া ৳${bn(r.unpaid)}${r.fine?` + জরিমানা ৳${bn(r.fine)}`:""} = মোট ৳${bn(r.total)}। অনুগ্রহ করে দ্রুত পরিশোধ করুন।`; }
+function _waLink(phone,msg){ let ph=String(phone||"").replace(/[^0-9]/g,""); if(ph.startsWith("01"))ph="88"+ph; return ph?`https://wa.me/${ph}?text=${encodeURIComponent(msg)}`:""; }
+function renderDues(){ const box=$("ip-due"); if(!box||!appData) return; const now=new Date();
+ if(!box.dataset.ready){ box.dataset.ready="1";
+  box.innerHTML=`<div class="card-3d flex col g2"><h3 class="t16 eb navy">📌 বকেয়া তালিকা</h3>
+  <p class="t11 mut">সদস্য কিস্তি প্রতি মাসের ১৫ তারিখের আগে; ১৫ তারিখ পেরিয়ে গেলে প্রতি ৳১,০০০-এ ৳৫ জরিমানা নিজে নিজে যোগ হবে। বিনিয়োগ কিস্তি ১৫ / ৩০ তারিখ অনুযায়ী।</p>
+  <div class="grid c2 g2"><div><label class="lbl">কার বকেয়া</label><select id="due-type" onchange="renderDues()"><option value="MEMBER">সদস্য কিস্তি</option><option value="INVEST">বিনিয়োগ কিস্তি</option></select></div>
+  <div><label class="lbl">তারিখ</label><select id="due-day" onchange="renderDues()"><option value="15">১৫ তারিখ</option><option value="30">৩০ তারিখ</option></select></div>
+  <div><label class="lbl">মাস</label><select id="due-month" onchange="renderDues()">${MONTHS_BN.map((m,i)=>`<option value="${i}" ${i===now.getMonth()?"selected":""}>${m}</option>`).join("")}</select></div>
+  <div><label class="lbl">সাল</label><select id="due-year" onchange="renderDues()">${[0,1,2,3].map(k=>{const y=now.getFullYear()-k;return `<option value="${y}">${bnY(y)}</option>`;}).join("")}</select></div></div>
+  <div class="grid c3 mc1 g1"><label class="flex aic g1 t12 b p2" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;"><input type="radio" name="due-chan" value="GMAIL" style="width:auto;"> শুধু Gmail</label>
+  <label class="flex aic g1 t12 b p2" style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;"><input type="radio" name="due-chan" value="WHATSAPP" style="width:auto;"> শুধু WhatsApp</label>
+  <label class="flex aic g1 t12 b p2" style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;"><input type="radio" name="due-chan" value="BOTH" checked style="width:auto;"> Gmail + WhatsApp উভয়ই</label></div>
+  <div class="flex g2 wrap"><button onclick="printDues()" class="btn bsm b-navy">🖨️ বকেয়া তালিকা প্রিন্ট</button>
+  <button onclick="msgAllDues()" class="btn bsm b-green">✉️ সবাইকে এক ক্লিকে মেসেজ</button></div>
+  <div id="due-all-list" class="flex col g1"></div></div><div id="due-list" class="flex col g2"></div><div id="due-print" class="hidden"></div>`; }
+ const daySel=$("due-day"); if(daySel) daySel.disabled=(($("due-type")||{}).value||"MEMBER")==="MEMBER";
+ const {rows,overdue,mo,yr,day,t}=computeDues();
+ const tot=rows.reduce((a,r)=>a+r.total,0), fineTot=rows.reduce((a,r)=>a+r.fine,0);
+ $("due-list").innerHTML=`<div class="card-3d flex aic jcb wrap g2"><b class="t14 navy">${t==="MEMBER"?"সদস্য":"বিনিয়োগ"} বকেয়া — ${MONTHS_BN[mo]} ${bnY(yr)} (${bn(day)} তারিখ): ${bn(rows.length)} জন</b><span class="t12">মোট বকেয়া <b class="red">৳${bn(tot)}</b>${fineTot?` (জরিমানা ৳${bn(fineTot)}সহ)`:""}${overdue?"":" • মেয়াদ এখনো শেষ হয়নি"}</span></div>`+
+ (rows.length?rows.map((r,i)=>{ const msg=_dueMsg(r,mo,yr); const wa=_waLink(r.phone,msg);
+   return `<div class="card p3 flex col g1" style="background:#fff7ed;border:1px solid #fed7aa;"><div class="flex jcb wrap g2"><b class="t13">${bn(i+1)}. ${esc(r.name)}</b><b class="t14 red">৳ ${bn(r.total)}</b></div>
+   <div class="t11 mut">কিস্তি ৳${bn(r.exp)} • দেওয়া ৳${bn(r.paid)} • বকেয়া ৳${bn(r.unpaid)}${r.fine?` • জরিমানা ৳${bn(r.fine)} (প্রতি হাজারে ৫ টাকা)`:""}${r.phone?` • 📱 ${esc(r.phone)}`:""}</div>
+   <div class="flex g2 wrap">${wa?`<a href="${wa}" target="_blank" class="btn bsm b-green">💬 WhatsApp-এ মেসেজ</a>`:`<span class="t11 mut">WhatsApp নম্বর নেই</span>`}
+   ${r.email?`<a href="https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(r.email)}&su=${encodeURIComponent("AMIC বকেয়া কিস্তি")}&body=${encodeURIComponent(msg)}" target="_blank" class="btn bsm b-soft">✉️ Gmail-এ মেসেজ</a>`:`<span class="t11 mut">Gmail নেই</span>`}</div></div>`; }).join("")
+ :`<div class="card tc mut t12">আলহামদুলিল্লাহ, এই মাসে কারো বকেয়া নেই।</div>`); }
+function printDues(){ const {rows,mo,yr,day,t}=computeDues(); const tot=rows.reduce((a,r)=>a+r.total,0);
+ $("due-print").innerHTML=`<div style="text-align:center;border-bottom:2px solid #0b4c84;padding-bottom:8px;margin-bottom:10px"><h2 style="color:#0b4c84">আল মিসবাহ ইসলামিক সোসাইটি</h2><div>${t==="MEMBER"?"সদস্য":"বিনিয়োগ"} বকেয়া তালিকা — ${MONTHS_BN[mo]} ${bnY(yr)} (${bn(day)} তারিখ)</div><div style="font-size:11px">ছাপার তারিখ: ${new Date().toLocaleDateString("bn-BD")}</div></div>
+ <table><thead><tr><th>ক্রম</th><th>নাম</th><th>মোবাইল</th><th>কিস্তি (৳)</th><th>দেওয়া (৳)</th><th>বকেয়া (৳)</th><th>জরিমানা (৳)</th><th>মোট (৳)</th></tr></thead><tbody>
+ ${rows.map((r,i)=>`<tr><td>${bn(i+1)}</td><td>${esc(r.name)}</td><td>${esc(r.phone||"—")}</td><td>${bn(r.exp)}</td><td>${bn(r.paid)}</td><td>${bn(r.unpaid)}</td><td>${bn(r.fine)}</td><td>${bn(r.total)}</td></tr>`).join("")||'<tr><td colspan="8">কারো বকেয়া নেই</td></tr>'}
+ <tr><th colspan="7">সর্বমোট বকেয়া</th><th>৳ ${bn(tot)}</th></tr></tbody></table>
+ <div style="margin-top:36px;display:flex;justify-content:space-between"><span>প্রস্তুতকারী: ____________</span><span>পরিচালক: ____________</span></div>`;
+ $("due-print").classList.remove("hidden"); printTarget("due-print"); setTimeout(()=>$("due-print").classList.add("hidden"),600); }
+function msgAllDues(){ const {rows,mo,yr}=computeDues(); if(!rows.length) return toast("বকেয়া কেউ নেই।");
+ const chan=(document.querySelector('input[name="due-chan"]:checked')||{}).value||"BOTH"; let html="";
+ if(chan==="GMAIL"||chan==="BOTH"){ const emails=rows.map(r=>r.email).filter(Boolean);
+   if(emails.length){ const body=rows.map(r=>`${r.name}: মোট বকেয়া ৳${bn(r.total)}`).join("\n");
+     html+=`<a href="https://mail.google.com/mail/?view=cm&bcc=${encodeURIComponent(emails.join(","))}&su=${encodeURIComponent("AMIC বকেয়া কিস্তি — "+MONTHS_BN[mo]+" "+bnY(yr))}&body=${encodeURIComponent("আসসালামু আলাইকুম, অনুগ্রহ করে বকেয়া কিস্তি পরিশোধ করুন।\n"+body+"\n— আল মিসবাহ ইসলামিক সোসাইটি (AMIC)")}" target="_blank" class="btn bsm b-navy">✉️ Gmail-এ সবাইকে (${bn(emails.length)} জন) পাঠান</a>`; }
+   else html+=`<p class="t11 mut">কারো Gmail সেভ নেই, Gmail-এ পাঠানো যাবে না।</p>`; }
+ if(chan==="WHATSAPP"||chan==="BOTH"){ html+=`<p class="t12 b navy">💬 WhatsApp: প্রতিজনের নামে চাপ দিয়ে পাঠান (এক চাপে সবাইকে অটো পাঠানো যায় না)</p>`+
+   rows.map(r=>{ const wa=_waLink(r.phone,_dueMsg(r,mo,yr)); return wa?`<a href="${wa}" target="_blank" class="btn bsm b-green" style="justify-content:flex-start;">💬 ${esc(r.name)} — ৳${bn(r.total)}</a>`:`<span class="t11 mut">${esc(r.name)}: WhatsApp নম্বর নেই</span>`; }).join(""); }
+ $("due-all-list").innerHTML=html; toast("নিচে মেসেজের অপশন তৈরি হয়েছে।"); }
+// ---- বিনিয়োগ আবেদন ----
+function _invApps(){ return (appData.community||[]).filter(c=>c.Type==="INVEST_APP").map(c=>{ let d={},st="PENDING";
+  const m=String(c.Body||"").match(/__AMIC_INVAPP__:(\{[^\n]*\})/); if(m){ try{d=JSON.parse(m[1]);}catch(e){} }
+  let cmts=[]; try{cmts=JSON.parse(c.CommentsJSON||"[]");}catch(e){}
+  if(Array.isArray(cmts)) cmts.forEach(x=>{ const t=String((x&&(x.text||x.comment))||""); const mm=t.match(/__AMIC_INVAPP_STATUS__:(ACCEPTED|CANCELLED|PENDING)/); if(mm&&_isAdminAuthor(x)) st=mm[1]; });
+  return {c,d,st}; }); }
+function renderInvApps(){ const box=$("ip-app"); if(!box||!appData) return; if(box.contains(document.activeElement)&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)) return; const isAdmin=isUserAdmin();
+ const apps=_invApps(); const pend=apps.filter(a=>a.st==="PENDING"), acc=apps.filter(a=>a.st==="ACCEPTED"), can=apps.filter(a=>a.st==="CANCELLED");
+ const memOpts=(appData.members||[]).map((m,i)=>`<option value="${esc(m.Name)}">${bn(i+1)}. ${esc(m.Name)} — ${bn(m.Shares)} শেয়ার</option>`).join("");
+ const card=a=>{ const d=a.d; const badge=a.st==="ACCEPTED"?`<span class="pill" style="background:#dcfce7;color:#15803d;">✅ গৃহীত (Accept)</span>`:a.st==="CANCELLED"?`<span class="pill" style="background:#fee2e2;color:#dc2626;">✕ বাতিল (Cancel)</span>`:`<span class="pill" style="background:#fef3c7;color:#b45309;">⏳ পেন্ডিং</span>`;
+  const row=(k,v)=>v?`<div class="t11"><span class="mut">${k}:</span> <b>${esc(v)}</b></div>`:"";
+  return `<div class="card-3d flex col g1"><div class="flex jcb wrap g2"><b class="t14">${esc(d.applicantName||a.c.Title||"আবেদনকারী")}</b>${badge}</div>
+  ${row("ঠিকানা",d.applicantAddress)}${row("মোবাইল",d.applicantPhone)}${row("জামিনদার সদস্য",d.guarantorMember)}${row("জামিনদারের সঙ্গে সম্পর্ক/পরিচয়",d.relation)}${row("কার জন্য বিনিয়োগ",d.beneficiaryName)}${row("বাড়ির ঠিকানা",d.beneficiaryAddress)}${row("তার সঙ্গে সম্পর্ক",d.beneficiaryRelation)}${row("আর্থিক লেনদেন",d.financialDealings)}${row("কর্ম (চাকরি/ব্যবসা)",d.occupation)}${row("আয়ের উৎস",d.incomeSource)}${row("পরিমাণ/পণ্য",d.amountProduct)}${row("বিবরণ",d.description)}
+  ${isAdmin&&a.st==="PENDING"?`<div class="flex g2 mt1"><button onclick="decideInvApp('${esc(a.c.ID)}','ACCEPTED')" class="btn bsm b-green f1">✅ Accept করুন</button><button onclick="decideInvApp('${esc(a.c.ID)}','CANCELLED')" class="btn bsm b-red f1">✕ Cancel করুন</button></div>`:""}</div>`; };
+ box.innerHTML=`<div class="card-3d"><h3 class="t16 eb navy mb1">📝 বিনিয়োগ গ্রহণের আবেদন</h3>
+ <p class="t11 mut mb2">নিয়ম: সদস্য জামিনদার হয়ে আরেকজনকে বিনিয়োগ নিয়ে দেবেন। আবেদন পেন্ডিং থাকবে; অ্যাডমিন দেখে Accept / Cancel করবেন।</p>
+ <form onsubmit="submitInvApp(event)" class="flex col g2">
+ <div class="grid c2 mc1 g2"><div><label class="lbl">আবেদনকারীর নাম *</label><input id="ia-name" required placeholder="নিজের নাম"></div>
+ <div><label class="lbl">মোবাইল / WhatsApp *</label><input id="ia-phone" required placeholder="01XXXXXXXXX"></div></div>
+ <div><label class="lbl">আবেদনকারীর ঠিকানা *</label><input id="ia-addr" required placeholder="গ্রাম, ডাকঘর, থানা, জেলা"></div>
+ <div><label class="lbl">জামিনদার সদস্য (যিনি নিয়ে দেবেন) *</label><select id="ia-guar" required><option value="">— সদস্য বেছে নিন —</option>${memOpts}</select></div>
+ <div><label class="lbl">জামিনদারের সঙ্গে সম্পর্ক / কিভাবে পরিচয় *</label><select id="ia-rel" required><option value="">— বেছে নিন —</option><option>বন্ধু</option><option>পরিচিত</option><option>একসাথে পড়াশোনা</option><option>আত্মীয়</option><option>প্রতিবেশী</option><option>ব্যবসায়িক পরিচিত</option><option>অন্যান্য</option></select></div>
+ <input id="ia-rel-note" placeholder="পরিচয়ের বিবরণ (কতদিনের পরিচয় ইত্যাদি)">
+ <div class="grid c2 mc1 g2"><div><label class="lbl">কার জন্য বিনিয়োগ (নাম) *</label><input id="ia-ben" required placeholder="যিনি বিনিয়োগ নেবেন"></div>
+ <div><label class="lbl">তার বাড়ির ঠিকানা *</label><input id="ia-benaddr" required placeholder="বাড়ির ঠিকানা"></div></div>
+ <div><label class="lbl">তার সঙ্গে সম্পর্ক *</label><input id="ia-benrel" required placeholder="যেমন: বন্ধু / ভাই / পরিচিত"></div>
+ <div><label class="lbl">তার আর্থিক লেনদেন কেমন *</label><input id="ia-fin" required placeholder="লেনদেনে কেমন, আগে ধার নিয়ে ফেরত দিয়েছেন কিনা"></div>
+ <div class="grid c2 mc1 g2"><div><label class="lbl">কর্ম: চাকরি / ব্যবসা *</label><input id="ia-occ" required placeholder="কী করেন"></div>
+ <div><label class="lbl">আয়ের উৎস *</label><input id="ia-inc" required placeholder="আয় কোথা থেকে আসে"></div></div>
+ <div><label class="lbl">বিনিয়োগের পরিমাণ / পণ্য</label><input id="ia-amt" placeholder="যেমন: ৳৫০,০০০ / মোটরসাইকেল"></div>
+ <div><label class="lbl">তার সম্পর্কে বিবরণ (ডকুমেন্ট) *</label><textarea id="ia-desc" rows="3" required placeholder="মোটামুটি বিবরণ লিখুন—স্বভাব, লেনদেনের ইতিহাস, কেন বিশ্বাসযোগ্য"></textarea></div>
+ <button class="btn b-navy">📝 আবেদন জমা দিন (পেন্ডিং থাকবে)</button></form></div>
+ <div class="card-3d"><h3 class="t14 eb navy">⏳ পেন্ডিং আবেদন (${bn(pend.length)}টি)</h3></div>${pend.length?pend.map(card).join(""):`<div class="card tc mut t12">পেন্ডিং আবেদন নেই।</div>`}
+ <div class="card-3d"><h3 class="t14 eb green">✅ গৃহীত আবেদন (${bn(acc.length)}টি)</h3></div>${acc.length?acc.map(card).join(""):`<div class="card tc mut t12">গৃহীত আবেদন নেই।</div>`}
+ ${can.length?`<div class="card-3d"><h3 class="t14 eb red">✕ বাতিল আবেদন (${bn(can.length)}টি)</h3></div>`+can.map(card).join(""):""}`; }
+async function submitInvApp(e){ e.preventDefault(); const g=id=>($(id).value||"").trim();
+ const d={applicantName:g("ia-name"),applicantPhone:g("ia-phone"),applicantAddress:g("ia-addr"),guarantorMember:g("ia-guar"),
+  relation:g("ia-rel")+(g("ia-rel-note")?" — "+g("ia-rel-note"):""),beneficiaryName:g("ia-ben"),beneficiaryAddress:g("ia-benaddr"),
+  beneficiaryRelation:g("ia-benrel"),financialDealings:g("ia-fin"),occupation:g("ia-occ"),incomeSource:g("ia-inc"),
+  amountProduct:g("ia-amt"),description:g("ia-desc"),by:currentUser.Name,at:new Date().toISOString()};
+ showLoad("আবেদন জমা হচ্ছে...");
+ let r=await api({action:"submitInvestmentApplication",authPhone:currentUser.WhatsApp,authToken,...d});
+ if(!r.ok) r=await api({action:"addCommunityPost",authPhone:currentUser.WhatsApp,authToken,type:"INVEST_APP",
+   title:"বিনিয়োগ আবেদন: "+d.applicantName,body:"__AMIC_INVAPP__:"+JSON.stringify(d),phone:d.applicantPhone});
+ hideLoad(); toast(r.ok?"আবেদন জমা হয়েছে—পেন্ডিং তালিকায় আছে।":(r.message||r.error||"আবেদন জমা হয়নি।"),!r.ok);
+ if(r.ok) syncLive(true); }
+async function decideInvApp(id,st){ if(!confirm(st==="ACCEPTED"?"এই আবেদন Accept করবেন?":"এই আবেদন Cancel করবেন?")) return;
+ showLoad("সেভ হচ্ছে...");
+ let r=await api({action:"decideInvestmentApplication",authPhone:currentUser.WhatsApp,authToken,id,status:st});
+ if(!r.ok) r=await api({action:"voteOrCommentPost",authPhone:currentUser.WhatsApp,authToken,id,comment:"__AMIC_INVAPP_STATUS__:"+st});
+ hideLoad(); toast(r.ok?(st==="ACCEPTED"?"আবেদন গৃহীত হয়েছে।":"আবেদন বাতিল হয়েছে।"):(r.message||r.error||"সেভ হয়নি।"),!r.ok);
+ if(r.ok) syncLive(true); }
+
+function swInv(s) { ["s15","s30","act","que","cal","due","app"].forEach(k => { const el = k === "act" ? $("ip-act-wrap") : $("ip-" + k); if (el) el.classList.toggle("hidden", k !== s); $("ib-" + k).className = k === s ? "btn bsm b-navy" : "btn bsm b-gray"; }); }
 function renderInvestViews() {
   const isAdmin = isUserAdmin(), isCom = isAdmin || String(currentUser.Committee).toUpperCase() === "YES", sch = appData.schedules || [];
   const renderSch = (day, target) => {
@@ -1704,6 +1825,7 @@ function renderInvestViews() {
   const q = (($("inv-search") && $("inv-search").value) || "").trim().toLowerCase();
   const invs = invsAll.map((i, idx) => ({ i, idx })).filter(({ i }) => !q || [i.CustomerName, i.CustomerPhone, i.ProductName, i.InvestID, i.Guarantor, i.GuarantorName].join(" ").toLowerCase().includes(q));
   $("ip-act").innerHTML = invs.length === 0 ? `<div class="card tc mut t12">${q ? "খোঁজে কেউ মিলল না।" : "এখনো কেউ বিনিয়োগ নেননি—নতুন বিনিয়োগ দিলে এখানে নাম আসবে।"}</div>` : invs.map(({ i, idx }) => { const rem = Math.max(0, Number(i.Months || 0) - Number(i.PaidInstallments || 0)); return `<div class="card-3d flex col g2" onclick="openVault(${idx})" style="cursor:pointer;"><div class="flex jcb"><div><span class="pill b-soft">${esc(i.InvestID)}</span> <b class="t14">${esc(i.CustomerName)}</b><div class="t11 mut">পণ্য: ${esc(i.ProductName)} • জামিনদার: ${esc(i.Guarantor || i.GuarantorName || "দেওয়া নেই")}</div></div><div class="tr"><span class="pill b-soft">প্রতি মাসের ${esc(i.InstallmentDay || "—")}</span><div class="t14 eb navy">৳ ${bn(i.MonthlyInstallment)}/মাস</div></div></div><div class="t11 mut">নিয়েছেন: ৳${bn(i.PurchasePrice)} • মোট বিক্রয়: ৳${bn(i.TotalSellPrice)} • মেয়াদ: ${bn(i.Months)} মাস • কিস্তি: ${bn(i.PaidInstallments)}/${bn(i.Months)} (বাকি ${bn(rem)}টি) • ${i.Status === "COMPLETED" ? "সম্পন্ন" : "চলমান"}</div><div class="flex g2"><button onclick="event.stopPropagation();openVault(${idx})" class="btn bsm b-soft f1">👤 পুরো বিবরণ, সাক্ষী ও স্ট্যাম্প</button>${isAdmin && i.Status !== "COMPLETED" ? `<button onclick="event.stopPropagation();recInv('${esc(i.InvestID)}',${i.MonthlyInstallment})" class="btn bsm b-green">+১ কিস্তি</button>` : ""}</div></div>`; }).join("");
+  try{renderDues();}catch(e){} try{renderInvApps();}catch(e){}
   $("ip-que").innerHTML = (appData.customerQueue || []).map(c => `<div class="card-3d flex col g1"><div class="flex jcb"><b class="t14">${esc(c.Name)} (${esc(c.Product)})</b><b class="t14 navy">৳ ${bn(c.Amount)}</b></div><div class="t11 mut">📍 ${esc(c.Address)} • জামিনদার: ${esc(c.Guarantor)} • মেয়াদ: ${esc(c.Duration)} • প্রয়োজন: ${esc(c.WhenNeeded)}</div><div class="flex aic jcb mt1"><span class="pill" style="background:${c.Decision.includes("দেওয়া") ? "#dcfce7;color:#15803d" : "#fef3c7;color:#b45309"};">${esc(c.Decision)}</span>${isCom ? `<div class="flex g1"><button onclick="qDec('${esc(c.ID)}','দেওয়া হবে')" class="btn bsm b-green">✓ দেওয়া হবে</button><button onclick="qDec('${esc(c.ID)}','বাতিল')" class="btn bsm b-red">✕</button></div>` : ""}</div></div>`).join("");
 }
 function invDueText(i) {
@@ -1956,7 +2078,7 @@ function renderPostCard(c, compact = false, isNew = false) {
   const noticeAdmin=(c.Type==="NOTICE"&&typeof isUserAdmin==="function"&&isUserAdmin())?`<div class="flex wrap g1" style="border-top:1px dashed #cbd5e1;padding-top:8px;"><span class="pill b-soft">${noticeStateLabel(c)}${noticeHideAfter(c)?" • "+new Date(noticeHideAfter(c)).toLocaleDateString("bn-BD")+" পর্যন্ত":""}</span><button onclick="editPostRow('${esc(c.ID)}')" class="btn bsm b-soft">✏️ এডিট</button><button onclick="setNoticeDays('${esc(c.ID)}')" class="btn bsm b-soft">⏳ মেয়াদ</button>${noticeOnDashboard(c)?`<button onclick="setNoticeHidden('${esc(c.ID)}',true)" class="btn bsm b-gray">🙈 ড্যাশবোর্ড থেকে লুকান</button>`:`<button onclick="setNoticeHidden('${esc(c.ID)}',false)" class="btn bsm b-green">👁️ আবার দেখান</button>`}</div>`:"";
   return `<div class="card-3d p3 flex col g2" style="${cols[c.Type] || ""}"><div class="flex aic jcb"><span class="pill b-soft">${tags[c.Type] || c.Type}</span><span class="flex aic g1">${isNew?'<span class="pill" style="background:#dc2626;color:#fff;">নতুন</span>':""}<span class="t11 mut">${esc(c.Date)} • ${esc(c.Author)}</span></span></div><div class="t14 eb">${esc(c.Title)}</div>${cleanBody ? `<p class="t12" style="white-space:pre-wrap;">${esc(cleanBody)}</p>` : ""}${photo ? `<img src="${esc(photo)}" alt="${esc(c.Title||"পোস্টার")}" referrerpolicy="no-referrer" style="display:block;width:100%;max-height:420px;object-fit:contain;background:#f8fafc;border-radius:10px;" loading="lazy" onerror="this.style.display='none'">` : ""}<div class="flex wrap g1" style="border-top:1px solid #e2e8f0;padding-top:8px;">${reactionBtns}<button onclick="cmtPost('${esc(c.ID)}')" class="btn bsm b-soft">💬 কমেন্ট (${bn(cmts.length)})</button>${c.Phone ? `<a href="tel:${esc(c.Phone)}" class="btn bsm b-green">📞 ${esc(c.Phone)}</a>` : ""}${c.ExtraURL && c.ExtraURL!==photo ? `<a href="${esc(c.ExtraURL)}" target="_blank" class="btn bsm b-soft">🔗 লিংক</a>` : ""}</div>${noticeAdmin}${cmts.length > 0 ? `<div class="p2 flex col g1 t11" style="background:rgba(255,255,255,.75);border-radius:8px;">${cmts.map(m => `<div><b>${esc(m.author)}:</b> ${esc(m.text)}</div>`).join("")}</div>` : ""}</div>`;
 }
-function renderCommunity() { const list = (appData.community || []).filter(c => c.Status === "ACTIVE" && c.Type !== "NOTICE"); $("cm-feed").innerHTML = list.length === 0 ? `<div class="card tc mut t12">এখনো কোনো পোস্ট নেই।</div>` : list.map(c => renderPostCard(c, false)).join(""); }
+function renderCommunity() { const list = (appData.community || []).filter(c => c.Status === "ACTIVE" && c.Type !== "NOTICE" && c.Type !== "INVEST_APP"); $("cm-feed").innerHTML = list.length === 0 ? `<div class="card tc mut t12">এখনো কোনো পোস্ট নেই।</div>` : list.map(c => renderPostCard(c, false)).join(""); }
 async function submitCommunityPost(e) { e.preventDefault(); showLoad("পোস্ট যাচ্ছে..."); const r = await api({ action: "addCommunityPost", authPhone: currentUser.WhatsApp, authToken, type: $("cm-type").value, title: $("cm-title").value.trim(), body: $("cm-body").value.trim(), phone: $("cm-ph").value.trim(), extraUrl: $("cm-url").value.trim(), photoBase64: cmPhoto }); hideLoad(); if (!r.ok) return toast(r.error, true); e.target.reset(); cmPhoto = ""; toast(r.message); syncLive(true); }
 const _reactSending={}, _reactQueued={};
 function _applyMyReactionLocal(c,reaction){
