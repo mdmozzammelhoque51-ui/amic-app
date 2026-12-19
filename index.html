@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#0b4c84">
-<meta name="amic-version" content="2026.12.19-dues-pin-app2">
+<meta name="amic-version" content="2026.12.19-dues-tiles1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AMIC App">
 <link rel="manifest" href="manifest.json">
@@ -486,6 +486,11 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
       <div id="admin-quick-bar" class="hidden grid c2 g2">
         <button onclick="goView('profile')" class="card-3d p3 flex aic jcb" style="border-left:4px solid #dc2626;background:#fef2f2;"><div class="tl"><div class="t11 red b">⏳ পেন্ডিং অনুমোদন</div><div id="aq-cnt" class="t18 eb red">০ টি</div></div><span class="t12 red b">সেটিংস →</span></button>
         <button onclick="goView('community')" class="card-3d p3 flex aic jcb" style="border-left:4px solid #0b4c84;background:#eff6ff;"><div class="tl"><div class="t11 navy b">🤝 কমিটি পরামর্শ</div><div class="t14 eb navy">গোপন বোর্ড</div></div><span class="t12 navy b">খুলুন →</span></button>
+      </div>
+
+      <div class="grid c2 g2">
+        <button onclick="goInvTab('due')" class="card-3d p3 flex col aic tc" style="gap:4px;border:2.5px solid #dc2626;background:linear-gradient(160deg,#fef2f2,#fff7ed);box-shadow:0 8px 20px rgba(220,38,38,.22);min-height:104px;justify-content:center;"><span style="font-size:34px;line-height:1;">📌</span><span class="t16 eb" style="color:#b91c1c;">বকেয়া তালিকা</span><span class="t11 b" style="color:#9a3412;">কার কিস্তি বাকি — মেসেজ পাঠান</span></button>
+        <button onclick="goInvTab('app')" class="card-3d p3 flex col aic tc" style="gap:4px;border:2.5px solid #059669;background:linear-gradient(160deg,#ecfdf5,#f0fdf4);box-shadow:0 8px 20px rgba(5,150,105,.22);min-height:104px;justify-content:center;"><span style="font-size:34px;line-height:1;">📝</span><span class="t16 eb" style="color:#047857;">বিনিয়োগ আবেদন</span><span class="t11 b" style="color:#065f46;">আবেদন করুন / পেন্ডিং দেখুন</span></button>
       </div>
 
       <div class="bkash-grid">
@@ -1150,6 +1155,7 @@ function yearOptions(sel){ const cy=new Date().getFullYear(), end=Math.max(cy+30
 function displayMemberId(m){ if(!m) return "—"; const n=parseInt(String(m.MemberID||"").replace(/\D/g,""),10); if(n>0) return bnY(2500+n); const i=(appData&&appData.members||[]).findIndex(x=>x.MemberID===m.MemberID); return i>=0?bnY(2501+i):"—"; }
 function memberLabel(m,i){ m=m||{}; return `${bn((i==null?0:i)+1)}. ${m.Name||m.name||"সদস্য"} — ${bn(m.Shares||m.shares||0)} শেয়ার`; }
 function goFunds(tab){ goView('funds'); setTimeout(()=>{ const id=tab==='expense'?'fn-exp-card':tab==='donation'?'fn-don-card':'fn-report-card'; const el=$(id); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },80); }
+function goInvTab(tab){ goView('invest'); if(typeof swInv==="function") swInv(tab); setTimeout(()=>{ const el=$(tab==='due'?'ip-due':'ip-app'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },80); }
 const esc = s => { const d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; };
 function showLoad(t = "অপেক্ষা করুন...") { $("l-txt").textContent = t; $("loader").classList.remove("hidden"); }
 function hideLoad() { $("loader").classList.add("hidden"); }
