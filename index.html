@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#0b4c84">
-<meta name="amic-version" content="2026.12.19-quran-fs-rtl-scroll1">
+<meta name="amic-version" content="2026.12.19-reactions1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AMIC App">
 <link rel="manifest" href="manifest.json">
@@ -1456,7 +1456,7 @@ function renderHome() {
 
   const spots = (appData.community || []).filter(c => ["JOB","GREETING","AD"].includes(c.Type) && c.Status === "ACTIVE").slice(0, 3);
   $("home-spotlight").classList.toggle("hidden", spots.length === 0);
-  $("home-spot-list").innerHTML = spots.map(c => renderPostCard(c, true)).join("");
+  $("home-spot-list").innerHTML = spots.map(c => renderPostCard(c, false)).join("");
 
 }
 
@@ -1779,15 +1779,40 @@ function renderFunds() {
   renderReport(); $("fn-dlist").innerHTML = (appData.donations || []).map(d => `<div class="flex aic jcb p2" style="background:#f0fdf4;border-radius:10px;"><div class="t12"><b>${esc(d.DonorOrReceiver)}</b> <span class="t11 mut">(${esc(d.Reason)} • ${esc(d.Date)})</span></div><div class="flex aic g2"><b class="t12 ${d.Type === "EXPENSE" ? "red" : "green"}">৳ ${bn(d.Amount)}</b>${isAdmin ? `<button onclick="delRow('deleteDonation','${esc(d.ID)}')" class="t11 red">🗑️</button>` : ""}</div></div>`).join("");
 }
 
-function renderPostCard(c, compact = false) {
-  const cols = { JOB:"border-left:4px solid #dc2626;background:#fef2f2;", GREETING:"border-left:4px solid #d97706;background:#fffbeb;", COMMITTEE_TALK:"border-left:4px solid #0b4c84;background:#eff6ff;", HELP_REQUEST:"border-left:4px solid #15803d;background:#f0fdf4;" };
-  const tags = { JOB:"🔴 চাকরি / জরুরি", GREETING:"🎉 শুভেচ্ছা", AD:"📣 বিজ্ঞাপন", POLL:"🗳️ ভোট", HELP_REQUEST:"🤲 গোপন সাহায্য", COMMITTEE_TALK:"🤝 কমিটি পরামর্শ" };
-  let y = [], n = [], cmts = []; try { y = JSON.parse(c.VotesYes || "[]"); n = JSON.parse(c.VotesNo || "[]"); cmts = JSON.parse(c.CommentsJSON || "[]"); } catch (e) {}
-  return `<div class="card-3d p3 flex col g2" style="${cols[c.Type] || ""}"><div class="flex aic jcb"><span class="pill b-soft">${tags[c.Type] || c.Type}</span><span class="t11 mut">${esc(c.Date)} • ${esc(c.Author)}</span></div><div class="t14 eb">${esc(c.Title)}</div>${c.Body ? `<p class="t12">${esc(c.Body)}</p>` : ""}${!compact && c.PhotoURL ? `<img src="${esc(c.PhotoURL)}" style="max-height:200px;width:100%;object-fit:cover;border-radius:10px;" loading="lazy">` : ""}<div class="flex wrap g2">${c.Phone ? `<a href="tel:${esc(c.Phone)}" class="btn bsm b-green">📞 ${esc(c.Phone)}</a>` : ""}${c.ExtraURL ? `<a href="${esc(c.ExtraURL)}" target="_blank" class="btn bsm b-soft">🔗 লিংক</a>` : ""}${!compact ? `<button onclick="votePost('${esc(c.ID)}','YES')" class="btn bsm b-gray">👍 (${bn(y.length)})</button><button onclick="votePost('${esc(c.ID)}','NO')" class="btn bsm b-gray">👎 (${bn(n.length)})</button><button onclick="cmtPost('${esc(c.ID)}')" class="btn bsm b-soft">💬 (${bn(cmts.length)})</button>` : ""}</div>${!compact && cmts.length > 0 ? `<div class="p2 flex col g1 t11" style="background:rgba(255,255,255,.75);border-radius:8px;">${cmts.map(m => `<div><b>${esc(m.author)}:</b> ${esc(m.text)}</div>`).join("")}</div>` : ""}</div>`;
+const AMIC_REACTIONS=[["LIKE","👍","লাইক"],["LOVE","❤️","লাভ"],["CARE","🥰","কেয়ার"],["HAHA","😂","হাহা"],["WOW","😮","ওয়াও"],["SAD","😢","দুঃখ"],["ANGRY","😡","রাগ"]];
+function postPhotoUrl(c){
+  let u=c.PhotoURL||c.PhotoUrl||c.ImageURL||c.ImageUrl||c.Image||c.Photo||c.PosterURL||c.Poster||"";
+  if(!u && c.ExtraURL && /\.(png|jpe?g|webp|gif)(\?|$)/i.test(c.ExtraURL)) u=c.ExtraURL;
+  u=String(u||"").trim();
+  const drive=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/);
+  if(drive) u="https://drive.google.com/thumbnail?id="+drive[1]+"&sz=w1200";
+  return u;
+}
+function postReactions(c,cmts){
+  const byAuthor={};
+  (cmts||[]).forEach(m=>{ const t=String((m&&m.text)||""); const mm=t.match(/^__AMIC_REACTION__:(LIKE|LOVE|CARE|HAHA|WOW|SAD|ANGRY)$/); if(mm) byAuthor[String(m.author||m.phone||m.name||"")] = mm[1]; });
+  // Legacy 👍 votes count as Like (👎/unlike intentionally not shown)
+  try{ JSON.parse(c.VotesYes||"[]").forEach(v=>{ const k=String((v&&typeof v==="object")?(v.phone||v.author||v.name||""):v); if(k&&!byAuthor[k]) byAuthor[k]="LIKE"; }); }catch(e){}
+  // Optimistic own reaction until server sync returns it
+  try{ const mine=JSON.parse(localStorage.getItem("amic_my_reactions")||"{}")[String(c.ID)]; const meKeys=[currentUser&&currentUser.Name,currentUser&&currentUser.WhatsApp].filter(Boolean).map(String); if(mine&&meKeys.length&&!meKeys.some(k=>byAuthor[k])) byAuthor[meKeys[0]]=mine; }catch(e){}
+  const counts={}; Object.values(byAuthor).forEach(r=>counts[r]=(counts[r]||0)+1);
+  return counts;
+}
+function renderPostCard(c, compact = false, isNew = false) {
+  const cols = { NOTICE:"border-left:4px solid #f59e0b;background:"+(isNew?"#fffbeb":"#fff") +";", JOB:"border-left:4px solid #dc2626;background:#fef2f2;", GREETING:"border-left:4px solid #d97706;background:#fffbeb;", COMMITTEE_TALK:"border-left:4px solid #0b4c84;background:#eff6ff;", HELP_REQUEST:"border-left:4px solid #15803d;background:#f0fdf4;" };
+  const tags = { NOTICE:"🔔 নোটিশ", JOB:"🔴 চাকরি / জরুরি", GREETING:"🎉 শুভেচ্ছা", AD:"📣 বিজ্ঞাপন", POLL:"🗳️ ভোট", HELP_REQUEST:"🤲 গোপন সাহায্য", COMMITTEE_TALK:"🤝 কমিটি পরামর্শ" };
+  let cmtsAll = []; try { cmtsAll = JSON.parse(c.CommentsJSON || "[]"); } catch (e) {}
+  if(!Array.isArray(cmtsAll)) cmtsAll=[];
+  const cmts=cmtsAll.filter(m=>!/^__AMIC_REACTION__:/.test(String((m&&m.text)||"")));
+  const counts=postReactions(c,cmtsAll);
+  const photo=postPhotoUrl(c);
+  const reactionBtns=AMIC_REACTIONS.map(r=>`<button onclick="reactPost('${esc(c.ID)}','${r[0]}')" title="${r[2]}" aria-label="${r[2]}" class="btn bsm b-gray" style="min-width:44px;padding:6px 8px;font-size:16px;">${r[1]}${counts[r[0]]?` <span class="t11 b">${bn(counts[r[0]])}</span>`:""}</button>`).join("");
+  return `<div class="card-3d p3 flex col g2" style="${cols[c.Type] || ""}"><div class="flex aic jcb"><span class="pill b-soft">${tags[c.Type] || c.Type}</span><span class="flex aic g1">${isNew?'<span class="pill" style="background:#dc2626;color:#fff;">নতুন</span>':""}<span class="t11 mut">${esc(c.Date)} • ${esc(c.Author)}</span></span></div><div class="t14 eb">${esc(c.Title)}</div>${c.Body ? `<p class="t12" style="white-space:pre-wrap;">${esc(c.Body)}</p>` : ""}${photo ? `<img src="${esc(photo)}" alt="${esc(c.Title||"পোস্টার")}" referrerpolicy="no-referrer" style="display:block;width:100%;max-height:420px;object-fit:contain;background:#f8fafc;border-radius:10px;" loading="lazy" onerror="this.style.display='none'">` : ""}<div class="flex wrap g1" style="border-top:1px solid #e2e8f0;padding-top:8px;">${reactionBtns}<button onclick="cmtPost('${esc(c.ID)}')" class="btn bsm b-soft">💬 কমেন্ট (${bn(cmts.length)})</button>${c.Phone ? `<a href="tel:${esc(c.Phone)}" class="btn bsm b-green">📞 ${esc(c.Phone)}</a>` : ""}${c.ExtraURL && c.ExtraURL!==photo ? `<a href="${esc(c.ExtraURL)}" target="_blank" class="btn bsm b-soft">🔗 লিংক</a>` : ""}</div>${cmts.length > 0 ? `<div class="p2 flex col g1 t11" style="background:rgba(255,255,255,.75);border-radius:8px;">${cmts.map(m => `<div><b>${esc(m.author)}:</b> ${esc(m.text)}</div>`).join("")}</div>` : ""}</div>`;
 }
 function renderCommunity() { const list = (appData.community || []).filter(c => c.Status === "ACTIVE" && c.Type !== "NOTICE"); $("cm-feed").innerHTML = list.length === 0 ? `<div class="card tc mut t12">এখনো কোনো পোস্ট নেই।</div>` : list.map(c => renderPostCard(c, false)).join(""); }
 async function submitCommunityPost(e) { e.preventDefault(); showLoad("পোস্ট যাচ্ছে..."); const r = await api({ action: "addCommunityPost", authPhone: currentUser.WhatsApp, authToken, type: $("cm-type").value, title: $("cm-title").value.trim(), body: $("cm-body").value.trim(), phone: $("cm-ph").value.trim(), extraUrl: $("cm-url").value.trim(), photoBase64: cmPhoto }); hideLoad(); if (!r.ok) return toast(r.error, true); e.target.reset(); cmPhoto = ""; toast(r.message); syncLive(true); }
-async function votePost(id, v) { const r = await api({ action: "voteOrCommentPost", authPhone: currentUser.WhatsApp, authToken, id, vote: v }); if (r.ok) syncLive(true); }
+async function reactPost(id, reaction) { try{ const mine=JSON.parse(localStorage.getItem("amic_my_reactions")||"{}"); mine[String(id)]=reaction; localStorage.setItem("amic_my_reactions",JSON.stringify(mine)); }catch(e){} const r = await api({ action: "voteOrCommentPost", authPhone: currentUser.WhatsApp, authToken, id, comment: "__AMIC_REACTION__:" + reaction }); if (r.ok) syncLive(true); else toast(r.error || "রিয়্যাকশন পাঠানো যায়নি", true); }
+async function votePost(id, v) { if (v === "YES") return reactPost(id, "LIKE"); }
 async function cmtPost(id) { const t = prompt("মন্তব্য লিখুন:"); if (!t) return; const r = await api({ action: "voteOrCommentPost", authPhone: currentUser.WhatsApp, authToken, id, comment: t }); if (r.ok) syncLive(true); }
 function renderBlood() {
   const th = $("bl-thana").value, gr = $("bl-grp").value;
@@ -2625,8 +2650,7 @@ function renderNotifBoard(notices){
   const items=(notices||[]).slice(0,5);
   const unread=items.filter(n=>!seen.includes(String(n.ID||n.Title))).length;
   const badge=$("notif-badge"); if(badge){ badge.textContent=bn(unread)+"টি নতুন"; badge.classList.toggle("hidden",unread===0); }
-  list.innerHTML=items.length?items.map(n=>{ const isNew=!seen.includes(String(n.ID||n.Title));
-    return `<div class="p3" style="background:${isNew?"#fffbeb":"#f8fafc"};border:1px solid ${isNew?"#f59e0b":"#e2e8f0"};border-radius:12px;"><div class="flex aic jcb g2"><b class="t13 navy">${esc(n.Title)}</b>${isNew?'<span class="pill" style="background:#dc2626;color:#fff;">নতুন</span>':""}</div>${n.Body?`<div class="t12 mt1" style="white-space:pre-wrap;">${esc(n.Body)}</div>`:""}<div class="t11 mut mt1">${esc(n.Author||"পরিচালনা প্যানেল")}${n.Date?" • "+esc(n.Date):""}</div></div>`; }).join("")
+  list.innerHTML=items.length?items.map(n=>renderPostCard(n,false,!seen.includes(String(n.ID||n.Title)))).join("")
     :'<div class="t12 mut tc p2">এখন কোনো নোটিফিকেশন নেই। পরিচালনা প্যানেল থেকে নোটিশ দিলে এখানে সব সদস্য দেখবেন।</div>';
 }
 function markNotifsRead(){ const ids=(appData.community||[]).filter(c=>c.Type==="NOTICE"&&c.Status==="ACTIVE").map(n=>String(n.ID||n.Title));
