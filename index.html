@@ -90,6 +90,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--navy);box-shadow:0 0 
 .dash-identity{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;margin-top:8px;padding:0 8px;}.dash-identity #h-name{display:block;color:#fff;line-height:1.3;word-break:break-word;}.dash-identity #h-badge{display:inline-block;}
 .dash-photo{position:relative;width:58px;height:58px;border:3px solid #fbbf24;background:linear-gradient(145deg,#fff,#dbeafe);box-shadow:0 6px 18px rgba(0,0,0,.28),0 0 0 3px rgba(251,191,36,.18);font-size:22px;}
 .dash-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block;}
+/* Wealth ring: one square box, concentric circles, exact segment starts */
+.wealth-hero{justify-content:center;}
+.wealth-ring{position:relative;width:clamp(142px,44vw,176px);aspect-ratio:1/1;height:auto;margin:0 auto;flex:0 0 auto;}
+.wealth-ring svg{display:block;width:100%;height:100%;aspect-ratio:1/1;transform:rotate(-90deg);transform-origin:50% 50%;}
+.wealth-ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;line-height:1.25;}
+.wealth-info{flex:1 1 185px;min-width:min(185px,100%);}
+@media(max-width:560px){.wealth-hero{flex-direction:column;align-items:center;}.wealth-info{width:100%;}}
 .bar-bg{width:100%;height:10px;background:#e2e8f0;border-radius:99px;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.12);}
 .bar-fill{height:100%;border-radius:99px;transition:width .9s cubic-bezier(.22,1,.36,1);}
 .chip{padding:7px 4px;border-radius:10px;font-size:11.5px;font-weight:700;border:1.5px solid #cbd5e1;background:#fff;color:#475569;text-align:center;}
@@ -379,22 +386,22 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
         </div>
 
         <div id="fin-hero-wrap">
-          <div class="glass-3d p3 mt2 flex aic jcb wrap g3" style="border-radius:18px;">
-            <div style="position:relative;width:132px;height:132px;margin:0 auto;flex-shrink:0;">
-              <svg viewBox="0 0 140 140" style="width:100%;height:100%;transform:rotate(-90deg);">
-                <circle cx="70" cy="70" r="58" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="9"/>
-                <circle id="ring-inc" cx="70" cy="70" r="58" fill="none" stroke="#38bdf8" stroke-width="9" stroke-linecap="round" stroke-dasharray="364" stroke-dashoffset="364" style="transition:stroke-dashoffset 1.4s cubic-bezier(.22,1,.36,1);"/>
-                <circle cx="70" cy="70" r="45" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="8"/>
-                <circle id="ring-inv" cx="70" cy="70" r="45" fill="none" stroke="#fbbf24" stroke-width="8" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="283" style="transition:stroke-dashoffset 1.6s cubic-bezier(.22,1,.36,1);"/>
-                <circle cx="70" cy="70" r="33" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="6"/>
-                <circle id="ring-exp" cx="70" cy="70" r="33" fill="none" stroke="#f43f5e" stroke-width="6" stroke-linecap="round" stroke-dasharray="207" stroke-dashoffset="207" style="transition:stroke-dashoffset 1.8s cubic-bezier(.22,1,.36,1);"/>
+          <div class="glass-3d p3 mt2 flex aic wrap g3 wealth-hero" style="border-radius:18px;">
+            <div class="wealth-ring" role="img" aria-label="সমিতির সর্বমোট সম্পদের রিং">
+              <svg viewBox="0 0 160 160" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                <circle cx="80" cy="80" r="68" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="10"/>
+                <circle id="ring-inc" cx="80" cy="80" r="68" fill="none" stroke="#38bdf8" stroke-width="10" stroke-linecap="butt" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" style="transition:stroke-dashoffset 1.4s cubic-bezier(.22,1,.36,1);"/>
+                <circle cx="80" cy="80" r="54" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="10"/>
+                <circle id="ring-inv" cx="80" cy="80" r="54" fill="none" stroke="#fbbf24" stroke-width="10" stroke-linecap="butt" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" style="transition:stroke-dashoffset 1.6s cubic-bezier(.22,1,.36,1);"/>
+                <circle cx="80" cy="80" r="40" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="10"/>
+                <circle id="ring-exp" cx="80" cy="80" r="40" fill="none" stroke="#f43f5e" stroke-width="10" stroke-linecap="butt" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" style="transition:stroke-dashoffset 1.8s cubic-bezier(.22,1,.36,1);"/>
               </svg>
-              <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
+              <div class="wealth-ring-center">
                 <span style="font-size:10px;color:#fbbf24;font-weight:700;">সর্বমোট সম্পদ</span>
                 <span class="t14 eb" style="color:#fff;">১০০%</span>
               </div>
             </div>
-            <div class="f1" style="min-width:185px;">
+            <div class="wealth-info">
               <div class="t11 eb" style="color:#fbbf24;">🏆 সমিতির সর্বমোট সম্পদ</div>
               <div id="a-wealth" class="t22 eb mt1">৳ ০</div>
               <div class="flex col g1 mt2 t11">
@@ -1294,12 +1301,14 @@ function renderHome() {
     $("h-inv-tot").textContent = `মোট ইনভেস্ট: ৳ ${bn(s.totalInvested)}`;
     $("sv-my").textContent = `আপনার ${bn(currentUser.Shares)} শেয়ারের মূল্য: ৳ ${bn((s.perShareValue || 0) * (currentUser.Shares || 1))}`;
 
-    // 3D Rotating Multi-Ellipse Ring Fill Animation (Income, Investment, Expense)
-    const maxRef = Math.max(1, incTot, Number(s.totalInvested || 1));
+    // Wealth ring: pathLength=100 on every circle, so all segments start
+    // exactly at the top and end at the exact angle for their fraction.
+    const maxRef = Math.max(1, incTot, Number(s.totalInvested || 0));
+    const ringFrac = v => Math.max(0, Math.min(1, Number(v) || 0));
     setTimeout(() => {
-      $("ring-inc").style.strokeDashoffset = 364 * (1 - Math.min(0.92, incTot / maxRef));
-      $("ring-inv").style.strokeDashoffset = 283 * (1 - Math.min(0.88, Number(s.totalInvested || 0) / maxRef));
-      $("ring-exp").style.strokeDashoffset = 207 * (1 - Math.max(0.12, Math.min(0.8, Number(s.totalExpenses || 0) / Math.max(1, incTot) * 6)));
+      $("ring-inc").style.strokeDashoffset = 100 * (1 - ringFrac(incTot / maxRef));
+      $("ring-inv").style.strokeDashoffset = 100 * (1 - ringFrac(Number(s.totalInvested || 0) / maxRef));
+      $("ring-exp").style.strokeDashoffset = 100 * (1 - ringFrac(Math.max(0.12, Math.min(0.8, Number(s.totalExpenses || 0) / Math.max(1, incTot) * 6))));
     }, 120);
   }
 
