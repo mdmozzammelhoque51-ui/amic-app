@@ -102,7 +102,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--navy);box-shadow:0 0 
 .chip{padding:7px 4px;border-radius:10px;font-size:11.5px;font-weight:700;border:1.5px solid #cbd5e1;background:#fff;color:#475569;text-align:center;}
 .chip.on{background:var(--navy);color:#fff;border-color:var(--navy);}
 .lvl-0{background:#f1f5f9;color:#334155;}.lvl-1{background:#ecfccb;color:#3f6212;}.lvl-2{background:#e0f2fe;color:#075985;}.lvl-3{background:#2563eb;color:#fff;}.lvl-4{background:#7c3aed;color:#fff;}.lvl-5{background:#92400e;color:#fff;}.lvl-6{background:#db2777;color:#fff;}.lvl-7{background:#0d9488;color:#fff;}.lvl-8{background:#4338ca;color:#fff;}.lvl-9{background:#059669;color:#fff;}.lvl-10{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#062646;}
-.float-dock{position:fixed;bottom:72px;right:12px;z-index:38;display:flex;flex-direction:column;gap:7px;align-items:flex-end;transition:opacity .18s ease,transform .18s ease,visibility .18s;}
+.float-dock{position:fixed;bottom:calc(72px + env(safe-area-inset-bottom,0px));right:10px;z-index:38;display:flex;flex-direction:column;gap:7px;align-items:flex-end;transition:opacity .18s ease,transform .18s ease,visibility .18s;}
+body.quran-reading .float-dock{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(10px);}
+#app-screen{padding-bottom:150px!important;}
+.fab-bot,.fab-wa{width:46px;height:46px;padding:0!important;border-radius:50%!important;justify-content:center;font-size:19px!important;box-shadow:0 6px 18px rgba(4,30,56,.35);}
+.fab-bot .fab-lbl,.fab-wa .fab-lbl{display:none;}
 /* Keep chatbot/WhatsApp pills off search boxes, results and form fields while typing/choosing */
 body.loc-search-active .float-dock,body:has(#loc-search:focus) .float-dock,body:has(#loc-results button) .float-dock,body:has(input:focus,textarea:focus,select:focus) .float-dock{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(10px);}
 #loc-search-wrap{scroll-margin-bottom:190px;}
@@ -216,18 +220,24 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
 
 .tile-ico svg{width:26px;height:26px}
 
-.qhome{background:linear-gradient(160deg,#052e22,#064e3b 55%,#022c22);border-radius:20px;padding:16px;color:#ecfdf5;border:1px solid #10b98155}
+.qhome{background:radial-gradient(120% 90% at 50% 0%,#0a6b4a 0%,#064e3b 45%,#022c22 100%);border-radius:22px;padding:16px;color:#ecfdf5;border:1.5px solid #d4af37;box-shadow:0 14px 34px rgba(2,44,34,.45),inset 0 1px 0 #ffffff33}
 .qcard{background:#ffffff14;border:1px solid #34d39944;border-radius:16px;padding:14px}
 .qchip{background:#065f46;color:#d1fae5;border:1px solid #34d39966;border-radius:999px;padding:8px 12px;font-weight:700;cursor:pointer}
-.qtile{background:#04241b;border:1px solid #10b98155;color:#ecfdf5;border-radius:16px;padding:18px 6px;text-align:center;cursor:pointer;font-weight:800}
+.qtile{background:linear-gradient(160deg,#075e43,#04241b);border:1px solid #d4af3777;color:#ecfdf5;border-radius:16px;padding:18px 6px;text-align:center;cursor:pointer;font-weight:800;box-shadow:0 6px 16px rgba(0,0,0,.28),inset 0 1px 0 #ffffff2a;transition:transform .15s,box-shadow .15s}.qtile:active{transform:scale(.96)}
 .qtile small{display:block;color:#6ee7b7;font-weight:600;margin-top:4px}
-.qrow{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:#052e22;color:#ecfdf5;border:1px solid #10b98144;border-radius:14px;padding:12px 14px;cursor:pointer}
+.qrow{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:linear-gradient(120deg,#064e3b,#052e22);color:#ecfdf5;border:1px solid #d4af3755;border-radius:14px;padding:12px 14px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.22);transition:transform .15s}.qrow:active{transform:scale(.985)}
 .qnum{width:38px;height:38px;border-radius:50%;background:#065f46;color:#a7f3d0;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
 .qar{font-family:'Amiri',serif;font-size:24px;color:#6ee7b7}
-.qreader{background:#fffdf5;color:#111827;border:3px double #059669;border-radius:14px;padding:18px;min-height:420px}
+.qreader{background:linear-gradient(180deg,#fffef8,#fff8e1);color:#111827;border:3px double #b8860b;border-radius:14px;padding:14px;min-height:420px;box-shadow:0 12px 30px rgba(2,44,34,.35),inset 0 0 40px #d4af3722;perspective:1200px}
+@keyframes qFlipIn{from{opacity:.25;transform:rotateY(var(--qflip,-7deg)) translateX(var(--qshift,14px))}to{opacity:1;transform:none}}
+.qreader.q-flip{animation:qFlipIn .38s ease-out}
+.q-page-nav{position:sticky;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:5;background:#052e22ee;border:1px solid #d4af3777;border-radius:999px;padding:7px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.q-spin{width:38px;height:38px;margin:14px auto;border-radius:50%;border:4px solid #a7f3d0;border-top-color:#059669;animation:qSpin .8s linear infinite}@keyframes qSpin{to{transform:rotate(360deg)}}
 .qreader.dark{background:#0b1f18;color:#ecfdf5}
 .qreader.dark .quran-ar{color:#ecfdf5}
 .qbtn{background:#059669;color:#fff;border:0;border-radius:999px;padding:9px 14px;font-weight:800;cursor:pointer}
+#h-badge{display:inline-flex;align-items:center;gap:5px;line-height:1.35}
+.crown-ico{display:inline-flex;align-items:center;justify-content:center;font-size:19px;line-height:1;vertical-align:-3px;filter:drop-shadow(0 1px 3px rgba(251,191,36,.85)) drop-shadow(0 0 6px rgba(251,191,36,.55))}
 .qbtn2{background:#064e3b;color:#d1fae5;border:1px solid #34d39966;border-radius:999px;padding:9px 14px;font-weight:700;cursor:pointer}
 </style>
 <link rel="preconnect" href="https://script.google.com" crossorigin><link rel="dns-prefetch" href="https://script.google.com"></head>
@@ -275,7 +285,7 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
       <div class="flex jcb mt2 t12 b"><button onclick="openForgot()" class="red">পাসওয়ার্ড ভুলে গেছেন?</button></div>
       <div class="flex jcc g2 mt2 auth-social">
         <a href="https://www.facebook.com/profile.php?id=61576482110669" target="_blank" class="btn bsm b-soft"><svg width="18" height="18" viewBox="0 0 24 24" fill="#1877f2"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3v-3.5h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg> ফেসবুক পেজ</a>
-        <a href="https://wa.me/8801855748441" target="_blank" class="btn bsm b-green"><svg width="18" height="18" viewBox="0 0 24 24" fill="#25d366"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg> WhatsApp-এ যোগাযোগ</a>
+        <a href="https://wa.me/8801855748441" target="_blank" class="btn bsm b-green"><svg width="18" height="18" viewBox="0 0 24 24" fill="#25d366"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg><span class="fab-lbl">WhatsApp-এ যোগাযোগ</span></a>
       </div>
     </div>
 
@@ -594,7 +604,7 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
           <div onclick="tapTasbeeh()" style="width:126px;height:126px;margin:0 auto;border-radius:50%;background:linear-gradient(135deg,#041e38,#0b4c84);color:#fbbf24;border:5px solid #fbbf24;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 25px rgba(11,76,132,.35);user-select:none;">
             <span id="tsb-num" style="font-size:32px;font-weight:800;line-height:1;">০</span><span class="t11" style="color:#fff;margin-top:4px;">ট্যাপ করুন</span>
           </div>
-          <div class="flex jcc g2 mt2"><span id="tsb-tot" class="pill b-soft">মোট পাঠ: ০ বার</span><button onclick="resetTasbeeh()" class="btn bsm b-gray">🔄 শূন্য করুন</button></div>
+          <div class="mt2 p2" style="background:linear-gradient(135deg,#041e38,#065f46);border:1.5px solid #fbbf24;border-radius:14px;color:#fff"><div class="t11" style="color:#fde68a">সর্বমোট সব যিকির মিলিয়ে</div><div id="tsb-tot" class="t18 eb" style="color:#fbbf24">০ বার</div><div id="tsb-break" class="flex wrap jcc g1 mt1 t11"></div></div><div class="flex jcc g2 mt2"><button onclick="resetTasbeeh()" class="btn bsm b-gray">🔄 চলতি গণনা শূন্য করুন</button></div>
         </div>
 
         <div class="card-3d" style="border-left:4px solid #059669;"><h3 class="t14 eb green mb2">🌙 আজকের হাদিস</h3><div id="daily-hadith" class="flex col g2 t12"></div></div>
@@ -643,7 +653,7 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
           <div class="flex g1"><button class="qbtn2" id="q-mode-pdf" onclick="qSetReaderMode('pdf')">PDF</button><button class="qbtn2" id="q-mode-text" onclick="qSetReaderMode('text')">টেক্সট</button><button class="qbtn2" onclick="qToggleTheme()">🌙</button><button class="qbtn2" onclick="qBookmark()">🔖</button><button class="qbtn2" onclick="qView('settings')">⚙</button></div></div>
           <audio id="q-audio" controls class="w100" style="height:36px"></audio>
           <div id="q-reader" class="qreader mt1"></div>
-          <div class="flex jcb mt2"><button class="qbtn" onclick="stepHafezi(-1)">‹ আগের পৃষ্ঠা</button><span id="q-page-label" class="b navy"></span><button class="qbtn" onclick="stepHafezi(1)">পরের পৃষ্ঠা ›</button></div>
+          <div class="flex jcb aic mt2 q-page-nav"><button class="qbtn" onclick="stepHafezi(-1)">‹ আগের পৃষ্ঠা</button><span id="q-page-label" class="b" style="color:#fde68a"></span><button class="qbtn" onclick="stepHafezi(1)">পরের পৃষ্ঠা ›</button></div>
         </div>
       </div>
       <div id="isp-books" class="hidden flex col g3">
@@ -944,7 +954,7 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
   </main>
 
   <div class="float-dock no-print">
-    <button onclick="openBot()" class="fab-bot">🤖 এআই চ্যাটবট</button>
+    <button onclick="openBot()" class="fab-bot" title="এআই চ্যাটবট" aria-label="এআই চ্যাটবট">🤖<span class="fab-lbl">এআই চ্যাটবট</span></button>
     <a href="https://wa.me/8801855748441" target="_blank" class="fab-wa"><svg width="18" height="18" viewBox="0 0 24 24" fill="#25d366"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg> WhatsApp-এ যোগাযোগ</a>
   </div>
 
@@ -1268,6 +1278,7 @@ const VIEW_TITLES = {
   community:"📣 কমিউনিটি ও কমিটি", blood:"🩸 রক্ত ও জরুরি সেবা", profile:"⚙️ সেটিংস ও কন্ট্রোল"
 };
 function goView(v) {
+  if(v!=="islamic")document.body.classList.remove("quran-reading");
   curView = v;
   ["home","pay","islamic","passbook","members","invest","funds","community","blood","profile"].forEach(k => $("view-" + k).classList.add("hidden"));
   $("view-" + v).classList.remove("hidden");
@@ -1287,7 +1298,7 @@ function renderApp() {
   const _dname = _pick(_me.Name,_me.name,_me.FullName,currentUser.Name,currentUser.name,currentUser.FullName,(isAdmin && appData.publicInfo ? appData.publicInfo.adminName : "")) || (isSuperDirector() ? "মোজাম্মেল হক" : "সদস্য");
   const _desig = (isSuperDirector() || isAdmin) ? "👑 পরিচালক" : (_pick(_me.Designation,_me.designation,currentUser.Designation,currentUser.designation) || "সদস্য");
   $("h-name").textContent = _dname;
-  $("h-badge").textContent = "পদবি: " + _desig;
+  $("h-badge").innerHTML = "পদবি: " + (_desig.includes("👑") ? _desig.replace("👑",'<span class="crown-ico">👑</span>') : esc(_desig));
   let _photo = _pick(_me.PhotoURL,_me.Photo,_me.photoUrl,_me.photo,_me.ImageURL,currentUser.PhotoURL,currentUser.Photo,currentUser.photoUrl,currentUser.photo, ((isSuperDirector() || isAdmin) && appData.publicInfo ? appData.publicInfo.adminPhotoUrl : ""));
   const _dm = _photo.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?[^"']*id=)([\w-]{10,})/); if (_dm) _photo = "https://drive.google.com/thumbnail?id=" + _dm[1] + "&sz=w400";
   $("h-photo").innerHTML = `<span>${esc(_dname.slice(0, 1))}</span>` + (_photo ? `<img src="${esc(_photo)}" alt="${esc(_dname)}" referrerpolicy="no-referrer" onerror="this.remove()">` : "");
@@ -1861,6 +1872,9 @@ const ZIKRS = [
   { ar:"لَا إِلَٰهَ إِلَّا اللَّهُ", bn:"লা ইলাহা ইল্লাল্লাহ (আল্লাহ ছাড়া কোনো ইলাহ নেই)", target:100 }
 ];
 let zIdx = 0, zCur = 0, zTot = Number(localStorage.getItem("amic_tsb_tot") || 0);
+let zBy = [0,0,0,0]; try { const _zb = JSON.parse(localStorage.getItem("amic_tsb_by") || "[]"); if (Array.isArray(_zb)) zBy = [0,1,2,3].map(i => Number(_zb[i] || 0)); } catch(e) {}
+if (!zTot && zBy.some(Boolean)) zTot = zBy.reduce((a,b)=>a+b,0);
+function renderTasbeehTotal(){ const t=$("tsb-tot"); if(t) t.textContent = bn(zTot) + " বার"; const b=$("tsb-break"); if(b) b.innerHTML = ZIKRS.map((z,i)=>`<span class="pill" style="background:rgba(255,255,255,.16);color:#ecfdf5">${z.bn.split(" (")[0]}: ${bn(zBy[i]||0)}</span>`).join(""); }
 
 const MASNOON_DUAS = [
   { title:"১. আয়াতুল কুরসী (সূরা বাকারা: ২৫৫)", count:1, when:"প্রতি ফরজ নামাজের পর ও সকাল-সন্ধ্যায় ১ বার", ar:"اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ", bn:"প্রতি ফরজ নামাজের পর পাঠ করলে জান্নাতে প্রবেশে মৃত্যু ছাড়া আর কোনো বাধা থাকে না। (সুনানে নাসাঈ ৯৯২৮)" },
@@ -1877,7 +1891,9 @@ const RIBA_HADITHS = [
   "📖 <b>আল-কুরআন (বাকারা ২৭৫):</b> “আল্লাহ ক্রয়-বিক্রয় হালাল করেছেন এবং সুদ হারাম করেছেন।”",
   "📖 <b>সহীহ মুসলিম (১৫৯৮):</b> “রাসূলুল্লাহ (সা.) সুদখোর, সুদদাতা, এর লেখক ও দুই সাক্ষী—সকলের ওপর লানত করেছেন এবং বলেছেন, তারা সবাই সমান অপরাধী।”",
   "📖 <b>জামে তিরমিযী (১২০৯):</b> “সত্যবাদী ও আমানতদার ব্যবসায়ী কিয়ামতের দিন নবী, সিদ্দীক ও শহীদদের সাথে থাকবে।”",
-  "📖 <b>সহীহ বুখারী (২০৭২):</b> “নিজ হাতের উপার্জনের চেয়ে উত্তম কোনো খাদ্য কেউ কখনো খায়নি।”"
+  "📖 <b>সহীহ বুখারী (২০৭২):</b> “নিজ হাতের উপার্জনের চেয়ে উত্তম কোনো খাদ্য কেউ কখনো খায়নি।”",
+  "📖 <b>সহীহ বুখারী (২০৭৬):</b> “ক্রেতা-বিক্রেতা সত্য বললে ও দোষ গোপন না করলে তাদের বেচাকেনায় বরকত হয়।”",
+  "📖 <b>সহীহ মুসলিম (১৫১৩):</b> “রাসূলুল্লাহ (সা.) ধোঁকাবাজির বেচাকেনা নিষেধ করেছেন।”"
 ];
 
 const AMAL_ITEMS = [
@@ -1909,6 +1925,25 @@ const HIJRI_MONTH_HADITH = [
 "শাওয়াল: রমজানের পর শাওয়ালের ছয় রোজা সারা বছরের রোজার সমান। (সহীহ মুসলিম ১১৬৪)",
 "জিলকদ: এটি সম্মানিত মাস; জুলুম থেকে বেঁচে থাকুন। (সূরা তাওবা ৩৬)",
 "জিলহজ: প্রথম দশ দিনের নেক আমল আল্লাহর কাছে সবচেয়ে প্রিয়। (সহীহ বুখারী ৯৬৯)"];
+const GENERAL_HADITHS = [
+"সহীহ বুখারী (১): “সকল কাজ নিয়তের ওপর নির্ভরশীল; প্রত্যেক ব্যক্তি তাই পাবে যা সে নিয়ত করেছে।”",
+"সহীহ মুসলিম (৫৫): “দ্বীন হলো কল্যাণকামিতা—আল্লাহ, তাঁর কিতাব, রাসূল (সা.), মুসলিম নেতা ও সাধারণ মুসলিমদের জন্য।”",
+"সহীহ বুখারী (১৩): “তোমাদের কেউ পূর্ণ মুমিন হতে পারবে না, যতক্ষণ না সে নিজের জন্য যা ভালোবাসে, ভাইয়ের জন্যও তা ভালোবাসে।”",
+"সহীহ বুখারী (৬০১৮): “যে আল্লাহ ও শেষ দিনে বিশ্বাস করে, সে যেন ভালো কথা বলে অথবা চুপ থাকে।”",
+"সহীহ মুসলিম (২৫৬৪): “আল্লাহ তোমাদের চেহারা ও সম্পদ দেখেন না; তিনি দেখেন তোমাদের অন্তর ও কাজ।”",
+"জামে তিরমিযী (২৩১৭): “মানুষের ইসলামের সৌন্দর্য হলো অনর্থক বিষয় ছেড়ে দেওয়া।”",
+"সহীহ বুখারী (৬৪৬৪): “আল্লাহর কাছে সবচেয়ে প্রিয় আমল হলো নিয়মিত করা আমল, যদিও তা অল্প হয়।”"];
+const SPECIAL_DAY_HADITH = {
+"1-10":"আজ আশুরা (১০ মুহাররম): আশুরার রোজা বিগত এক বছরের গুনাহের কাফফারা। (সহীহ মুসলিম ১১৬২)",
+"9-1":"রমজান শুরু: এ মাসে কুরআন নাজিল হয়েছে; রোজা ফরজ করা হয়েছে। (সূরা বাকারা ১৮৫)",
+"9-21":"রমজানের শেষ দশক: লাইলাতুল কদর শেষ দশকের বেজোড় রাতে খুঁজুন। (সহীহ বুখারী ২০১৭)",
+"9-23":"রমজানের শেষ দশক: লাইলাতুল কদর শেষ দশকের বেজোড় রাতে খুঁজুন। (সহীহ বুখারী ২০১৭)",
+"9-25":"রমজানের শেষ দশক: লাইলাতুল কদর শেষ দশকের বেজোড় রাতে খুঁজুন। (সহীহ বুখারী ২০১৭)",
+"9-27":"রমজানের শেষ দশক: লাইলাতুল কদর শেষ দশকের বেজোড় রাতে খুঁজুন। (সহীহ বুখারী ২০১৭)",
+"9-29":"রমজানের শেষ দশক: লাইলাতুল কদর শেষ দশকের বেজোড় রাতে খুঁজুন। (সহীহ বুখারী ২০১৭)",
+"10-1":"ঈদুল ফিতর: রমজানের রোজার পর শাওয়ালের প্রথম দিন ঈদ। (সহীহ বুখারী ৯৫৩)",
+"12-9":"আজ আরাফার দিন: আরাফার রোজা বিগত ও আগামী এক বছরের গুনাহের কাফফারা। (সহীহ মুসলিম ১১৬২)",
+"12-10":"ঈদুল আযহা: কুরবানির দিন আল্লাহর কাছে সবচেয়ে মহান দিনগুলোর একটি। (আবু দাউদ ১৭৬৫)"};
 const FRIDAY_HADITH = [
 "জুমার দিনে এমন এক মুহূর্ত আছে, তাতে দুআ কবুল হয়। (সহীহ বুখারী ৯৩৫)",
 "জুমার দিন সূরা কাহফ পড়লে দুই জুমার মাঝে নূর হয়। (মুস্তাদরাক হাকিম ৩৩৯২)",
@@ -1920,14 +1955,18 @@ function renderDailyHadith(){
     hm=Number(parts.find(x=>x.type==="month").value)-1; hd=Number(parts.find(x=>x.type==="day").value); }catch(e){}
   const names=["মুহাররম","সফর","রবিউল আউয়াল","রবিউস সানি","জুমাদাল উলা","জুমাদাস সানি","রজব","শাবান","রমজান","শাওয়াল","জিলকদ","জিলহজ"];
   const dayIdx=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5);
-  const rows=[`<b>${bn(hd)} ${names[hm]||""}</b> — ${HIJRI_MONTH_HADITH[hm]||""}`,
-    RIBA_HADITHS[dayIdx % RIBA_HADITHS.length]];
+  const special = SPECIAL_DAY_HADITH[(hm+1)+"-"+hd];
+  const rows = special
+    ? [`<b>${bn(hd)} ${names[hm]||""}</b> — ${special}`]
+    : [`<b>${bn(hd)} ${names[hm]||""}</b> — ${GENERAL_HADITHS[dayIdx % GENERAL_HADITHS.length]}`];
   if(new Date().getDay()===5) rows.unshift("🕌 <b>আজ শুক্রবার:</b> "+FRIDAY_HADITH[dayIdx % FRIDAY_HADITH.length]);
   box.innerHTML=rows.map(h=>`<div class="p2" style="background:#f0fdf4;border-radius:10px;border:1px solid #bbf7d0;">${h}</div>`).join("");
+  const hl=$("hadith-list"); if(hl){ const a=RIBA_HADITHS[dayIdx % RIBA_HADITHS.length], b=RIBA_HADITHS[(dayIdx+1) % RIBA_HADITHS.length];
+    hl.innerHTML=[a,b].map(h=>`<div class="p2" style="background:#fffbeb;border-radius:10px;border:1px solid #fde68a;">${h}</div>`).join(""); }
 }
 function initIslamicHub() {
-  $("tsb-tot").textContent = `মোট পাঠ: ${bn(zTot)} বার`;
-  $("hadith-list").innerHTML = RIBA_HADITHS.map(h => `<div class="p2" style="background:#fffbeb;border-radius:10px;border:1px solid #fde68a;">${h}</div>`).join("");
+  renderTasbeehTotal();
+  /* halal-business hadiths are rendered (rotating) by renderDailyHadith */
   renderDuas(); renderAmalChecklist(); initQuranUI();
   renderDailyHadith();
   showLocHelp(false);
@@ -1947,7 +1986,7 @@ function initIslamicHub() {
   } catch(e) { showLocHelp(false); fetchPrayerTimes(24.875, 90.729, "নেত্রকোণা (ডিফল্ট)", 1); }
 }
 
-function swIsl(s) { if(s==="books"&&typeof renderBooks==="function") renderBooks(); ["pray","duas","amal","quran","books"].forEach(k => { $("isp-" + k).classList.toggle("hidden", k !== s); $("isb-" + k).className = k === s ? "btn bsm b-navy" : "btn bsm b-gray"; }); }
+function swIsl(s) { if(s!=="quran")document.body.classList.remove("quran-reading"); if(s==="quran"&&typeof qGetPdf==="function")qGetPdf().catch(()=>{}); if(s==="books"&&typeof renderBooks==="function") renderBooks(); ["pray","duas","amal","quran","books"].forEach(k => { $("isp-" + k).classList.toggle("hidden", k !== s); $("isb-" + k).className = k === s ? "btn bsm b-navy" : "btn bsm b-gray"; }); }
 
 let locResultsCache = [], latestPrayerTz = null;
 function prayerMethodForCountry(code) {
@@ -2160,8 +2199,9 @@ function setZikr(i) {
   $("tsb-num").textContent = bn(0);
 }
 function tapTasbeeh() {
-  zCur++; zTot++; localStorage.setItem("amic_tsb_tot", zTot);
-  $("tsb-num").textContent = bn(zCur); $("tsb-tot").textContent = `মোট পাঠ: ${bn(zTot)} বার`;
+  zCur++; zTot++; zBy[zIdx] = (zBy[zIdx] || 0) + 1;
+  localStorage.setItem("amic_tsb_tot", zTot); localStorage.setItem("amic_tsb_by", JSON.stringify(zBy));
+  $("tsb-num").textContent = bn(zCur); renderTasbeehTotal();
   if (zCur === ZIKRS[zIdx].target) toast(`মাশাআল্লাহ! ${bn(zCur)} বার পূর্ণ হয়েছে!`);
 }
 function resetTasbeeh() { zCur = 0; $("tsb-num").textContent = bn(0); }
@@ -2222,7 +2262,7 @@ function qLast(){try{return JSON.parse(localStorage.getItem("amic_q_last")||"{}"
 function qSaveLast(o){localStorage.setItem("amic_q_last",JSON.stringify(o));qRenderLast();}
 function qRenderLast(){const l=qLast(),pg=l.page||1,pct=Math.round(pg/611*100);$("q-last-title").textContent="সূরা "+(Q_BN[(l.surah||1)-1]||"আল-ফাতিহা");$("q-last-sub").textContent="পারা "+bn(l.para||1)+" • পৃষ্ঠা "+bn(pg)+" / ৬১১";$("q-last-pct").textContent=bn(pct)+"%";$("q-last-bar").style.width=pct+"%";}
 async function initQuranUI(){qRenderLast();try{const r=await fetch("https://api.alquran.cloud/v1/surah");const j=await r.json();qMeta=j.data||[]}catch(e){}}
-function qView(v){$("q-reader-wrap").classList.add("hidden");const p=$("q-panel");if(v==="home"){p.classList.add("hidden");$("q-home").classList.remove("hidden");return}$("q-home").classList.add("hidden");p.classList.remove("hidden");
+function qView(v){document.body.classList.remove("quran-reading");$("q-reader-wrap").classList.add("hidden");const p=$("q-panel");if(v==="home"){p.classList.add("hidden");$("q-home").classList.remove("hidden");return}$("q-home").classList.add("hidden");p.classList.remove("hidden");
  if(v==="surah")p.innerHTML=`<button class="qbtn2" onclick="qView('home')">‹ হোম</button><h4 class="mt2 mb1">সূরা সমূহ</h4><input id="q-filter" placeholder="সূরা খুঁজুন (নাম/নম্বর)" oninput="qListSurah(this.value)" class="w100 mb2"><div id="q-list" class="flex col g1"></div>`,qListSurah("");
  else if(v==="para")p.innerHTML=`<button class="qbtn2" onclick="qView('home')">‹ হোম</button><h4 class="mt2 mb2">পারা সমূহ</h4><div class="flex col g1">`+Q_PARA.map((x,i)=>`<button class="qrow" onclick="jumpPara(${i})"><span class="flex aic g2"><span class="qnum">${bn(i+1)}</span><span><b>${x[0]}</b><br><small style="color:#a7f3d0">পৃষ্ঠা ${bn(PARA_START_PAGES[i])} থেকে</small></span></span><span class="qar">${x[1]}</span></button>`).join("")+"</div>";
  else if(v==="search")p.innerHTML=`<button class="qbtn2" onclick="qView('home')">‹ হোম</button><h4 class="mt2 mb2">নির্দিষ্ট পৃষ্ঠায় যান</h4><label class="t12">পারা নম্বর (১-৩০)</label><input id="q-s-para" type="number" min="1" max="30" class="w100 mb2" placeholder="যেমন ১"><label class="t12">পৃষ্ঠা নম্বর (১-৬১১)</label><input id="q-s-page" type="number" min="1" max="611" class="w100 mb1" placeholder="পৃষ্ঠা নম্বর দিন"><div id="q-s-err" class="t12 mb2" style="color:#fca5a5"></div><div class="flex g2"><button class="qbtn2 f1" onclick="qView('home')">বাতিল</button><button class="qbtn f1" onclick="qPageSearch()">পৃষ্ঠায় যান</button></div>`;
@@ -2231,24 +2271,24 @@ function qView(v){$("q-reader-wrap").classList.add("hidden");const p=$("q-panel"
 function qListSurah(f){f=(f||"").trim();const rows=[];for(let i=1;i<=114;i++){const m=qMeta[i-1]||{};if(f&&!(Q_BN[i-1].includes(f)||String(i)===f||(m.englishName||"").toLowerCase().includes(f.toLowerCase())))continue;rows.push(`<button class="qrow" onclick="loadSurah(${i})"><span class="flex aic g2"><span class="qnum">${bn(i)}</span><span><b>সূরা ${Q_BN[i-1]}</b><br><small style="color:#a7f3d0">${m.numberOfAyahs?bn(m.numberOfAyahs)+" আয়াত":""}</small></span></span><span class="qar">${m.name||""}</span></button>`)};$("q-list").innerHTML=rows.join("")||'<p class="t12">পাওয়া যায়নি</p>';}
 function qPageSearch(){const pa=Number($("q-s-para").value),pg=Number($("q-s-page").value),e=$("q-s-err");if(!pa||pa<1||pa>30){e.textContent="পারা নম্বর ১ থেকে ৩০-এর মধ্যে দিন।";return}const start=PARA_START_PAGES[pa-1],end=pa<30?PARA_START_PAGES[pa]-1:611;if(!pg||pg<start||pg>end){e.textContent=`পারা ${bn(pa)}-এর পৃষ্ঠা ${bn(start)} থেকে ${bn(end)}-এর মধ্যে দিন।`;return}loadHafeziPage(pg);}
 function qContinue(){loadHafeziPage(qLast().page||curHafeziPage||1)}
-function qCloseReader(){$("q-reader-wrap").classList.add("hidden");qView("home")}
+function qCloseReader(){document.body.classList.remove("quran-reading");$("q-reader-wrap").classList.add("hidden");qView("home")}
 function qApplyTheme(){$("q-reader").classList.toggle("dark",qDark);document.querySelectorAll("#q-reader .quran-ar").forEach(x=>x.style.fontSize=qFont+"px");}
 function qToggleTheme(){qDark=!qDark;localStorage.setItem("amic_q_dark",qDark?"1":"0");qApplyTheme();if(qReaderMode==="pdf"&&!$("q-reader-wrap").classList.contains("hidden"))qRenderPdf();}
 function qSetReaderMode(m){qReaderMode=m;localStorage.setItem("amic_q_rmode",m);if(!$("q-reader-wrap").classList.contains("hidden"))loadHafeziPage(curHafeziPage);}
 function qBookmark(){const b=JSON.parse(localStorage.getItem("amic_q_bookmarks")||"[]");if(!b.some(x=>x.page===curHafeziPage))b.unshift({page:curHafeziPage,surah:qCurSurah});localStorage.setItem("amic_q_bookmarks",JSON.stringify(b));toast("বুকমার্ক সেভ হয়েছে 🔖");}
 function qDelBookmark(i){const b=JSON.parse(localStorage.getItem("amic_q_bookmarks")||"[]");b.splice(i,1);localStorage.setItem("amic_q_bookmarks",JSON.stringify(b));qView("bookmark");}
-function qShowReader(title){$("q-home").classList.add("hidden");$("q-panel").classList.add("hidden");$("q-reader-wrap").classList.remove("hidden");$("q-reader-title").textContent=title;$("q-page-label").textContent="পৃষ্ঠা "+bn(curHafeziPage)+" / ৬১১";qApplyTheme();$("q-reader-wrap").scrollIntoView({behavior:"smooth"});}
+function qShowReader(title){document.body.classList.add("quran-reading");$("q-home").classList.add("hidden");$("q-panel").classList.add("hidden");$("q-reader-wrap").classList.remove("hidden");$("q-reader-title").textContent=title;$("q-page-label").textContent="পৃষ্ঠা "+bn(curHafeziPage)+" / ৬১১";qApplyTheme();$("q-reader-wrap").scrollIntoView({behavior:"smooth"});}
 async function loadSurah(num){num=Number(num);qCurSurah=num;$("q-audio").src=`https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/${num}.mp3`;qShowReader("সূরা "+Q_BN[num-1]);$("q-reader").innerHTML="লোড হচ্ছে...";try{const r=await fetch(`https://api.alquran.cloud/v1/surah/${num}/editions/quran-uthmani,bn.bengali`);const j=await r.json(),ar=j.data[0],bt=j.data[1];curHafeziPage=ar.ayahs[0].page;qSaveLast({page:curHafeziPage,surah:num,para:ar.ayahs[0].juz});$("q-page-label").textContent="পৃষ্ঠা "+bn(curHafeziPage)+" / ৬১১";$("q-reader").innerHTML=`<div class="tc mb2"><b class="qar">${ar.name}</b><div class="t11 mut">মোট আয়াত ${bn(ar.numberOfAyahs)}</div></div>`+ar.ayahs.map((a,i)=>`<div class="pb2 mb2" style="border-bottom:1px dashed #94a3b8"><div class="quran-ar">${a.text} <span style="color:#d97706">﴿${bn(a.numberInSurah)}﴾</span></div>${qTrans&&bt.ayahs[i]?`<div class="t12 mt1">${bt.ayahs[i].text}</div>`:""}</div>`).join("");qApplyTheme();}catch(e){$("q-reader").innerHTML="ইন্টারনেট সংযোগ চেক করুন।"}}
 async function qAyatulKursi(){qCurSurah=2;qShowReader("আয়াতুল কুরসী");$("q-reader").innerHTML="লোড হচ্ছে...";try{const r=await fetch("https://api.alquran.cloud/v1/ayah/2:255/editions/quran-uthmani,bn.bengali");const j=await r.json();curHafeziPage=j.data[0].page;qSaveLast({page:curHafeziPage,surah:2,para:j.data[0].juz});$("q-reader").innerHTML=`<div class="quran-ar">${j.data[0].text} ﴿২৫৫﴾</div><p class="t13 mt2">${j.data[1].text}</p><p class="t12 mut">ফজিলত: প্রতি ফরজ নামাজের পর পড়লে জান্নাতে প্রবেশে মৃত্যু ছাড়া বাধা থাকে না।</p>`;qApplyTheme();}catch(e){$("q-reader").innerHTML="ইন্টারনেট সংযোগ চেক করুন।"}}
 function jumpPara(idx){loadHafeziPage(PARA_START_PAGES[Number(idx)]||1)}
-function stepHafezi(d){loadHafeziPage(Math.max(1,Math.min(611,curHafeziPage+d)))}
+function stepHafezi(d){const r=$("q-reader");r.style.setProperty("--qflip",d>0?"-7deg":"7deg");r.style.setProperty("--qshift",d>0?"14px":"-14px");r.classList.remove("q-flip");void r.offsetWidth;r.classList.add("q-flip");loadHafeziPage(Math.max(1,Math.min(611,curHafeziPage+d)))}
 
 // Hafezi PDF inside app: quran.pdf (614 pages = cover + Quran 1-611 + dua + index). Quran page N = PDF page N+1 (verified: PDF2=Fatiha p1, PDF3=Baqarah p2, PDF612=Nas end p611)
 let qPdfDoc=null,qPdfLoading=null;
 function qLoadPdfJs(){if(window.pdfjsLib)return Promise.resolve();return new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";sc.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";res()};sc.onerror=rej;document.head.appendChild(sc);});}
 async function qGetPdf(){if(qPdfDoc)return qPdfDoc;if(!qPdfLoading)qPdfLoading=(async()=>{await qLoadPdfJs();qPdfDoc=await pdfjsLib.getDocument({url:"quran.pdf",disableAutoFetch:true,disableStream:false}).promise;return qPdfDoc;})();return qPdfLoading;}
 async function qRenderPdfPage(qpg,wrap){const doc=await qGetPdf();const page=await doc.getPage(qpg+1);const base=page.getViewport({scale:1});const w=Math.min(wrap.clientWidth||360,720);const scale=(w/base.width)*Math.min(window.devicePixelRatio||1,2);const vp=page.getViewport({scale});const cv=document.createElement("canvas");cv.width=vp.width;cv.height=vp.height;cv.style.cssText="width:100%;height:auto;display:block;background:#fff;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.25)";if(qDark)cv.style.filter="invert(0.92) hue-rotate(180deg)";wrap.appendChild(cv);await page.render({canvasContext:cv.getContext("2d"),viewport:vp}).promise;}
-async function qRenderPdf(){const r=$("q-reader");r.innerHTML='<div class="tc p3">হাফেজী কুরআন পৃষ্ঠা লোড হচ্ছে...<br><small>প্রথমবার একটু সময় লাগতে পারে</small></div>';try{const pages=qFlip?[curHafeziPage]:[curHafeziPage,curHafeziPage+1,curHafeziPage+2].filter(x=>x<=611);r.innerHTML="";for(const pg of pages){const d=document.createElement("div");d.className="mb2";r.appendChild(d);await qRenderPdfPage(pg,d);const l=document.createElement("div");l.className="tc t11 mt1";l.textContent="পৃষ্ঠা "+bn(pg)+" / ৬১১";d.appendChild(l);}if(!qFlip&&curHafeziPage+3<=611){const b=document.createElement("button");b.className="qbtn w100 mt2";b.textContent="পরের পৃষ্ঠাগুলো লোড করুন ›";b.onclick=()=>loadHafeziPage(curHafeziPage+3);r.appendChild(b);}}catch(e){console.warn("quran pdf",e);qPdfFallback();}}
+async function qRenderPdf(){const r=$("q-reader");r.innerHTML='<div class="tc p3"><div class="q-spin"></div>হাফেজী কুরআন পৃষ্ঠা লোড হচ্ছে...<br><small>প্রথমবার একটু সময় লাগতে পারে</small></div>';try{const pages=qFlip?[curHafeziPage]:[curHafeziPage,curHafeziPage+1,curHafeziPage+2].filter(x=>x<=611);r.innerHTML="";for(const pg of pages){const d=document.createElement("div");d.className="mb2";r.appendChild(d);await qRenderPdfPage(pg,d);const l=document.createElement("div");l.className="tc t11 mt1";l.textContent="পৃষ্ঠা "+bn(pg)+" / ৬১১";d.appendChild(l);}if(!qFlip&&curHafeziPage+3<=611){const b=document.createElement("button");b.className="qbtn w100 mt2";b.textContent="পরের পৃষ্ঠাগুলো লোড করুন ›";b.onclick=()=>loadHafeziPage(curHafeziPage+3);r.appendChild(b);}}catch(e){console.warn("quran pdf",e);qPdfFallback();}}
 
 async function loadHafeziPage(pg){curHafeziPage=Math.max(1,Math.min(611,Number(pg)||1));localStorage.setItem("amic_q_page",curHafeziPage);qShowReader("হাফেজী কুরআন");$("q-reader").innerHTML="পৃষ্ঠা লোড হচ্ছে...";
  if(qReaderMode==="pdf"){qRenderPdf();}
@@ -2393,39 +2433,8 @@ async function downloadCard() {
   const role = me.MemberID === "AM-07" ? "👑 পরিচালক" : (me.Designation || "সদস্য");
   const addr = [me.Village, me.Thana, me.District].filter(Boolean).join(", ") || "—";
   try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch(e) {}
-  const c = document.createElement("canvas"); c.width = 1080; c.height = 1080;
-  const x = c.getContext("2d");
-  const F = (w, sz) => `${w} ${sz}px 'Noto Sans Bengali', sans-serif`;
-  const grad = x.createLinearGradient(0, 0, 1080, 1080);
-  grad.addColorStop(0, "#041e38"); grad.addColorStop(.55, "#0b4c84"); grad.addColorStop(1, "#065f46");
-  x.fillStyle = grad; x.fillRect(0, 0, 1080, 1080);
-  x.strokeStyle = "#fbbf24"; x.lineWidth = 10; x.strokeRect(18, 18, 1044, 1044);
-  x.textAlign = "center";
-  x.fillStyle = "#fbbf24"; x.font = F(700, 34); x.fillText("উম্মাহর স্বার্থে সততা নিষ্ঠার সাথে", 540, 80);
-  x.fillStyle = "#ffffff"; x.font = F(800, 60); x.fillText("আল মিসবাহ ইসলামিক সোসাইটি", 540, 148);
-  x.fillStyle = "#bfdbfe"; x.font = F(500, 32); x.fillText("অস্থায়ী কার্যালয়: ছোট কাইলাটি, নেত্রকোণা", 540, 196);
-  // Photo (circle) with initials fallback
-  const cx = 540, cy = 332, r = 106;
-  const drawInitials = () => { x.save(); x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fillStyle = "#0b4c84"; x.fill(); x.clip(); x.fillStyle = "#fbbf24"; x.font = F(800, 96); x.textAlign = "center"; x.fillText((me.Name || "?").slice(0, 1), cx, cy + 34); x.restore(); };
-  let drewPhoto = false;
-  if (me.PhotoURL) {
-    try {
-      const img = await new Promise((res, rej) => { const im = new Image(); im.crossOrigin = "anonymous"; im.onload = () => res(im); im.onerror = rej; im.src = me.PhotoURL; });
-      x.save(); x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.clip();
-      // Blurred cover fill behind, then whole photo contained on top: nothing is cropped.
-      const scB = Math.max((r * 2) / img.width, (r * 2) / img.height) * 1.15, wB = img.width * scB, hB = img.height * scB;
-      try { x.filter = "blur(16px) brightness(0.92)"; } catch(e) {}
-      x.drawImage(img, cx - wB / 2, cy - hB / 2, wB, hB);
-      try { x.filter = "none"; } catch(e) {}
-      const sc = Math.min((r * 2) / img.width, (r * 2) / img.height), w = img.width * sc, h = img.height * sc;
-      x.drawImage(img, cx - w / 2, cy - h / 2, w, h); x.restore(); drewPhoto = true;
-    } catch(e) {}
-  }
-  if (!drewPhoto) drawInitials();
-  x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.strokeStyle = "#fbbf24"; x.lineWidth = 8; x.stroke();
-  x.textAlign = "center"; x.fillStyle = "#ffffff"; x.font = F(800, 52); x.fillText(me.Name || "", 540, 500);
-  x.fillStyle = "#fbbf24"; x.font = F(800, 36); x.fillText(role, 540, 550);
-  // Info table: label column | value column
+  // Same portrait card as the on-screen preview (#idc-el): royal header,
+  // white/blue body, gold border, rounded corners, overlapping round photo.
   const rows = [
     ["সদস্য আইডি", displayMemberId(me)],
     ["ঠিকানা", addr],
@@ -2435,31 +2444,81 @@ async function downloadCard() {
     ...(me.BloodGroup ? [["রক্তের গ্রুপ", me.BloodGroup]] : []),
     ["মোবাইল", me.WhatsApp || "—", "phone"]
   ];
-  const tx = 120, tw = 840, rh = 60, ty = 578 + (7 - rows.length) * 30;
-  x.fillStyle = "rgba(255,255,255,.96)";
-  x.beginPath(); if (x.roundRect) x.roundRect(tx, ty, tw, rh * rows.length, 24); else x.rect(tx, ty, tw, rh * rows.length); x.fill();
+  const W = 1080, rh = 92, infoY = 1010, H = infoY + rh * rows.length + 56;
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const x = c.getContext("2d");
+  const F = (w, sz) => `${w} ${sz}px 'Noto Sans Bengali', sans-serif`;
+  const rr = (a,b,w,h,r) => { x.beginPath(); if (x.roundRect) x.roundRect(a,b,w,h,r); else x.rect(a,b,w,h); };
+  // Card body clipped to rounded corners (transparent outside, like preview)
+  rr(6, 6, W-12, H-12, 64); x.save(); x.clip();
+  const body = x.createLinearGradient(0, 0, W, H);
+  body.addColorStop(0, "#ffffff"); body.addColorStop(1, "#eff6ff");
+  x.fillStyle = body; x.fillRect(0, 0, W, H);
+  // Royal header (same gradient as preview .royal)
+  const head = x.createLinearGradient(0, 0, W, 430);
+  head.addColorStop(0, "#041e38"); head.addColorStop(.55, "#0b4c84"); head.addColorStop(1, "#1565c0");
+  x.fillStyle = head; x.fillRect(0, 0, W, 430);
+  x.textAlign = "center";
+  x.fillStyle = "#fbbf24"; x.font = F(700, 36); x.fillText("উম্মাহর স্বার্থে সততা নিষ্ঠার সাথে", W/2, 92);
+  x.fillStyle = "#ffffff"; x.font = F(800, 64); x.fillText("আল মিসবাহ ইসলামিক সোসাইটি", W/2, 176);
+  x.fillStyle = "#bfdbfe"; x.font = F(500, 36); x.fillText("অস্থায়ী কার্যালয়: ছোট কাইলাটি, নেত্রকোণা", W/2, 238);
+  // Photo overlapping header/body boundary, gold ring (preview: margin-top:-34px)
+  const cx = W/2, cy = 430, r = 152;
+  x.save(); x.shadowColor = "rgba(4,30,56,.35)"; x.shadowBlur = 28; x.shadowOffsetY = 12;
+  x.beginPath(); x.arc(cx, cy, r, 0, Math.PI*2); x.fillStyle = "#0b4c84"; x.fill(); x.restore();
+  let drewPhoto = false;
+  if (me.PhotoURL) {
+    try {
+      const img = await new Promise((res, rej) => { const im = new Image(); im.crossOrigin = "anonymous"; im.onload = () => res(im); im.onerror = rej; im.src = me.PhotoURL; });
+      x.save(); x.beginPath(); x.arc(cx, cy, r, 0, Math.PI*2); x.clip();
+      const scB = Math.max((r*2)/img.width, (r*2)/img.height) * 1.15, wB = img.width*scB, hB = img.height*scB;
+      try { x.filter = "blur(18px) brightness(0.92)"; } catch(e) {}
+      x.drawImage(img, cx-wB/2, cy-hB/2, wB, hB);
+      try { x.filter = "none"; } catch(e) {}
+      const sc = Math.min((r*2)/img.width, (r*2)/img.height), w = img.width*sc, h = img.height*sc;
+      x.drawImage(img, cx-w/2, cy-h/2, w, h); x.restore(); drewPhoto = true;
+    } catch(e) {}
+  }
+  if (!drewPhoto) { x.fillStyle = "#fbbf24"; x.font = F(800, 120); x.textAlign = "center"; x.fillText((me.Name || "?").slice(0,1), cx, cy+42); }
+  x.beginPath(); x.arc(cx, cy, r, 0, Math.PI*2); x.strokeStyle = "#fbbf24"; x.lineWidth = 11; x.stroke();
+  // Designation pill (preview .pill.b-soft), then name in navy on light body
+  x.font = F(800, 38); const pw = Math.min(W-160, x.measureText(role).width + 72);
+  rr(cx-pw/2, 622, pw, 64, 32); x.fillStyle = "#e0f2fe"; x.fill();
+  x.strokeStyle = "#bae6fd"; x.lineWidth = 2; x.stroke();
+  x.fillStyle = "#075985"; x.textAlign = "center"; x.fillText(role, cx, 666);
+  x.fillStyle = "#041e38"; let nfs = 60; x.font = F(800, nfs);
+  while (x.measureText(me.Name || "").width > W-140 && nfs > 34) { nfs -= 2; x.font = F(800, nfs); }
+  x.fillText(me.Name || "", cx, 770);
+  // Info box (preview: #f8fafc, #e2e8f0 border, label : value rows)
+  const tx = 72, tw = W - 144;
+  rr(tx, infoY-120, tw, rh*rows.length+24, 36); x.fillStyle = "#f8fafc"; x.fill();
+  x.strokeStyle = "#e2e8f0"; x.lineWidth = 3; x.stroke();
   rows.forEach((row, i) => {
-    const yy = ty + i * rh;
-    if (i > 0) { x.strokeStyle = "#e2e8f0"; x.lineWidth = 2; x.beginPath(); x.moveTo(tx + 24, yy); x.lineTo(tx + tw - 24, yy); x.stroke(); }
-    x.textAlign = "left"; x.fillStyle = "#64748b"; x.font = F(700, 30); x.fillText(row[0], tx + 36, yy + 41);
-    x.textAlign = "center"; x.fillStyle = "#94a3b8"; x.font = F(800, 30); x.fillText(":", tx + 292, yy + 41);
-    let vx = tx + 328;
+    const yy = infoY - 108 + i*rh;
+    if (i > 0) { x.strokeStyle = "#e2e8f0"; x.lineWidth = 2; x.beginPath(); x.moveTo(tx+28, yy); x.lineTo(tx+tw-28, yy); x.stroke(); }
+    x.textAlign = "left"; x.fillStyle = "#64748b"; x.font = F(700, 36); x.fillText(row[0], tx+40, yy+58);
+    x.textAlign = "center"; x.fillStyle = "#94a3b8"; x.font = F(800, 36); x.fillText(":", tx+330, yy+58);
+    let vx = tx + 372;
     if (row[2] === "phone") {
-      x.save(); x.translate(vx, yy + 16); x.scale(1.25, 1.25); x.fillStyle = "#16a34a";
+      x.save(); x.translate(vx, yy+22); x.scale(1.7, 1.7); x.fillStyle = "#16a34a";
       x.fill(new Path2D("M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"));
-      x.restore(); vx += 42;
+      x.restore(); vx += 58;
     }
     x.textAlign = "left"; x.fillStyle = row[0] === "রক্তের গ্রুপ" ? "#dc2626" : "#041e38";
-    let val = String(row[1]), fs = 32; x.font = F(800, fs);
-    const maxW = tx + tw - 36 - vx;
-    while (x.measureText(val).width > maxW && fs > 23) { fs -= 1; x.font = F(800, fs); }
+    let val = String(row[1]), fs = 40; x.font = F(800, fs);
+    const maxW = tx + tw - 40 - vx;
+    while (x.measureText(val).width > maxW && fs > 26) { fs -= 1; x.font = F(800, fs); }
     while (x.measureText(val).width > maxW && val.length > 4) val = val.slice(0, -2);
-    x.fillText(val, vx, yy + 41);
+    x.fillText(val, vx, yy+58);
   });
-  const a = document.createElement("a"); a.download = "AMIC-card-1080.png";
+  x.restore();
+  // Gold border on rounded sides (preview: 3px solid #fbbf24, radius 20px)
+  rr(8, 8, W-16, H-16, 62); x.strokeStyle = "#fbbf24"; x.lineWidth = 10; x.stroke();
+  const a = document.createElement("a"); a.download = "AMIC-card.png";
   try { a.href = c.toDataURL("image/png"); } catch(e) { return toast("ছবির কারণে কার্ড তৈরি হয়নি—আবার চেষ্টা করুন।", true); }
-  a.click(); toast("কার্ড ডাউনলোড হচ্ছে (1080×1080)।");
+  a.click(); toast("কার্ড ডাউনলোড হচ্ছে।");
 }
+
 
 </script>
 </body>
