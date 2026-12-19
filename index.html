@@ -928,9 +928,16 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
             <h4 class="t14 eb navy mb2"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>সবাইকে মেসেজ</h4>
             <form onsubmit="sendBroadcast(event)" class="flex col g2">
               <select id="bc-tgt"><option value="ALL">সব সদস্য</option><option value="COMMITTEE">শুধু পরিচালনা কমিটি</option></select>
+              <label class="lbl">কোথায় পাঠাবেন? <span class="req">*</span></label>
+              <div class="grid c3 mc1 g1" id="bc-chan">
+                <label class="flex aic g1 t12 b p2" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;"><input type="radio" name="bc-chan" value="GMAIL" style="width:auto;"> শুধু Gmail</label>
+                <label class="flex aic g1 t12 b p2" style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;"><input type="radio" name="bc-chan" value="WHATSAPP" style="width:auto;"> শুধু WhatsApp</label>
+                <label class="flex aic g1 t12 b p2" style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;"><input type="radio" name="bc-chan" value="BOTH" checked style="width:auto;"> Gmail + WhatsApp উভয়ই</label>
+              </div>
               <input type="text" id="bc-sub" required placeholder="বিষয় / শিরোনাম"><textarea id="bc-msg" rows="3" required placeholder="মেসেজ লিখুন..."></textarea>
-              <button type="submit" class="btn b-gold bsm"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>সবার জিমেইলে পাঠান</button>
+              <button type="submit" class="btn b-gold bsm"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>মেসেজ পাঠান</button>
             </form>
+            <div id="bc-wa-list" class="flex col g1 mt2"></div>
           </div>
         </div>
 
@@ -1029,7 +1036,8 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
     </div>
   </div>
   <div class="no-print p3 flex col g2" style="background:#f1f5f9;">
-    <div class="grid c2 g2"><a id="v-pdf-link" href="#" target="_blank" class="btn bsm b-gold hidden">📄 সরাসরি PDF খুলুন</a><button onclick="sendPdfWhatsApp()" class="btn bsm b-green">💬 WhatsApp-এ PDF দিন</button></div>
+    <div class="grid c2 g2"><a id="v-pdf-link" href="#" target="_blank" class="btn bsm b-gold hidden">📄 সরাসরি PDF খুলুন</a><button onclick="sendVoucherMsg('WHATSAPP')" class="btn bsm b-green">💬 শুধু WhatsApp-এ দিন</button></div>
+    <div class="grid c2 g2"><button onclick="sendVoucherMsg('GMAIL')" class="btn bsm b-navy">📧 শুধু Gmail-এ দিন</button><button onclick="sendVoucherMsg('BOTH')" class="btn bsm b-gold">📧💬 Gmail + WhatsApp উভয়ই</button></div>
     <div class="grid c2 g2"><button onclick="printTarget('v-paper')" class="btn bsm b-navy">🖨️ PDF সেভ / প্রিন্ট</button><button onclick="closeModal('v-modal')" class="btn bsm b-gray">বন্ধ করুন ✕</button></div>
   </div>
 </div></div>
@@ -1522,7 +1530,7 @@ function renderPayHist() {
     </div>`;
   }).join("");
 }
-function openVIdx(i) { const p = appData.payments[i]; if (!p) return; openVoucher({ receiptNo: p.ReceiptNo || "—", date: p.ApprovedAt || p.SubmittedAt, name: p.Name, whatsapp: p.WhatsApp, category: p.Category, detail: p.Detail, year: p.Year, method: p.Method, senderNo: p.SenderNo, trxId: p.TrxID, amount: p.Amount, status: p.Status, rejectReason: p.RejectReason, pdfUrl: p.PDFURL || "" }); }
+function openVIdx(i) { const p = appData.payments[i]; if (!p) return; openVoucher({ receiptNo: p.ReceiptNo || "—", date: p.ApprovedAt || p.SubmittedAt, name: p.Name, whatsapp: p.WhatsApp, email: p.Email || "", category: p.Category, detail: p.Detail, year: p.Year, method: p.Method, senderNo: p.SenderNo, trxId: p.TrxID, amount: p.Amount, status: p.Status, rejectReason: p.RejectReason, pdfUrl: p.PDFURL || "" }); }
 function openVoucher(v) {
   activeVoucher = v;
   $("v-no").textContent = v.receiptNo || "—"; $("v-dt").textContent = v.date || v.approvedAt || "";
@@ -1537,12 +1545,21 @@ function openVoucher(v) {
   if (typeof QRCode !== "undefined") new QRCode(qr, { text: url, width: 60, height: 60, colorDark: "#0b4c84", colorLight: "#ffffff" });
   openModal("v-modal");
 }
-function sendPdfWhatsApp() {
+function sendVoucherMsg(chan) {
   if (!activeVoucher) return; const v = activeVoucher;
-  let ph = String(v.whatsapp || "").replace(/[^0-9]/g, ""); if (ph.startsWith("01")) ph = "88" + ph;
-  const msg = v.pdfUrl ? `আসসালামু আলাইকুম *${v.name}*,%0A*আল মিসবাহ ইসলামিক সোসাইটি (AMIC)*-এর অফিসিয়াল PDF ভাউচার (${v.receiptNo} — ৳${bn(v.amount)}):%0A${v.pdfUrl}` : `আসসালামু আলাইকুম *${v.name}*, AMIC রশিদ নং: ${v.receiptNo}, টাকা: ৳${bn(v.amount)} (${v.status})`;
-  window.open(`https://wa.me/${ph}?text=${msg}`, "_blank");
+  const plain = v.pdfUrl ? `আসসালামু আলাইকুম ${v.name},\nআল মিসবাহ ইসলামিক সোসাইটি (AMIC)-এর অফিসিয়াল PDF ভাউচার (${v.receiptNo} — ৳${bn(v.amount)}):\n${v.pdfUrl}` : `আসসালামু আলাইকুম ${v.name}, AMIC রশিদ নং: ${v.receiptNo}, টাকা: ৳${bn(v.amount)} (${v.status})`;
+  if (chan === "GMAIL" || chan === "BOTH") {
+    const em = v.email || ((appData.members || []).find(m => String(m.WhatsApp) === String(v.whatsapp)) || {}).Email || "";
+    if (em) window.open(`mailto:${em}?subject=${encodeURIComponent("AMIC ভাউচার " + v.receiptNo)}&body=${encodeURIComponent(plain)}`, "_blank");
+    else toast("এই সদস্যের Gmail সেভ করা নেই — Gmail-এ পাঠানো গেল না", true);
+  }
+  if (chan === "WHATSAPP" || chan === "BOTH") {
+    let ph = String(v.whatsapp || "").replace(/[^0-9]/g, ""); if (ph.startsWith("01")) ph = "88" + ph;
+    if (ph) window.open(`https://wa.me/${ph}?text=${encodeURIComponent(plain)}`, "_blank");
+    else toast("WhatsApp নম্বর নেই", true);
+  }
 }
+function sendPdfWhatsApp() { sendVoucherMsg("WHATSAPP"); }
 function printTarget(id) { document.querySelectorAll(".print-me").forEach(e => e.classList.remove("print-me")); $(id).classList.add("print-me"); window.print(); }
 
 // ==================== PASSBOOK, MEMBERS, INVESTMENTS, FUNDS, COMMUNITY & BLOOD ====================
@@ -1859,7 +1876,34 @@ async function editLink(idx){ const links=[...((appData.publicInfo&&appData.publ
   links[idx]={...l,title:t,url:u}; showLoad("সেভ হচ্ছে..."); const r=await api({action:"updateCustomLinks",authPhone:currentUser.WhatsApp,authToken,links}); hideLoad(); toast(r.message||r.error,!r.ok); if(r.ok) syncLive(true); }
 async function addCustomLink() { const t = $("nl-tit").value.trim(), u = $("nl-url").value.trim(); if (!t || !u) return; const list = [...((appData.publicInfo && appData.publicInfo.customLinks) || []), { id: "L-" + Date.now(), title: t, url: u }]; showLoad("সেভ হচ্ছে..."); const r = await api({ action: "updateCustomLinks", authPhone: currentUser.WhatsApp, authToken, links: list }); hideLoad(); $("nl-tit").value = ""; $("nl-url").value = ""; toast(r.message || r.error, !r.ok); if (r.ok) syncLive(true); }
 async function delLink(idx) { const list = ((appData.publicInfo && appData.publicInfo.customLinks) || []).filter((_, i) => i !== idx); const r = await api({ action: "updateCustomLinks", authPhone: currentUser.WhatsApp, authToken, links: list }); if (r.ok) syncLive(true); }
-async function sendBroadcast(e) { e.preventDefault(); showLoad("পাঠানো হচ্ছে..."); const r = await api({ action: "sendEmailBroadcast", authPhone: currentUser.WhatsApp, authToken, target: $("bc-tgt").value, subject: $("bc-sub").value.trim(), message: $("bc-msg").value.trim() }); hideLoad(); toast(r.message || r.error, !r.ok); if (r.ok) e.target.reset(); }
+async function sendBroadcast(e) {
+  e.preventDefault();
+  const chan = (document.querySelector('input[name="bc-chan"]:checked') || {}).value || "BOTH";
+  const sub = $("bc-sub").value.trim(), msg = $("bc-msg").value.trim(), tgt = $("bc-tgt").value;
+  let gmailOk = null;
+  if (chan === "GMAIL" || chan === "BOTH") {
+    showLoad("Gmail-এ পাঠানো হচ্ছে...");
+    const r = await api({ action: "sendEmailBroadcast", authPhone: currentUser.WhatsApp, authToken, target: tgt, subject: sub, message: msg, channel: chan });
+    hideLoad(); gmailOk = !!r.ok;
+    toast(r.message || r.error, !r.ok);
+    if (!r.ok && chan === "GMAIL") return;
+  }
+  if (chan === "WHATSAPP" || chan === "BOTH") {
+    // WhatsApp-এ একসাথে সবাইকে অটো পাঠানো যায় না — প্রতিজনের বাটনে চাপ দিলে মেসেজসহ WhatsApp খুলবে
+    let list = (appData.members || []).filter(m => m.WhatsApp);
+    if (tgt === "COMMITTEE") list = list.filter(m => String(m.Committee).toUpperCase() === "YES" || (m.Designation && m.Designation !== "সদস্য"));
+    const text = encodeURIComponent("*" + sub + "*\n" + msg + "\n— আল মিসবাহ ইসলামিক সোসাইটি (AMIC)");
+    $("bc-wa-list").innerHTML = '<p class="t12 b navy">💬 WhatsApp: প্রতিজনের নামে চাপ দিয়ে পাঠান (' + bn(list.length) + ' জন)</p>' + list.map(m => {
+      let ph = String(m.WhatsApp).replace(/[^0-9]/g, ""); if (ph.startsWith("01")) ph = "88" + ph;
+      return '<a href="https://wa.me/' + ph + '?text=' + text + '" target="_blank" class="btn bsm b-green" style="justify-content:flex-start;">💬 ' + esc(m.Name) + ' (' + esc(m.WhatsApp) + ')</a>';
+    }).join("");
+    if (chan === "WHATSAPP") toast("নিচের তালিকা থেকে প্রতিজনকে WhatsApp-এ পাঠান");
+    else if (gmailOk) toast("Gmail পাঠানো হয়েছে — এখন নিচে WhatsApp তালিকা");
+  } else {
+    $("bc-wa-list").innerHTML = "";
+  }
+  if (gmailOk && chan === "GMAIL") e.target.reset();
+}
 async function addInvSubmit(e) { e.preventDefault(); showLoad("সেভ হচ্ছে..."); const r = await api({ action: "addInvestment", authPhone: currentUser.WhatsApp, authToken, customerName: $("ai-cn").value.trim(), customerPhone: $("ai-cp").value.trim(), customerAddress: $("ai-ca").value.trim(), productName: $("ai-pr").value.trim(), purchasePrice: $("ai-cost").value, months: $("ai-mo").value, profitRate: $("ai-rt").value, installmentDay: $("ai-day").value, wakeelName: $("ai-wk").value.trim(), guarantor: ($("ai-guar") ? $("ai-guar").value.trim() : ""), guarantorName: ($("ai-guar") ? $("ai-guar").value.trim() : ""), witness1: $("ai-w1").value.trim(), witness2: $("ai-w2").value.trim(), docStampBase64: dImgs.stamp || "", docNidBase64: dImgs.nid || "", docProductBase64: dImgs.prod || "", docHandoverBase64: dImgs.hand || "", docExtraBase64: dImgs.extra || "" }); hideLoad(); toast(r.message || r.error, !r.ok); if (r.ok) { e.target.reset(); dImgs = {}; syncLive(true); } }
 async function recInv(id, amt) { if (!confirm(`৳${bn(amt)} কিস্তি রেকর্ড করবেন?`)) return; const r = await api({ action: "recordInvestPayment", authPhone: currentUser.WhatsApp, authToken, investId: id, amount: amt }); toast(r.message || r.error, !r.ok); if (r.ok) syncLive(true); }
 async function togSch(id) { const r = await api({ action: "toggleScheduleStatus", authPhone: currentUser.WhatsApp, authToken, id }); if (r.ok) syncLive(true); }
