@@ -87,8 +87,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--navy);box-shadow:0 0 
 .bnav-dot{position:absolute;top:4px;right:calc(50% - 22px);background:#dc2626;color:#fff;font-size:9.5px;min-width:17px;height:17px;padding:0 4px;border-radius:99px;display:flex;align-items:center;justify-content:center;}
 .avatar{border-radius:50%;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:#dbeafe;color:var(--navy);font-weight:800;}
 .dash-welcome{text-align:center;color:#fbbf24;padding:2px 48px 0;display:flex;flex-direction:column;align-items:center;gap:1px;}.dash-welcome .ar{font-family:'Amiri','Aref Ruqaa',serif;font-size:27px;line-height:1.5;font-weight:700;direction:rtl;unicode-bidi:isolate;}.dash-welcome .bn{font-family:'Noto Sans Bengali',sans-serif;font-size:15px;font-weight:800;line-height:1.3;}
-.dash-identity{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;margin-top:8px;padding:0 8px;}.dash-identity #h-name{display:block;color:#fff;line-height:1.3;word-break:break-word;}.dash-identity #h-badge{display:inline-block;}
-.dash-photo{position:relative;width:58px;height:58px;border:3px solid #fbbf24;background:linear-gradient(145deg,#fff,#dbeafe);box-shadow:0 6px 18px rgba(0,0,0,.28),0 0 0 3px rgba(251,191,36,.18);font-size:22px;}
+.dash-identity{display:flex;flex-direction:row;align-items:center;gap:12px;text-align:left;padding:0 52px 0 2px;min-height:66px;}.dash-identity .dash-id-txt{display:flex;flex-direction:column;gap:2px;min-width:0;}.dash-identity #h-name{display:block;color:#fff;line-height:1.3;word-break:break-word;}.dash-identity #h-badge{display:block;color:#fbbf24;font-size:13px;font-weight:700;background:none;padding:0;}
+.dash-photo{position:relative;width:64px;height:64px;flex:0 0 64px;border:3px solid #fbbf24;background:linear-gradient(145deg,#fff,#dbeafe);box-shadow:0 6px 18px rgba(0,0,0,.28),0 0 0 3px rgba(251,191,36,.18);font-size:22px;}
 .dash-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block;}
 /* Wealth ring: one square box, concentric circles, exact segment starts */
 .wealth-hero{justify-content:center;}
@@ -375,14 +375,16 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
     <section id="view-home" class="anim flex col g3">
       <div class="islamic-bg p4" style="border-radius:24px;color:#fff;box-shadow:0 14px 32px rgba(4,30,56,.32);border:1px solid rgba(251,191,36,.3);">
         <div class="mb2" style="position:relative;">
-          <div class="dash-welcome"><span class="ar" dir="rtl" lang="ar">أهلاً وسهلاً</span><span class="bn">স্বাগতম</span></div>
           <div class="dash-identity">
             <div id="h-photo" class="avatar dash-photo" aria-label="আপনার ছবি"><span>স</span></div>
-            <span id="h-name" class="t18 eb"></span>
-            <span id="h-badge" class="pill" style="background:#fbbf24;color:#041e38;">সদস্য</span>
-            <div id="h-meta" class="t11" style="color:#bfdbfe;"></div>
+            <div class="dash-id-txt">
+              <span id="h-name" class="t18 eb"></span>
+              <span id="h-badge">পদবি: সদস্য</span>
+              <div id="h-meta" class="t11" style="color:#bfdbfe;"></div>
+            </div>
           </div>
-          <button onclick="togglePriv()" id="priv-btn" class="btn bsm" style="position:absolute;top:0;right:0;background:rgba(255,255,255,.16);color:#fff;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          <div class="dash-welcome"><span class="ar" dir="rtl" lang="ar">أهلاً وسهلاً</span><span class="bn">স্বাগতম</span></div>
+          <button type="button" onclick="togglePriv()" id="priv-btn" aria-label="টাকা দেখান/লুকান" class="btn bsm" style="position:absolute;top:0;right:0;background:rgba(255,255,255,.16);color:#fff;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
         </div>
 
         <div id="fin-hero-wrap">
@@ -1086,16 +1088,19 @@ function isUserAdmin() {
   return co.includes(currentUser.MemberID);
 }
 
+function num(v){ if(typeof v==="number") return isFinite(v)?v:0; const t=String(v==null?"":v).replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)).replace(/[^0-9.\-]/g,""); const n=parseFloat(t); return isFinite(n)?n:0; }
 function anim(id, val, pref = "৳ ") {
   const el = $(id); if (!el) return;
+  if (el._raf) cancelAnimationFrame(el._raf);
   if (hideM && pref.includes("৳")) { el.textContent = "৳ ••••••"; return; }
-  const end = Number(val || 0), dur = 750, t0 = performance.now();
+  const end = num(val), dur = 1200, t0 = performance.now();
+  el.textContent = pref + bn(0);
   function fr(now) {
     const p = Math.min((now - t0) / dur, 1), e = 1 - Math.pow(1 - p, 4);
     el.textContent = pref + bn(Math.round(e * end));
-    if (p < 1) requestAnimationFrame(fr);
+    if (p < 1) el._raf = requestAnimationFrame(fr); else el._raf = null;
   }
-  requestAnimationFrame(fr);
+  el._raf = requestAnimationFrame(fr);
 }
 
 async function api(payload) {
@@ -1168,18 +1173,18 @@ async function submitLogin(e) {
   }catch(err){}
   if(!optimistic) showLoad("লগইন হচ্ছে...");
   try {
-    const res = await api({ action: "login", whatsapp: phone, password: pass });
+    let res; try { res = await api({ action: "login", whatsapp: phone, password: pass }); } catch(e1) { await new Promise(r=>setTimeout(r,900)); res = await api({ action: "login", whatsapp: phone, password: pass }); }
     hideLoad(); if (!res.ok) { if(optimistic) doLogout(); return toast(res.error, true); }
     currentUser = res.user; authToken = res.token; appData = res.dashboard; saveSess(); renderApp();
     toast("আহলান সাহলান! সফলভাবে প্রবেশ করেছেন।");
-  } catch (err) { hideLoad(); if(!optimistic) toast("ইন্টারনেট সংযোগ চেক করুন!", true); }
+  } catch (err) { hideLoad(); if(!optimistic && navigator.onLine===false) toast("ইন্টারনেট সংযোগ চেক করুন!", true); else if(!optimistic) toast("সার্ভারে পৌঁছানো যাচ্ছে না, আবার চাপ দিন।", true); }
 }
 function saveSess() { try { if(currentUser&&currentUser.WhatsApp) localStorage.setItem("amic_last_phone",String(currentUser.WhatsApp)); localStorage.setItem(S_KEY, JSON.stringify({ user: currentUser, token: authToken, dashboard: appData })); if (appData && appData.publicInfo) localStorage.setItem(P_KEY, JSON.stringify(appData.publicInfo)); } catch (e) {} }
 async function syncLive(show) {
   if (!currentUser || !authToken) return;
   $("sync-badge").classList.remove("hidden");
   try {
-    const res = await api({ action: "getDashboardData", authPhone: currentUser.WhatsApp, authToken, force: show });
+    let res; try { res = await api({ action: "getDashboardData", authPhone: currentUser.WhatsApp, authToken, force: show }); } catch(e1) { await new Promise(r=>setTimeout(r,900)); res = await api({ action: "getDashboardData", authPhone: currentUser.WhatsApp, authToken, force: show }); }
     $("sync-badge").classList.add("hidden");
     if (!res.ok) { doLogout(); return toast(res.error, true); }
     currentUser = res.user; appData = res.dashboard; saveSess(); renderApp();
@@ -1247,12 +1252,16 @@ function renderApp() {
   $("auth-screen").classList.add("hidden"); $("app-screen").classList.remove("hidden");
   if (appData.publicInfo) applyPub(appData.publicInfo);
   const isAdmin = isUserAdmin(), isCom = isAdmin || String(currentUser.Committee).toUpperCase() === "YES";
-  const _me = (appData.members || []).find(m => m.MemberID === currentUser.MemberID) || currentUser;
-  const _dname = (_me.Name || currentUser.Name || "").trim() || (isSuperDirector() ? "মোজাম্মেল হক" : "সদস্য");
+  const _digits = v => String(v||"").replace(/\D/g,"").slice(-11);
+  const _me = (appData.members || []).find(m => (currentUser.MemberID && m.MemberID === currentUser.MemberID) || (_digits(m.WhatsApp) && _digits(m.WhatsApp) === _digits(currentUser.WhatsApp))) || currentUser;
+  const _pick = (...vs) => { for (const v of vs) { const t = String(v==null?"":v).trim(); if (t && t !== "সদস্যের নাম") return t; } return ""; };
+  const _dname = _pick(_me.Name,_me.name,_me.FullName,currentUser.Name,currentUser.name,currentUser.FullName) || (isSuperDirector() ? "মোজাম্মেল হক" : "সদস্য");
+  const _desig = (isSuperDirector() || isAdmin) ? "👑 পরিচালক" : (_pick(_me.Designation,_me.designation,currentUser.Designation,currentUser.designation) || "সদস্য");
   $("h-name").textContent = _dname;
-  $("h-badge").textContent = (isSuperDirector() || isAdmin) ? "👑 পরিচালক" : ((_me.Designation || currentUser.Designation || "").trim() || "সদস্য");
-  const _photo = _me.PhotoURL || currentUser.PhotoURL || (isSuperDirector() && appData.publicInfo ? appData.publicInfo.adminPhotoUrl : "");
-  $("h-photo").innerHTML = `<span>${esc(_dname.slice(0, 1))}</span>` + (_photo ? `<img src="${esc(_photo)}" alt="${esc(_dname)}" loading="lazy" onerror="this.remove()">` : "");
+  $("h-badge").textContent = "পদবি: " + _desig;
+  let _photo = _pick(_me.PhotoURL,_me.Photo,_me.photoUrl,_me.photo,_me.ImageURL,currentUser.PhotoURL,currentUser.Photo,currentUser.photoUrl,currentUser.photo, (isSuperDirector() && appData.publicInfo ? appData.publicInfo.adminPhotoUrl : ""));
+  const _dm = _photo.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?[^"']*id=)([\w-]{10,})/); if (_dm) _photo = "https://drive.google.com/thumbnail?id=" + _dm[1] + "&sz=w400";
+  $("h-photo").innerHTML = `<span>${esc(_dname.slice(0, 1))}</span>` + (_photo ? `<img src="${esc(_photo)}" alt="${esc(_dname)}" referrerpolicy="no-referrer" onerror="this.remove()">` : "");
   $("h-meta").textContent = `আইডি: ${displayMemberId(currentUser)} • শেয়ার: ${bn(currentUser.Shares)}টি (মাসিক ৳${bn(currentUser.Shares * 1000)})`;
 
   $("brand-alert").classList.toggle("hidden", !(isAdmin && (!appData.publicInfo.logoUrl || !appData.publicInfo.adminPhotoUrl)));
@@ -1282,8 +1291,10 @@ function setInvSlotMode(m) {
   renderMonthlyKistiCards();
 }
 
+let _zeroSyncTried = false;
 function renderHome() {
-  const s = appData.summary, isAdmin = isUserAdmin();
+  const s = appData.summary || {}, isAdmin = isUserAdmin();
+  if (s.visible && !_zeroSyncTried && !num(s.totalWealth) && !num(s.totalCapital) && !num(s.totalInvested) && currentUser && authToken) { _zeroSyncTried = true; setTimeout(() => syncLive(false), 60); }
   $("fin-hero-wrap").classList.toggle("hidden", !s.visible);
   $("share-val-card").classList.toggle("hidden", !s.visible);
   $("fin-hidden-msg").classList.toggle("hidden", s.visible);
@@ -1292,24 +1303,26 @@ function renderHome() {
     anim("a-wealth", s.totalWealth); anim("a-cap", s.totalCapital); anim("a-prof", s.totalProfit);
     anim("a-cash", s.cashSurplus); anim("a-rec", s.totalReceivable); anim("a-share-val", s.perShareValue);
 
-    const incTot = Number(s.totalCapital || 0) + Number(s.totalProfit || 0);
+    const incTot = num(s.totalCapital) + num(s.totalProfit);
     $("ring-lbl-inc").textContent = "৳ " + bn(incTot);
-    $("ring-lbl-inv").textContent = "৳ " + bn(s.totalInvested);
-    $("ring-lbl-exp").textContent = "৳ " + bn(s.totalExpenses);
-    $("h-mem-sh").textContent = `${bn(s.totalMembers)} সদস্য • ${bn(s.totalShares)} শেয়ার`;
-    $("h-don-bal").textContent = `ডোনেশন ফান্ড: ৳ ${bn(s.donationBalance)}`;
-    $("h-inv-tot").textContent = `মোট ইনভেস্ট: ৳ ${bn(s.totalInvested)}`;
-    $("sv-my").textContent = `আপনার ${bn(currentUser.Shares)} শেয়ারের মূল্য: ৳ ${bn((s.perShareValue || 0) * (currentUser.Shares || 1))}`;
+    $("ring-lbl-inv").textContent = "৳ " + bn(num(s.totalInvested));
+    $("ring-lbl-exp").textContent = "৳ " + bn(num(s.totalExpenses));
+    $("h-mem-sh").textContent = `${bn(num(s.totalMembers))} সদস্য • ${bn(num(s.totalShares))} শেয়ার`;
+    $("h-don-bal").textContent = `ডোনেশন ফান্ড: ৳ ${bn(num(s.donationBalance))}`;
+    $("h-inv-tot").textContent = `মোট ইনভেস্ট: ৳ ${bn(num(s.totalInvested))}`;
+    $("sv-my").textContent = `আপনার ${bn(currentUser.Shares)} শেয়ারের মূল্য: ৳ ${bn(num(s.perShareValue) * num(currentUser.Shares || 1))}`;
 
     // Wealth ring: pathLength=100 on every circle, so all segments start
     // exactly at the top and end at the exact angle for their fraction.
-    const maxRef = Math.max(1, incTot, Number(s.totalInvested || 0));
-    const ringFrac = v => Math.max(0, Math.min(1, Number(v) || 0));
-    setTimeout(() => {
+    const maxRef = Math.max(1, incTot, num(s.totalInvested));
+    const ringFrac = v => Math.max(0, Math.min(1, num(v)));
+    ["ring-inc","ring-inv","ring-exp"].forEach(id => { const el=$(id); if(el){ el.style.transition="none"; el.style.strokeDashoffset=100; } });
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      $("ring-inc").style.transition=""; $("ring-inv").style.transition=""; $("ring-exp").style.transition="";
       $("ring-inc").style.strokeDashoffset = 100 * (1 - ringFrac(incTot / maxRef));
-      $("ring-inv").style.strokeDashoffset = 100 * (1 - ringFrac(Number(s.totalInvested || 0) / maxRef));
-      $("ring-exp").style.strokeDashoffset = 100 * (1 - ringFrac(Math.max(0.12, Math.min(0.8, Number(s.totalExpenses || 0) / Math.max(1, incTot) * 6))));
-    }, 120);
+      $("ring-inv").style.strokeDashoffset = 100 * (1 - ringFrac(num(s.totalInvested) / maxRef));
+      $("ring-exp").style.strokeDashoffset = 100 * (1 - ringFrac(Math.max(0.12, Math.min(0.8, num(s.totalExpenses) / Math.max(1, incTot) * 6))));
+    }));
   }
 
   renderMonthlyKistiCards();
@@ -1351,7 +1364,7 @@ function renderMonthlyKistiCards() {
   $("ik-pct").textContent = bn(iPct) + "%"; setTimeout(() => $("ik-bar").style.width = iPct + "%", 160);
 }
 
-function togglePriv() { hideM = !hideM; $("priv-btn").innerHTML = hideM ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 3.9M6.6 6.9C3.6 8.8 2 12 2 12s3.5 7 10 7c1.5 0 2.9-.4 4.1-1"/></svg>` : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>`; renderHome(); }
+function togglePriv() { hideM = !hideM; if (!hideM) { _zeroSyncTried = false; } $("priv-btn").innerHTML = hideM ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 3.9M6.6 6.9C3.6 8.8 2 12 2 12s3.5 7 10 7c1.5 0 2.9-.4 4.1-1"/></svg>` : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>`; renderHome(); }
 
 // ==================== PAYMENT & VOUCHER ====================
 function initPaySelects() {
@@ -2283,7 +2296,7 @@ function sendBotMsg(e) {
     ans = `👤 <b>${esc(matchedMember.Name)}</b> (${esc(matchedMember.Designation)})<br>• শেয়ার সংখ্যা: <b>${bn(matchedMember.Shares)}টি</b> (মাসিক কিস্তি ৳${bn(matchedMember.Shares * 1000)})<br>• উদ্বৃত্ত পয়েন্ট: <b>${bn(matchedMember.points.net)}</b> (লেভেল-${bn(matchedMember.points.level)})<br>${matchedMember.Thana ? `• এলাকা: ${esc(matchedMember.Thana)}, ${esc(matchedMember.District)}` : ""}`;
   } else if (lq.includes("মূলধন") || lq.includes("লাভ") || lq.includes("সম্পদ") || lq.includes("শেয়ারের দাম") || lq.includes("টাকা কত") || lq.includes("capital") || lq.includes("profit")) {
     ans = s.visible
-      ? `📊 <b>AMIC লাইভ আর্থিক হিসাব:</b><br>• সর্বমোট সম্পদ: <b>৳ ${bn(s.totalWealth)}</b><br>• মোট মূলধন: <b>৳ ${bn(s.totalCapital)}</b><br>• আজ পর্যন্ত মোট লাভ: <b>৳ ${bn(s.totalProfit)}</b><br>• ১টি শেয়ারের বর্তমান দাম: <b>৳ ${bn(s.perShareValue)}</b><br>• হাতে উদ্বৃত্ত: <b>৳ ${bn(s.cashSurplus)}</b> • উসুল বাকি: <b>৳ ${bn(s.totalReceivable)}</b><br>• মোট ব্যয়: ৳ ${bn(s.totalExpenses)} • ডোনেশন ফান্ড: ৳ ${bn(s.donationBalance)}`
+      ? `📊 <b>AMIC লাইভ আর্থিক হিসাব:</b><br>• সর্বমোট সম্পদ: <b>৳ ${bn(s.totalWealth)}</b><br>• মোট মূলধন: <b>৳ ${bn(s.totalCapital)}</b><br>• আজ পর্যন্ত মোট লাভ: <b>৳ ${bn(s.totalProfit)}</b><br>• ১টি শেয়ারের বর্তমান দাম: <b>৳ ${bn(s.perShareValue)}</b><br>• হাতে উদ্বৃত্ত: <b>৳ ${bn(s.cashSurplus)}</b> • উসুল বাকি: <b>৳ ${bn(s.totalReceivable)}</b><br>• মোট ব্যয়: ৳ ${bn(num(s.totalExpenses))} • ডোনেশন ফান্ড: ৳ ${bn(num(s.donationBalance))}`
       : "আর্থিক সারসংক্ষেপ বর্তমানে পরিচালক কর্তৃক সংরক্ষিত আছে।";
   } else if (lq.includes("আমার") || lq.includes("পয়েন্ট") || lq.includes("point") || lq.includes("লেভেল")) {
     ans = `🏆 <b>${esc(currentUser.Name)}</b>, আপনার লাইভ তথ্য:<br>• শেয়ার: <b>${bn(me.Shares)}টি</b> (মাসিক কিস্তি ৳${bn(me.Shares * 1000)})<br>• উদ্বৃত্ত পয়েন্ট: <b>${bn(me.points.net)}</b> | লেভেল: <b>${bn(me.points.level)}</b><br>• ১ শেয়ারের বর্তমান দাম অনুযায়ী আপনার শেয়ারের মূল্য: <b>৳ ${bn((s.perShareValue || 0) * me.Shares)}</b>।`;
@@ -2292,7 +2305,7 @@ function sendBotMsg(e) {
     const s30 = (appData.schedules || []).filter(x => String(x.DayType) === "30").reduce((a, b) => a + Number(b.Amount || 0), 0);
     ans = `<svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='#fbbf24' stroke-width='2' style='vertical-align:-3px'><rect x='3' y='5' width='18' height='16' rx='2'/><path d='M3 10h18M8 3v4M16 3v4'/></svg> <b>বিনিয়োগ কিস্তির লাইভ হিসাব:</b><br>• ১৫ তারিখে (১–১৫ তারিখ): মোট <b>৳ ${bn(s15)}</b><br>• ৩০ তারিখে (১৬–৩০ তারিখ): মোট <b>৳ ${bn(s30)}</b><br>• মাসে মোট উত্তোলনযোগ্য: <b>৳ ${bn(s15 + s30)}</b>।`;
   } else if (lq.includes("ডোনেশন") || lq.includes("দান") || lq.includes("ব্যয়") || lq.includes("খরচ")) {
-    ans = `🤲 ডোনেশন ফান্ড উদ্বৃত্ত: <b>৳ ${bn(s.donationBalance)}</b> (মোট আয় ৳${bn(s.donIncome)})।<br>📊 সমিতির মোট পরিচালনা ব্যয়: <b>৳ ${bn(s.totalExpenses)}</b>।`;
+    ans = `🤲 ডোনেশন ফান্ড উদ্বৃত্ত: <b>৳ ${bn(num(s.donationBalance))}</b> (মোট আয় ৳${bn(s.donIncome)})।<br>📊 সমিতির মোট পরিচালনা ব্যয়: <b>৳ ${bn(num(s.totalExpenses))}</b>।`;
   } else if (lq.includes("নামাজ") || lq.includes("ওয়াক্ত") || lq.includes("তাসবীহ") || lq.includes("কুরআন") || lq.includes("দুআ")) {
     ans = `🕌 নিচের <b>'দ্বীনি আমল'</b> বাটনে চাপ দিয়ে ${latestPrayerLoc}-এর ৫ ওয়াক্ত নামাজ, ৪ যিকিরের তাসবীহ, ৭টি মাসনূন দুআ, দৈনিক রুটিন এবং ১১৪ সূরা ও হাফেজী কুরআন পড়তে পারবেন!`;
   } else if (lq.includes("জমা") || lq.includes("pdf") || lq.includes("ভাউচার") || lq.includes("রশিদ")) {
