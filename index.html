@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#0b4c84">
-<meta name="amic-version" content="2026.12.19-instant-react-login-notice1">
+<meta name="amic-version" content="2026.12.19-notice-edit-form1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AMIC App">
 <link rel="manifest" href="manifest.json">
@@ -1079,6 +1079,20 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
   </form>
 </div></div>
 
+<div id="ne-modal" class="modal-bg hidden" style="z-index:70;"><div class="modal p4 flex col g2">
+  <div class="flex jcb aic"><h3 class="t16 eb navy">🔔 নোটিফিকেশন / নোটিশ এডিট</h3><button type="button" onclick="closeModal('ne-modal')">✕</button></div>
+  <p class="t11 mut">প্রথমে যেভাবে সেটআপ দিয়েছিলেন, ঠিক সেই ফর্মেই সব তথ্য বসানো আছে। শুধু যা বদলাবেন তা বদলে সেভ করুন।</p>
+  <form onsubmit="submitNoticeEdit(event)" class="flex col g2">
+    <input type="hidden" id="ne-id">
+    <input type="text" id="ne-tit" required placeholder="শিরোনাম (হেডলাইন)">
+    <textarea id="ne-body" rows="4" placeholder="বিস্তারিত লিখুন (সব সদস্য ড্যাশবোর্ডের বোর্ডে দেখবেন)"></textarea>
+    <input type="url" id="ne-url" placeholder="লিংক URL (ঐচ্ছিক)">
+    <div><label class="lbl">পোস্টার ছবি (ঐচ্ছিক)</label><div id="ne-prev" class="mb2"></div><input type="file" id="ne-img" accept="image/*" onchange="readImg(event,b=>{nePhoto=b;nePreview(b)},1000)" style="padding:6px;"><label class="t11 mut flex aic g1 mt1"><input type="checkbox" id="ne-rmimg" style="width:auto;"> পোস্টার ছবি সরিয়ে দিন</label></div>
+    <div class="grid c2 g2"><select id="ne-pri"><option value="">সাধারণ</option><option value="🔴 জরুরি: ">🔴 জরুরি</option><option value="🟡 গুরুত্বপূর্ণ: ">🟡 গুরুত্বপূর্ণ</option></select><select id="ne-days"><option value="1">ড্যাশবোর্ডে ১ দিন</option><option value="2">ড্যাশবোর্ডে ২ দিন</option><option value="3">ড্যাশবোর্ডে ৩ দিন</option><option value="5">ড্যাশবোর্ডে ৫ দিন</option><option value="7">ড্যাশবোর্ডে ৭ দিন</option><option value="15">ড্যাশবোর্ডে ১৫ দিন</option><option value="30">ড্যাশবোর্ডে ৩০ দিন</option><option value="0">মেয়াদ ছাড়া (লুকানো পর্যন্ত)</option></select></div>
+    <p class="t11 mut">মেয়াদ শেষ হলে ড্যাশবোর্ড থেকে নিজে নিজে লুকিয়ে যাবে, কিন্তু নোটিফিকেশন বোর্ডের হিস্টোরিতে সবার জন্য থেকে যাবে।</p>
+    <div class="grid c2 g2"><button type="button" onclick="closeModal('ne-modal')" class="btn b-gray bsm">বাতিল</button><button class="btn b-navy bsm">✓ এডিট সেভ করুন</button></div>
+  </form>
+</div></div>
 <div id="crop-modal" class="modal-bg hidden" style="z-index:80;"><div class="modal p4 flex col g2">
   <div class="flex jcb aic"><h3 class="t14 eb navy">📷 ছবি ঠিক করে বসান</h3><button onclick="closeModal('crop-modal')">✕</button></div>
   <input type="file" id="crop-file" accept="image/*" onchange="onCropFile(event)" style="padding:8px;background:#f8fafc;">
@@ -2858,32 +2872,62 @@ async function editDonationRow(id){ const d=(appData.donations||[]).find(x=>Stri
   if(!r.ok){ hideLoad(); return toast(r.error||"এডিট হয়নি",true); }
   const r2=await api({action:"deleteDonation",authPhone:currentUser.WhatsApp,authToken,id:d.ID,reason:"এডিট করে নতুন এন্ট্রি করা হয়েছে"}); hideLoad();
   toast(r2.ok?"ডোনেশন এডিট হয়েছে!":"নতুন এন্ট্রি হয়েছে কিন্তু পুরনোটা ডিলিট হয়নি — এক জায়গা থেকে ডিলিট করুন",!r2.ok); syncLive(true); }
+let nePhoto="";
+function nePreview(src){ const box=$("ne-prev"); if(!box) return; box.innerHTML=src?`<img alt="পোস্টার" style="width:100%;max-height:220px;object-fit:contain;border-radius:12px;background:#f1f5f9;">`:""; const im=box.querySelector("img"); if(im) im.src=src; }
+function openNoticeEdit(c){
+  nePhoto=""; $("ne-id").value=c.ID;
+  let title=String(c.Title||""), pri="";
+  ["🔴 জরুরি: ","🟡 গুরুত্বপূর্ণ: "].forEach(x=>{ if(title.startsWith(x)){ pri=x; title=title.slice(x.length); } });
+  $("ne-pri").value=pri; $("ne-tit").value=title;
+  $("ne-body").value=noticeBodyClean(c.Body);
+  const photo=postPhotoUrl(c);
+  $("ne-url").value=(c.ExtraURL&&c.ExtraURL!==photo)?c.ExtraURL:"";
+  $("ne-img").value=""; $("ne-rmimg").checked=false; nePreview(photo);
+  const days=String(Number(noticeMeta(c).days==null?5:noticeMeta(c).days));
+  const sel=$("ne-days");
+  if(![...sel.options].some(o=>o.value===days)){ const o=document.createElement("option"); o.value=days; o.textContent="ড্যাশবোর্ডে "+bn(days)+" দিন"; sel.appendChild(o); }
+  sel.value=days;
+  openModal("ne-modal");
+  setTimeout(()=>{ try{$("ne-tit").focus();}catch(e){} },80);
+}
+async function submitNoticeEdit(e){
+  e.preventDefault();
+  const c=(appData.community||[]).find(x=>String(x.ID)===String($("ne-id").value)); if(!c) return;
+  const title=$("ne-pri").value+$("ne-tit").value.trim(); if(!$("ne-tit").value.trim()) return;
+  const days=Number($("ne-days").value||5);
+  const meta=Object.assign({},noticeMeta(c),{days,hidden:false,createdAt:Date.now(),hideAfter:days>0?Date.now()+days*864e5:0});
+  const fullBody=noticeBodyWithMeta($("ne-body").value.trim(),meta);
+  const linkUrl=$("ne-url").value.trim();
+  const oldPhoto=$("ne-rmimg").checked?"":postPhotoUrl(c);
+  const imgUrl=nePhoto?"":oldPhoto;
+  showLoad("সেভ হচ্ছে...");
+  try{
+    const r0=await api({action:"editCommunityPost",authPhone:currentUser.WhatsApp,authToken,id:c.ID,type:c.Type,title,body:fullBody,phone:c.Phone||"",extraUrl:linkUrl||imgUrl,photoUrl:imgUrl,photoURL:imgUrl,photoBase64:nePhoto||""});
+    if(r0&&r0.ok){ hideLoad(); closeModal("ne-modal"); toast("এডিট হয়েছে!"); syncLive(true); return; }
+  }catch(err){}
+  if(!confirm("সার্ভারে সরাসরি এডিট নেই, তাই নতুন পোস্ট দিয়ে পুরনোটা ডিলিট করা হবে। আগের রিয়্যাকশন/কমেন্ট নতুনটায় থাকবে না। ঠিক আছে?")){ hideLoad(); return; }
+  const r=await api({action:"addCommunityPost",authPhone:currentUser.WhatsApp,authToken,type:c.Type,title,body:fullBody,phone:c.Phone||"",extraUrl:linkUrl||imgUrl,photoUrl:imgUrl,photoURL:imgUrl,photoBase64:nePhoto||""});
+  if(!r.ok){ hideLoad(); return toast(r.error||"এডিট হয়নি",true); }
+  const r2=await api({action:"deleteCommunityPost",authPhone:currentUser.WhatsApp,authToken,id:c.ID,reason:"এডিট করে নতুন পোস্ট করা হয়েছে"}); hideLoad();
+  closeModal("ne-modal");
+  toast(r2.ok?"এডিট হয়েছে!":"নতুনটা হয়েছে কিন্তু পুরনোটা ডিলিট হয়নি — এক জায়গা থেকে ডিলিট করুন",!r2.ok); syncLive(true);
+}
 async function editPostRow(id){ const c=(appData.community||[]).find(x=>String(x.ID)===String(id)); if(!c) return;
-  const isNotice=c.Type==="NOTICE";
+  if(c.Type==="NOTICE"){ openNoticeEdit(c); return; }
   const title=(prompt("শিরোনাম (হেডলাইন):",c.Title)||"").trim(); if(!title) return;
   const body=prompt("বিস্তারিত:",noticeBodyClean(c.Body)); if(body===null) return;
   const curPhoto=postPhotoUrl(c);
   const img=prompt("পোস্টার ছবির লিংক (না থাকলে খালি রাখুন):",curPhoto||""); if(img===null) return;
   const curLink=(c.ExtraURL&&c.ExtraURL!==curPhoto)?c.ExtraURL:"";
   const link=prompt("লিংক URL (না থাকলে খালি রাখুন):",curLink||""); if(link===null) return;
-  let meta=noticeMeta(c);
-  if(isNotice){
-    const v=prompt("কতদিন ড্যাশবোর্ডে দেখাবেন? (০ = মেয়াদ ছাড়া)",String(Number(meta.days||5)));
-    if(v===null) return;
-    const days=Math.max(0,Math.floor(Number(String(v).replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)))||0));
-    meta=Object.assign({},meta,{days,hidden:false,createdAt:Date.now(),hideAfter:days>0?Date.now()+days*864e5:0});
-  }
-  const fullBody=isNotice?noticeBodyWithMeta(body.trim(),meta):body.trim();
   const imgUrl=img.trim(), linkUrl=link.trim();
   showLoad("সেভ হচ্ছে...");
-  // 1) True in-place edit if the backend supports it (keeps reactions/comments).
   try{
-    const r0=await api({action:"editCommunityPost",authPhone:currentUser.WhatsApp,authToken,id:c.ID,type:c.Type,title,body:fullBody,phone:c.Phone||"",extraUrl:linkUrl||imgUrl,photoUrl:imgUrl,photoURL:imgUrl});
+    const r0=await api({action:"editCommunityPost",authPhone:currentUser.WhatsApp,authToken,id:c.ID,type:c.Type,title,body:body.trim(),phone:c.Phone||"",extraUrl:linkUrl||imgUrl,photoUrl:imgUrl,photoURL:imgUrl});
     if(r0&&r0.ok){ hideLoad(); toast("এডিট হয়েছে!"); syncLive(true); return; }
   }catch(e){}
-  // 2) Fallback: new post with edited fields, then delete the old one.
   if(!confirm("সার্ভারে সরাসরি এডিট নেই, তাই নতুন পোস্ট দিয়ে পুরনোটা ডিলিট করা হবে। আগের রিয়্যাকশন/কমেন্ট নতুনটায় থাকবে না। ঠিক আছে?")){ hideLoad(); return; }
-  const r=await api({action:"addCommunityPost",authPhone:currentUser.WhatsApp,authToken,type:c.Type,title,body:fullBody,phone:c.Phone||"",extraUrl:linkUrl||imgUrl,photoUrl:imgUrl,photoURL:imgUrl});
+  const r=await api({action:"addCommunityPost",authPhone:currentUser.WhatsApp,authToken,type:c.Type,title,body:body.trim(),phone:c.Phone||"",extraUrl:linkUrl||imgUrl,photoUrl:imgUrl,photoURL:imgUrl});
   if(!r.ok){ hideLoad(); return toast(r.error||"এডিট হয়নি",true); }
   const r2=await api({action:"deleteCommunityPost",authPhone:currentUser.WhatsApp,authToken,id:c.ID,reason:"এডিট করে নতুন পোস্ট করা হয়েছে"}); hideLoad();
   toast(r2.ok?"এডিট হয়েছে!":"নতুনটা হয়েছে কিন্তু পুরনোটা ডিলিট হয়নি — এক জায়গা থেকে ডিলিট করুন",!r2.ok); syncLive(true); }
