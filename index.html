@@ -95,7 +95,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--navy);box-shadow:0 0 
 .chip{padding:7px 4px;border-radius:10px;font-size:11.5px;font-weight:700;border:1.5px solid #cbd5e1;background:#fff;color:#475569;text-align:center;}
 .chip.on{background:var(--navy);color:#fff;border-color:var(--navy);}
 .lvl-0{background:#f1f5f9;color:#334155;}.lvl-1{background:#ecfccb;color:#3f6212;}.lvl-2{background:#e0f2fe;color:#075985;}.lvl-3{background:#2563eb;color:#fff;}.lvl-4{background:#7c3aed;color:#fff;}.lvl-5{background:#92400e;color:#fff;}.lvl-6{background:#db2777;color:#fff;}.lvl-7{background:#0d9488;color:#fff;}.lvl-8{background:#4338ca;color:#fff;}.lvl-9{background:#059669;color:#fff;}.lvl-10{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#062646;}
-.float-dock{position:fixed;bottom:72px;right:12px;z-index:38;display:flex;flex-direction:column;gap:7px;align-items:flex-end;}
+.float-dock{position:fixed;bottom:72px;right:12px;z-index:38;display:flex;flex-direction:column;gap:7px;align-items:flex-end;transition:opacity .18s ease,transform .18s ease,visibility .18s;}
+/* Keep chatbot/WhatsApp pills off search boxes, results and form fields while typing/choosing */
+body.loc-search-active .float-dock,body:has(#loc-search:focus) .float-dock,body:has(#loc-results button) .float-dock,body:has(input:focus,textarea:focus,select:focus) .float-dock{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(10px);}
+#loc-search-wrap{scroll-margin-bottom:190px;}
 .fab-bot{display:inline-flex;align-items:center;gap:6px;padding:10px 15px;border-radius:999px;font-size:12.5px;font-weight:800;color:#fff;background:linear-gradient(135deg,#041e38 0%,#0b4c84 50%,#d97706 100%);border:2px solid #fbbf24;animation:botPulse 2.4s infinite;}
 .fab-wa{display:inline-flex;align-items:center;gap:5px;padding:8px 13px;border-radius:999px;font-size:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,#15803d,#22c55e);box-shadow:0 6px 18px rgba(21,128,61,.35);text-decoration:none;}
 .modal-bg{position:fixed;inset:0;background:rgba(4,20,38,.76);z-index:60;display:flex;align-items:center;justify-content:center;padding:12px;overflow-y:auto;}
@@ -540,17 +543,11 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
             <div><span id="pr-loc-badge" class="pill" style="background:#fbbf24;color:#041e38;">📍 নেত্রকোণা</span><h3 class="t16 eb mt1">৫ ওয়াক্ত নামাজের শুরু ও শেষ সময়</h3><p id="pr-hijri" class="t12 eb" style="color:#fbbf24;"></p></div>
             <button id="loc-btn" onclick="detectLocationPrayer()" class="btn bsm b-gold">📍 আমার লোকেশন দিন</button>
           </div>
-          <div class="t11 mb2" style="color:#bfdbfe;">বাটনে চাপ দিলে অনুমতি চাইবে—<b style="color:#fde68a;">Allow</b> চাপলেই আপনার এলাকার নামাজের সময় আসবে। বিশ্বের যেকোনো দেশে চলবে, একবার সেট হলে সেভ থাকবে।</div>
+          <div class="t11 mb2" style="color:#bfdbfe;">এক চাপে <b style="color:#fde68a;">Allow</b> করলেই আপনার এলাকার নামাজের সময় আসবে।</div>
           <div id="loc-status" class="hidden t12 eb mb2 p2" style="border-radius:10px;line-height:1.6;"></div>
-          <div id="loc-help" class="hidden t12 mb2 p3" style="background:rgba(220,38,38,.18);border:1.5px solid #f87171;border-radius:12px;color:#fff;line-height:1.7;">
-            <b style="color:#fecaca;">লোকেশন অনুমতি বন্ধ আছে—এভাবে চালু করুন:</b><br>
-            ১) ফোনের উপরের পর্দা টেনে <b>Location / GPS</b> চালু করুন।<br>
-            ২) Chrome-এ থাকলে ঠিকানার পাশের <b>🔒 তালা / ⓘ আইকনে</b> চাপ দিন → <b>Permissions / Site settings</b> → <b>Location</b> → <b>Allow</b> বেছে নিন।<br>
-            ৩) ইনস্টল করা অ্যাপে থাকলে ফোনের <b>Settings → Apps → AMIC/Chrome → Permissions → Location → Allow</b> করুন।<br>
-            ৪) তারপর উপরের <b>“আমার লোকেশন দিন”</b> বাটনে আবার চাপ দিন।<br>
-            <span style="color:#fde68a;">তবু না হলে নিচে আপনার গ্রাম/শহর/দেশের নাম লিখে সেট করুন—নামাজের সময় ঠিকই আসবে।</span>
-          </div>
-          <div class="mb2">
+          <div id="loc-help" class="hidden t12 eb mb2 p2" style="background:rgba(220,38,38,.18);border:1.5px solid #f87171;border-radius:10px;color:#fecaca;line-height:1.6;">ফোনের Location চালু করে আবার চাপ দিন।</div>
+          <div class="mb2"><button type="button" id="loc-manual-link" onclick="toggleLocManual()" style="color:#bfdbfe;font-size:11.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px;">এলাকা লিখে সেট করুন</button></div>
+          <div class="mb2 hidden" id="loc-search-wrap">
             <label class="lbl" style="color:#bfdbfe;" for="loc-search">অথবা নিজের এলাকা লিখে সেট করুন (গ্রাম / শহর / দেশ)</label>
             <div class="flex g1">
               <input id="loc-search" type="text" style="flex:1;min-width:0;" placeholder="যেমন: Netrokona / Dhaka / London / Makkah" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();searchLocationPrayer();}">
@@ -1860,15 +1857,21 @@ function initIslamicHub() {
   $("hadith-list").innerHTML = RIBA_HADITHS.map(h => `<div class="p2" style="background:#fffbeb;border-radius:10px;border:1px solid #fde68a;">${h}</div>`).join("");
   renderDuas(); renderAmalChecklist(); initQuranUI();
   renderDailyHadith();
-  try { const _sv = JSON.parse(localStorage.getItem("amic_loc") || "null");
-    if (_sv && _sv.lat) { fetchPrayerTimes(_sv.lat, _sv.lng, _sv.name || "আপনার লোকেশন", _sv.method); setLocStatus("✅ সেভ করা লোকেশন: " + (_sv.name || "আপনার লোকেশন") + " — বদলাতে উপরের বাটনে চাপ দিন বা এলাকা লিখুন।", true); }
-    else { fetchPrayerTimes(24.875, 90.729, "নেত্রকোণা (ডিফল্ট)", 1); setLocStatus("আপনার এলাকার সময় পেতে উপরের “আমার লোকেশন দিন” বাটনে চাপ দিয়ে Allow করুন, অথবা নিচে এলাকার নাম লিখুন।", true); }
+  showLocHelp(false);
+  bindLocSearchDock();
+  try { const _sv = getSavedPrayerLocation();
+    if (_sv) { fetchPrayerTimes(_sv.lat, _sv.lng, _sv.name || "আপনার লোকেশন", _sv.method); setLocStatus("✅ " + (_sv.name || "আপনার লোকেশন") + " সেট আছে।", true); }
+    else { fetchPrayerTimes(24.875, 90.729, "নেত্রকোণা (ডিফল্ট)", 1); setLocStatus("", true); }
     if (navigator.permissions && navigator.permissions.query) navigator.permissions.query({name:"geolocation"}).then(st=>{
-      if (st.state === "granted" && !(_sv && _sv.source === "manual")) detectLocationPrayer(true);
-      else if (st.state === "denied" && !(_sv && _sv.lat)) { showLocHelp(true); setLocStatus("❌ লোকেশন অনুমতি বন্ধ আছে। নিচের নির্দেশ অনুযায়ী Allow করুন, অথবা এলাকার নাম লিখে সেট করুন।", false); }
-      st.onchange = () => { if (st.state === "granted" && !(_sv && _sv.source === "manual")) detectLocationPrayer(true); };
+      // Re-read saved location here: it may have been set (e.g. manually) while this
+      // async query was pending. Never show the denied banner on load — only after
+      // the user presses the location button and that attempt fails with no saved place.
+      const cur = getSavedPrayerLocation();
+      if (st.state === "granted" && !(cur && cur.source === "manual")) detectLocationPrayer(true);
+      else showLocHelp(false);
+      st.onchange = () => { const c = getSavedPrayerLocation(); if (st.state === "granted" && !(c && c.source === "manual")) detectLocationPrayer(true); else showLocHelp(false); };
     }).catch(()=>{});
-  } catch(e) { fetchPrayerTimes(24.875, 90.729, "নেত্রকোণা (ডিফল্ট)", 1); }
+  } catch(e) { showLocHelp(false); fetchPrayerTimes(24.875, 90.729, "নেত্রকোণা (ডিফল্ট)", 1); }
 }
 
 function swIsl(s) { if(s==="books"&&typeof renderBooks==="function") renderBooks(); ["pray","duas","amal","quran","books"].forEach(k => { $("isp-" + k).classList.toggle("hidden", k !== s); $("isb-" + k).className = k === s ? "btn bsm b-navy" : "btn bsm b-gray"; }); }
@@ -1898,24 +1901,64 @@ function setLocStatus(msg, ok) {
   el.style.border = "1px solid " + (ok ? "#4ade80" : "#f87171");
   el.style.color = ok ? "#bbf7d0" : "#fecaca";
 }
-function showLocHelp(show) { const el = $("loc-help"); if (el) el.classList.toggle("hidden", !show); }
+function getSavedPrayerLocation() {
+  try { const s = JSON.parse(localStorage.getItem("amic_loc") || "null");
+    if (s && Number.isFinite(Number(s.lat)) && Number.isFinite(Number(s.lng)) && s.lat !== null && s.lng !== null && s.lat !== "" && s.lng !== "") return s;
+  } catch(e) {}
+  return null;
+}
+function showLocHelp(show) {
+  const el = $("loc-help"); if (!el) return false;
+  // A set location (GPS or manual, e.g. Ashulia) always wins: no denied banner.
+  const visible = !!show && !getSavedPrayerLocation();
+  el.classList.toggle("hidden", !visible);
+  return visible;
+}
+function toggleLocManual() {
+  const wrap = $("loc-search-wrap"); if (!wrap) return;
+  const opening = wrap.classList.contains("hidden");
+  wrap.classList.toggle("hidden", !opening);
+  if (opening) { document.body.classList.add("loc-search-active"); const inp = $("loc-search"); if (inp) inp.focus(); wrap.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+  else document.body.classList.remove("loc-search-active");
+}
+function bindLocSearchDock() {
+  const inp = $("loc-search"); if (!inp || inp.dataset.dockBound) return;
+  inp.dataset.dockBound = "1";
+  inp.addEventListener("focus", () => document.body.classList.add("loc-search-active"));
+  inp.addEventListener("blur", () => setTimeout(() => {
+    const box = $("loc-results");
+    if (!box || !box.querySelector("button")) document.body.classList.remove("loc-search-active");
+  }, 250));
+}
 function savePrayerLocation(lat, lng, name, method, source) {
   try { localStorage.setItem("amic_loc", JSON.stringify({ lat, lng, name, method, source: source || "gps", savedAt: Date.now() })); } catch(e) {}
   showLocHelp(false);
-  setLocStatus("✅ লোকেশন সেট হয়েছে: " + name + " — এই এলাকার নামাজের সময় দেখানো হচ্ছে।", true);
+  const _wrap = $("loc-search-wrap"); if (_wrap) _wrap.classList.add("hidden");
+  document.body.classList.remove("loc-search-active");
+  setLocStatus("✅ " + name + " সেট হয়েছে।", true);
   fetchPrayerTimes(lat, lng, name, method);
+}
+function locAttemptFailed(auto) {
+  const saved = getSavedPrayerLocation();
+  if (saved) {
+    showLocHelp(false);
+    setLocStatus("✅ " + (saved.name || "আপনার লোকেশন") + " সেট আছে।", true);
+    return;
+  }
+  if (auto) { showLocHelp(false); return; }
+  setLocStatus("", false);
+  showLocHelp(true);
 }
 function detectLocationPrayer(auto) {
   const btn = $("loc-btn");
   const done = () => { if (btn) { btn.disabled = false; btn.textContent = "📍 আমার লোকেশন দিন"; } };
+  showLocHelp(false);
   if (!window.isSecureContext || !navigator.geolocation) {
-    done(); showLocHelp(true);
-    setLocStatus("এই ব্রাউজারে সরাসরি লোকেশন নেওয়া যাচ্ছে না। নিচে আপনার এলাকার নাম লিখে সেট করুন।", false);
-    if (!auto) toast("লোকেশন নেওয়া যাচ্ছে না—নিচে এলাকার নাম লিখে সেট করুন।", true);
+    done(); locAttemptFailed(auto);
     return;
   }
   if (btn) { btn.disabled = true; btn.textContent = "📍 লোকেশন নেওয়া হচ্ছে..."; }
-  if (!auto) setLocStatus("অনুমতি চাইলে Allow চাপুন। ফোনের Location/GPS চালু রাখুন, একটু সময় লাগতে পারে...", true);
+  if (!auto) setLocStatus("Allow চাপুন...", true);
   const onOk = async pos => {
     done();
     let nm = "আপনার বর্তমান লোকেশন", method = 3;
@@ -1929,18 +1972,7 @@ function detectLocationPrayer(auto) {
     savePrayerLocation(pos.coords.latitude, pos.coords.longitude, nm, method, "gps");
     if (!auto) toast("লোকেশন পাওয়া গেছে: " + nm);
   };
-  const onErr = err => {
-    done();
-    if (err && err.code === 1) {
-      showLocHelp(true);
-      setLocStatus("❌ লোকেশন অনুমতি বন্ধ আছে। নিচের নির্দেশ অনুযায়ী Allow করে আবার চাপ দিন, অথবা এলাকার নাম লিখে সেট করুন।", false);
-      if (!auto) toast("লোকেশন অনুমতি বন্ধ—নির্দেশ দেখুন বা এলাকা লিখে সেট করুন।", true);
-    } else {
-      showLocHelp(true);
-      setLocStatus("❌ GPS থেকে লোকেশন পাওয়া যায়নি। ফোনের Location/GPS চালু করে খোলা জায়গায় আবার চেষ্টা করুন, অথবা নিচে এলাকার নাম লিখে সেট করুন।", false);
-      if (!auto) toast("লোকেশন পাওয়া যায়নি—GPS চালু করে আবার চেষ্টা করুন বা এলাকা লিখুন।", true);
-    }
-  };
+  const onErr = err => { done(); locAttemptFailed(auto); };
   navigator.geolocation.getCurrentPosition(onOk, err => {
     if (err && err.code === 1) return onErr(err);
     navigator.geolocation.getCurrentPosition(onOk, onErr, { timeout: 10000, enableHighAccuracy: false, maximumAge: 300000 });
@@ -1972,9 +2004,10 @@ async function searchLocationPrayer() {
   } catch(e) {}
   if (btn) { btn.disabled = false; btn.textContent = "🔎 খুঁজুন"; }
   if (!locResultsCache.length) {
-    setLocStatus("এই নামে এলাকা পাওয়া যায়নি। ইংরেজিতে লিখে চেষ্টা করুন—যেমন: Netrokona, Dhaka, London, Makkah।", false);
+    setLocStatus("এলাকা পাওয়া যায়নি—ইংরেজিতে লিখুন।", false);
     return;
   }
+  document.body.classList.add("loc-search-active");
   setLocStatus("আপনার এলাকাটিতে চাপ দিন:", true);
   if (box) box.innerHTML = locResultsCache.map((r, i) =>
     `<button onclick="pickLocationPrayer(${i})" class="btn bsm" style="justify-content:flex-start;text-align:left;background:rgba(255,255,255,.94);color:#041e38;white-space:normal;line-height:1.4;">📍 ${esc(r.name)}</button>`
