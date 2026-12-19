@@ -87,7 +87,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--navy);box-shadow:0 0 
 .bnav-dot{position:absolute;top:4px;right:calc(50% - 22px);background:#dc2626;color:#fff;font-size:9.5px;min-width:17px;height:17px;padding:0 4px;border-radius:99px;display:flex;align-items:center;justify-content:center;}
 .avatar{border-radius:50%;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:#dbeafe;color:var(--navy);font-weight:800;}
 .dash-welcome{text-align:center;color:#fbbf24;padding:2px 48px 0;display:flex;flex-direction:column;align-items:center;gap:1px;}.dash-welcome .ar{font-family:'Amiri','Aref Ruqaa',serif;font-size:27px;line-height:1.5;font-weight:700;direction:rtl;unicode-bidi:isolate;}.dash-welcome .bn{font-family:'Noto Sans Bengali',sans-serif;font-size:15px;font-weight:800;line-height:1.3;}
-.dash-identity{display:flex;flex-direction:row;align-items:center;gap:12px;text-align:left;padding:0 52px 0 2px;min-height:66px;}.dash-identity .dash-id-txt{display:flex;flex-direction:column;gap:2px;min-width:0;}.dash-identity #h-name{display:block;color:#fff;line-height:1.3;word-break:break-word;}.dash-identity #h-badge{display:block;color:#fbbf24;font-size:13px;font-weight:700;background:none;padding:0;}
+.dash-identity{margin-top:14px;scroll-margin-top:120px;display:flex;flex-direction:row;align-items:center;gap:12px;text-align:left;padding:0 52px 0 2px;min-height:66px;}.dash-identity .dash-id-txt{display:flex;flex-direction:column;gap:2px;min-width:0;}.dash-identity #h-name{display:block;color:#fff;line-height:1.3;word-break:break-word;}.dash-identity #h-badge{display:block;color:#fbbf24;font-size:13px;font-weight:700;background:none;padding:0;}
 .dash-photo{position:relative;width:64px;height:64px;flex:0 0 64px;border:3px solid #fbbf24;background:linear-gradient(145deg,#fff,#dbeafe);box-shadow:0 6px 18px rgba(0,0,0,.28),0 0 0 3px rgba(251,191,36,.18);font-size:22px;}
 .dash-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block;}
 /* Wealth ring: one square box, concentric circles, exact segment starts */
@@ -1153,7 +1153,7 @@ window.addEventListener("DOMContentLoaded", () => {
   try { const p = JSON.parse(localStorage.getItem(P_KEY) || "null"); if (p) applyPub(p); } catch (e) {}
   try {
     const s = JSON.parse(localStorage.getItem(S_KEY) || "null");
-    if (s && s.user && s.token && s.dashboard) { currentUser = s.user; authToken = s.token; appData = s.dashboard; try { renderApp(); } catch (e) { console.warn("cached render", e); } syncLive(false); }
+    if (s && s.user && s.token && s.dashboard) { hideM=false; currentUser = s.user; authToken = s.token; appData = s.dashboard; try { renderApp(); } catch (e) { console.warn("cached render", e); } syncLive(false); }
     else warmPub(false);
   } catch (e) { warmPub(false); }
   const qv = new URLSearchParams(location.search).get("verify");
@@ -1187,9 +1187,9 @@ async function submitLogin(e) {
     let res; try { res = await api({ action: "login", whatsapp: phone, password: pass }); } catch(e1) { await new Promise(r=>setTimeout(r,900)); res = await api({ action: "login", whatsapp: phone, password: pass }); }
     hideLoad(); if (!res.ok) { if(optimistic) doLogout(); return toast(res.error, true); }
     const _n = normalizeAuth(res); if (!_n.user || !_n.dashboard) throw new Error("BAD_LOGIN_SHAPE");
-    currentUser = _n.user; authToken = _n.token; appData = _n.dashboard; saveSess(); try { renderApp(); } catch (e) { console.warn("login render", e); syncLive(false); }
+    currentUser = _n.user; authToken = _n.token; appData = _n.dashboard; hideM=false; saveSess(); try { renderApp(); } catch (e) { console.warn("login render", e); } syncLive(false); window.scrollTo(0,0);
     toast("আহলান সাহলান! সফলভাবে প্রবেশ করেছেন।");
-  } catch (err) { hideLoad(); if(!optimistic && navigator.onLine===false) toast("ইন্টারনেট সংযোগ চেক করুন!", true); else if(!optimistic) toast("সার্ভারে পৌঁছানো যাচ্ছে না, আবার চাপ দিন।", true); }
+  } catch (err) { hideLoad(); if(!optimistic && navigator.onLine===false) toast("আবার চেষ্টা করুন।", true); }
 }
 function saveSess() { try { if(currentUser&&currentUser.WhatsApp) localStorage.setItem("amic_last_phone",String(currentUser.WhatsApp)); localStorage.setItem(S_KEY, JSON.stringify({ user: currentUser, token: authToken, dashboard: appData })); if (appData && appData.publicInfo) localStorage.setItem(P_KEY, JSON.stringify(appData.publicInfo)); } catch (e) {} }
 let _syncing = false, _lastSyncAt = 0;
@@ -1217,7 +1217,7 @@ async function syncLive(show) {
     if (show) toast("সর্বশেষ লাইভ তথ্য আপডেট হয়েছে!");
   } catch (e) {
     console.warn("syncLive", e);
-    if (show) toast(navigator.onLine === false ? "ইন্টারনেট সংযোগ চেক করুন!" : "সার্ভারে পৌঁছানো যাচ্ছে না, আবার চাপ দিন।", true);
+    /* silent sync retry */
   } finally { _syncing = false; if (badge) badge.classList.add("hidden"); }
 }
 function doLogout() {
