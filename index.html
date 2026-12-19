@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#0b4c84">
-<meta name="amic-version" content="2026.12.19-dues-tiles1">
+<meta name="amic-version" content="2026.12.19-ledgers1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AMIC App">
 <link rel="manifest" href="manifest.json">
@@ -489,14 +489,14 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
       </div>
 
       <div class="grid c2 g2">
-        <button onclick="goInvTab('due')" class="card-3d p3 flex col aic tc" style="gap:4px;border:2.5px solid #dc2626;background:linear-gradient(160deg,#fef2f2,#fff7ed);box-shadow:0 8px 20px rgba(220,38,38,.22);min-height:104px;justify-content:center;"><span style="font-size:34px;line-height:1;">📌</span><span class="t16 eb" style="color:#b91c1c;">বকেয়া তালিকা</span><span class="t11 b" style="color:#9a3412;">কার কিস্তি বাকি — মেসেজ পাঠান</span></button>
-        <button onclick="goInvTab('app')" class="card-3d p3 flex col aic tc" style="gap:4px;border:2.5px solid #059669;background:linear-gradient(160deg,#ecfdf5,#f0fdf4);box-shadow:0 8px 20px rgba(5,150,105,.22);min-height:104px;justify-content:center;"><span style="font-size:34px;line-height:1;">📝</span><span class="t16 eb" style="color:#047857;">বিনিয়োগ আবেদন</span><span class="t11 b" style="color:#065f46;">আবেদন করুন / পেন্ডিং দেখুন</span></button>
+        <button onclick="goLedger('kisti')" class="card-3d p3 flex col aic tc" style="gap:4px;border:2.5px solid #dc2626;background:linear-gradient(160deg,#fef2f2,#fff7ed);box-shadow:0 8px 20px rgba(220,38,38,.22);min-height:104px;justify-content:center;"><span style="font-size:34px;line-height:1;">📒</span><span class="t16 eb" style="color:#b91c1c;">কিস্তি লেজার</span><span class="t11 b" style="color:#9a3412;">সদস্য কিস্তি • বকেয়া • মেসেজ পাঠান</span></button>
+        <button onclick="goLedger('invest')" class="card-3d p3 flex col aic tc" style="gap:4px;border:2.5px solid #059669;background:linear-gradient(160deg,#ecfdf5,#f0fdf4);box-shadow:0 8px 20px rgba(5,150,105,.22);min-height:104px;justify-content:center;"><span style="font-size:34px;line-height:1;">💼</span><span class="t16 eb" style="color:#047857;">বিনিয়োগ লেজার</span><span class="t11 b" style="color:#065f46;">বিনিয়োগ বকেয়া • আবেদন • গ্রহীতা • ক্যালকুলেটর</span></button>
       </div>
 
       <div class="bkash-grid">
         <button onclick="goView('passbook')" class="tile"><div class="tile-ico" style="background:linear-gradient(135deg,#d1fae5,#ecfdf5);"><svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2"><path d="M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 0 2 2h14"/></svg></div><span class="tile-txt">পাসবুক ও পয়েন্ট</span></button>
         <button onclick="goView('members')" class="tile"><div class="tile-ico" style="background:linear-gradient(135deg,#ede9fe,#f5f3ff);"><svg viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5M16 5a3.5 3.5 0 0 1 0 7M17.5 15.3c2 .6 3.5 2.2 4 4.7"/></svg></div><span class="tile-txt">সদস্য ও সার্চ</span></button>
-        <button onclick="goView('invest')" class="tile"><div class="tile-ico" style="background:linear-gradient(135deg,#fef3c7,#fffbeb);"><svg viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 13h20"/></svg></div><span class="tile-txt">বিনিয়োগ ও কিস্তি</span></button>
+        <button onclick="goLedger('invest')" class="tile"><div class="tile-ico" style="background:linear-gradient(135deg,#fef3c7,#fffbeb);"><svg viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 13h20"/></svg></div><span class="tile-txt">বিনিয়োগ লেজার</span></button>
         <button onclick="goFunds('expense')" class="tile"><div class="tile-ico" style="background:linear-gradient(135deg,#ffedd5,#fff7ed);"><svg viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg></div><span class="tile-txt">ব্যয়</span></button>
         <button onclick="goFunds('donation')" class="tile"><div class="tile-ico" style="background:linear-gradient(135deg,#dcfce7,#f0fdf4);"><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><path d="M12 21s-7-4.6-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.4 12 21 12 21z"/></svg></div><span class="tile-txt">ডোনেশন</span></button>
         <button onclick="goFunds('report')" class="tile"><div class="tile-ico" style="background:linear-gradient(135deg,#e0e7ff,#eef2ff);"><svg viewBox="0 0 24 24" fill="none" stroke="#4f46e5" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div><span class="tile-txt">রিপোর্ট</span></button>
@@ -739,22 +739,36 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
       <div id="m-grid" class="grid c2 mc1 g2"></div>
     </section>
 
-    <!-- VIEW 6: INVESTMENTS & 15/30 SCHEDULE -->
+    <!-- VIEW 6A: KISTI LEDGER (member instalments only) -->
+    <section id="view-kisti" class="hidden anim flex col g3">
+      <div class="card-3d" style="border-top:4px solid #dc2626;">
+        <h3 class="t16 eb" style="color:#b91c1c;">📒 কিস্তি লেজার</h3>
+        <p class="t11 mut">শুধু সদস্যদের মাসিক কিস্তি এখানে — কার বাকি আছে দেখুন, এখান থেকেই WhatsApp / Gmail-এ মেসেজ পাঠান। বিনিয়োগের কোনো বিষয় এখানে নেই।</p>
+      </div>
+      <div id="kp-due-wrap" class="flex col g2"></div>
+      <div id="kp-list" class="flex col g2"></div>
+    </section>
+
+    <!-- VIEW 6B: INVESTMENT LEDGER -->
     <section id="view-invest" class="hidden anim flex col g3">
+      <div class="card-3d" style="border-top:4px solid #059669;">
+        <h3 class="t16 eb" style="color:#047857;">💼 বিনিয়োগ লেজার</h3>
+        <p class="t11 mut">শুধু বিনিয়োগের বিষয় এখানে — ১৫/৩০ তারিখের বিনিয়োগ কিস্তি, বিনিয়োগ বকেয়া, আবেদন, গ্রহীতা, সিরিয়াল ও ক্যালকুলেটর।</p>
+      </div>
       <div class="flex g2" style="overflow-x:auto;padding-bottom:2px;">
-        <button onclick="swInv('s15')" id="ib-s15" class="btn bsm b-navy">📅 ১৫ তারিখ কিস্তি</button>
-        <button onclick="swInv('s30')" id="ib-s30" class="btn bsm b-gray">📅 ৩০ তারিখ কিস্তি</button>
+        <button onclick="swInv('s15')" id="ib-s15" class="btn bsm b-navy">📅 বিনিয়োগ কিস্তি ১৫ তারিখ</button>
+        <button onclick="swInv('s30')" id="ib-s30" class="btn bsm b-gray">📅 বিনিয়োগ কিস্তি ৩০ তারিখ</button>
         <button onclick="swInv('act')" id="ib-act" class="btn bsm b-gray">👥 বিনিয়োগ গ্রহীতা</button>
         <button onclick="swInv('que')" id="ib-que" class="btn bsm b-gray">📋 গ্রাহক সিরিয়াল</button>
-        <button onclick="swInv('cal')" id="ib-cal" class="btn bsm b-gray">🧮 ক্যালকুলেটর</button>
-        <button onclick="swInv('due')" id="ib-due" class="btn bsm b-gray">📌 বকেয়া তালিকা</button>
+        <button onclick="swInv('due')" id="ib-due" class="btn bsm b-gray">📌 বিনিয়োগ বকেয়া</button>
         <button onclick="swInv('app')" id="ib-app" class="btn bsm b-gray">📝 বিনিয়োগ আবেদন</button>
+        <button onclick="swInv('cal')" id="ib-cal" class="btn bsm b-gray">🧮 বিনিয়োগ ক্যালকুলেটর</button>
       </div>
       <div id="ip-s15" class="flex col g2"></div>
       <div id="ip-s30" class="hidden flex col g2"></div>
       <div id="ip-act-wrap" class="hidden flex col g2"><div class="card-3d"><h3 class="t14 eb navy mb1">👥 বিনিয়োগ গ্রহীতা</h3><p class="t11 mut mb2">আজ পর্যন্ত যারা বিনিয়োগ নিয়েছেন—নামে চাপ দিলে সাক্ষী, জামিনদার, স্ট্যাম্পসহ পুরো বিবরণ আসবে।</p><input type="search" id="inv-search" placeholder="নাম / মোবাইল / পণ্য খুঁজুন..." oninput="renderInvestViews()"></div><div id="ip-act" class="flex col g2"></div></div>
       <div id="ip-que" class="hidden flex col g2"></div>
-      <div id="ip-due" class="hidden flex col g2"></div>
+      <div id="ip-due-wrap" class="flex col g2"><div id="ip-due" class="hidden flex col g2"></div></div>
       <div id="ip-app" class="hidden flex col g2"></div>
       <div id="ip-cal" class="hidden card-3d flex col g3">
         <h3 class="t14 eb navy">🧮 মুরাবাহা কিস্তি ক্যালকুলেটর</h3>
@@ -1155,7 +1169,17 @@ function yearOptions(sel){ const cy=new Date().getFullYear(), end=Math.max(cy+30
 function displayMemberId(m){ if(!m) return "—"; const n=parseInt(String(m.MemberID||"").replace(/\D/g,""),10); if(n>0) return bnY(2500+n); const i=(appData&&appData.members||[]).findIndex(x=>x.MemberID===m.MemberID); return i>=0?bnY(2501+i):"—"; }
 function memberLabel(m,i){ m=m||{}; return `${bn((i==null?0:i)+1)}. ${m.Name||m.name||"সদস্য"} — ${bn(m.Shares||m.shares||0)} শেয়ার`; }
 function goFunds(tab){ goView('funds'); setTimeout(()=>{ const id=tab==='expense'?'fn-exp-card':tab==='donation'?'fn-don-card':'fn-report-card'; const el=$(id); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },80); }
-function goInvTab(tab){ goView('invest'); if(typeof swInv==="function") swInv(tab); setTimeout(()=>{ const el=$(tab==='due'?'ip-due':'ip-app'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },80); }
+let ledgerMode="invest";
+function goInvTab(tab){ goLedger('invest',tab); }
+function goLedger(which,tab){
+  ledgerMode = which==="kisti" ? "kisti" : "invest";
+  const due=$("ip-due");
+  if(due){ const wrap=$(ledgerMode==="kisti"?"kp-due-wrap":"ip-due-wrap"); if(wrap&&due.parentElement!==wrap) wrap.appendChild(due); }
+  goView(ledgerMode);
+  if(ledgerMode==="kisti"){ if(due) due.classList.remove("hidden"); if(typeof renderKisti==="function") renderKisti(); }
+  else { if(typeof renderInvestViews==="function") renderInvestViews(); if(typeof swInv==="function") swInv(tab||"s15"); }
+  window.scrollTo({top:0,behavior:"smooth"});
+}
 const esc = s => { const d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; };
 function showLoad(t = "অপেক্ষা করুন...") { $("l-txt").textContent = t; $("loader").classList.remove("hidden"); }
 function hideLoad() { $("loader").classList.add("hidden"); }
@@ -1487,13 +1511,13 @@ async function submitReg(e) {
 const VIEW_TITLES = {
   home:"🏠 মূল ড্যাশবোর্ড", pay:"💸 টাকা জমা ও রশিদ", islamic:"🕌 দ্বীনি আমল ও আল-কুরআন",
   passbook:"📒 পাসবুক ও রিওয়ার্ড পয়েন্ট", members:"👥 সদস্য তালিকা ও সার্চ",
-  invest:"💼 বিনিয়োগ ও ১৫/৩০ কিস্তি", funds:"🤲 ডোনেশন ফান্ড ও ব্যয়",
+  kisti:"📒 কিস্তি লেজার (সদস্য)", invest:"💼 বিনিয়োগ লেজার", funds:"🤲 ডোনেশন ফান্ড ও ব্যয়",
   community:"📣 কমিউনিটি ও কমিটি", blood:"🩸 রক্ত ও জরুরি সেবা", profile:"⚙️ সেটিংস ও কন্ট্রোল"
 };
 function goView(v) {
   if(v!=="islamic")document.body.classList.remove("quran-reading");
   curView = v;
-  ["home","pay","islamic","passbook","members","invest","funds","community","blood","profile"].forEach(k => $("view-" + k).classList.add("hidden"));
+  ["home","pay","islamic","passbook","members","kisti","invest","funds","community","blood","profile"].forEach(k => $("view-" + k).classList.add("hidden"));
   $("view-" + v).classList.remove("hidden");
   $("sub-nav").classList.toggle("hidden", ["home","pay","islamic","profile"].includes(v));
   $("sub-title").textContent = VIEW_TITLES[v] || "";
@@ -1535,7 +1559,7 @@ function renderApp() {
   updateMAmt();
 
   // SPEED: render only the visible view now; other views render on open.
-  _dirtyViews = new Set(["home","pay","passbook","members","invest","funds","community","blood","profile"]);
+  _dirtyViews = new Set(["home","pay","passbook","members","kisti","invest","funds","community","blood","profile"]);
   _renderView(curView || "home");
 }
 let _dirtyViews = new Set();
@@ -1547,6 +1571,7 @@ function _renderView(v){
     else if(v==="pay"){ renderPayHist(); if(isAdmin && typeof renderCashEntry==="function") renderCashEntry(); }
     else if(v==="passbook"){ renderPassbook(); }
     else if(v==="members"){ renderMembers(); }
+    else if(v==="kisti"){ renderKisti(); }
     else if(v==="invest"){ renderInvestViews(); }
     else if(v==="funds"){ renderFunds(); }
     else if(v==="community"){ renderCommunity(); }
@@ -1857,10 +1882,10 @@ function _dueMsg(r,mo,yr){ return `আসসালামু আলাইকু�
 function _waLink(phone,msg){ let ph=String(phone||"").replace(/[^0-9]/g,""); if(ph.startsWith("01"))ph="88"+ph; return ph?`https://wa.me/${ph}?text=${encodeURIComponent(msg)}`:""; }
 function renderDues(){ const box=$("ip-due"); if(!box||!appData) return; const now=new Date();
  if(!box.dataset.ready){ box.dataset.ready="1";
-  box.innerHTML=`<div class="card-3d flex col g2"><h3 class="t16 eb navy">📌 বকেয়া তালিকা</h3>
-  <p class="t11 mut">সদস্য কিস্তি প্রতি মাসের ১৫ তারিখের আগে; ১৫ তারিখ পেরিয়ে গেলে প্রতি ৳১,০০০-এ ৳৫ জরিমানা নিজে নিজে যোগ হবে। বিনিয়োগ কিস্তি ১৫ / ৩০ তারিখ অনুযায়ী।</p>
-  <div class="grid c2 g2"><div><label class="lbl">কার বকেয়া</label><select id="due-type" onchange="renderDues()"><option value="MEMBER">সদস্য কিস্তি</option><option value="INVEST">বিনিয়োগ কিস্তি</option></select></div>
-  <div><label class="lbl">তারিখ</label><select id="due-day" onchange="renderDues()"><option value="15">১৫ তারিখ</option><option value="30">৩০ তারিখ</option></select></div>
+  box.innerHTML=`<div class="card-3d flex col g2"><h3 id="due-title" class="t16 eb navy">📌 বকেয়া তালিকা</h3>
+  <p id="due-sub" class="t11 mut">সদস্য কিস্তি প্রতি মাসের ১৫ তারিখের আগে; ১৫ তারিখ পেরিয়ে গেলে প্রতি ৳১,০০০-এ ৳৫ জরিমানা নিজে নিজে যোগ হবে।</p>
+  <div class="grid c2 g2"><div id="due-type-wrap" class="hidden"><label class="lbl">কার বকেয়া</label><select id="due-type" onchange="renderDues()"><option value="MEMBER">সদস্য কিস্তি</option><option value="INVEST">বিনিয়োগ কিস্তি</option></select></div>
+  <div id="due-day-wrap"><label class="lbl">তারিখ</label><select id="due-day" onchange="renderDues()"><option value="15">১৫ তারিখ</option><option value="30">৩০ তারিখ</option></select></div>
   <div><label class="lbl">মাস</label><select id="due-month" onchange="renderDues()">${MONTHS_BN.map((m,i)=>`<option value="${i}" ${i===now.getMonth()?"selected":""}>${m}</option>`).join("")}</select></div>
   <div><label class="lbl">সাল</label><select id="due-year" onchange="renderDues()">${[0,1,2,3].map(k=>{const y=now.getFullYear()-k;return `<option value="${y}">${bnY(y)}</option>`;}).join("")}</select></div></div>
   <div class="grid c3 mc1 g1"><label class="flex aic g1 t12 b p2" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;"><input type="radio" name="due-chan" value="GMAIL" style="width:auto;"> শুধু Gmail</label>
@@ -1869,7 +1894,12 @@ function renderDues(){ const box=$("ip-due"); if(!box||!appData) return; const n
   <div class="flex g2 wrap"><button onclick="printDues()" class="btn bsm b-navy">🖨️ বকেয়া তালিকা প্রিন্ট</button>
   <button onclick="msgAllDues()" class="btn bsm b-green">✉️ সবাইকে এক ক্লিকে মেসেজ</button></div>
   <div id="due-all-list" class="flex col g1"></div></div><div id="due-list" class="flex col g2"></div><div id="due-print" class="hidden"></div>`; }
- const daySel=$("due-day"); if(daySel) daySel.disabled=(($("due-type")||{}).value||"MEMBER")==="MEMBER";
+ const _lm=(typeof ledgerMode!=="undefined"&&ledgerMode==="kisti")?"kisti":"invest";
+ const _ts=$("due-type"); if(_ts) _ts.value=_lm==="kisti"?"MEMBER":"INVEST";
+ const _dw=$("due-day-wrap"); if(_dw) _dw.classList.toggle("hidden",_lm==="kisti");
+ const _dt=$("due-title"); if(_dt) _dt.textContent=_lm==="kisti"?"📌 সদস্য কিস্তি বকেয়া — মেসেজ পাঠান":"📌 বিনিয়োগ বকেয়া — মেসেজ পাঠান";
+ const _ds=$("due-sub"); if(_ds) _ds.textContent=_lm==="kisti"?"সদস্য কিস্তি প্রতি মাসের ১৫ তারিখের আগে; ১৫ তারিখ পেরিয়ে গেলে প্রতি ৳১,০০০-এ ৳৫ জরিমানা নিজে নিজে যোগ হবে। এখান থেকেই মেসেজ পাঠান।":"বিনিয়োগ কিস্তি ১৫ / ৩০ তারিখ অনুযায়ী — তারিখ বেছে বকেয়া দেখুন, এখান থেকেই মেসেজ পাঠান।";
+ const daySel=$("due-day"); if(daySel) daySel.disabled=_lm==="kisti";
  const {rows,overdue,mo,yr,day,t}=computeDues();
  const tot=rows.reduce((a,r)=>a+r.total,0), fineTot=rows.reduce((a,r)=>a+r.fine,0);
  $("due-list").innerHTML=`<div class="card-3d flex aic jcb wrap g2"><b class="t14 navy">${t==="MEMBER"?"সদস্য":"বিনিয়োগ"} বকেয়া — ${MONTHS_BN[mo]} ${bnY(yr)} (${bn(day)} তারিখ): ${bn(rows.length)} জন</b><span class="t12">মোট বকেয়া <b class="red">৳${bn(tot)}</b>${fineTot?` (জরিমানা ৳${bn(fineTot)}সহ)`:""}${overdue?"":" • মেয়াদ এখনো শেষ হয়নি"}</span></div>`+
@@ -1957,6 +1987,20 @@ async function decideInvApp(id,st){ if(!confirm(st==="ACCEPTED"?"এই আব�
  if(!r.ok) r=await api({action:"voteOrCommentPost",authPhone:currentUser.WhatsApp,authToken,id,comment:"__AMIC_INVAPP_STATUS__:"+st});
  if(!r.ok) toast(r.message||r.error||"সার্ভারে সেভ হয়নি, আবার চেষ্টা করুন।",true); else setTimeout(()=>syncLive(false),4000); }
 
+function renderKisti(){
+  ledgerMode="kisti";
+  const due=$("ip-due"), wrap=$("kp-due-wrap");
+  if(due&&wrap&&due.parentElement!==wrap) wrap.appendChild(due);
+  if(due) due.classList.remove("hidden");
+  try{renderDues();}catch(e){}
+  const box=$("kp-list"); if(!box||!appData) return;
+  const now=new Date(), mo=now.getMonth(), yr=now.getFullYear();
+  const rows=(appData.members||[]).map((m,i)=>{ const exp=Number(m.Shares||1)*1000; const paid=_memberPaid(m,mo,yr); const unpaid=Math.max(0,exp-paid);
+    return {m,i,exp,paid,unpaid}; });
+  const totExp=rows.reduce((a,r)=>a+r.exp,0), totPaid=rows.reduce((a,r)=>a+r.paid,0), dueCnt=rows.filter(r=>r.unpaid>0).length;
+  box.innerHTML=`<div class="card-3d flex aic jcb wrap g2"><b class="t14 navy">📒 সদস্য কিস্তি — ${MONTHS_BN[mo]} ${bnY(yr)}</b><span class="t12">মোট কিস্তি <b class="navy">৳${bn(totExp)}</b> • আদায় <b class="green">৳${bn(totPaid)}</b> • বাকি <b class="red">${bn(dueCnt)} জন</b></span></div>`+
+  rows.map(r=>`<div class="card p3 flex aic jcb g2" style="background:${r.unpaid>0?"#fff7ed":"#f0fdf4"};"><div><b class="t12">${bn(r.i+1)}. ${esc(r.m.Name||"")}</b><div class="t11 mut">${bn(r.m.Shares||0)} শেয়ার • কিস্তি ৳${bn(r.exp)} • দেওয়া ৳${bn(r.paid)}</div></div><span class="pill ${r.unpaid>0?"b-gray":"b-green"}">${r.unpaid>0?"বাকি ৳"+bn(r.unpaid):"✓ দেওয়া"}</span></div>`).join("");
+}
 function swInv(s) { ["s15","s30","act","que","cal","due","app"].forEach(k => { const el = k === "act" ? $("ip-act-wrap") : $("ip-" + k); if (el) el.classList.toggle("hidden", k !== s); $("ib-" + k).className = k === s ? "btn bsm b-navy" : "btn bsm b-gray"; }); }
 function renderInvestViews() {
   const isAdmin = isUserAdmin(), isCom = isAdmin || String(currentUser.Committee).toUpperCase() === "YES", sch = appData.schedules || [];
