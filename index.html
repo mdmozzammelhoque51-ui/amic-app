@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#0b4c84">
-<meta name="amic-version" content="2026.12.19-ledgers1">
+<meta name="amic-version" content="2026.12.19-ledgers-summary1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AMIC App">
 <link rel="manifest" href="manifest.json">
@@ -745,6 +745,7 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
         <h3 class="t16 eb" style="color:#b91c1c;">📒 কিস্তি লেজার</h3>
         <p class="t11 mut">শুধু সদস্যদের মাসিক কিস্তি এখানে — কার বাকি আছে দেখুন, এখান থেকেই WhatsApp / Gmail-এ মেসেজ পাঠান। বিনিয়োগের কোনো বিষয় এখানে নেই।</p>
       </div>
+      <div id="kp-summary" class="flex col g2"></div>
       <div id="kp-due-wrap" class="flex col g2"></div>
       <div id="kp-list" class="flex col g2"></div>
     </section>
@@ -755,10 +756,11 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
         <h3 class="t16 eb" style="color:#047857;">💼 বিনিয়োগ লেজার</h3>
         <p class="t11 mut">শুধু বিনিয়োগের বিষয় এখানে — ১৫/৩০ তারিখের বিনিয়োগ কিস্তি, বিনিয়োগ বকেয়া, আবেদন, গ্রহীতা, সিরিয়াল ও ক্যালকুলেটর।</p>
       </div>
+      <div id="ip-summary" class="flex col g2"></div>
       <div class="flex g2" style="overflow-x:auto;padding-bottom:2px;">
         <button onclick="swInv('s15')" id="ib-s15" class="btn bsm b-navy">📅 বিনিয়োগ কিস্তি ১৫ তারিখ</button>
         <button onclick="swInv('s30')" id="ib-s30" class="btn bsm b-gray">📅 বিনিয়োগ কিস্তি ৩০ তারিখ</button>
-        <button onclick="swInv('act')" id="ib-act" class="btn bsm b-gray">👥 বিনিয়োগ গ্রহীতা</button>
+        <button onclick="swInv('act')" id="ib-act" class="btn bsm b-gray">👥 কারা বিনিয়োগ নিয়েছেন</button>
         <button onclick="swInv('que')" id="ib-que" class="btn bsm b-gray">📋 গ্রাহক সিরিয়াল</button>
         <button onclick="swInv('due')" id="ib-due" class="btn bsm b-gray">📌 বিনিয়োগ বকেয়া</button>
         <button onclick="swInv('app')" id="ib-app" class="btn bsm b-gray">📝 বিনিয়োগ আবেদন</button>
@@ -766,7 +768,7 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
       </div>
       <div id="ip-s15" class="flex col g2"></div>
       <div id="ip-s30" class="hidden flex col g2"></div>
-      <div id="ip-act-wrap" class="hidden flex col g2"><div class="card-3d"><h3 class="t14 eb navy mb1">👥 বিনিয়োগ গ্রহীতা</h3><p class="t11 mut mb2">আজ পর্যন্ত যারা বিনিয়োগ নিয়েছেন—নামে চাপ দিলে সাক্ষী, জামিনদার, স্ট্যাম্পসহ পুরো বিবরণ আসবে।</p><input type="search" id="inv-search" placeholder="নাম / মোবাইল / পণ্য খুঁজুন..." oninput="renderInvestViews()"></div><div id="ip-act" class="flex col g2"></div></div>
+      <div id="ip-act-wrap" class="hidden flex col g2"><div class="card-3d"><h3 class="t14 eb navy mb1">👥 কারা বিনিয়োগ নিয়েছেন — পুরো হিসাব</h3><p class="t11 mut mb2">প্রতিজনের মোট নেওয়া, পরিশোধ করা ও বাকি টাকা এখানেই দেখা যাবে। নামে চাপ দিলে সাক্ষী, জামিনদার, স্ট্যাম্পসহ পুরো বিবরণ আসবে।</p><div id="inv-totals" class="t12 b navy mb2"></div><input type="search" id="inv-search" placeholder="নাম / মোবাইল / পণ্য খুঁজুন..." oninput="renderInvestViews()"></div><div id="ip-act" class="flex col g2"></div></div>
       <div id="ip-que" class="hidden flex col g2"></div>
       <div id="ip-due-wrap" class="flex col g2"><div id="ip-due" class="hidden flex col g2"></div></div>
       <div id="ip-app" class="hidden flex col g2"></div>
@@ -1863,10 +1865,10 @@ function computeDues(){ const {t,day,mo,yr}=_dueSel(); const now=new Date(); con
  else { const isCur=(mo===now.getMonth()&&yr===now.getFullYear());
    if(isCur && (appData.schedules||[]).some(x=>String(x.DayType)===day)){
      rows=(appData.schedules||[]).filter(x=>String(x.DayType)===day&&x.Status!=="PAID").map(x=>{ const inv=(appData.investments||[]).find(i=>String(x.Title||"").includes(i.CustomerName||"###"));
-       return {key:"I:"+(x.ID||x.Title),kind:"বিনিয়োগ কিস্তি",name:x.Title,phone:(inv&&inv.CustomerPhone)||"",email:(inv&&(inv.CustomerEmail||inv.Email))||"",exp:Number(x.Amount||0),paid:0,unpaid:Number(x.Amount||0),fine:0,total:Number(x.Amount||0),day}; });
+       const _un=Number(x.Amount||0),_fn=overdue?Math.round(_un/1000*5):0; return {key:"I:"+(x.ID||x.Title),kind:"বিনিয়োগ কিস্তি",name:x.Title,phone:(inv&&inv.CustomerPhone)||"",email:(inv&&(inv.CustomerEmail||inv.Email))||"",exp:_un,paid:0,unpaid:_un,fine:_fn,total:_un+_fn,day}; });
    } else {
      rows=(appData.investments||[]).filter(i=>i.Status!=="COMPLETED"&&parseInt(String(i.InstallmentDay||"").replace(/[^0-9]/g,""),10)===Number(day)&&Number(i.Months||0)>Number(i.PaidInstallments||0))
-       .map(i=>({key:"I:"+(i.InvestID||i.CustomerName),kind:"বিনিয়োগ কিস্তি",name:i.CustomerName,phone:i.CustomerPhone||"",email:i.CustomerEmail||i.Email||"",exp:Number(i.MonthlyInstallment||0),paid:0,unpaid:Number(i.MonthlyInstallment||0),fine:0,total:Number(i.MonthlyInstallment||0),day}));
+       .map(i=>{const _un=Number(i.MonthlyInstallment||0),_fn=overdue?Math.round(_un/1000*5):0;return {key:"I:"+(i.InvestID||i.CustomerName),kind:"বিনিয়োগ কিস্তি",name:i.CustomerName,phone:i.CustomerPhone||"",email:i.CustomerEmail||i.Email||"",exp:_un,paid:0,unpaid:_un,fine:_fn,total:_un+_fn,day};});
    } }
  const pins=_duePins(); rows.sort((a,b)=>(pins.includes(b.key)?1:0)-(pins.includes(a.key)?1:0)); _dueRows=rows; return {rows,overdue,t,day,mo,yr}; }
 function _duePins(){ try{return JSON.parse(localStorage.getItem("amic_due_pins")||"[]");}catch(e){return[];} }
@@ -1898,7 +1900,7 @@ function renderDues(){ const box=$("ip-due"); if(!box||!appData) return; const n
  const _ts=$("due-type"); if(_ts) _ts.value=_lm==="kisti"?"MEMBER":"INVEST";
  const _dw=$("due-day-wrap"); if(_dw) _dw.classList.toggle("hidden",_lm==="kisti");
  const _dt=$("due-title"); if(_dt) _dt.textContent=_lm==="kisti"?"📌 সদস্য কিস্তি বকেয়া — মেসেজ পাঠান":"📌 বিনিয়োগ বকেয়া — মেসেজ পাঠান";
- const _ds=$("due-sub"); if(_ds) _ds.textContent=_lm==="kisti"?"সদস্য কিস্তি প্রতি মাসের ১৫ তারিখের আগে; ১৫ তারিখ পেরিয়ে গেলে প্রতি ৳১,০০০-এ ৳৫ জরিমানা নিজে নিজে যোগ হবে। এখান থেকেই মেসেজ পাঠান।":"বিনিয়োগ কিস্তি ১৫ / ৩০ তারিখ অনুযায়ী — তারিখ বেছে বকেয়া দেখুন, এখান থেকেই মেসেজ পাঠান।";
+ const _ds=$("due-sub"); if(_ds) _ds.textContent=_lm==="kisti"?"সদস্য কিস্তি প্রতি মাসের ১৫ তারিখের আগে; ১৫ তারিখ পেরিয়ে গেলে প্রতি ৳১,০০০-এ ৳৫ জরিমানা নিজে নিজে যোগ হবে। এখান থেকেই মেসেজ পাঠান।":"বিনিয়োগ কিস্তি ১৫ / ৩০ তারিখ অনুযায়ী — তারিখ পেরিয়ে গেলে প্রতি ৳১,০০০-এ ৳৫ জরিমানা নিজে নিজে যোগ হবে। এখান থেকেই সবাইকে একসাথে বা একজন একজন করে মেসেজ পাঠান।";
  const daySel=$("due-day"); if(daySel) daySel.disabled=_lm==="kisti";
  const {rows,overdue,mo,yr,day,t}=computeDues();
  const tot=rows.reduce((a,r)=>a+r.total,0), fineTot=rows.reduce((a,r)=>a+r.fine,0);
@@ -1987,32 +1989,89 @@ async function decideInvApp(id,st){ if(!confirm(st==="ACCEPTED"?"এই আব�
  if(!r.ok) r=await api({action:"voteOrCommentPost",authPhone:currentUser.WhatsApp,authToken,id,comment:"__AMIC_INVAPP_STATUS__:"+st});
  if(!r.ok) toast(r.message||r.error||"সার্ভারে সেভ হয়নি, আবার চেষ্টা করুন।",true); else setTimeout(()=>syncLive(false),4000); }
 
+
+// ===== লেজার সামারি: এই মাসে আসার কথা / এসেছে / বাকি + জরিমানা =====
+function _fineOf(unpaid,overdue){ return overdue?Math.round(Math.max(0,unpaid)/1000*5):0; }
+function _ledgerSummary(t,day){
+  const now=new Date(), mo=now.getMonth(), yr=now.getFullYear();
+  const overdue=now>new Date(yr,mo,Number(day),23,59,59);
+  let exp=0,got=0,rem=0,fine=0,cnt=0,dueCnt=0;
+  if(t==="MEMBER"){
+    (appData.members||[]).forEach(m=>{ const e=Number(m.Shares||1)*1000, pd=_memberPaid(m,mo,yr), un=Math.max(0,e-pd);
+      exp+=e; got+=Math.min(pd,e); rem+=un; fine+=_fineOf(un,overdue); cnt++; if(un>0)dueCnt++; });
+  } else {
+    const sch=(appData.schedules||[]).filter(x=>String(x.DayType)===String(day));
+    if(sch.length){ sch.forEach(x=>{ const e=Number(x.Amount||0); exp+=e; cnt++;
+      if(x.Status==="PAID") got+=e; else { rem+=e; fine+=_fineOf(e,overdue); dueCnt++; } }); }
+    else { (appData.investments||[]).filter(i=>i.Status!=="COMPLETED"&&parseInt(String(i.InstallmentDay||"").replace(/[^0-9]/g,""),10)===Number(day)&&Number(i.Months||0)>Number(i.PaidInstallments||0))
+      .forEach(i=>{ const e=Number(i.MonthlyInstallment||0); exp+=e; rem+=e; fine+=_fineOf(e,overdue); cnt++; dueCnt++; }); }
+  }
+  return {exp,got,rem,fine,total:rem+fine,cnt,dueCnt,overdue,mo,yr,day};
+}
+function _summaryCard(title,sum,kind,day,color,bg){
+  const box=(label,val,cls)=>`<div class="card p2 tc"><div class="t11 mut">${label}</div><b class="t14 ${cls}">৳${bn(val)}</b></div>`;
+  return `<div class="card-3d flex col g2" style="border:2px solid ${color};background:${bg};">
+   <div class="flex jcb wrap g2"><b class="t14" style="color:${color};">${title} — ${MONTHS_BN[sum.mo]} ${bnY(sum.yr)}</b>
+   <span class="pill" style="background:${sum.dueCnt?"#fee2e2;color:#b91c1c":"#dcfce7;color:#15803d"};">${sum.dueCnt?`বকেয়া ${bn(sum.dueCnt)} জন`:"✓ কারো বকেয়া নেই"}</span></div>
+   <div class="grid c3 g2">${box("আসার কথা ছিল",sum.exp,"navy")}${box("এসেছে / আদায়",sum.got,"green")}${box("বাকি আছে",sum.rem,"red")}</div>
+   <div class="t12 flex jcb wrap g2"><span>জরিমানা (প্রতি ৳১,০০০-এ ৳৫${sum.overdue?", তারিখ পেরিয়েছে":" , তারিখ পেরোলে যোগ হবে"}): <b class="red">৳${bn(sum.fine)}</b></span>
+   <span>বকেয়া + জরিমানা মোট: <b class="red">৳${bn(sum.total)}</b></span></div>
+   ${sum.dueCnt?`<div class="flex g2 wrap"><button onclick="msgLedgerDues('${kind}','${day}')" class="btn bsm b-green f1">✉️ সব বকেয়াকে একসাথে মেসেজ</button>
+   <button onclick="openLedgerDues('${kind}','${day}')" class="btn bsm b-navy f1">📌 বকেয়া তালিকা — একজন একজন করে মেসেজ</button></div>`:""}
+  </div>`;
+}
+function renderLedgerSummaries(){
+  if(!appData) return;
+  const kp=$("kp-summary"); if(kp) kp.innerHTML=_summaryCard("📒 সদস্য কিস্তি (১৫ তারিখ)",_ledgerSummary("MEMBER","15"),"kisti","15","#dc2626","linear-gradient(160deg,#fef2f2,#fff7ed)");
+  const ip=$("ip-summary"); if(ip) ip.innerHTML=
+    _summaryCard("💼 বিনিয়োগ কিস্তি (১৫ তারিখ)",_ledgerSummary("INVEST","15"),"invest","15","#059669","linear-gradient(160deg,#ecfdf5,#f0fdf4)")+
+    _summaryCard("💼 বিনিয়োগ কিস্তি (৩০ তারিখ)",_ledgerSummary("INVEST","30"),"invest","30","#047857","linear-gradient(160deg,#f0fdf4,#ecfdf5)");
+}
+function openLedgerDues(kind,day){
+  ledgerMode=kind;
+  if(kind==="invest"){ goLedger("invest","due"); } else { goLedger("kisti"); }
+  const now=new Date();
+  const ds=$("due-day"); if(ds) ds.value=String(day);
+  const ms=$("due-month"); if(ms) ms.value=String(now.getMonth());
+  const ys=$("due-year"); if(ys) ys.value=String(now.getFullYear());
+  try{renderDues();}catch(e){}
+  const due=$("ip-due"); if(due) due.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function msgLedgerDues(kind,day){ openLedgerDues(kind,day); setTimeout(()=>{ try{msgAllDues();}catch(e){} },80); }
+
 function renderKisti(){
   ledgerMode="kisti";
   const due=$("ip-due"), wrap=$("kp-due-wrap");
   if(due&&wrap&&due.parentElement!==wrap) wrap.appendChild(due);
   if(due) due.classList.remove("hidden");
-  try{renderDues();}catch(e){}
+  try{renderDues();}catch(e){} try{renderLedgerSummaries();}catch(e){}
   const box=$("kp-list"); if(!box||!appData) return;
   const now=new Date(), mo=now.getMonth(), yr=now.getFullYear();
   const rows=(appData.members||[]).map((m,i)=>{ const exp=Number(m.Shares||1)*1000; const paid=_memberPaid(m,mo,yr); const unpaid=Math.max(0,exp-paid);
     return {m,i,exp,paid,unpaid}; });
-  const totExp=rows.reduce((a,r)=>a+r.exp,0), totPaid=rows.reduce((a,r)=>a+r.paid,0), dueCnt=rows.filter(r=>r.unpaid>0).length;
-  box.innerHTML=`<div class="card-3d flex aic jcb wrap g2"><b class="t14 navy">📒 সদস্য কিস্তি — ${MONTHS_BN[mo]} ${bnY(yr)}</b><span class="t12">মোট কিস্তি <b class="navy">৳${bn(totExp)}</b> • আদায় <b class="green">৳${bn(totPaid)}</b> • বাকি <b class="red">${bn(dueCnt)} জন</b></span></div>`+
-  rows.map(r=>`<div class="card p3 flex aic jcb g2" style="background:${r.unpaid>0?"#fff7ed":"#f0fdf4"};"><div><b class="t12">${bn(r.i+1)}. ${esc(r.m.Name||"")}</b><div class="t11 mut">${bn(r.m.Shares||0)} শেয়ার • কিস্তি ৳${bn(r.exp)} • দেওয়া ৳${bn(r.paid)}</div></div><span class="pill ${r.unpaid>0?"b-gray":"b-green"}">${r.unpaid>0?"বাকি ৳"+bn(r.unpaid):"✓ দেওয়া"}</span></div>`).join("");
+  const totExp=rows.reduce((a,r)=>a+r.exp,0), totPaid=rows.reduce((a,r)=>a+Math.min(r.paid,r.exp),0), totRem=rows.reduce((a,r)=>a+r.unpaid,0), dueCnt=rows.filter(r=>r.unpaid>0).length;
+  const _ov15=now>new Date(yr,mo,15,23,59,59), totFine=rows.reduce((a,r)=>a+_fineOf(r.unpaid,_ov15),0);
+  box.innerHTML=`<div class="card-3d flex aic jcb wrap g2"><b class="t14 navy">📒 সদস্য কিস্তি — ${MONTHS_BN[mo]} ${bnY(yr)} (১৫ তারিখ)</b><span class="t12">আসার কথা <b class="navy">৳${bn(totExp)}</b> • এসেছে <b class="green">৳${bn(totPaid)}</b> • বাকি <b class="red">৳${bn(totRem)} (${bn(dueCnt)} জন)</b> • জরিমানা <b class="red">৳${bn(totFine)}</b></span></div>`+
+  rows.map(r=>`<div class="card p3 flex aic jcb g2" style="background:${r.unpaid>0?"#fff7ed":"#f0fdf4"};"><div><b class="t12">${bn(r.i+1)}. ${esc(r.m.Name||"")}</b><div class="t11 mut">${bn(r.m.Shares||0)} শেয়ার • কিস্তি ৳${bn(r.exp)} • দেওয়া ৳${bn(r.paid)}${r.unpaid>0&&_fineOf(r.unpaid,_ov15)?` • জরিমানা ৳${bn(_fineOf(r.unpaid,_ov15))} (বকেয়া ÷ ১০০০ × ৫)`:""}</div></div><span class="pill ${r.unpaid>0?"b-gray":"b-green"}">${r.unpaid>0?"বাকি ৳"+bn(r.unpaid+_fineOf(r.unpaid,_ov15))+( _fineOf(r.unpaid,_ov15)?" (জরিমানাসহ)":""):"✓ দেওয়া"}</span></div>`).join("");
 }
 function swInv(s) { ["s15","s30","act","que","cal","due","app"].forEach(k => { const el = k === "act" ? $("ip-act-wrap") : $("ip-" + k); if (el) el.classList.toggle("hidden", k !== s); $("ib-" + k).className = k === s ? "btn bsm b-navy" : "btn bsm b-gray"; }); }
-function renderInvestViews() {
+function renderInvestViews() { try{renderLedgerSummaries();}catch(e){}
   const isAdmin = isUserAdmin(), isCom = isAdmin || String(currentUser.Committee).toUpperCase() === "YES", sch = appData.schedules || [];
   const renderSch = (day, target) => {
     const list = sch.filter(x => String(x.DayType) === day), paid = list.filter(x => x.Status === "PAID").reduce((a, b) => a + Number(b.Amount || 0), 0), tot = list.reduce((a, b) => a + Number(b.Amount || 0), 0);
-    $(target).innerHTML = `<div class="card-3d flex aic jcb wrap g2"><div><b class="t14 navy">${bn(day)} তারিখের কিস্তি (${bn(list.length)}টি)</b><div class="t12 mut">আদায়: <b class="green">৳${bn(paid)}</b> / মোট <b>৳${bn(tot)}</b></div></div>${isAdmin ? `<button onclick="resetSch('${day}')" class="btn bsm b-soft">🔄 নতুন মাসের রিসেট</button>` : ""}</div>` + list.map(x => `<div class="card p3 flex aic jcb g2" style="background:${x.Status === "PAID" ? "#f0fdf4" : "#fff"};"><b class="t12">${bn(x.Serial)}. ${esc(x.Title)}</b><div class="flex aic g2"><b class="t14 navy">৳ ${bn(x.Amount)}</b>${isCom ? `<button onclick="togSch('${esc(x.ID)}')" class="btn bsm ${x.Status === "PAID" ? "b-green" : "b-gray"}">${x.Status === "PAID" ? "✓ আদায়" : "বাকি"}</button>` : `<span class="pill ${x.Status === "PAID" ? "b-green" : "b-gray"}">${x.Status === "PAID" ? "✓" : "বাকি"}</span>`}</div></div>`).join("");
+    const _now=new Date(), _ov=_now>new Date(_now.getFullYear(),_now.getMonth(),Number(day),23,59,59);
+    const _rem=tot-paid, _fine=list.filter(x=>x.Status!=="PAID").reduce((a,x)=>a+_fineOf(Number(x.Amount||0),_ov),0);
+    $(target).innerHTML = `<div class="card-3d flex aic jcb wrap g2"><div><b class="t14 navy">${bn(day)} তারিখের বিনিয়োগ কিস্তি — ${MONTHS_BN[_now.getMonth()]} ${bnY(_now.getFullYear())} (${bn(list.length)}টি)</b><div class="t12 mut">আসার কথা: <b class="navy">৳${bn(tot)}</b> • এসেছে: <b class="green">৳${bn(paid)}</b> • বাকি: <b class="red">৳${bn(_rem)}</b> • জরিমানা: <b class="red">৳${bn(_fine)}</b> (প্রতি হাজারে ৫ টাকা)</div></div>${isAdmin ? `<button onclick="resetSch('${day}')" class="btn bsm b-soft">🔄 নতুন মাসের রিসেট</button>` : ""}</div>` + list.map(x => `<div class="card p3 flex aic jcb g2" style="background:${x.Status === "PAID" ? "#f0fdf4" : "#fff"};"><div><b class="t12">${bn(x.Serial)}. ${esc(x.Title)}</b>${x.Status!=="PAID"&&_fineOf(Number(x.Amount||0),_ov)?`<div class="t11 red">জরিমানা ৳${bn(_fineOf(Number(x.Amount||0),_ov))} (বকেয়া ÷ ১০০০ × ৫) • মোট ৳${bn(Number(x.Amount||0)+_fineOf(Number(x.Amount||0),_ov))}</div>`:""}</div><div class="flex aic g2"><b class="t14 navy">৳ ${bn(x.Amount)}</b>${isCom ? `<button onclick="togSch('${esc(x.ID)}')" class="btn bsm ${x.Status === "PAID" ? "b-green" : "b-gray"}">${x.Status === "PAID" ? "✓ আদায়" : "বাকি"}</button>` : `<span class="pill ${x.Status === "PAID" ? "b-green" : "b-gray"}">${x.Status === "PAID" ? "✓" : "বাকি"}</span>`}</div></div>`).join("");
   };
   renderSch("15", "ip-s15"); renderSch("30", "ip-s30");
   const invsAll = appData.investments || [];
   const q = (($("inv-search") && $("inv-search").value) || "").trim().toLowerCase();
   const invs = invsAll.map((i, idx) => ({ i, idx })).filter(({ i }) => !q || [i.CustomerName, i.CustomerPhone, i.ProductName, i.InvestID, i.Guarantor, i.GuarantorName].join(" ").toLowerCase().includes(q));
-  $("ip-act").innerHTML = invs.length === 0 ? `<div class="card tc mut t12">${q ? "খোঁজে কেউ মিলল না।" : "এখনো কেউ বিনিয়োগ নেননি—নতুন বিনিয়োগ দিলে এখানে নাম আসবে।"}</div>` : invs.map(({ i, idx }) => { const rem = Math.max(0, Number(i.Months || 0) - Number(i.PaidInstallments || 0)); return `<div class="card-3d flex col g2" onclick="openVault(${idx})" style="cursor:pointer;"><div class="flex jcb"><div><span class="pill b-soft">${esc(i.InvestID)}</span> <b class="t14">${esc(i.CustomerName)}</b><div class="t11 mut">পণ্য: ${esc(i.ProductName)} • জামিনদার: ${esc(i.Guarantor || i.GuarantorName || "দেওয়া নেই")}</div></div><div class="tr"><span class="pill b-soft">প্রতি মাসের ${esc(i.InstallmentDay || "—")}</span><div class="t14 eb navy">৳ ${bn(i.MonthlyInstallment)}/মাস</div></div></div><div class="t11 mut">নিয়েছেন: ৳${bn(i.PurchasePrice)} • মোট বিক্রয়: ৳${bn(i.TotalSellPrice)} • মেয়াদ: ${bn(i.Months)} মাস • কিস্তি: ${bn(i.PaidInstallments)}/${bn(i.Months)} (বাকি ${bn(rem)}টি) • ${i.Status === "COMPLETED" ? "সম্পন্ন" : "চলমান"}</div><div class="flex g2"><button onclick="event.stopPropagation();openVault(${idx})" class="btn bsm b-soft f1">👤 পুরো বিবরণ, সাক্ষী ও স্ট্যাম্প</button>${isAdmin && i.Status !== "COMPLETED" ? `<button onclick="event.stopPropagation();recInv('${esc(i.InvestID)}',${i.MonthlyInstallment})" class="btn bsm b-green">+১ কিস্তি</button>` : ""}</div></div>`; }).join("");
+  const _totTaken=invsAll.reduce((a,i)=>a+Number(i.TotalSellPrice||i.PurchasePrice||0),0);
+  const _totPaid=invsAll.reduce((a,i)=>a+Math.min(Number(i.TotalSellPrice||0),Number(i.PaidInstallments||0)*Number(i.MonthlyInstallment||0)),0);
+  const _totRem=Math.max(0,_totTaken-_totPaid);
+  if($("inv-totals")) $("inv-totals").innerHTML=`মোট গ্রহীতা: ${bn(invsAll.length)} জন • মোট বিনিয়োগ (বিক্রয়মূল্য): ৳${bn(_totTaken)} • পরিশোধ: <span class="green">৳${bn(_totPaid)}</span> • বাকি: <span class="red">৳${bn(_totRem)}</span>`;
+  $("ip-act").innerHTML = invs.length === 0 ? `<div class="card tc mut t12">${q ? "খোঁজে কেউ মিলল না।" : "এখনো কেউ বিনিয়োগ নেননি—নতুন বিনিয়োগ দিলে এখানে নাম আসবে।"}</div>` : invs.map(({ i, idx }) => { const rem = Math.max(0, Number(i.Months || 0) - Number(i.PaidInstallments || 0)); return `<div class="card-3d flex col g2" onclick="openVault(${idx})" style="cursor:pointer;"><div class="flex jcb"><div><span class="pill b-soft">${esc(i.InvestID)}</span> <b class="t14">${esc(i.CustomerName)}</b><div class="t11 mut">পণ্য: ${esc(i.ProductName)} • জামিনদার: ${esc(i.Guarantor || i.GuarantorName || "দেওয়া নেই")}</div></div><div class="tr"><span class="pill b-soft">প্রতি মাসের ${esc(i.InstallmentDay || "—")}</span><div class="t14 eb navy">৳ ${bn(i.MonthlyInstallment)}/মাস</div></div></div><div class="grid c3 g2 tc"><div class="card p2"><div class="t11 mut">মোট নিয়েছেন</div><b class="t12 navy">৳${bn(i.TotalSellPrice||i.PurchasePrice)}</b><div class="t11 mut">ক্রয়মূল্য ৳${bn(i.PurchasePrice)}</div></div><div class="card p2"><div class="t11 mut">পরিশোধ করেছেন</div><b class="t12 green">৳${bn(Math.min(Number(i.TotalSellPrice||0),Number(i.PaidInstallments||0)*Number(i.MonthlyInstallment||0)))}</b><div class="t11 mut">${bn(i.PaidInstallments)}/${bn(i.Months)} কিস্তি</div></div><div class="card p2"><div class="t11 mut">বাকি আছে</div><b class="t12 red">৳${bn(rem*Number(i.MonthlyInstallment||0))}</b><div class="t11 mut">${bn(rem)}টি কিস্তি • ${i.Status === "COMPLETED" ? "সম্পন্ন" : "চলমান"}</div></div></div><div class="t11 mut">পণ্য: ${esc(i.ProductName||"—")} • মেয়াদ: ${bn(i.Months)} মাস • মাসিক কিস্তি ৳${bn(i.MonthlyInstallment)} • প্রতি মাসের ${esc(i.InstallmentDay||"—")} তারিখ</div><div class="flex g2"><button onclick="event.stopPropagation();openVault(${idx})" class="btn bsm b-soft f1">👤 পুরো বিবরণ, সাক্ষী ও স্ট্যাম্প</button>${isAdmin && i.Status !== "COMPLETED" ? `<button onclick="event.stopPropagation();recInv('${esc(i.InvestID)}',${i.MonthlyInstallment})" class="btn bsm b-green">+১ কিস্তি</button>` : ""}</div></div>`; }).join("");
   try{renderDues();}catch(e){} try{renderInvApps();}catch(e){}
   const _apps=(typeof _invApps==="function")?_invApps():[];
   const _acc=_apps.filter(a=>a.st==="ACCEPTED"), _pend=_apps.filter(a=>a.st==="PENDING");
@@ -2045,7 +2104,8 @@ function openVault(idx) {
     ${row("মেয়াদ", bn(i.Months) + " মাস")}
     ${row("মাসিক কিস্তি", "৳ " + bn(i.MonthlyInstallment))}
     ${row("কিস্তি দেওয়ার তারিখ", esc(invDueText(i)))}
-    ${row("দেওয়া / বাকি কিস্তি", bn(i.PaidInstallments) + "টি দেওয়া • " + bn(rem) + "টি বাকি (৳ " + bn(rem * Number(i.MonthlyInstallment || 0)) + ")")}
+    ${row("পরিশোধ করেছেন", "৳ " + bn(Math.min(Number(i.TotalSellPrice||0), Number(i.PaidInstallments||0)*Number(i.MonthlyInstallment||0))) + " (" + bn(i.PaidInstallments) + "টি কিস্তি)")}
+    ${row("বাকি আছে", "৳ " + bn(rem * Number(i.MonthlyInstallment || 0)) + " (" + bn(rem) + "টি কিস্তি)")}
     ${row("উকিল", esc(i.WakeelName || "নেই"))}
     ${row("সাক্ষী ১", esc(i.Witness1 || "নেই"))}
     ${row("সাক্ষী ২", esc(i.Witness2 || "নেই"))}
