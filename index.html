@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#0b4c84">
-<meta name="amic-version" content="2026.12.19-reactions1">
+<meta name="amic-version" content="2026.12.19-instant-react-login-notice1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AMIC App">
 <link rel="manifest" href="manifest.json">
@@ -992,7 +992,7 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
           </div>
           <div class="card-3d"><h4 class="t14 eb red mb2">ব্যয়</h4><form onsubmit="addSeparate('EXPENSE',event)" class="flex col g2"><input type="text" id="ex-tit" required placeholder="ব্যয়ের বিবরণ"><div class="grid c2 g2"><input type="number" id="ex-amt" required placeholder="টাকা"><input type="text" id="ex-nt" placeholder="মন্তব্য"></div><button class="btn b-green bsm">ব্যয় যোগ করুন</button></form></div>
           <div class="card-3d"><h4 class="t14 eb green mb2">ডোনেশন</h4><form onsubmit="addSeparate('DONATION',event)" class="flex col g2"><select id="dn-type"><option value="INCOME">ডোনেশন আয়</option><option value="EXPENSE">ডোনেশন ব্যয়</option></select><input type="text" id="dn-tit" required placeholder="দাতা / গ্রহীতার নাম"><div class="grid c2 g2"><input type="number" id="dn-amt" required placeholder="টাকা"><input type="text" id="dn-nt" placeholder="কারণ / মন্তব্য"></div><button class="btn b-green bsm">ডোনেশন যোগ করুন</button></form></div>
-          <div class="card-3d"><h4 class="t14 eb navy mb2">🔔 নোটিফিকেশন / নোটিশ বোর্ডে দিন</h4><form onsubmit="addSeparate('NOTICE',event)" class="flex col g2"><input type="text" id="nt-tit" required placeholder="শিরোনাম"><textarea id="nt-body" rows="3" placeholder="বিস্তারিত লিখুন (সব সদস্য ড্যাশবোর্ডের বোর্ডে দেখবেন)"></textarea><select id="nt-pri"><option value="">সাধারণ</option><option value="🔴 জরুরি: ">🔴 জরুরি</option><option value="🟡 গুরুত্বপূর্ণ: ">🟡 গুরুত্বপূর্ণ</option></select><button class="btn b-navy bsm">বোর্ডে প্রকাশ করুন</button></form></div>
+          <div class="card-3d"><h4 class="t14 eb navy mb2">🔔 নোটিফিকেশন / নোটিশ বোর্ডে দিন</h4><form onsubmit="addSeparate('NOTICE',event)" class="flex col g2"><input type="text" id="nt-tit" required placeholder="শিরোনাম (হেডলাইন)"><textarea id="nt-body" rows="3" placeholder="বিস্তারিত লিখুন (সব সদস্য ড্যাশবোর্ডের বোর্ডে দেখবেন)"></textarea><input type="url" id="nt-url" placeholder="লিংক URL (ঐচ্ছিক)"><div><label class="lbl">পোস্টার ছবি (ঐচ্ছিক)</label><input type="file" id="nt-img" accept="image/*" onchange="readImg(event,b=>ntPhoto=b,1000)" style="padding:6px;"></div><div class="grid c2 g2"><select id="nt-pri"><option value="">সাধারণ</option><option value="🔴 জরুরি: ">🔴 জরুরি</option><option value="🟡 গুরুত্বপূর্ণ: ">🟡 গুরুত্বপূর্ণ</option></select><select id="nt-days"><option value="1">ড্যাশবোর্ডে ১ দিন</option><option value="2">ড্যাশবোর্ডে ২ দিন</option><option value="3">ড্যাশবোর্ডে ৩ দিন</option><option value="5" selected>ড্যাশবোর্ডে ৫ দিন</option><option value="7">ড্যাশবোর্ডে ৭ দিন</option><option value="15">ড্যাশবোর্ডে ১৫ দিন</option><option value="30">ড্যাশবোর্ডে ৩০ দিন</option><option value="0">মেয়াদ ছাড়া (লুকানো পর্যন্ত)</option></select></div><p class="t11 mut">মেয়াদ শেষ হলে ড্যাশবোর্ড থেকে নিজে নিজে লুকিয়ে যাবে, কিন্তু নোটিফিকেশন বোর্ডের হিস্টোরিতে সবার জন্য থেকে যাবে। পরে এডিট / লুকানো / আবার দেখানো যাবে।</p><button class="btn b-navy bsm">বোর্ডে প্রকাশ করুন</button></form></div>
         </div>
 
         <div class="card-3d">
@@ -1122,7 +1122,7 @@ const S_KEY = "amic_v2_sess", P_KEY = "amic_v2_pub";
 let currentUser = null, authToken = null, appData = null, pubInfo = null;
 let curView = "home", activeVoucher = null, mSort = "def", hideM = false, invSlotMode = "AUTO";
 let selMonths = [MONTHS_BN[new Date().getMonth()]], cM = 6, cR = 15;
-let regPhoto = "", payShot = "", cmPhoto = "", dImgs = {}, deferredPrompt = null;
+let regPhoto = "", payShot = "", cmPhoto = "", ntPhoto = "", dImgs = {}, deferredPrompt = null;
 let latestPrayerTimes = null, latestPrayerLoc = "নেত্রকোণা";
 
 const $ = id => document.getElementById(id);
@@ -1267,20 +1267,30 @@ function applyPub(info) {
 }
 
 // ==================== AUTH & REGISTRATION ====================
+let _loggingIn=false;
 async function submitLogin(e) {
-  e.preventDefault(); warmApi();
+  e.preventDefault(); if(_loggingIn) return; _loggingIn=true; warmApi();
   const phone=$("l-phone").value.trim(), pass=$("l-pass").value; let optimistic=false;
+  const _d11=v=>String(v||"").replace(/\D/g,"").slice(-11);
+  const btn=e.target&&e.target.querySelector?e.target.querySelector("button[type=submit],button.btn"):null;
+  const btnHtml=btn?btn.innerHTML:"";
   try{ const s=JSON.parse(localStorage.getItem(S_KEY)||"null");
-    if(s&&s.user&&s.token&&s.dashboard&&String(s.user.WhatsApp)===phone){ currentUser=s.user; authToken=s.token; appData=s.dashboard; optimistic=true; try { renderApp(); } catch (e) { console.warn("optimistic render", e); } toast("ঢুকছেন... তথ্য যাচাই হচ্ছে"); }
+    // Saved session (180 days) for the same number: enter instantly from cache,
+    // password is still verified with the server in the background below.
+    if(s&&s.user&&s.token&&s.dashboard&&_d11(s.user.WhatsApp)===_d11(phone)&&_d11(phone)){ currentUser=s.user; authToken=s.token; appData=s.dashboard; optimistic=true; try { renderApp(); } catch (e) { console.warn("optimistic render", e); } }
   }catch(err){}
-  if(!optimistic) showLoad("লগইন হচ্ছে...");
+  if(!optimistic){ if(btn){ btn.disabled=true; btn.innerHTML="⏳ লগইন হচ্ছে..."; } showLoad("লগইন হচ্ছে..."); }
   try {
-    let res; try { res = await api({ action: "login", whatsapp: phone, password: pass }); } catch(e1) { await new Promise(r=>setTimeout(r,900)); res = await api({ action: "login", whatsapp: phone, password: pass }); }
+    let res; try { res = await api({ action: "login", whatsapp: phone, password: pass }); } catch(e1) { await new Promise(r=>setTimeout(r,300)); res = await api({ action: "login", whatsapp: phone, password: pass }); }
     hideLoad(); if (!res.ok) { if(optimistic) doLogout(); return toast(res.error, true); }
     const _n = normalizeAuth(res); if (!_n.user || !_n.dashboard) throw new Error("BAD_LOGIN_SHAPE");
-    currentUser = _n.user; authToken = _n.token; appData = _n.dashboard; hideM=false; saveSess(); try { renderApp(); } catch (e) { console.warn("login render", e); } syncLive(false); window.scrollTo(0,0);
+    currentUser = _n.user; authToken = _n.token; appData = _n.dashboard; hideM=false; saveSess(); try { renderApp(); } catch (e) { console.warn("login render", e); } window.scrollTo(0,0);
+    // Login response already carries the dashboard: no second full fetch now,
+    // refresh silently a little later so entry feels instant.
+    setTimeout(()=>syncLive(false),15000);
     toast("আহলান সাহলান! সফলভাবে প্রবেশ করেছেন।");
-  } catch (err) { hideLoad(); if(!optimistic && navigator.onLine===false) toast("আবার চেষ্টা করুন।", true); }
+  } catch (err) { hideLoad(); if(!optimistic) toast(navigator.onLine===false?"ইন্টারনেট নেই, আবার চেষ্টা করুন।":"লগইন হয়নি, আবার চেষ্টা করুন।", true); }
+  finally{ _loggingIn=false; if(btn){ btn.disabled=false; btn.innerHTML=btnHtml; } }
 }
 const SESS_DAYS=180; function saveSess() { try { if(currentUser&&currentUser.WhatsApp) localStorage.setItem("amic_last_phone",String(currentUser.WhatsApp)); const now=Date.now(); localStorage.setItem(S_KEY, JSON.stringify({ user: currentUser, token: authToken, dashboard: appData, savedAt: now, expiresAt: now+SESS_DAYS*864e5 })); if (appData && appData.publicInfo) localStorage.setItem(P_KEY, JSON.stringify(appData.publicInfo)); } catch (e) {} }
 let _syncing = false, _lastSyncAt = 0;
@@ -1390,10 +1400,11 @@ function renderApp() {
   $("admin-hub").classList.toggle("hidden", !isAdmin); const _ah=$("admin-hub-head"); if(_ah) _ah.classList.toggle("hidden", !isAdmin); const _ce=$("cash-entry-card"); if(_ce) _ce.classList.toggle("hidden", !isAdmin); if(isAdmin && typeof renderCashEntry === "function") renderCashEntry();
   $("cm-opt-talk").classList.toggle("hidden", !isCom);
 
-  const notices = (appData.community || []).filter(c => c.Type === "NOTICE" && c.Status === "ACTIVE");
+  const allNotices = (appData.community || []).filter(c => c.Type === "NOTICE" && c.Status === "ACTIVE");
+  const notices = allNotices.filter(c => typeof noticeOnDashboard !== "function" || noticeOnDashboard(c));
   $("notice-bar").classList.toggle("hidden", notices.length === 0);
   if (notices.length > 0) $("notice-txt").textContent = notices.map(n => "★ " + n.Title).join("   •   ");
-  if (typeof renderNotifBoard === "function") renderNotifBoard(notices);
+  if (typeof renderNotifBoard === "function") renderNotifBoard(allNotices);
 
   if (!$("p-name").value) $("p-name").value = currentUser.Name;
   if (!$("p-wa").value) $("p-wa").value = currentUser.WhatsApp;
@@ -1769,7 +1780,8 @@ function printReport(){ if(!appData) return; const r=reportData();
  $("report-print").classList.remove("hidden"); printTarget("report-print"); setTimeout(()=>$("report-print").classList.add("hidden"),600); }
 async function addSeparate(kind,e){ e.preventDefault(); showLoad("সংরক্ষণ হচ্ছে..."); let r;
   if(kind==="EXPENSE") r=await api({action:"addOrEditExpense",authPhone:currentUser.WhatsApp,authToken,title:$("ex-tit").value.trim(),amount:$("ex-amt").value||0,note:$("ex-nt").value.trim()});
-  else if(kind==="NOTICE") r=await api({action:"addCommunityPost",authPhone:currentUser.WhatsApp,authToken,type:"NOTICE",title:(($("nt-pri")||{}).value||"")+$("nt-tit").value.trim(),body:(($("nt-body")||{}).value||"").trim()});
+  else if(kind==="NOTICE"){ const days=Number((($("nt-days")||{}).value)||5); const meta={days,hidden:false,createdAt:Date.now(),hideAfter:days>0?Date.now()+days*864e5:0};
+    r=await api({action:"addCommunityPost",authPhone:currentUser.WhatsApp,authToken,type:"NOTICE",title:(($("nt-pri")||{}).value||"")+$("nt-tit").value.trim(),body:noticeBodyWithMeta((($("nt-body")||{}).value||"").trim(),meta),extraUrl:(($("nt-url")||{}).value||"").trim(),photoBase64:ntPhoto||""}); if(r.ok) ntPhoto=""; }
   else r=await api({action:"addDonation",authPhone:currentUser.WhatsApp,authToken,type:$("dn-type").value,donorOrReceiver:$("dn-tit").value.trim(),amount:$("dn-amt").value||0,reason:$("dn-nt").value.trim()});
   hideLoad(); toast(r.message||r.error,!r.ok); if(r.ok){ e.target.reset(); syncLive(true); } }
 function renderFunds() {
@@ -1777,6 +1789,105 @@ function renderFunds() {
   $("fn-dbal").textContent = "৳ " + bn(s.donationBalance || 0); $("fn-dmeta").textContent = `মোট আয়: ৳ ${bn(s.donIncome || 0)} • ব্যয়: ৳ ${bn(s.donExpense || 0)}`; $("fn-etot").textContent = "৳ " + bn(s.totalExpenses || 0);
   $("fn-elist").innerHTML = (appData.expenses || []).map(e => `<div class="flex aic jcb p2" style="background:#f8fafc;border-radius:10px;"><div class="t12"><b>${bn(e.Serial)}. ${esc(e.Title)}</b> <span class="t11 mut">${esc(e.Date)}</span></div><div class="flex aic g2"><b class="t12 red">৳ ${bn(e.Amount)}</b>${isAdmin ? `<button onclick="delRow('deleteExpense','${esc(e.ID)}')" class="t11 red">🗑️</button>` : ""}</div></div>`).join("");
   renderReport(); $("fn-dlist").innerHTML = (appData.donations || []).map(d => `<div class="flex aic jcb p2" style="background:#f0fdf4;border-radius:10px;"><div class="t12"><b>${esc(d.DonorOrReceiver)}</b> <span class="t11 mut">(${esc(d.Reason)} • ${esc(d.Date)})</span></div><div class="flex aic g2"><b class="t12 ${d.Type === "EXPENSE" ? "red" : "green"}">৳ ${bn(d.Amount)}</b>${isAdmin ? `<button onclick="delRow('deleteDonation','${esc(d.ID)}')" class="t11 red">🗑️</button>` : ""}</div></div>`).join("");
+}
+
+
+// ===== Notice meta (show-days / hide / unhide) =====
+// Meta travels in a hidden marker at the end of Body (set at create/edit) and
+// can be overridden later by an admin meta-comment, so hide/unhide/days work
+// without recreating the post. Markers are never shown to members.
+function noticeBodyClean(body){ return String(body||"").replace(/\n?__AMIC_NOTICE_META__:\{[^\n]*\}\s*$/,"").trim(); }
+function noticeBodyWithMeta(body,meta){ const b=noticeBodyClean(body); return (b?b+"\n":"")+"__AMIC_NOTICE_META__:"+JSON.stringify(meta||{}); }
+function _isAdminAuthor(m){
+  const phone=String((m&&(m.phone||m.authorPhone))||"").replace(/\D/g,"").slice(-11);
+  const name=String((m&&(m.author||m.name))||"").trim();
+  if(currentUser && isUserAdmin() && ((phone && phone===String(currentUser.WhatsApp||"").replace(/\D/g,"").slice(-11)) || (name && name===String(currentUser.Name||"").trim()))) return true;
+  return (appData&&appData.members||[]).some(x=>{
+    const xp=String(x.WhatsApp||"").replace(/\D/g,"").slice(-11);
+    const admin=x.MemberID==="AM-07"||String(x.Role||"").toUpperCase()==="ADMIN"||x.Designation==="পরিচালক";
+    return admin && ((phone&&xp===phone)||(name&&String(x.Name||"").trim()===name));
+  });
+}
+function noticeMeta(c){
+  let meta={};
+  const bm=String((c&&c.Body)||"").match(/__AMIC_NOTICE_META__:(\{[^\n]*\})/);
+  if(bm){ try{ meta=Object.assign(meta,JSON.parse(bm[1])); }catch(e){} }
+  let cmts=[]; try{ cmts=JSON.parse((c&&c.CommentsJSON)||"[]"); }catch(e){}
+  if(Array.isArray(cmts)) cmts.forEach(m=>{
+    const mm=String((m&&m.text)||"").match(/^__AMIC_NOTICE_META__:(\{.*\})$/);
+    if(mm && _isAdminAuthor(m)){ try{ meta=Object.assign(meta,JSON.parse(mm[1])); }catch(e){} }
+  });
+  return meta;
+}
+function _noticeStart(c,meta){
+  if(meta&&meta.createdAt) return Number(meta.createdAt);
+  const d=String((c&&c.Date)||"").trim();
+  let m=d.match(/(\d{4})-(\d{2})-(\d{2})/); if(m) return new Date(+m[1],+m[2]-1,+m[3]).getTime();
+  m=d.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/); if(m) return new Date(+m[3],+m[2]-1,+m[1]).getTime();
+  const t=Date.parse(d); return isNaN(t)?0:t;
+}
+function noticeHideAfter(c){
+  const meta=noticeMeta(c);
+  if(meta.hideAfter) return Number(meta.hideAfter);
+  const days=Number(meta.days||0); if(!days) return 0;
+  const st=_noticeStart(c,meta); return st?st+days*864e5:0;
+}
+function noticeOnDashboard(c){
+  if(!c||c.Type!=="NOTICE"||c.Status!=="ACTIVE") return false;
+  if(noticeMeta(c).hidden) return false;
+  const until=noticeHideAfter(c);
+  return !until || Date.now()<until;
+}
+function noticeStateLabel(c){
+  if(noticeMeta(c).hidden) return "🙈 লুকানো";
+  const until=noticeHideAfter(c);
+  if(until && Date.now()>=until) return "⏳ মেয়াদ শেষ";
+  return "✅ ড্যাশবোর্ডে চলছে";
+}
+function _pushNoticeMetaLocal(c,meta){
+  let cmts=[]; try{ cmts=JSON.parse(c.CommentsJSON||"[]"); }catch(e){}
+  if(!Array.isArray(cmts)) cmts=[];
+  cmts.push({author:currentUser?currentUser.Name:"",phone:currentUser?currentUser.WhatsApp:"",text:"__AMIC_NOTICE_META__:"+JSON.stringify(meta),at:Date.now()});
+  c.CommentsJSON=JSON.stringify(cmts);
+}
+async function _sendNoticeMeta(c,meta){
+  _pushNoticeMetaLocal(c,meta); refreshPostLists(); // instant, no waiting
+  try{
+    const r=await api({action:"voteOrCommentPost",authPhone:currentUser.WhatsApp,authToken,id:c.ID,comment:"__AMIC_NOTICE_META__:"+JSON.stringify(meta)});
+    if(!r.ok) toast(r.error||"সেভ হয়নি, আবার চেষ্টা করুন",true);
+    else setTimeout(()=>syncLive(false),4000);
+  }catch(e){ toast("সেভ হয়নি, ইন্টারনেট দেখে আবার চেষ্টা করুন",true); }
+}
+async function setNoticeHidden(id,hide){
+  const c=(appData.community||[]).find(x=>String(x.ID)===String(id)); if(!c) return;
+  const meta=noticeMeta(c);
+  if(hide){ await _sendNoticeMeta(c,{hidden:true}); toast("ড্যাশবোর্ড থেকে লুকানো হয়েছে — হিস্টোরিতে থাকবে"); }
+  else{
+    const days=Number(meta.days||5)||5;
+    await _sendNoticeMeta(c,{hidden:false,days,createdAt:Date.now(),hideAfter:Date.now()+days*864e5});
+    toast("আবার ড্যাশবোর্ডে দেখানো হচ্ছে ("+bn(days)+" দিন)");
+  }
+}
+async function setNoticeDays(id){
+  const c=(appData.community||[]).find(x=>String(x.ID)===String(id)); if(!c) return;
+  const cur=Number(noticeMeta(c).days||5);
+  const v=prompt("কতদিন ড্যাশবোর্ডে দেখাবেন? (০ = মেয়াদ ছাড়া)",String(cur));
+  if(v===null) return;
+  const days=Math.max(0,Math.floor(Number(String(v).replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)))||0));
+  await _sendNoticeMeta(c,{hidden:false,days,createdAt:Date.now(),hideAfter:days>0?Date.now()+days*864e5:0});
+  toast(days>0?("মেয়াদ ঠিক হয়েছে: "+bn(days)+" দিন"):"মেয়াদ ছাড়া দেখানো হবে");
+}
+function refreshPostLists(){
+  try{ renderNotifBoard((appData.community||[]).filter(c=>c.Type==="NOTICE"&&c.Status==="ACTIVE")); }catch(e){}
+  try{ renderCommunity(); }catch(e){}
+  try{
+    const spots=(appData.community||[]).filter(c=>["JOB","GREETING","AD"].includes(c.Type)&&c.Status==="ACTIVE").slice(0,3);
+    const wrap=$("home-spotlight"), list=$("home-spot-list");
+    if(wrap&&list){ wrap.classList.toggle("hidden",spots.length===0); list.innerHTML=spots.map(c=>renderPostCard(c,false)).join(""); }
+    const notices=(appData.community||[]).filter(c=>noticeOnDashboard(c));
+    const bar=$("notice-bar"); if(bar) bar.classList.toggle("hidden",notices.length===0);
+    if(notices.length&&$("notice-txt")) $("notice-txt").textContent=notices.map(n=>"★ "+n.Title).join("   •   ");
+  }catch(e){}
 }
 
 const AMIC_REACTIONS=[["LIKE","👍","লাইক"],["LOVE","❤️","লাভ"],["CARE","🥰","কেয়ার"],["HAHA","😂","হাহা"],["WOW","😮","ওয়াও"],["SAD","😢","দুঃখ"],["ANGRY","😡","রাগ"]];
@@ -1788,30 +1899,86 @@ function postPhotoUrl(c){
   if(drive) u="https://drive.google.com/thumbnail?id="+drive[1]+"&sz=w1200";
   return u;
 }
-function postReactions(c,cmts){
+function _reactKey(v){
+  // One person = one key, whether the server stored name or phone.
+  const raw=String(v||"").trim(); if(!raw) return "";
+  const digits=raw.replace(/\D/g,"");
+  if(digits.length>=10) return "p:"+digits.slice(-11);
+  const mem=(appData&&appData.members||[]).find(x=>String(x.Name||"").trim()===raw);
+  if(mem){ const d=String(mem.WhatsApp||"").replace(/\D/g,""); if(d.length>=10) return "p:"+d.slice(-11); }
+  return "n:"+raw.toLowerCase();
+}
+function postReactionMap(c,cmts){
   const byAuthor={};
-  (cmts||[]).forEach(m=>{ const t=String((m&&m.text)||""); const mm=t.match(/^__AMIC_REACTION__:(LIKE|LOVE|CARE|HAHA|WOW|SAD|ANGRY)$/); if(mm) byAuthor[String(m.author||m.phone||m.name||"")] = mm[1]; });
-  // Legacy 👍 votes count as Like (👎/unlike intentionally not shown)
-  try{ JSON.parse(c.VotesYes||"[]").forEach(v=>{ const k=String((v&&typeof v==="object")?(v.phone||v.author||v.name||""):v); if(k&&!byAuthor[k]) byAuthor[k]="LIKE"; }); }catch(e){}
-  // Optimistic own reaction until server sync returns it
-  try{ const mine=JSON.parse(localStorage.getItem("amic_my_reactions")||"{}")[String(c.ID)]; const meKeys=[currentUser&&currentUser.Name,currentUser&&currentUser.WhatsApp].filter(Boolean).map(String); if(mine&&meKeys.length&&!meKeys.some(k=>byAuthor[k])) byAuthor[meKeys[0]]=mine; }catch(e){}
-  const counts={}; Object.values(byAuthor).forEach(r=>counts[r]=(counts[r]||0)+1);
+  // Legacy 👍 votes first (👎/unlike intentionally not shown); a later
+  // reaction from the same person replaces it — never two at once.
+  try{ JSON.parse(c.VotesYes||"[]").forEach(v=>{ const k=_reactKey((v&&typeof v==="object")?(v.phone||v.author||v.name||""):v); if(k) byAuthor[k]="LIKE"; }); }catch(e){}
+  (cmts||[]).forEach(m=>{ const t=String((m&&m.text)||""); const mm=t.match(/^__AMIC_REACTION__:(LIKE|LOVE|CARE|HAHA|WOW|SAD|ANGRY)$/); if(mm){ const k=_reactKey((m&&(m.phone||m.author||m.name))||""); if(k) byAuthor[k]=mm[1]; } });
+  // Own latest reaction wins instantly, even before the server sync returns.
+  try{ const mine=JSON.parse(localStorage.getItem("amic_my_reactions")||"{}")[String(c.ID)];
+    const meKey=_reactKey(currentUser&&(currentUser.WhatsApp||currentUser.Name));
+    if(mine&&meKey) byAuthor[meKey]=mine; }catch(e){}
+  return byAuthor;
+}
+function postReactions(c,cmts){
+  const counts={}; Object.values(postReactionMap(c,cmts)).forEach(r=>counts[r]=(counts[r]||0)+1);
   return counts;
+}
+function myReaction(c,cmts){
+  try{ const mine=JSON.parse(localStorage.getItem("amic_my_reactions")||"{}")[String(c.ID)]; if(mine) return mine; }catch(e){}
+  const meKey=_reactKey(currentUser&&(currentUser.WhatsApp||currentUser.Name));
+  return meKey?(postReactionMap(c,cmts)[meKey]||""):"";
 }
 function renderPostCard(c, compact = false, isNew = false) {
   const cols = { NOTICE:"border-left:4px solid #f59e0b;background:"+(isNew?"#fffbeb":"#fff") +";", JOB:"border-left:4px solid #dc2626;background:#fef2f2;", GREETING:"border-left:4px solid #d97706;background:#fffbeb;", COMMITTEE_TALK:"border-left:4px solid #0b4c84;background:#eff6ff;", HELP_REQUEST:"border-left:4px solid #15803d;background:#f0fdf4;" };
   const tags = { NOTICE:"🔔 নোটিশ", JOB:"🔴 চাকরি / জরুরি", GREETING:"🎉 শুভেচ্ছা", AD:"📣 বিজ্ঞাপন", POLL:"🗳️ ভোট", HELP_REQUEST:"🤲 গোপন সাহায্য", COMMITTEE_TALK:"🤝 কমিটি পরামর্শ" };
   let cmtsAll = []; try { cmtsAll = JSON.parse(c.CommentsJSON || "[]"); } catch (e) {}
   if(!Array.isArray(cmtsAll)) cmtsAll=[];
-  const cmts=cmtsAll.filter(m=>!/^__AMIC_REACTION__:/.test(String((m&&m.text)||"")));
+  const cmts=cmtsAll.filter(m=>!/^__AMIC_(REACTION|NOTICE_META)__:/.test(String((m&&m.text)||"")));
+  const cleanBody=noticeBodyClean(c.Body); const mine=myReaction(c,cmtsAll);
   const counts=postReactions(c,cmtsAll);
   const photo=postPhotoUrl(c);
-  const reactionBtns=AMIC_REACTIONS.map(r=>`<button onclick="reactPost('${esc(c.ID)}','${r[0]}')" title="${r[2]}" aria-label="${r[2]}" class="btn bsm b-gray" style="min-width:44px;padding:6px 8px;font-size:16px;">${r[1]}${counts[r[0]]?` <span class="t11 b">${bn(counts[r[0]])}</span>`:""}</button>`).join("");
-  return `<div class="card-3d p3 flex col g2" style="${cols[c.Type] || ""}"><div class="flex aic jcb"><span class="pill b-soft">${tags[c.Type] || c.Type}</span><span class="flex aic g1">${isNew?'<span class="pill" style="background:#dc2626;color:#fff;">নতুন</span>':""}<span class="t11 mut">${esc(c.Date)} • ${esc(c.Author)}</span></span></div><div class="t14 eb">${esc(c.Title)}</div>${c.Body ? `<p class="t12" style="white-space:pre-wrap;">${esc(c.Body)}</p>` : ""}${photo ? `<img src="${esc(photo)}" alt="${esc(c.Title||"পোস্টার")}" referrerpolicy="no-referrer" style="display:block;width:100%;max-height:420px;object-fit:contain;background:#f8fafc;border-radius:10px;" loading="lazy" onerror="this.style.display='none'">` : ""}<div class="flex wrap g1" style="border-top:1px solid #e2e8f0;padding-top:8px;">${reactionBtns}<button onclick="cmtPost('${esc(c.ID)}')" class="btn bsm b-soft">💬 কমেন্ট (${bn(cmts.length)})</button>${c.Phone ? `<a href="tel:${esc(c.Phone)}" class="btn bsm b-green">📞 ${esc(c.Phone)}</a>` : ""}${c.ExtraURL && c.ExtraURL!==photo ? `<a href="${esc(c.ExtraURL)}" target="_blank" class="btn bsm b-soft">🔗 লিংক</a>` : ""}</div>${cmts.length > 0 ? `<div class="p2 flex col g1 t11" style="background:rgba(255,255,255,.75);border-radius:8px;">${cmts.map(m => `<div><b>${esc(m.author)}:</b> ${esc(m.text)}</div>`).join("")}</div>` : ""}</div>`;
+  const reactionBtns=AMIC_REACTIONS.map(r=>`<button onclick="reactPost('${esc(c.ID)}','${r[0]}')" title="${r[2]}" aria-label="${r[2]}" aria-pressed="${mine===r[0]}" class="btn bsm ${mine===r[0]?"b-gold":"b-gray"}" style="min-width:44px;padding:6px 8px;font-size:16px;${mine===r[0]?"outline:2px solid #d97706;":""}">${r[1]}${counts[r[0]]?` <span class="t11 b">${bn(counts[r[0]])}</span>`:""}</button>`).join("");
+  const noticeAdmin=(c.Type==="NOTICE"&&typeof isUserAdmin==="function"&&isUserAdmin())?`<div class="flex wrap g1" style="border-top:1px dashed #cbd5e1;padding-top:8px;"><span class="pill b-soft">${noticeStateLabel(c)}${noticeHideAfter(c)?" • "+new Date(noticeHideAfter(c)).toLocaleDateString("bn-BD")+" পর্যন্ত":""}</span><button onclick="editPostRow('${esc(c.ID)}')" class="btn bsm b-soft">✏️ এডিট</button><button onclick="setNoticeDays('${esc(c.ID)}')" class="btn bsm b-soft">⏳ মেয়াদ</button>${noticeOnDashboard(c)?`<button onclick="setNoticeHidden('${esc(c.ID)}',true)" class="btn bsm b-gray">🙈 ড্যাশবোর্ড থেকে লুকান</button>`:`<button onclick="setNoticeHidden('${esc(c.ID)}',false)" class="btn bsm b-green">👁️ আবার দেখান</button>`}</div>`:"";
+  return `<div class="card-3d p3 flex col g2" style="${cols[c.Type] || ""}"><div class="flex aic jcb"><span class="pill b-soft">${tags[c.Type] || c.Type}</span><span class="flex aic g1">${isNew?'<span class="pill" style="background:#dc2626;color:#fff;">নতুন</span>':""}<span class="t11 mut">${esc(c.Date)} • ${esc(c.Author)}</span></span></div><div class="t14 eb">${esc(c.Title)}</div>${cleanBody ? `<p class="t12" style="white-space:pre-wrap;">${esc(cleanBody)}</p>` : ""}${photo ? `<img src="${esc(photo)}" alt="${esc(c.Title||"পোস্টার")}" referrerpolicy="no-referrer" style="display:block;width:100%;max-height:420px;object-fit:contain;background:#f8fafc;border-radius:10px;" loading="lazy" onerror="this.style.display='none'">` : ""}<div class="flex wrap g1" style="border-top:1px solid #e2e8f0;padding-top:8px;">${reactionBtns}<button onclick="cmtPost('${esc(c.ID)}')" class="btn bsm b-soft">💬 কমেন্ট (${bn(cmts.length)})</button>${c.Phone ? `<a href="tel:${esc(c.Phone)}" class="btn bsm b-green">📞 ${esc(c.Phone)}</a>` : ""}${c.ExtraURL && c.ExtraURL!==photo ? `<a href="${esc(c.ExtraURL)}" target="_blank" class="btn bsm b-soft">🔗 লিংক</a>` : ""}</div>${noticeAdmin}${cmts.length > 0 ? `<div class="p2 flex col g1 t11" style="background:rgba(255,255,255,.75);border-radius:8px;">${cmts.map(m => `<div><b>${esc(m.author)}:</b> ${esc(m.text)}</div>`).join("")}</div>` : ""}</div>`;
 }
 function renderCommunity() { const list = (appData.community || []).filter(c => c.Status === "ACTIVE" && c.Type !== "NOTICE"); $("cm-feed").innerHTML = list.length === 0 ? `<div class="card tc mut t12">এখনো কোনো পোস্ট নেই।</div>` : list.map(c => renderPostCard(c, false)).join(""); }
 async function submitCommunityPost(e) { e.preventDefault(); showLoad("পোস্ট যাচ্ছে..."); const r = await api({ action: "addCommunityPost", authPhone: currentUser.WhatsApp, authToken, type: $("cm-type").value, title: $("cm-title").value.trim(), body: $("cm-body").value.trim(), phone: $("cm-ph").value.trim(), extraUrl: $("cm-url").value.trim(), photoBase64: cmPhoto }); hideLoad(); if (!r.ok) return toast(r.error, true); e.target.reset(); cmPhoto = ""; toast(r.message); syncLive(true); }
-async function reactPost(id, reaction) { try{ const mine=JSON.parse(localStorage.getItem("amic_my_reactions")||"{}"); mine[String(id)]=reaction; localStorage.setItem("amic_my_reactions",JSON.stringify(mine)); }catch(e){} const r = await api({ action: "voteOrCommentPost", authPhone: currentUser.WhatsApp, authToken, id, comment: "__AMIC_REACTION__:" + reaction }); if (r.ok) syncLive(true); else toast(r.error || "রিয়্যাকশন পাঠানো যায়নি", true); }
+const _reactSending={}, _reactQueued={};
+function _applyMyReactionLocal(c,reaction){
+  let cmts=[]; try{ cmts=JSON.parse(c.CommentsJSON||"[]"); }catch(e){}
+  if(!Array.isArray(cmts)) cmts=[];
+  const mePhone=String((currentUser&&currentUser.WhatsApp)||"").replace(/\D/g,"").slice(-11);
+  const meName=String((currentUser&&currentUser.Name)||"").trim();
+  // Remove my previous reaction (only one per person) and legacy vote.
+  cmts=cmts.filter(m=>{ const t=String((m&&m.text)||""); if(!/^__AMIC_REACTION__:/.test(t)) return true;
+    const mp=String((m&&(m.phone||""))||"").replace(/\D/g,"").slice(-11);
+    return !((mePhone&&mp===mePhone)||(meName&&String((m&&m.author)||"").trim()===meName)); });
+  cmts.push({author:meName,phone:currentUser?currentUser.WhatsApp:"",text:"__AMIC_REACTION__:"+reaction,at:Date.now()});
+  c.CommentsJSON=JSON.stringify(cmts);
+  try{ const votes=JSON.parse(c.VotesYes||"[]"); if(Array.isArray(votes)) c.VotesYes=JSON.stringify(votes.filter(v=>_reactKey((v&&typeof v==="object")?(v.phone||v.author||v.name||""):v)!==_reactKey(currentUser&&(currentUser.WhatsApp||currentUser.Name)))); }catch(e){}
+}
+async function _sendReaction(id,reaction){
+  if(_reactSending[id]){ _reactQueued[id]=reaction; return; } // rapid taps: only latest is sent next
+  _reactSending[id]=true;
+  try{
+    const r=await api({action:"voteOrCommentPost",authPhone:currentUser.WhatsApp,authToken,id,comment:"__AMIC_REACTION__:"+reaction});
+    if(!r.ok) toast(r.error||"রিয়্যাকশন সেভ হয়নি, আবার চাপ দিন",true);
+    else setTimeout(()=>syncLive(false),5000); // silent refresh later; UI already updated
+  }catch(e){ toast("রিয়্যাকশন সেভ হয়নি, ইন্টারনেট দেখে আবার চাপ দিন",true); }
+  _reactSending[id]=false;
+  const q=_reactQueued[id]; delete _reactQueued[id];
+  if(q&&q!==reaction) _sendReaction(id,q);
+}
+function reactPost(id, reaction) {
+  // Instant like Facebook: update screen first, send to server in background.
+  const c=(appData&&appData.community||[]).find(x=>String(x.ID)===String(id));
+  let prev="";
+  try{ const mine=JSON.parse(localStorage.getItem("amic_my_reactions")||"{}"); prev=mine[String(id)]||""; if(prev===reaction) return; mine[String(id)]=reaction; localStorage.setItem("amic_my_reactions",JSON.stringify(mine)); }catch(e){}
+  if(c) _applyMyReactionLocal(c,reaction);
+  refreshPostLists();
+  _sendReaction(id,reaction);
+}
 async function votePost(id, v) { if (v === "YES") return reactPost(id, "LIKE"); }
 async function cmtPost(id) { const t = prompt("মন্তব্য লিখুন:"); if (!t) return; const r = await api({ action: "voteOrCommentPost", authPhone: currentUser.WhatsApp, authToken, id, comment: t }); if (r.ok) syncLive(true); }
 function renderBlood() {
@@ -2633,7 +2800,7 @@ function sendBotMsg(e) {
   } else if (lq.includes("সদস্য হব") || lq.includes("যোগ দ") || lq.includes("রেজিস্ট্রেশন") || lq.includes("join")) {
     ans="✍️ লগইন পেজে <b>প্রথমবার হলে এখানে অ্যাকাউন্ট রেজিস্ট্রেশন করুন</b> বাটনে চাপ দিয়ে তালিকা থেকে নাম বেছে তথ্য ও ছবি দিন। অনুমোদনের পর লগইন করতে পারবেন।";
   } else if (lq.includes("নোটিশ") || lq.includes("ঘোষণা")) {
-    const n=(appData.community||[]).filter(c=>c.Type==="NOTICE"&&c.Status==="ACTIVE").slice(0,3); ans=n.length?`📣 <b>সর্বশেষ নোটিশ:</b><br>`+n.map(c=>`• ${esc(c.Title)}`).join("<br>"):"এখন কোনো নোটিশ নেই। কমিউনিটি পেজে সর্বশেষ পোস্ট দেখুন।";
+    const n=(appData.community||[]).filter(c=>typeof noticeOnDashboard==="function"?noticeOnDashboard(c):(c.Type==="NOTICE"&&c.Status==="ACTIVE")).slice(0,3); ans=n.length?`📣 <b>সর্বশেষ নোটিশ:</b><br>`+n.map(c=>`• ${esc(c.Title)}`).join("<br>"):"এখন কোনো নোটিশ নেই। কমিউনিটি পেজে সর্বশেষ পোস্ট দেখুন।";
   } else {
     ans = `দুঃখিত, এই বিষয়ে আমাদের জানা নেই। অনুগ্রহ করে অ্যাডমিনের সাথে যোগাযোগ করুন — WhatsApp: <b>01855748441</b><br> এই বিষয়ে বিস্তারিত জানার জন্য অনুগ্রহ করে আমাদের পরিচালক <b>মোজাম্মেল হক</b> ভাইয়ের সাথে যোগাযোগ করুন:<br><a href="https://wa.me/${ADMIN_WA}" target="_blank" class="btn bsm b-green mt2">💬 পরিচালকের সাথে যোগাযোগ করুন</a>`;
   }
@@ -2644,16 +2811,26 @@ function sendBotMsg(e) {
 
 
 // ===== Notification board, settings tools, unified edit/delete manager =====
+let _histOpenId="";
+function toggleNoticeHist(id){ _histOpenId=String(_histOpenId)===String(id)?"":String(id); renderNotifBoard((appData.community||[]).filter(c=>c.Type==="NOTICE"&&c.Status==="ACTIVE")); }
 function renderNotifBoard(notices){
   const list=$("notif-list"); if(!list) return;
   const seen=(()=>{try{return JSON.parse(localStorage.getItem("amic_notif_seen")||"[]");}catch(e){return[];}})();
-  const items=(notices||[]).slice(0,5);
+  const all=(notices||[]).filter(c=>c&&c.Type==="NOTICE"&&c.Status==="ACTIVE");
+  const showing=all.filter(c=>noticeOnDashboard(c));
+  const items=showing.slice(0,5);
   const unread=items.filter(n=>!seen.includes(String(n.ID||n.Title))).length;
   const badge=$("notif-badge"); if(badge){ badge.textContent=bn(unread)+"টি নতুন"; badge.classList.toggle("hidden",unread===0); }
-  list.innerHTML=items.length?items.map(n=>renderPostCard(n,false,!seen.includes(String(n.ID||n.Title)))).join("")
-    :'<div class="t12 mut tc p2">এখন কোনো নোটিফিকেশন নেই। পরিচালনা প্যানেল থেকে নোটিশ দিলে এখানে সব সদস্য দেখবেন।</div>';
+  const admin=typeof isUserAdmin==="function"&&isUserAdmin();
+  const hist=all.slice(0,50).map(n=>{
+    const open=String(_histOpenId)===String(n.ID);
+    return `<div class="p2" style="background:#f8fafc;border-radius:10px;"><div class="flex aic jcb g2"><div class="t12" style="min-width:0;"><b>${esc(n.Title)}</b><div class="t11 mut">${esc(n.Date||"")} • ${esc(n.Author||"")} • ${noticeStateLabel(n)}</div></div><span class="flex wrap g1" style="flex-shrink:0;"><button onclick="toggleNoticeHist('${esc(n.ID)}')" class="btn bsm b-soft" style="padding:2px 9px;">${open?"বন্ধ":"দেখুন"}</button>${admin?`<button onclick="editPostRow('${esc(n.ID)}')" class="btn bsm b-soft" style="padding:2px 9px;">✏️ এডিট</button>${noticeOnDashboard(n)?`<button onclick="setNoticeHidden('${esc(n.ID)}',true)" class="btn bsm b-gray" style="padding:2px 9px;">🙈 লুকান</button>`:`<button onclick="setNoticeHidden('${esc(n.ID)}',false)" class="btn bsm b-green" style="padding:2px 9px;">👁️ আবার দেখান</button>`}`:""}</span></div>${open?`<div class="mt2">${renderPostCard(n,false,false)}</div>`:""}</div>`;
+  }).join("");
+  list.innerHTML=(items.length?items.map(n=>renderPostCard(n,false,!seen.includes(String(n.ID||n.Title)))).join("")
+    :'<div class="t12 mut tc p2">এখন ড্যাশবোর্ডে কোনো নোটিশ চলছে না। আগের সব নোটিশ নিচের হিস্টোরিতে আছে।</div>')
+    +(all.length?`<details class="mt1"><summary class="t12 b navy" style="cursor:pointer;padding:6px 2px;">📜 আগের সব নোটিশ — হিস্টোরি (${bn(all.length)}টি, সবাই দেখতে পারবেন)</summary><div class="flex col g1 mt1">${hist}</div></details>`:"");
 }
-function markNotifsRead(){ const ids=(appData.community||[]).filter(c=>c.Type==="NOTICE"&&c.Status==="ACTIVE").map(n=>String(n.ID||n.Title));
+function markNotifsRead(){ const ids=(appData.community||[]).filter(c=>noticeOnDashboard(c)).map(n=>String(n.ID||n.Title));
   try{localStorage.setItem("amic_notif_seen",JSON.stringify(ids));}catch(e){} renderNotifBoard((appData.community||[]).filter(c=>c.Type==="NOTICE"&&c.Status==="ACTIVE")); toast("সব নোটিফিকেশন পড়া হয়েছে"); }
 function filterSettings(){ const q=(($("set-q")||{}).value||"").trim();
   document.querySelectorAll("#view-profile details.set-acc").forEach(d=>{ const hit=!q||d.textContent.includes(q); d.style.display=hit?"":"none"; if(q&&hit) d.open=true; }); }
@@ -2682,10 +2859,31 @@ async function editDonationRow(id){ const d=(appData.donations||[]).find(x=>Stri
   const r2=await api({action:"deleteDonation",authPhone:currentUser.WhatsApp,authToken,id:d.ID,reason:"এডিট করে নতুন এন্ট্রি করা হয়েছে"}); hideLoad();
   toast(r2.ok?"ডোনেশন এডিট হয়েছে!":"নতুন এন্ট্রি হয়েছে কিন্তু পুরনোটা ডিলিট হয়নি — এক জায়গা থেকে ডিলিট করুন",!r2.ok); syncLive(true); }
 async function editPostRow(id){ const c=(appData.community||[]).find(x=>String(x.ID)===String(id)); if(!c) return;
-  const title=(prompt("শিরোনাম:",c.Title)||"").trim(); if(!title) return;
-  const body=prompt("বিস্তারিত:",c.Body||""); if(body===null) return;
-  if(!confirm("এডিটে নতুন পোস্ট দিয়ে পুরনোটা ডিলিট করা হবে। ঠিক আছে?")) return;
-  showLoad("সেভ হচ্ছে..."); const r=await api({action:"addCommunityPost",authPhone:currentUser.WhatsApp,authToken,type:c.Type,title,body:body.trim()});
+  const isNotice=c.Type==="NOTICE";
+  const title=(prompt("শিরোনাম (হেডলাইন):",c.Title)||"").trim(); if(!title) return;
+  const body=prompt("বিস্তারিত:",noticeBodyClean(c.Body)); if(body===null) return;
+  const curPhoto=postPhotoUrl(c);
+  const img=prompt("পোস্টার ছবির লিংক (না থাকলে খালি রাখুন):",curPhoto||""); if(img===null) return;
+  const curLink=(c.ExtraURL&&c.ExtraURL!==curPhoto)?c.ExtraURL:"";
+  const link=prompt("লিংক URL (না থাকলে খালি রাখুন):",curLink||""); if(link===null) return;
+  let meta=noticeMeta(c);
+  if(isNotice){
+    const v=prompt("কতদিন ড্যাশবোর্ডে দেখাবেন? (০ = মেয়াদ ছাড়া)",String(Number(meta.days||5)));
+    if(v===null) return;
+    const days=Math.max(0,Math.floor(Number(String(v).replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)))||0));
+    meta=Object.assign({},meta,{days,hidden:false,createdAt:Date.now(),hideAfter:days>0?Date.now()+days*864e5:0});
+  }
+  const fullBody=isNotice?noticeBodyWithMeta(body.trim(),meta):body.trim();
+  const imgUrl=img.trim(), linkUrl=link.trim();
+  showLoad("সেভ হচ্ছে...");
+  // 1) True in-place edit if the backend supports it (keeps reactions/comments).
+  try{
+    const r0=await api({action:"editCommunityPost",authPhone:currentUser.WhatsApp,authToken,id:c.ID,type:c.Type,title,body:fullBody,phone:c.Phone||"",extraUrl:linkUrl||imgUrl,photoUrl:imgUrl,photoURL:imgUrl});
+    if(r0&&r0.ok){ hideLoad(); toast("এডিট হয়েছে!"); syncLive(true); return; }
+  }catch(e){}
+  // 2) Fallback: new post with edited fields, then delete the old one.
+  if(!confirm("সার্ভারে সরাসরি এডিট নেই, তাই নতুন পোস্ট দিয়ে পুরনোটা ডিলিট করা হবে। আগের রিয়্যাকশন/কমেন্ট নতুনটায় থাকবে না। ঠিক আছে?")){ hideLoad(); return; }
+  const r=await api({action:"addCommunityPost",authPhone:currentUser.WhatsApp,authToken,type:c.Type,title,body:fullBody,phone:c.Phone||"",extraUrl:linkUrl||imgUrl,photoUrl:imgUrl,photoURL:imgUrl});
   if(!r.ok){ hideLoad(); return toast(r.error||"এডিট হয়নি",true); }
   const r2=await api({action:"deleteCommunityPost",authPhone:currentUser.WhatsApp,authToken,id:c.ID,reason:"এডিট করে নতুন পোস্ট করা হয়েছে"}); hideLoad();
   toast(r2.ok?"এডিট হয়েছে!":"নতুনটা হয়েছে কিন্তু পুরনোটা ডিলিট হয়নি — এক জায়গা থেকে ডিলিট করুন",!r2.ok); syncLive(true); }
@@ -2699,7 +2897,7 @@ function renderMgr(){ const list=$("mgr-list"); if(!list||!appData) return;
   let out=[];
   if(type==="all"||type==="desig") getDesigs().forEach((d,i)=>{ const n=(appData.members||[]).filter(m=>m.Designation===d).length; const core=(d==="পরিচালক"||d==="সদস্য");
     out.push({t:"পদবি: "+d,html:row("🏷️ "+d,bn(n)+" জন এই পদবিতে",eb(`editDesig(${i})`)+(core?"":db(`delDesig(${i})`)))}); });
-  if(type==="all"||type==="notice") (appData.community||[]).filter(c=>c.Type==="NOTICE").forEach(c=>out.push({t:c.Title,html:row("🔔 "+c.Title,(c.Date||"")+" "+(c.Body||""),eb(`editPostRow('${esc(c.ID)}')`)+db(`delRow('deleteCommunityPost','${esc(c.ID)}')`))}));
+  if(type==="all"||type==="notice") (appData.community||[]).filter(c=>c.Type==="NOTICE").forEach(c=>out.push({t:c.Title,html:row("🔔 "+c.Title,(c.Date||"")+" • "+noticeStateLabel(c)+" "+noticeBodyClean(c.Body),eb(`editPostRow('${esc(c.ID)}')`)+(noticeOnDashboard(c)?`<button onclick="setNoticeHidden('${esc(c.ID)}',true)" class="btn bsm b-gray" style="padding:2px 9px;">🙈 লুকান</button>`:`<button onclick="setNoticeHidden('${esc(c.ID)}',false)" class="btn bsm b-green" style="padding:2px 9px;">👁️ আবার দেখান</button>`)+db(`delRow('deleteCommunityPost','${esc(c.ID)}')`))}));
   if(type==="all"||type==="post") (appData.community||[]).filter(c=>c.Type!=="NOTICE").forEach(c=>out.push({t:c.Title,html:row("📣 "+c.Title,(c.Type||"")+" • "+(c.Author||"")+" • "+(c.Status||""),eb(`editPostRow('${esc(c.ID)}')`)+db(`delRow('deleteCommunityPost','${esc(c.ID)}')`))}));
   if(type==="all"||type==="expense") (appData.expenses||[]).forEach(e=>out.push({t:e.Title,html:row("💸 "+e.Title,(e.Date||"")+" • ৳ "+bn(e.Amount),eb(`editExpenseRow('${esc(e.ID)}')`)+db(`delRow('deleteExpense','${esc(e.ID)}')`))}));
   if(type==="all"||type==="donation") (appData.donations||[]).forEach(d=>out.push({t:d.DonorOrReceiver,html:row("🤲 "+d.DonorOrReceiver,(d.Type||"")+" • "+(d.Date||"")+" • ৳ "+bn(d.Amount),eb(`editDonationRow('${esc(d.ID)}')`)+db(`delRow('deleteDonation','${esc(d.ID)}')`))}));
