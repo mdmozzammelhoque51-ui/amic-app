@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#0b4c84">
+<meta name="amic-version" content="2026.12.19-autoupdate-books1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AMIC App">
 <link rel="manifest" href="manifest.json">
@@ -664,11 +665,20 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
       <div id="isp-books" class="hidden flex col g3">
         <div class="card-3d flex col g2">
           <h3 class="t16 eb navy">📚 ইসলামিক বই</h3>
-          <p class="t11 mut">কুরআন আলাদা ট্যাবে আছে। এখানে শুধু প্রকাশক/ফ্রি বিতরণের বৈধ লিংক দেওয়া হয়েছে—কপিরাইট বইয়ের পাইরেটেড PDF নয়। লিংকে গিয়ে PDF পড়ুন/ডাউনলোড করুন।</p>
+          <p class="t11 mut">কুরআন আলাদা ট্যাবে আছে। বইয়ে চাপ দিলে অ্যাপের ভিতরেই রিডার খুলবে—বাইরের ওয়েবসাইট/Play Store-এ যেতে হবে না। শুধু ফ্রি বিতরণ/পাবলিক ডোমেইন বই; যেটা ভিতরে খোলা যায় না, সেটার সারসংক্ষেপ ও মূল লিংক রিডারেই দেখাবে।</p>
           <input type="text" id="book-q" oninput="renderBooks()" placeholder="বই খুঁজুন...">
           <div class="flex g1 wrap" id="book-cats"></div>
         </div>
         <div id="book-list" class="flex col g2"></div>
+        <div id="book-reader" class="hidden card-3d flex col g2">
+          <div class="flex aic jcb wrap g1"><button class="btn bsm b-navy" onclick="closeBook()">‹ বইয়ের তালিকা</button>
+          <span class="flex g1"><button class="btn bsm b-gray" onclick="bookFont(-1)">অ−</button><button class="btn bsm b-gray" onclick="bookFont(1)">অ+</button></span></div>
+          <div><div id="book-r-title" class="t16 eb navy"></div><div id="book-r-src" class="t11 mut"></div></div>
+          <p id="book-r-sum" class="t12" style="background:#f0fdf4;border:1px solid #86efac;border-radius:12px;padding:10px;"></p>
+          <div id="book-r-body"></div>
+          <div id="book-r-nav" class="hidden flex jcb aic"><button class="btn bsm b-navy" onclick="bookPage(-1)">‹ আগের অংশ</button><span id="book-r-pg" class="t12 b navy"></span><button class="btn bsm b-navy" onclick="bookPage(1)">পরের অংশ ›</button></div>
+          <p id="book-r-note" class="t11 mut"></p>
+        </div>
       </div>
     </section>
 
@@ -1184,7 +1194,32 @@ function tickClock() {
 setInterval(tickClock, 1000);
 
 // ==================== BOOT & PWA ====================
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+// ==================== AUTO UPDATE (no logout, login preserved) ====================
+const AMIC_VERSION = (document.querySelector('meta[name="amic-version"]')||{}).content || "0";
+let _amicEtag = null, _amicChecking = false, _amicReloading = false;
+function amicUserBusy(){ const a=document.activeElement; if(a && /INPUT|TEXTAREA|SELECT/.test(a.tagName) && String(a.value||"").trim()) return true; return !!document.querySelector(".modal-bg:not(.hidden)"); }
+function amicApplyUpdate(tag){ if(_amicReloading) return; try{ if(sessionStorage.getItem("amic_reloaded_for")===tag) return; sessionStorage.setItem("amic_reloaded_for",tag);}catch(e){}
+  if(amicUserBusy()){ setTimeout(()=>amicApplyUpdate(tag),30000); return; }
+  _amicReloading=true; try{ if(currentUser && authToken) saveSess(); }catch(e){}
+  try{ toast("নতুন আপডেট এসেছে, অ্যাপ নিজে নিজে আপডেট হচ্ছে..."); }catch(e){}
+  setTimeout(()=>{ try{ location.replace(location.pathname+"?amic_v="+encodeURIComponent(tag)); }catch(e){ location.reload(); } },900); }
+async function amicCheckUpdate(){ if(_amicChecking || _amicReloading || navigator.onLine===false) return; _amicChecking=true;
+  try{ const r = await fetch(location.pathname+"?amic_check="+Date.now(), {cache:"no-store", headers:{"Cache-Control":"no-cache"}});
+    if(r.ok){ const etag = r.headers.get("etag")||r.headers.get("last-modified")||"";
+      const html = await r.text(); const m = html.match(/name="amic-version" content="([^"]+)"/); const ver = m?m[1]:"";
+      if(ver && ver!==AMIC_VERSION){ amicApplyUpdate(ver); }
+      else if(etag){ if(_amicEtag && etag!==_amicEtag) amicApplyUpdate("etag-"+etag); else _amicEtag=etag; } }
+  }catch(e){} _amicChecking=false; }
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js?v="+encodeURIComponent(AMIC_VERSION), {updateViaCache:"none"}).then(reg=>{
+    reg.update().catch(()=>{}); setInterval(()=>reg.update().catch(()=>{}),60000);
+    reg.addEventListener("updatefound",()=>{ const w=reg.installing; if(w) w.addEventListener("statechange",()=>{ if(w.state==="installed" && navigator.serviceWorker.controller) w.postMessage("SKIP_WAITING"); }); });
+  }).catch(()=>{});
+  let _swReloaded=false; navigator.serviceWorker.addEventListener("controllerchange",()=>{ if(_swReloaded) return; _swReloaded=true; amicCheckUpdate(); });
+}
+setTimeout(amicCheckUpdate, 4000); setInterval(amicCheckUpdate, 60000);
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden) amicCheckUpdate(); });
+window.addEventListener("online", amicCheckUpdate);
 if(!window.matchMedia("(display-mode: standalone)").matches && !localStorage.getItem("amicInstalled")){$("install-banner").classList.remove("hidden");} window.addEventListener("appinstalled",()=>{localStorage.setItem("amicInstalled","1");$("install-banner").classList.add("hidden");}); window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; $("install-banner").classList.remove("hidden"); });
 async function triggerInstall() { if (!deferredPrompt) return toast("Chrome মেনু (⋮) থেকে 'Add to Home screen' চাপুন।"); deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; $("install-banner").classList.add("hidden"); }
 
@@ -1195,7 +1230,8 @@ window.addEventListener("DOMContentLoaded", () => {
   try { const p = JSON.parse(localStorage.getItem(P_KEY) || "null"); if (p) applyPub(p); } catch (e) {}
   try {
     const s = JSON.parse(localStorage.getItem(S_KEY) || "null");
-    if (s && s.user && s.token && s.dashboard) { hideM=false; currentUser = s.user; authToken = s.token; appData = s.dashboard; try { renderApp(); } catch (e) { console.warn("cached render", e); } syncLive(false); }
+    if (s && s.expiresAt && Date.now() > s.expiresAt) { localStorage.removeItem(S_KEY); warmPub(false); }
+    else if (s && s.user && s.token && s.dashboard) { hideM=false; currentUser = s.user; authToken = s.token; appData = s.dashboard; try { renderApp(); } catch (e) { console.warn("cached render", e); } syncLive(false); }
     else warmPub(false);
   } catch (e) { warmPub(false); }
   const qv = new URLSearchParams(location.search).get("verify");
@@ -1233,7 +1269,7 @@ async function submitLogin(e) {
     toast("আহলান সাহলান! সফলভাবে প্রবেশ করেছেন।");
   } catch (err) { hideLoad(); if(!optimistic && navigator.onLine===false) toast("আবার চেষ্টা করুন।", true); }
 }
-function saveSess() { try { if(currentUser&&currentUser.WhatsApp) localStorage.setItem("amic_last_phone",String(currentUser.WhatsApp)); localStorage.setItem(S_KEY, JSON.stringify({ user: currentUser, token: authToken, dashboard: appData })); if (appData && appData.publicInfo) localStorage.setItem(P_KEY, JSON.stringify(appData.publicInfo)); } catch (e) {} }
+const SESS_DAYS=180; function saveSess() { try { if(currentUser&&currentUser.WhatsApp) localStorage.setItem("amic_last_phone",String(currentUser.WhatsApp)); const now=Date.now(); localStorage.setItem(S_KEY, JSON.stringify({ user: currentUser, token: authToken, dashboard: appData, savedAt: now, expiresAt: now+SESS_DAYS*864e5 })); if (appData && appData.publicInfo) localStorage.setItem(P_KEY, JSON.stringify(appData.publicInfo)); } catch (e) {} }
 let _syncing = false, _lastSyncAt = 0;
 async function syncLive(show) {
   if (!currentUser || !authToken || _syncing) return;
@@ -2403,9 +2439,9 @@ const BOOKS=[
  {c:"hadith",t:"আন-নওয়াবীর চল্লিশ হাদিস — বাংলা PDF",s:"IslamHouse (ফ্রি PDF)",u:"https://islamhouse.com/en/books/340528/"},
  {c:"hadith",t:"রিয়াদুস সালেহীন — বাংলা হাদিস PDF",s:"HadithBD",u:"https://www.hadithbd.com/hadith/pdf/?id=22306"},
  {c:"hadith",t:"হাদিসসহ সব বাংলা বই PDF",s:"IslamHouse বাংলা সংগ্রহ",u:"https://islamhouse.com/en/showall/bn/1"},
- {c:"juma",t:"জুমার খুতবা ও বয়ান (অফলাইন অ্যাপ)",s:"Google Play — ফ্রি অ্যাপে পড়ুন",u:"https://play.google.com/store/apps/details?id=com.bangla.khutba"},
- {c:"juma",t:"খুতবাতুল ইসলাম — ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (অ্যাপ)",s:"Google Play — ফ্রি অ্যাপে পড়ুন",u:"https://play.google.com/store/apps/details?id=com.pgappsbd.kutbatulislam&"},
- {c:"juma",t:"বয়ান ও খুতবা ১-২-৩ খণ্ড (অ্যাপ)",s:"Google Play — ফ্রি অ্যাপে পড়ুন",u:"https://play.google.com/store/apps/details?id=com.ebooklibrary.bayankhutba"},
+ {c:"juma",t:"জুমার খুতবা: বিষয় ও প্রস্তুতি (অ্যাপের ভিতরে)",s:"AMIC সারসংক্ষেপ — নিজের ভাষায়",u:"https://islamhouse.com/en/showall/bn/1",k:"sum",d:"জুমার দিনের ফজিলত, খুতবা মনোযোগ দিয়ে শোনা, আগে মসজিদে যাওয়া, দরুদ ও দোয়ার আমল—এই বিষয়গুলোর সংক্ষিপ্ত আলোচনা অ্যাপের ভিতরেই পড়ুন। বিস্তারিত বইয়ের জন্য নিচের মূল উৎসের লিংক দেওয়া আছে।"},
+ {c:"juma",t:"জুমার বয়ানের বিষয় বাছাই (অ্যাপের ভিতরে)",s:"AMIC সারসংক্ষেপ — নিজের ভাষায়",u:"https://islamhouse.com/en/showall/bn/1",k:"sum",d:"ঈমান, নামাজ, হালাল উপার্জন, পরিবার ও আখিরাত—জুমার বয়ানে কোন বিষয় কখন উপযোগী, তার সংক্ষিপ্ত ধারণা। কোনো অ্যাপের লেখা কপি করা হয়নি।"},
+ {c:"juma",t:"খুতবার আদব ও শ্রোতার করণীয় (অ্যাপের ভিতরে)",s:"AMIC সারসংক্ষেপ — নিজের ভাষায়",u:"https://islamhouse.com/en/showall/bn/1",k:"sum",d:"খতিবের জন্য সংক্ষিপ্ত ও স্পষ্ট খুতবা, শ্রোতার জন্য চুপ করে শোনা ও আমলের নিয়ত—সংক্ষেপে অ্যাপের ভিতরেই।"},
  {c:"series",t:"ইসলামিক লেকচার ও সিরিজ — বাংলা সংগ্রহ",s:"IslamHouse (ফ্রি বিতরণ) — বিষয় ধরে খুঁজুন",u:"https://islamhouse.com/en/showall/bn/1"},
  {c:"series",t:"হাদিসের ধারাবাহিক পাঠ (সিরিজ আকারে)",s:"Sunnah.com — ফ্রি",u:"https://sunnah.com/"},
  {c:"series",t:"বাংলা হাদিস ধারাবাহিক পড়া",s:"HadithBD — ফ্রি",u:"https://www.hadithbd.com/"},
@@ -2430,7 +2466,32 @@ function renderBooks(){ const list=$("book-list"),cats=$("book-cats"); if(!list|
  cats.innerHTML=BOOK_CATS.map(x=>`<button onclick="setBookCat('${x[0]}')" class="btn bsm ${bookCat===x[0]?"b-navy":"b-gray"}">${x[1]}</button>`).join("");
  const q=(($("book-q")||{}).value||"").trim(); const favs=bookFavs();
  const items=BOOKS.filter(b=>(bookCat==="all"||(bookCat==="fav"?favs.includes(b.t):b.c===bookCat))&&(!q||b.t.includes(q)||b.s.includes(q)));
- list.innerHTML=(items.length?`<div class="t11 mut">${bn(items.length)}টি বই/সিরিজ • ⭐ চাপলে পছন্দের তালিকায় থাকবে</div>`:"")+(items.map(b=>`<div class="card-3d flex aic jcb g2"><div><div class="t14 b navy">${esc(b.t)}</div><div class="t11 mut">${esc(b.s)}</div></div><span class="flex g1 aic"><button onclick="togBookFav('${esc(b.t).replace(/'/g,"\\'")}')" class="btn bsm ${favs.includes(b.t)?"b-gold":"b-soft"}" aria-label="পছন্দের">${favs.includes(b.t)?"⭐":"☆"}</button><a href="${b.u}" target="_blank" rel="noopener" class="btn bsm b-gold" style="text-decoration:none;">পড়ুন ↗</a></span></div>`).join("")||'<div class="card-3d t12 mut tc">বই পাওয়া যায়নি</div>'); }
+ list.innerHTML=(items.length?`<div class="t11 mut">${bn(items.length)}টি বই/সিরিজ • ⭐ পছন্দের • পড়ুন চাপলে অ্যাপের ভিতরেই খুলবে</div>`:"")+(items.map(b=>{const i=BOOKS.indexOf(b);return `<div class="card-3d flex aic jcb g2"><div><div class="t14 b navy">${esc(b.t)}</div><div class="t11 mut">${esc(b.s)} • ${bookKind(b)==="text"?"অ্যাপে টেক্সট":bookKind(b)==="pdf"?"অ্যাপে PDF":bookKind(b)==="sum"?"অ্যাপে সারসংক্ষেপ":"অ্যাপে রিডার"}</div></div><span class="flex g1 aic"><button onclick="togBookFav('${esc(b.t).replace(/'/g,"\\'")}')" class="btn bsm ${favs.includes(b.t)?"b-gold":"b-soft"}" aria-label="পছন্দের">${favs.includes(b.t)?"⭐":"☆"}</button><button onclick="openBook(${i})" class="btn bsm b-gold">পড়ুন</button></span></div>`;}).join("")||'<div class="card-3d t12 mut tc">বই পাওয়া যায়নি</div>'); }
+function bookKind(b){ if(b.k) return b.k; if(/_djvu\.txt($|\?)/.test(b.u)) return "text"; if(/\/pdf\/|\.pdf($|\?)/i.test(b.u)) return "pdf"; return "web"; }
+function bookSummary(b){ if(b.d) return b.d; const cat=(BOOK_CATS.find(x=>x[0]===b.c)||[])[1]||"ইসলামিক জ্ঞান";
+ return `এটি “${cat}” বিষয়ের ফ্রি বিতরণ/পাবলিক ডোমেইন উৎস (${b.s})। নিচে অ্যাপের ভিতরেই পড়ার চেষ্টা করা হচ্ছে; উৎস সাইট ভিতরে খুলতে না দিলে এখানেই সারসংক্ষেপ ও মূল লিংক দেখাবে—জোর করে বাইরে পাঠানো হবে না।`; }
+let _bookText="", _bookPg=0, _bookFont=15; const BOOK_CHUNK=9000;
+function bookFont(d){ _bookFont=Math.max(13,Math.min(21,_bookFont+d)); const el=$("book-r-text"); if(el) el.style.fontSize=_bookFont+"px"; }
+function closeBook(){ $("book-reader").classList.add("hidden"); $("book-list").classList.remove("hidden"); const f=$("book-r-frame"); if(f) f.remove(); _bookText=""; }
+function bookPage(d){ const total=Math.max(1,Math.ceil(_bookText.length/BOOK_CHUNK)); _bookPg=Math.max(0,Math.min(total-1,_bookPg+d)); renderBookText(); window.scrollTo(0,0); }
+function renderBookText(){ const total=Math.max(1,Math.ceil(_bookText.length/BOOK_CHUNK));
+ $("book-r-body").innerHTML=`<div id="book-r-text" style="font-size:${_bookFont}px;line-height:1.9;white-space:pre-wrap;word-break:break-word;background:#fffdf5;border:1px solid #fde68a;border-radius:14px;padding:14px;max-height:68vh;overflow:auto;">${esc(_bookText.slice(_bookPg*BOOK_CHUNK,(_bookPg+1)*BOOK_CHUNK))}</div>`;
+ $("book-r-nav").classList.toggle("hidden",total<=1); $("book-r-pg").textContent=`অংশ ${bn(_bookPg+1)} / ${bn(total)}`; }
+async function openBook(i){ const b=BOOKS[i]; if(!b) return; const kind=bookKind(b);
+ $("book-list").classList.add("hidden"); $("book-reader").classList.remove("hidden");
+ $("book-r-title").textContent=b.t; $("book-r-src").textContent=b.s; $("book-r-sum").textContent=bookSummary(b);
+ $("book-r-nav").classList.add("hidden"); $("book-r-note").innerHTML="";
+ const ext=`<a href="${esc(b.u)}" target="_blank" rel="noopener" class="btn bsm b-soft" style="text-decoration:none;">মূল উৎসের লিংক (শুধু দরকার হলে) ↗</a>`;
+ if(kind==="sum"){ $("book-r-body").innerHTML=`<div class="t14" style="line-height:1.9;background:#fffdf5;border:1px solid #fde68a;border-radius:14px;padding:14px;">${esc(b.d||bookSummary(b))}</div>`; $("book-r-note").innerHTML="এই লেখা AMIC-এর নিজের সারসংক্ষেপ, কোনো অ্যাপ/বই থেকে কপি নয়। "+ext; return; }
+ if(kind==="text"){ $("book-r-body").innerHTML='<div class="tc p4"><div class="spinner" style="margin:auto;"></div><div class="t12 mut mt2">অ্যাপের ভিতরে বই লোড হচ্ছে...</div></div>';
+   try{ const r=await fetch(b.u); if(!r.ok) throw 0; _bookText=(await r.text()).replace(/\n{3,}/g,"\n\n"); _bookPg=0; renderBookText();
+     $("book-r-note").innerHTML="পাবলিক ডোমেইন/পুরনো বইয়ের টেক্সট অ্যাপের ভিতরেই দেখাচ্ছে। "+ext;
+   }catch(e){ $("book-r-body").innerHTML='<div class="card t12 mut tc">টেক্সট ভিতরে লোড হয়নি। উপরের সারসংক্ষেপ পড়ুন, অথবা মূল লিংক ব্যবহার করুন।</div>'; $("book-r-note").innerHTML=ext; } return; }
+ // pdf / web: embedded viewer inside app
+ const src = kind==="pdf" ? b.u : b.u;
+ $("book-r-body").innerHTML=`<iframe id="book-r-frame" src="${esc(src)}" title="${esc(b.t)}" style="width:100%;height:68vh;border:1px solid #cbd5e1;border-radius:14px;background:#fff;" loading="lazy" referrerpolicy="no-referrer"></iframe>`;
+ $("book-r-note").innerHTML="উপরে অ্যাপের ভিতরেই খোলার চেষ্টা হচ্ছে। পৃষ্ঠা ফাঁকা থাকলে উৎস সাইট ভিতরে খুলতে দেয়নি—তখন উপরের সারসংক্ষেপই পড়ুন, চাইলে "+ext;
+ window.scrollTo(0,0); }
 
 // ==================== SUPER-SMART FULL LIVE-DATA CONNECTED AI CHATBOT ====================
 function openBot() {
