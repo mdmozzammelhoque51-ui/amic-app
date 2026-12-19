@@ -208,6 +208,20 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
 .btn .set-ico svg{width:14px;height:14px}
 
 .tile-ico svg{width:26px;height:26px}
+
+.qhome{background:linear-gradient(160deg,#052e22,#064e3b 55%,#022c22);border-radius:20px;padding:16px;color:#ecfdf5;border:1px solid #10b98155}
+.qcard{background:#ffffff14;border:1px solid #34d39944;border-radius:16px;padding:14px}
+.qchip{background:#065f46;color:#d1fae5;border:1px solid #34d39966;border-radius:999px;padding:8px 12px;font-weight:700;cursor:pointer}
+.qtile{background:#04241b;border:1px solid #10b98155;color:#ecfdf5;border-radius:16px;padding:18px 6px;text-align:center;cursor:pointer;font-weight:800}
+.qtile small{display:block;color:#6ee7b7;font-weight:600;margin-top:4px}
+.qrow{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:#052e22;color:#ecfdf5;border:1px solid #10b98144;border-radius:14px;padding:12px 14px;cursor:pointer}
+.qnum{width:38px;height:38px;border-radius:50%;background:#065f46;color:#a7f3d0;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.qar{font-family:'Amiri',serif;font-size:24px;color:#6ee7b7}
+.qreader{background:#fffdf5;color:#111827;border:3px double #059669;border-radius:14px;padding:18px;min-height:420px}
+.qreader.dark{background:#0b1f18;color:#ecfdf5}
+.qreader.dark .quran-ar{color:#ecfdf5}
+.qbtn{background:#059669;color:#fff;border:0;border-radius:999px;padding:9px 14px;font-weight:800;cursor:pointer}
+.qbtn2{background:#064e3b;color:#d1fae5;border:1px solid #34d39966;border-radius:999px;padding:9px 14px;font-weight:700;cursor:pointer}
 </style>
 <link rel="preconnect" href="https://script.google.com" crossorigin><link rel="dns-prefetch" href="https://script.google.com"></head>
 <body>
@@ -595,27 +609,35 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
         </div>
       </div>
 
+
       <div id="isp-quran" class="hidden flex col g3">
-        <div class="card-3d flex col g2">
-          <div class="flex aic jcb wrap g2"><h3 class="t16 eb navy"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-4px"><path d="M12 3c-2-1.8-4.7-2.6-8-2.6v11c3.3 0 6 .8 8 2.6 2-1.8 4.7-2.6 8-2.6V.4C16.7.4 14 1.2 12 3z" transform="translate(0 1)"/><path d="M4 16l8 5 8-5v3l-8 5-8-5z" transform="translate(0 -1)"/></svg> আল-কুরআনুল কারীম</h3><div class="flex g1"><button onclick="setQMode('surah')" id="qm-surah" class="btn bsm b-navy">১১৪ সূরা ও অর্থ</button><button onclick="setQMode('hafezi')" id="qm-hafezi" class="btn bsm b-gray">হাফেজী কুরআন (পৃষ্ঠা)</button></div></div>
-          <div class="t11 mut">হাফেজী কুরআন অ্যাপের মতো সাজানো: সূরা, পারা, পৃষ্ঠা ও তিলাওয়াত। <a href="https://play.google.com/store/apps/details?id=com.hafeziquran.islamicapp" target="_blank" rel="noopener" class="b navy">মূল অ্যাপটি দেখুন</a></div><div class="t11 b gold mt1">⭐ ৫ ওয়াক্ত নামাজের পরের ৫টি বিশেষ সূরা:</div>
-          <div class="flex wrap g1">
-            <button onclick="loadSurah(36)" class="btn bsm b-soft">৩৬. ইয়াসিন (ফজর)</button>
-            <button onclick="loadSurah(48)" class="btn bsm b-soft">৪৮. আল-ফাতহ (যোহর)</button>
-            <button onclick="loadSurah(78)" class="btn bsm b-soft">৭৮. আন-নাবা (আসর)</button>
-            <button onclick="loadSurah(56)" class="btn bsm b-soft">৫৬. ওয়াকিয়াহ (মাগরিব)</button>
-            <button onclick="loadSurah(67)" class="btn bsm b-soft">৬৭. আল-মুলক (এশা)</button>
-          </div>
-          <div id="q-surah-box" class="flex col g2 mt1"><select id="q-surah-sel" onchange="loadSurah(this.value)"></select><audio id="q-audio" controls class="w100" style="height:36px;"></audio></div>
-          <div id="q-hafezi-box" class="hidden flex col g2 mt1">
-            <div class="grid c3 g2">
-              <select id="q-para-sel" onchange="jumpPara(this.value)"></select>
-              <input type="number" id="q-page-in" min="1" max="604" value="1" onchange="loadHafeziPage(this.value)" placeholder="পৃষ্ঠা (১-৬০৪)">
-              <div class="flex g1"><button onclick="stepHafezi(-1)" class="btn bsm b-soft f1">◀</button><button onclick="stepHafezi(1)" class="btn bsm b-navy f1">▶</button></div>
+        <div class="qhome">
+          <div class="flex aic jcb"><h3 class="t18 eb">হাফেজী কুরআন শরীফ</h3><button class="qbtn2" onclick="qView('settings')">⚙ সেটিংস</button></div>
+          <div id="q-home">
+            <div class="qcard mt2"><div class="flex aic jcb"><b id="q-last-title">সূরা আল-ফাতিহা</b><span id="q-last-pct" class="t11">০%</span></div>
+            <div class="t11" id="q-last-sub" style="color:#a7f3d0">পারা ১ • পৃষ্ঠা ১</div>
+            <div class="bar-bg mt2"><div id="q-last-bar" class="bar-fill b-green" style="width:0%"></div></div>
+            <button class="qbtn w100 mt2" onclick="qContinue()">সর্বশেষ পঠিত থেকে পড়া চালিয়ে যান ›</button></div>
+            <div class="t12 b mt3 mb1">আমল ও ফজিলত</div>
+            <div class="flex wrap g1"><button class="qchip" onclick="loadSurah(36)">📖 সূরা ইয়াসিন</button><button class="qchip" onclick="qAyatulKursi()">⭐ আয়াতুল কুরসী</button><button class="qchip" onclick="loadSurah(18)">📖 সূরা কাহফ</button><button class="qchip" onclick="loadSurah(67)">সূরা মুলক</button><button class="qchip" onclick="loadSurah(56)">সূরা ওয়াকিয়াহ</button></div>
+            <div class="grid c3 g2 mt3">
+              <button class="qtile" onclick="qView('surah')">📚<br>সূরা সমূহ<small>১১৪টি সূরা</small></button>
+              <button class="qtile" onclick="qView('para')">📖<br>পারা সমূহ<small>৩০ পারা</small></button>
+              <button class="qtile" onclick="qView('search')">🔎<br>পৃষ্ঠা সার্চ<small>পারা ও পৃষ্ঠা</small></button>
+              <button class="qtile" onclick="qContinue()">🕘<br>সর্বশেষ<small>শেষ পঠিত</small></button>
+              <button class="qtile" onclick="qView('bookmark')">🔖<br>বুকমার্ক<small>সংরক্ষিত</small></button>
+              <button class="qtile" onclick="swIsl('pray')">📿<br>তাসবীহ<small>যিকির</small></button>
             </div>
           </div>
+          <div id="q-panel" class="hidden mt2"></div>
         </div>
-        <div id="q-reader" class="card-3d" style="background:#fffdf7;border:2px solid #d97706;min-height:240px;"></div>
+        <div id="q-reader-wrap" class="hidden">
+          <div class="flex aic jcb wrap g1 mb1"><button class="qbtn2" onclick="qCloseReader()">‹ ফিরুন</button><b id="q-reader-title" class="navy"></b>
+          <div class="flex g1"><button class="qbtn2" id="q-mode-pdf" onclick="qSetReaderMode('pdf')">PDF</button><button class="qbtn2" id="q-mode-text" onclick="qSetReaderMode('text')">টেক্সট</button><button class="qbtn2" onclick="qToggleTheme()">🌙</button><button class="qbtn2" onclick="qBookmark()">🔖</button><button class="qbtn2" onclick="qView('settings')">⚙</button></div></div>
+          <audio id="q-audio" controls class="w100" style="height:36px"></audio>
+          <div id="q-reader" class="qreader mt1"></div>
+          <div class="flex jcb mt2"><button class="qbtn" onclick="stepHafezi(-1)">‹ আগের পৃষ্ঠা</button><span id="q-page-label" class="b navy"></span><button class="qbtn" onclick="stepHafezi(1)">পরের পৃষ্ঠা ›</button></div>
+        </div>
       </div>
       <div id="isp-books" class="hidden flex col g3">
         <div class="card-3d flex col g2">
@@ -2141,58 +2163,42 @@ function submitDailyAmal() {
   toast("আজকের আমল রুটিন সেভ হয়েছে!");
 }
 
-async function initQuranUI() {
-  $("q-para-sel").innerHTML = PARA_START_PAGES.map((pg, i) => `<option value="${i}">পারা ${bn(i + 1)} (পৃষ্ঠা ${bn(pg)})</option>`).join("");
-  $("q-page-in").value = curHafeziPage;
-  try {
-    const r = await fetch("https://api.alquran.cloud/v1/surah");
-    const j = await r.json();
-    if (j.data) {
-      $("q-surah-sel").innerHTML = j.data.map(s => `<option value="${s.number}">${bn(s.number)}. ${s.englishName} (${s.name}) — ${bn(s.numberOfAyahs)} আয়াত</option>`).join("");
-      $("q-surah-sel").value = "36";
-    }
-  } catch (e) {}
-  $("q-reader").innerHTML = `<div class="tc p4 mut t12">উপরের যেকোনো সূরা বা <b>হাফেজী কুরআন (পৃষ্ঠা)</b> সিলেক্ট করে পবিত্র কুরআন তিলাওয়াত শুরু করুন।</div>`;
-}
-function setQMode(m) {
-  qMode = m;
-  $("qm-surah").className = m === "surah" ? "btn bsm b-navy" : "btn bsm b-gray";
-  $("qm-hafezi").className = m === "hafezi" ? "btn bsm b-navy" : "btn bsm b-gray";
-  $("q-surah-box").classList.toggle("hidden", m !== "surah");
-  $("q-hafezi-box").classList.toggle("hidden", m !== "hafezi");
-  if (m === "hafezi") loadHafeziPage(curHafeziPage);
-}
-async function loadSurah(num) {
-  setQMode("surah"); $("q-surah-sel").value = String(num);
-  $("q-audio").src = `https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/${num}.mp3`;
-  $("q-reader").innerHTML = `<div class="tc p4 navy b t14">📖 সূরা লোড হচ্ছে...</div>`;
-  try {
-    const r = await fetch(`https://api.alquran.cloud/v1/surah/${num}/editions/quran-uthmani,bn.bengali`);
-    const j = await r.json();
-    const ar = j.data[0], bnT = j.data[1];
-    $("q-reader").innerHTML = `<div class="tc pb2 mb3" style="border-bottom:2px solid #d97706;"><h3 class="t18 eb navy">${ar.name} — ${ar.englishName}</h3><div class="t11 mut">মোট আয়াত: ${bn(ar.numberOfAyahs)}</div></div>` +
-      ar.ayahs.map((a, i) => `<div class="pb2 mb2" style="border-bottom:1px dashed #e2e8f0;"><div class="quran-ar">${a.text} <span style="font-size:15px;color:#d97706;">﴿${bn(a.numberInSurah)}﴾</span></div><div class="t12 mut mt1">${bnT.ayahs[i] ? bnT.ayahs[i].text : ""}</div></div>`).join("");
-  } catch (e) { $("q-reader").innerHTML = `<div class="tc p4 red t12">ইন্টারনেট সংযোগ চেক করে আবার চেষ্টা করুন।</div>`; }
-}
-function jumpPara(idx) { loadHafeziPage(PARA_START_PAGES[Number(idx)] || 1); }
-function stepHafezi(d) { loadHafeziPage(Math.max(1, Math.min(604, curHafeziPage + d))); }
-async function loadHafeziPage(pg) {
-  curHafeziPage = Math.max(1, Math.min(604, Number(pg) || 1));
-  localStorage.setItem("amic_q_page", curHafeziPage);
-  $("q-page-in").value = curHafeziPage;
-  $("q-reader").innerHTML = `<div class="tc p4 navy b t14">📖 হাফেজী কুরআন পৃষ্ঠা ${bn(curHafeziPage)} লোড হচ্ছে...</div>`;
-  try {
-    const r = await fetch(`https://api.alquran.cloud/v1/page/${curHafeziPage}/quran-uthmani`);
-    const j = await r.json();
-    const ayahs = j.data.ayahs || [], juz = ayahs[0] ? ayahs[0].juz : 1;
-    let body = "";
-    ayahs.forEach(a => {
-      if (a.numberInSurah === 1) body += `<div class="tc my2 p2 b" style="background:#fef3c7;border-radius:8px;color:#92400e;font-family:'Amiri',serif;font-size:20px;">${a.surah.name}</div>`;
-      body += `${a.text} <span style="color:#d97706;font-size:16px;">﴿${bn(a.numberInSurah)}﴾</span> `;
-    });
-    $("q-reader").innerHTML = `<div class="flex jcb t11 b gold pb2 mb2" style="border-bottom:2px solid #d97706;"><span>পারা: ${bn(juz)}</span><span>হাফেজী কুরআন — পৃষ্ঠা ${bn(curHafeziPage)} / ৬০৪</span></div><div class="quran-ar" style="text-align:justify;">${body}</div>`;
-  } catch (e) { $("q-reader").innerHTML = `<div class="tc p4 red t12">পৃষ্ঠা লোড করতে ইন্টারনেট সংযোগ প্রয়োজন।</div>`; }
-}
+
+const Q_BN=["আল-ফাতিহা","আল-বাকারা","আলে ইমরান","আন-নিসা","আল-মায়িদা","আল-আনআম","আল-আরাফ","আল-আনফাল","আত-তাওবা","ইউনুস","হুদ","ইউসুফ","আর-রাদ","ইবরাহিম","আল-হিজর","আন-নাহল","আল-ইসরা","আল-কাহফ","মারইয়াম","ত্বা-হা","আল-আম্বিয়া","আল-হাজ্জ","আল-মুমিনুন","আন-নূর","আল-ফুরকান","আশ-শুআরা","আন-নামল","আল-কাসাস","আল-আনকাবুত","আর-রূম","লুকমান","আস-সাজদা","আল-আহযাব","সাবা","ফাতির","ইয়াসিন","আস-সাফফাত","সোয়াদ","আয-যুমার","গাফির","ফুসসিলাত","আশ-শূরা","আয-যুখরুফ","আদ-দুখান","আল-জাসিয়া","আল-আহকাফ","মুহাম্মদ","আল-ফাতহ","আল-হুজুরাত","কাফ","আয-যারিয়াত","আত-তূর","আন-নাজম","আল-কামার","আর-রাহমান","আল-ওয়াকিয়াহ","আল-হাদীদ","আল-মুজাদালা","আল-হাশর","আল-মুমতাহিনা","আস-সাফ","আল-জুমুআ","আল-মুনাফিকুন","আত-তাগাবুন","আত-তালাক","আত-তাহরীম","আল-মুলক","আল-কলম","আল-হাক্কা","আল-মাআরিজ","নূহ","আল-জিন","আল-মুযযাম্মিল","আল-মুদ্দাসসির","আল-কিয়ামা","আল-ইনসান","আল-মুরসালাত","আন-নাবা","আন-নাযিআত","আবাসা","আত-তাকভীর","আল-ইনফিতার","আল-মুতাফফিফীন","আল-ইনশিকাক","আল-বুরুজ","আত-তারিক","আল-আলা","আল-গাশিয়া","আল-ফাজর","আল-বালাদ","আশ-শামস","আল-লাইল","আদ-দুহা","আশ-শারহ","আত-তীন","আল-আলাক","আল-কদর","আল-বাইয়্যিনা","আয-যালযালা","আল-আদিয়াত","আল-কারিয়া","আত-তাকাসুর","আল-আসর","আল-হুমাযা","আল-ফীল","কুরাইশ","আল-মাউন","আল-কাউসার","আল-কাফিরুন","আন-নাসর","আল-মাসাদ","আল-ইখলাস","আল-ফালাক","আন-নাস"];
+const Q_PARA=[["আলিফ লাম মীম","الم"],["সায়াকুল","سيقول"],["তিলকার রুসুল","تلك الرسل"],["লান তানালু","لن تنالوا"],["ওয়াল মুহসানাত","والمحصنات"],["লা ইউহিব্বুল্লাহ","لا يحب الله"],["ওয়া ইযা সামিউ","وإذا سمعوا"],["ওয়া লাও আন্নানা","ولو أننا"],["কালাল মালা","قال الملأ"],["ওয়া'লামু","واعلموا"],["ইয়াতাযিরুন","يعتذرون"],["ওয়ামা মিন দাব্বা","وما من دابة"],["ওয়ামা উবাররি","وما أبرئ"],["রুবামা","ربما"],["সুবহানাল্লাযি","سبحان الذي"],["ক্বালা আলাম","قال ألم"],["ইক্বতারাবা","اقترب"],["ক্বাদ আফলাহা","قد أفلح"],["ওয়া ক্বালাল্লাযিনা","وقال الذين"],["আম্মান খালাকা","أمن خلق"],["উতলু মা উহিয়া","اتل ما أوحي"],["ওয়ামাই ইয়াক্বনুত","ومن يقنت"],["ওয়ামা লিয়া","وما لي"],["ফামান আযলামু","فمن أظلم"],["ইলাইহি ইউরাদ্দু","إليه يرد"],["হা মীম","حم"],["ক্বালা ফামা খাতবুকুম","قال فما خطبكم"],["ক্বাদ সামিআল্লাহ","قد سمع الله"],["তাবারাকাল্লাযি","تبارك الذي"],["আম্মা","عم"]];
+let qMeta=[],qReaderMode=localStorage.getItem("amic_q_rmode")||"pdf",qDark=localStorage.getItem("amic_q_dark")==="1",qFont=Number(localStorage.getItem("amic_q_font")||23),qTrans=localStorage.getItem("amic_q_trans")!=="0",qFlip=localStorage.getItem("amic_q_flip")!=="0",qCurSurah=1;
+function qLast(){try{return JSON.parse(localStorage.getItem("amic_q_last")||"{}")}catch(e){return{}}}
+function qSaveLast(o){localStorage.setItem("amic_q_last",JSON.stringify(o));qRenderLast();}
+function qRenderLast(){const l=qLast(),pg=l.page||1,pct=Math.round(pg/604*100);$("q-last-title").textContent="সূরা "+(Q_BN[(l.surah||1)-1]||"আল-ফাতিহা");$("q-last-sub").textContent="পারা "+bn(l.para||1)+" • পৃষ্ঠা "+bn(pg)+" / ৬০৪";$("q-last-pct").textContent=bn(pct)+"%";$("q-last-bar").style.width=pct+"%";}
+async function initQuranUI(){qRenderLast();try{const r=await fetch("https://api.alquran.cloud/v1/surah");const j=await r.json();qMeta=j.data||[]}catch(e){}}
+function qView(v){$("q-reader-wrap").classList.add("hidden");const p=$("q-panel");if(v==="home"){p.classList.add("hidden");$("q-home").classList.remove("hidden");return}$("q-home").classList.add("hidden");p.classList.remove("hidden");
+ if(v==="surah")p.innerHTML=`<button class="qbtn2" onclick="qView('home')">‹ হোম</button><h4 class="mt2 mb1">সূরা সমূহ</h4><input id="q-filter" placeholder="সূরা খুঁজুন (নাম/নম্বর)" oninput="qListSurah(this.value)" class="w100 mb2"><div id="q-list" class="flex col g1"></div>`,qListSurah("");
+ else if(v==="para")p.innerHTML=`<button class="qbtn2" onclick="qView('home')">‹ হোম</button><h4 class="mt2 mb2">পারা সমূহ</h4><div class="flex col g1">`+Q_PARA.map((x,i)=>`<button class="qrow" onclick="jumpPara(${i})"><span class="flex aic g2"><span class="qnum">${bn(i+1)}</span><span><b>${x[0]}</b><br><small style="color:#a7f3d0">পৃষ্ঠা ${bn(PARA_START_PAGES[i])} থেকে</small></span></span><span class="qar">${x[1]}</span></button>`).join("")+"</div>";
+ else if(v==="search")p.innerHTML=`<button class="qbtn2" onclick="qView('home')">‹ হোম</button><h4 class="mt2 mb2">নির্দিষ্ট পৃষ্ঠায় যান</h4><label class="t12">পারা নম্বর (১-৩০)</label><input id="q-s-para" type="number" min="1" max="30" class="w100 mb2" placeholder="যেমন ১"><label class="t12">পৃষ্ঠা নম্বর (১-৬০৪)</label><input id="q-s-page" type="number" min="1" max="604" class="w100 mb1" placeholder="পৃষ্ঠা নম্বর দিন"><div id="q-s-err" class="t12 mb2" style="color:#fca5a5"></div><div class="flex g2"><button class="qbtn2 f1" onclick="qView('home')">বাতিল</button><button class="qbtn f1" onclick="qPageSearch()">পৃষ্ঠায় যান</button></div>`;
+ else if(v==="bookmark"){const b=JSON.parse(localStorage.getItem("amic_q_bookmarks")||"[]");p.innerHTML=`<button class="qbtn2" onclick="qView('home')">‹ হোম</button><h4 class="mt2 mb2">বুকমার্ক</h4>`+(b.length?b.map((x,i)=>`<button class="qrow mb1" onclick="loadHafeziPage(${x.page})"><span>🔖 পৃষ্ঠা ${bn(x.page)} — সূরা ${Q_BN[x.surah-1]||""}</span><span onclick="event.stopPropagation();qDelBookmark(${i})">✕</span></button>`).join(""):'<p class="t12">কোনো বুকমার্ক নেই। পড়ার সময় 🔖 চাপুন।</p>');}
+ else if(v==="settings")p.innerHTML=`<button class="qbtn2" onclick="qView('home')">‹ হোম</button><h4 class="mt2 mb2">সেটিংস</h4><div class="qcard flex col g2"><label>পড়ার ধরন <select onchange="qSetReaderMode(this.value)"><option value="pdf" ${qReaderMode==="pdf"?"selected":""}>PDF পৃষ্ঠা</option><option value="text" ${qReaderMode==="text"?"selected":""}>টেক্সট</option></select></label><label><input type="checkbox" ${qFlip?"checked":""} onchange="qFlip=this.checked;localStorage.setItem('amic_q_flip',qFlip?'1':'0')"> পৃষ্ঠা উল্টে পড়া (বন্ধ হলে স্ক্রল)</label><label><input type="checkbox" ${qTrans?"checked":""} onchange="qTrans=this.checked;localStorage.setItem('amic_q_trans',qTrans?'1':'0')"> বাংলা অর্থ দেখান</label><label><input type="checkbox" ${qDark?"checked":""} onchange="qDark=this.checked;localStorage.setItem('amic_q_dark',qDark?'1':'0');qApplyTheme()"> ডার্ক মোড</label><label>আরবি ফন্ট ${bn(qFont)} <input type="range" min="18" max="34" value="${qFont}" oninput="qFont=this.value;localStorage.setItem('amic_q_font',qFont);qApplyTheme()"></label></div>`;}
+function qListSurah(f){f=(f||"").trim();const rows=[];for(let i=1;i<=114;i++){const m=qMeta[i-1]||{};if(f&&!(Q_BN[i-1].includes(f)||String(i)===f||(m.englishName||"").toLowerCase().includes(f.toLowerCase())))continue;rows.push(`<button class="qrow" onclick="loadSurah(${i})"><span class="flex aic g2"><span class="qnum">${bn(i)}</span><span><b>সূরা ${Q_BN[i-1]}</b><br><small style="color:#a7f3d0">${m.numberOfAyahs?bn(m.numberOfAyahs)+" আয়াত":""}</small></span></span><span class="qar">${m.name||""}</span></button>`)};$("q-list").innerHTML=rows.join("")||'<p class="t12">পাওয়া যায়নি</p>';}
+function qPageSearch(){const pa=Number($("q-s-para").value),pg=Number($("q-s-page").value),e=$("q-s-err");if(!pa||pa<1||pa>30){e.textContent="পারা নম্বর ১ থেকে ৩০-এর মধ্যে দিন।";return}const start=PARA_START_PAGES[pa-1],end=pa<30?PARA_START_PAGES[pa]-1:604;if(!pg||pg<start||pg>end){e.textContent=`পারা ${bn(pa)}-এর পৃষ্ঠা ${bn(start)} থেকে ${bn(end)}-এর মধ্যে দিন।`;return}loadHafeziPage(pg);}
+function qContinue(){loadHafeziPage(qLast().page||curHafeziPage||1)}
+function qCloseReader(){$("q-reader-wrap").classList.add("hidden");qView("home")}
+function qApplyTheme(){$("q-reader").classList.toggle("dark",qDark);document.querySelectorAll("#q-reader .quran-ar").forEach(x=>x.style.fontSize=qFont+"px");}
+function qToggleTheme(){qDark=!qDark;localStorage.setItem("amic_q_dark",qDark?"1":"0");qApplyTheme()}
+function qSetReaderMode(m){qReaderMode=m;localStorage.setItem("amic_q_rmode",m);if(!$("q-reader-wrap").classList.contains("hidden"))loadHafeziPage(curHafeziPage);}
+function qBookmark(){const b=JSON.parse(localStorage.getItem("amic_q_bookmarks")||"[]");if(!b.some(x=>x.page===curHafeziPage))b.unshift({page:curHafeziPage,surah:qCurSurah});localStorage.setItem("amic_q_bookmarks",JSON.stringify(b));toast("বুকমার্ক সেভ হয়েছে 🔖");}
+function qDelBookmark(i){const b=JSON.parse(localStorage.getItem("amic_q_bookmarks")||"[]");b.splice(i,1);localStorage.setItem("amic_q_bookmarks",JSON.stringify(b));qView("bookmark");}
+function qShowReader(title){$("q-home").classList.add("hidden");$("q-panel").classList.add("hidden");$("q-reader-wrap").classList.remove("hidden");$("q-reader-title").textContent=title;$("q-page-label").textContent="পৃষ্ঠা "+bn(curHafeziPage)+" / ৬০৪";qApplyTheme();$("q-reader-wrap").scrollIntoView({behavior:"smooth"});}
+async function loadSurah(num){num=Number(num);qCurSurah=num;$("q-audio").src=`https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/${num}.mp3`;qShowReader("সূরা "+Q_BN[num-1]);$("q-reader").innerHTML="লোড হচ্ছে...";try{const r=await fetch(`https://api.alquran.cloud/v1/surah/${num}/editions/quran-uthmani,bn.bengali`);const j=await r.json(),ar=j.data[0],bt=j.data[1];curHafeziPage=ar.ayahs[0].page;qSaveLast({page:curHafeziPage,surah:num,para:ar.ayahs[0].juz});$("q-page-label").textContent="পৃষ্ঠা "+bn(curHafeziPage)+" / ৬০৪";$("q-reader").innerHTML=`<div class="tc mb2"><b class="qar">${ar.name}</b><div class="t11 mut">মোট আয়াত ${bn(ar.numberOfAyahs)}</div></div>`+ar.ayahs.map((a,i)=>`<div class="pb2 mb2" style="border-bottom:1px dashed #94a3b8"><div class="quran-ar">${a.text} <span style="color:#d97706">﴿${bn(a.numberInSurah)}﴾</span></div>${qTrans&&bt.ayahs[i]?`<div class="t12 mt1">${bt.ayahs[i].text}</div>`:""}</div>`).join("");qApplyTheme();}catch(e){$("q-reader").innerHTML="ইন্টারনেট সংযোগ চেক করুন।"}}
+async function qAyatulKursi(){qCurSurah=2;qShowReader("আয়াতুল কুরসী");$("q-reader").innerHTML="লোড হচ্ছে...";try{const r=await fetch("https://api.alquran.cloud/v1/ayah/2:255/editions/quran-uthmani,bn.bengali");const j=await r.json();curHafeziPage=j.data[0].page;qSaveLast({page:curHafeziPage,surah:2,para:j.data[0].juz});$("q-reader").innerHTML=`<div class="quran-ar">${j.data[0].text} ﴿২৫৫﴾</div><p class="t13 mt2">${j.data[1].text}</p><p class="t12 mut">ফজিলত: প্রতি ফরজ নামাজের পর পড়লে জান্নাতে প্রবেশে মৃত্যু ছাড়া বাধা থাকে না।</p>`;qApplyTheme();}catch(e){$("q-reader").innerHTML="ইন্টারনেট সংযোগ চেক করুন।"}}
+function jumpPara(idx){loadHafeziPage(PARA_START_PAGES[Number(idx)]||1)}
+function stepHafezi(d){loadHafeziPage(Math.max(1,Math.min(604,curHafeziPage+d)))}
+async function loadHafeziPage(pg){curHafeziPage=Math.max(1,Math.min(604,Number(pg)||1));localStorage.setItem("amic_q_page",curHafeziPage);qShowReader("হাফেজী কুরআন");$("q-reader").innerHTML="পৃষ্ঠা লোড হচ্ছে...";
+ if(qReaderMode==="pdf"){$("q-reader").innerHTML=`<img src="https://cdn.islamic.network/quran/images/high-resolution/${curHafeziPage}.png" style="width:100%;border-radius:8px" alt="কুরআন পৃষ্ঠা ${curHafeziPage}" onerror="qPdfFallback()"><div class="tc t11 mt1">পৃষ্ঠা ${bn(curHafeziPage)} / ৬০৪</div>`;}
+ try{const [r1,r2]=await Promise.all([fetch(`https://api.alquran.cloud/v1/page/${curHafeziPage}/quran-uthmani`),fetch(`https://api.alquran.cloud/v1/page/${curHafeziPage}/bn.bengali`)]);const ar=(await r1.json()).data,bt=(await r2.json()).data,ayahs=ar.ayahs||[];if(ayahs[0]){qCurSurah=ayahs[0].surah.number;qSaveLast({page:curHafeziPage,surah:qCurSurah,para:ayahs[0].juz});$("q-reader-title").textContent="সূরা "+Q_BN[qCurSurah-1]+" • পারা "+bn(ayahs[0].juz);}
+  if(qReaderMode==="text"){let body="";ayahs.forEach((a,i)=>{if(a.numberInSurah===1)body+=`<div class="tc my2 p2 b" style="background:#fef3c7;border-radius:8px;color:#92400e;font-family:'Amiri',serif;font-size:20px">${a.surah.name} — সূরা ${Q_BN[a.surah.number-1]}</div>`;body+=`<span class="quran-ar">${a.text} <span style="color:#d97706">﴿${bn(a.numberInSurah)}﴾</span></span> `;if(qTrans&&bt.ayahs[i])body+=`<div class="t12 mb2">${bt.ayahs[i].text}</div>`;});$("q-reader").innerHTML=`<div style="text-align:justify">${body}</div>`+(qFlip?"":`<button class="qbtn w100 mt2" onclick="stepHafezi(1)">পরের পৃষ্ঠা লোড করুন ›</button>`);qApplyTheme();}
+ }catch(e){if(qReaderMode==="text")$("q-reader").innerHTML="পৃষ্ঠা লোড করতে ইন্টারনেট প্রয়োজন।"}}
+function qPdfFallback(){const m=qReaderMode;qReaderMode="text";loadHafeziPage(curHafeziPage).then(()=>{qReaderMode=m;toast("PDF ছবি আসেনি, টেক্সট পৃষ্ঠা দেখাচ্ছে");});}
+document.addEventListener("touchstart",e=>{window._qx=e.touches[0].clientX},{passive:true});
+document.addEventListener("touchend",e=>{if(!qFlip||$("q-reader-wrap").classList.contains("hidden"))return;const d=e.changedTouches[0].clientX-(window._qx||0);if(Math.abs(d)>70)stepHafezi(d<0?1:-1);},{passive:true});
 
 
 // ==================== ISLAMIC BOOKS (legal free links only) ====================
