@@ -491,6 +491,11 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
         <a href="tel:+8801855748441" class="tile" style="text-decoration:none;"><div class="tile-ico" style="background:linear-gradient(135deg,#dcfce7,#f0fdf4);"><svg width="24" height="24" viewBox="0 0 24 24" fill="#16a34a"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></div><span class="tile-txt">পরিচালককে কল</span></a>
       </div>
 
+      <div id="notif-board" class="card-3d" style="border-top:4px solid #f59e0b;">
+        <div class="flex aic jcb mb2"><h3 class="t14 eb navy">🔔 নোটিফিকেশন বোর্ড</h3><span id="notif-badge" class="pill hidden" style="background:#dc2626;color:#fff;"></span></div>
+        <div id="notif-list" class="flex col g2"></div>
+        <button onclick="markNotifsRead()" class="btn bsm b-soft mt2">সব পড়া হয়েছে</button>
+      </div>
       <div id="home-spotlight" class="hidden flex col g2">
         <div class="flex aic jcb"><h3 class="t14 eb navy">✨ জরুরি চাকরি, শুভেচ্ছা ও বিজ্ঞাপন বোর্ড</h3><button onclick="goView('community')" class="t12 b navy">সব দেখুন →</button></div>
         <div id="home-spot-list" class="flex col g2"></div>
@@ -788,6 +793,17 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
     <!-- VIEW 10: SETTINGS & ADMIN CONTROL -->
     <section id="view-profile" class="hidden anim flex col g3">
       <div class="set-head"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span>আমার অ্যাকাউন্ট</div>
+      <div class="card-3d flex col g2" id="set-tools">
+        <div class="t14 eb navy">⚙️ সেটিংস খুঁজুন</div>
+        <input type="text" id="set-q" oninput="filterSettings()" placeholder="যেমন: পদবি, পাসওয়ার্ড, নোটিশ, ব্যাকআপ...">
+        <div class="flex g1 wrap">
+          <button onclick="setFontScale(1)" class="btn bsm b-soft">লেখা স্বাভাবিক</button>
+          <button onclick="setFontScale(1.1)" class="btn bsm b-soft">লেখা বড়</button>
+          <button onclick="setFontScale(1.2)" class="btn bsm b-soft">লেখা আরও বড়</button>
+          <button onclick="goView('home');setTimeout(()=>{const e=$('notif-board');if(e)e.scrollIntoView({behavior:'smooth'})},150)" class="btn bsm b-gold">🔔 নোটিফিকেশন বোর্ড</button>
+        </div>
+        <div id="backup-hint" class="t11 mut"></div>
+      </div>
       <div class="card-3d">
         <div class="flex aic jcb mb2"><h3 class="t14 eb navy"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5.5 16c.6-1.4 1.5-2 2.5-2s1.9.6 2.5 2"/><path d="M14 9h5M14 13h5"/></svg></span>ডিজিটাল কার্ড</h3><button onclick="downloadCard()" class="btn bsm b-navy"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg></span>কার্ড ডাউনলোড</button></div>
         <div id="idc-el" style="max-width:340px;margin:0 auto;border:3px solid #fbbf24;border-radius:20px;overflow:hidden;background:linear-gradient(160deg,#fff,#eff6ff);box-shadow:0 12px 30px rgba(4,30,56,.25);">
@@ -864,6 +880,14 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
           <div id="coadm-list" class="flex col g1"></div>
         </div>
 
+        <div class="card-3d" style="border:2px solid #0b4c84;">
+          <h4 class="t14 eb navy mb1">🛠️ সব এডিট / ডিলিট — এক জায়গায়</h4>
+          <p class="t11 mut mb2">পদবি, নোটিশ, পোস্ট, ব্যয়, ডোনেশন, সদস্য ও লিংক এখান থেকেই এডিট/ডিলিট করুন। টাকার রেকর্ড ডিলিটে কারণ লিখতে হবে (অডিটের জন্য)।</p>
+          <div id="mgr-stats" class="t11 b navy mb2"></div>
+          <div class="grid c2 mc1 g2 mb2"><input type="text" id="mgr-q" oninput="renderMgr()" placeholder="খুঁজুন..."><select id="mgr-type" onchange="renderMgr()"><option value="all">সব বিষয়</option><option value="desig">পদবি</option><option value="notice">নোটিশ / নোটিফিকেশন</option><option value="post">কমিউনিটি পোস্ট</option><option value="expense">ব্যয়</option><option value="donation">ডোনেশন</option><option value="member">সদস্য</option><option value="link">লিংক</option></select></div>
+          <div class="flex g1 wrap mb2"><button onclick="exportCsv('members')" class="btn bsm b-soft">সদস্য CSV</button><button onclick="exportCsv('expenses')" class="btn bsm b-soft">ব্যয় CSV</button><button onclick="exportCsv('donations')" class="btn bsm b-soft">ডোনেশন CSV</button><button onclick="downloadBackup()" class="btn bsm b-gold">পূর্ণ ব্যাকআপ</button></div>
+          <div id="mgr-list" class="flex col g1" style="max-height:420px;overflow-y:auto;"></div>
+        </div>
         <div id="adm-newmem" class="card-3d hidden" style="border:2px solid #f59e0b;"><h4 class="t14 eb gold mb2"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M2 21c0-4 3.6-6 8-6 1.5 0 2.9.2 4 .7"/><path d="M19 15v6M16 18h6"/></svg></span>নতুন সদস্য অনুমোদন</h4><div id="adm-nmlist" class="flex col g2"></div></div>
         <div id="adm-posts" class="card-3d hidden" style="border:2px solid #93c5fd;"><h4 class="t14 eb navy mb2"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 14-5v12L3 13z"/><path d="M7 13v5a2 2 0 0 0 4 0v-3.5"/></svg></span>পোস্ট অনুমোদন</h4><div id="adm-plist" class="flex col g2"></div></div>
         <div class="card-3d" style="border:2px solid #fecaca;"><h4 class="t14 eb red mb2"><span class="set-ico red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>পেমেন্ট অনুমোদন (<span id="adm-pcnt">০</span>)</h4><div id="adm-paylist" class="flex col g2"></div></div>
@@ -886,12 +910,12 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
 
         <div class="grid c2 mc1 g3">
           <div class="card-3d">
-            <div class="flex aic jcb mb2"><h4 class="t14 eb navy"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h8l10 10-8 8L3 11z"/><circle cx="8" cy="8" r="1.6"/></svg></span>পদবি ও লিংক</h4><button onclick="$('desig-3dot-box').classList.toggle('hidden')" class="btn bsm b-soft">⋮ পদবি ডিলিট</button></div>
+            <div class="flex aic jcb mb2"><h4 class="t14 eb navy"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h8l10 10-8 8L3 11z"/><circle cx="8" cy="8" r="1.6"/></svg></span>পদবি ও লিংক</h4><button onclick="$('desig-3dot-box').classList.toggle('hidden')" class="btn bsm b-soft">⋮ পদবি এডিট/ডিলিট</button></div>
             <div class="flex g2 mb2"><input type="text" id="new-desig" placeholder="নতুন পদবি..."><button onclick="addDesig()" class="btn bsm b-navy">যোগ</button></div>
             <div id="desig-tags" class="flex wrap g1 mb2"></div>
             <div class="p2 mb2 flex col g2" style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;"><div class="t12 b navy">সদস্যকে পদবি দিন</div><div class="grid c2 mc1 g2"><select id="desig-mem"></select><select id="desig-val"></select></div><button onclick="assignDesig()" class="btn bsm b-navy">পদবি সেভ করুন</button></div>
-            <div id="desig-3dot-box" class="hidden p2 mb3 flex col g1" style="background:#fef2f2;border:1.5px solid #fecaca;border-radius:12px;">
-              <div class="t11 b red mb1">যেকোনো পদবি ডিলিট করতে পাশে ✕ চাপুন:</div>
+            <div id="desig-3dot-box" class="p2 mb3 flex col g1" style="background:#fef2f2;border:1.5px solid #fecaca;border-radius:12px;">
+              <div class="t11 b red mb1">ভুল পদবি এডিট (নাম বদল) বা ডিলিট করুন। পরিচালক ও সদস্য পদবি ডিলিট করা যাবে না:</div>
               <div id="desig-del-list" class="flex col g1"></div>
             </div>
             <div class="flex col g2 pt2" style="border-top:1px dashed #cbd5e1;">
@@ -938,7 +962,7 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
           </div>
           <div class="card-3d"><h4 class="t14 eb red mb2">ব্যয়</h4><form onsubmit="addSeparate('EXPENSE',event)" class="flex col g2"><input type="text" id="ex-tit" required placeholder="ব্যয়ের বিবরণ"><div class="grid c2 g2"><input type="number" id="ex-amt" required placeholder="টাকা"><input type="text" id="ex-nt" placeholder="মন্তব্য"></div><button class="btn b-green bsm">ব্যয় যোগ করুন</button></form></div>
           <div class="card-3d"><h4 class="t14 eb green mb2">ডোনেশন</h4><form onsubmit="addSeparate('DONATION',event)" class="flex col g2"><select id="dn-type"><option value="INCOME">ডোনেশন আয়</option><option value="EXPENSE">ডোনেশন ব্যয়</option></select><input type="text" id="dn-tit" required placeholder="দাতা / গ্রহীতার নাম"><div class="grid c2 g2"><input type="number" id="dn-amt" required placeholder="টাকা"><input type="text" id="dn-nt" placeholder="কারণ / মন্তব্য"></div><button class="btn b-green bsm">ডোনেশন যোগ করুন</button></form></div>
-          <div class="card-3d"><h4 class="t14 eb navy mb2">নোটিশ</h4><form onsubmit="addSeparate('NOTICE',event)" class="flex col g2"><input type="text" id="nt-tit" required placeholder="নোটিশের শিরোনাম"><button class="btn b-navy bsm">নোটিশ দিন</button></form></div>
+          <div class="card-3d"><h4 class="t14 eb navy mb2">🔔 নোটিফিকেশন / নোটিশ বোর্ডে দিন</h4><form onsubmit="addSeparate('NOTICE',event)" class="flex col g2"><input type="text" id="nt-tit" required placeholder="শিরোনাম"><textarea id="nt-body" rows="3" placeholder="বিস্তারিত লিখুন (সব সদস্য ড্যাশবোর্ডের বোর্ডে দেখবেন)"></textarea><select id="nt-pri"><option value="">সাধারণ</option><option value="🔴 জরুরি: ">🔴 জরুরি</option><option value="🟡 গুরুত্বপূর্ণ: ">🟡 গুরুত্বপূর্ণ</option></select><button class="btn b-navy bsm">বোর্ডে প্রকাশ করুন</button></form></div>
         </div>
 
         <div class="card-3d">
@@ -1312,6 +1336,7 @@ function renderApp() {
   const notices = (appData.community || []).filter(c => c.Type === "NOTICE" && c.Status === "ACTIVE");
   $("notice-bar").classList.toggle("hidden", notices.length === 0);
   if (notices.length > 0) $("notice-txt").textContent = notices.map(n => "★ " + n.Title).join("   •   ");
+  if (typeof renderNotifBoard === "function") renderNotifBoard(notices);
 
   if (!$("p-name").value) $("p-name").value = currentUser.Name;
   if (!$("p-wa").value) $("p-wa").value = currentUser.WhatsApp;
@@ -1678,7 +1703,7 @@ function printReport(){ if(!appData) return; const r=reportData();
  $("report-print").classList.remove("hidden"); printTarget("report-print"); setTimeout(()=>$("report-print").classList.add("hidden"),600); }
 async function addSeparate(kind,e){ e.preventDefault(); showLoad("সংরক্ষণ হচ্ছে..."); let r;
   if(kind==="EXPENSE") r=await api({action:"addOrEditExpense",authPhone:currentUser.WhatsApp,authToken,title:$("ex-tit").value.trim(),amount:$("ex-amt").value||0,note:$("ex-nt").value.trim()});
-  else if(kind==="NOTICE") r=await api({action:"addCommunityPost",authPhone:currentUser.WhatsApp,authToken,type:"NOTICE",title:$("nt-tit").value.trim()});
+  else if(kind==="NOTICE") r=await api({action:"addCommunityPost",authPhone:currentUser.WhatsApp,authToken,type:"NOTICE",title:(($("nt-pri")||{}).value||"")+$("nt-tit").value.trim(),body:(($("nt-body")||{}).value||"").trim()});
   else r=await api({action:"addDonation",authPhone:currentUser.WhatsApp,authToken,type:$("dn-type").value,donorOrReceiver:$("dn-tit").value.trim(),amount:$("dn-amt").value||0,reason:$("dn-nt").value.trim()});
   hideLoad(); toast(r.message||r.error,!r.ok); if(r.ok){ e.target.reset(); syncLive(true); } }
 function renderFunds() {
@@ -1769,10 +1794,12 @@ function renderAdminHub() {
   $("am-d").innerHTML = desigs.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join("");
   $("em-dg").innerHTML = $("am-d").innerHTML;
   $("desig-tags").innerHTML = desigs.map(d => `<span class="pill b-soft">${esc(d)}</span>`).join("");
-  fillDesigAssign(desigs); $("desig-del-list").innerHTML = desigs.map((d, i) => `<div class="flex jcb aic p2 t12" style="background:#fff;border-radius:8px;"><b>${esc(d)}</b><button onclick="delDesig(${i})" class="btn bsm b-red" style="padding:2px 9px;">✕</button></div>`).join("");
+  fillDesigAssign(desigs); $("desig-del-list").innerHTML = desigs.map((d, i) => { const n=(appData.members||[]).filter(m=>m.Designation===d).length; const core=(d==="পরিচালক"||d==="সদস্য"); return `<div class="flex jcb aic p2 t12" style="background:#fff;border-radius:8px;"><b>${esc(d)} <span class="t11 mut">(${bn(n)} জন)</span></b><span class="flex g1"><button onclick="editDesig(${i})" class="btn bsm b-soft" style="padding:2px 9px;">✏️ এডিট</button>${core?"":`<button onclick="delDesig(${i})" class="btn bsm b-red" style="padding:2px 9px;">✕ ডিলিট</button>`}</span></div>`; }).join("");
+  if (typeof renderMgr === "function") renderMgr();
+  const bh=$("backup-hint"); if(bh){ const lb=Number(localStorage.getItem("amic_last_backup")||0); bh.textContent = lb ? ("শেষ ব্যাকআপ: "+new Date(lb).toLocaleDateString("bn-BD")+(Date.now()-lb>30*864e5?" — ৩০ দিনের বেশি হয়েছে, আবার ব্যাকআপ নিন।":"")) : "এখনো ব্যাকআপ নেওয়া হয়নি — পরিচালনা প্যানেল থেকে ব্যাকআপ ডাউনলোড করে রাখুন।"; }
 
   const links = (appData.publicInfo && appData.publicInfo.customLinks) || [];
-  $("links-mgr").innerHTML = links.map((l, i) => `<div class="flex jcb aic t11 p2" style="background:#f8fafc;border-radius:8px;"><span>${esc(l.title)}</span><button onclick="delLink(${i})" class="red b">✕</button></div>`).join("");
+  $("links-mgr").innerHTML = links.map((l, i) => `<div class="flex jcb aic t11 p2" style="background:#f8fafc;border-radius:8px;"><span>${esc(l.title)}</span><span class="flex g1"><button onclick="editLink(${i})" class="navy b">✏️</button><button onclick="delLink(${i})" class="red b">✕</button></span></div>`).join("");
   $("st-rl").value = (appData.publicInfo && appData.publicInfo.rules) || "";
   $("audit-list").innerHTML = (appData.auditLogs || []).map(a => `<div>• <b>${esc(a.Time)}</b> [${esc(a.Actor)}] ${esc(a.Action)}: ${esc(a.Details)}</div>`).join("");
 }
@@ -1812,7 +1839,24 @@ function getDesigs(){ const l=(appData&&appData.publicInfo&&appData.publicInfo.d
 function fillDesigAssign(desigs){ const ms=$("desig-mem"),vs=$("desig-val"); if(!ms||!vs) return; const pm=ms.value,pv=vs.value; ms.innerHTML=(appData.members||[]).map((m,i)=>`<option value="${esc(m.MemberID)}">${memberLabel(m,i)} — ${esc(m.Designation||"সদস্য")}</option>`).join(""); vs.innerHTML=desigs.map(d=>`<option value="${esc(d)}">${esc(d)}</option>`).join(""); if(pm)ms.value=pm; if(pv)vs.value=pv; }
 async function assignDesig(){ const m=(appData.members||[]).find(x=>x.MemberID===$("desig-mem").value); if(!m) return toast("সদস্য বেছে নিন",true); showLoad("পদবি সেভ হচ্ছে..."); const r=await api({action:"editMember",authPhone:currentUser.WhatsApp,authToken,memberId:m.MemberID,name:m.Name,fatherName:m.FatherName||"",shares:Number(m.Shares||1),designation:$("desig-val").value,committee:String(m.Committee).toUpperCase()==="YES",whatsapp:m.WhatsApp||"",email:m.Email||"",village:m.Village||"",postOffice:m.PostOffice||"",thana:m.Thana||"",district:m.District||""}); hideLoad(); toast(r.message||r.error,!r.ok); if(r.ok) syncLive(true); }
 async function addDesig() { const v = $("new-desig").value.trim(); if (!v) return; if(getDesigs().includes(v)) return toast("এই পদবি আগেই আছে",true); const list = [...getDesigs(), v]; showLoad("যোগ হচ্ছে..."); const r = await api({ action: "updateDesignations", authPhone: currentUser.WhatsApp, authToken, designations: list }); hideLoad(); $("new-desig").value = ""; toast(r.message || r.error, !r.ok); if (r.ok) syncLive(true); }
-async function delDesig(idx) { if (!confirm("এই পদবিটি ডিলিট করতে চান?")) return; const list = getDesigs().filter((_, i) => i !== idx); showLoad("ডিলিট হচ্ছে..."); const r = await api({ action: "updateDesignations", authPhone: currentUser.WhatsApp, authToken, designations: list }); hideLoad(); toast(r.ok ? "পদবি ডিলিট হয়েছে!" : r.error, !r.ok); if (r.ok) syncLive(true); }
+async function _editMemberDesig(m, desig){ return api({action:"editMember",authPhone:currentUser.WhatsApp,authToken,memberId:m.MemberID,name:m.Name,fatherName:m.FatherName||"",shares:Number(m.Shares||1),designation:desig,committee:String(m.Committee).toUpperCase()==="YES",whatsapp:m.WhatsApp||"",email:m.Email||"",village:m.Village||"",postOffice:m.PostOffice||"",thana:m.Thana||"",district:m.District||""}); }
+async function editDesig(idx){ const old=getDesigs()[idx]; if(!old) return; const v=(prompt("পদবির নতুন নাম লিখুন:",old)||"").trim(); if(!v||v===old) return; if(getDesigs().includes(v)) return toast("এই পদবি আগেই আছে",true);
+  const list=getDesigs().map((d,i)=>i===idx?v:d); showLoad("পদবি বদল হচ্ছে...");
+  const r=await api({action:"updateDesignations",authPhone:currentUser.WhatsApp,authToken,designations:list});
+  if(!r.ok){ hideLoad(); return toast(r.error||"পদবি বদল হয়নি",true); }
+  let fail=0; for(const m of (appData.members||[]).filter(x=>x.Designation===old)){ const rr=await _editMemberDesig(m,v); if(!rr.ok) fail++; }
+  hideLoad(); toast(fail?("পদবি বদলেছে, তবে "+bn(fail)+" জনের সদস্য-পদবি বদল হয়নি — আবার চেষ্টা করুন"):"পদবি এডিট হয়েছে!", !!fail); syncLive(true); }
+async function delDesig(idx) { const old=getDesigs()[idx]; if(!old) return; if(old==="পরিচালক"||old==="সদস্য") return toast("এই মূল পদবি ডিলিট করা যাবে না",true);
+  const assigned=(appData.members||[]).filter(m=>m.Designation===old);
+  if (!confirm(`"${old}" পদবিটি ডিলিট করবেন?${assigned.length?` এই পদবির ${assigned.length} জনকে "সদস্য" করে দেওয়া হবে।`:""}`)) return;
+  showLoad("ডিলিট হচ্ছে..."); let fail=0;
+  for(const m of assigned){ const rr=await _editMemberDesig(m,"সদস্য"); if(!rr.ok) fail++; }
+  if(fail){ hideLoad(); return toast("সদস্যদের পদবি বদল হয়নি, তাই ডিলিট বন্ধ রাখা হয়েছে",true); }
+  const list = getDesigs().filter((_, i) => i !== idx);
+  const r = await api({ action: "updateDesignations", authPhone: currentUser.WhatsApp, authToken, designations: list }); hideLoad(); toast(r.ok ? "পদবি ডিলিট হয়েছে!" : r.error, !r.ok); if (r.ok) syncLive(true); }
+async function editLink(idx){ const links=[...((appData.publicInfo&&appData.publicInfo.customLinks)||[])]; const l=links[idx]; if(!l) return;
+  const t=(prompt("লিংকের নাম:",l.title)||"").trim(); if(!t) return; const u=(prompt("লিংকের ঠিকানা (URL):",l.url)||"").trim(); if(!u) return;
+  links[idx]={...l,title:t,url:u}; showLoad("সেভ হচ্ছে..."); const r=await api({action:"updateCustomLinks",authPhone:currentUser.WhatsApp,authToken,links}); hideLoad(); toast(r.message||r.error,!r.ok); if(r.ok) syncLive(true); }
 async function addCustomLink() { const t = $("nl-tit").value.trim(), u = $("nl-url").value.trim(); if (!t || !u) return; const list = [...((appData.publicInfo && appData.publicInfo.customLinks) || []), { id: "L-" + Date.now(), title: t, url: u }]; showLoad("সেভ হচ্ছে..."); const r = await api({ action: "updateCustomLinks", authPhone: currentUser.WhatsApp, authToken, links: list }); hideLoad(); $("nl-tit").value = ""; $("nl-url").value = ""; toast(r.message || r.error, !r.ok); if (r.ok) syncLive(true); }
 async function delLink(idx) { const list = ((appData.publicInfo && appData.publicInfo.customLinks) || []).filter((_, i) => i !== idx); const r = await api({ action: "updateCustomLinks", authPhone: currentUser.WhatsApp, authToken, links: list }); if (r.ok) syncLive(true); }
 async function sendBroadcast(e) { e.preventDefault(); showLoad("পাঠানো হচ্ছে..."); const r = await api({ action: "sendEmailBroadcast", authPhone: currentUser.WhatsApp, authToken, target: $("bc-tgt").value, subject: $("bc-sub").value.trim(), message: $("bc-msg").value.trim() }); hideLoad(); toast(r.message || r.error, !r.ok); if (r.ok) e.target.reset(); }
@@ -1823,10 +1867,10 @@ async function resetSch(d) { if (!confirm(`${d} তারিখের তাল�
 async function qDec(id, dec) { const r = await api({ action: "updateQueueDecision", authPhone: currentUser.WhatsApp, authToken, id, decision: dec }); if (r.ok) syncLive(true); }
 async function addMemberSubmit(e) { e.preventDefault(); showLoad("যুক্ত হচ্ছে..."); const r = await api({ action: "addMember", authPhone: currentUser.WhatsApp, authToken, name: $("am-n").value.trim(), fatherName: $("am-f").value.trim(), shares: $("am-s").value, designation: $("am-d").value, whatsapp: $("am-p").value.trim() }); hideLoad(); toast(r.message || r.error, !r.ok); if (r.ok) { e.target.reset(); syncLive(true); } }
 async function addExpDonNot(e) { e.preventDefault(); const t = $("ed-type").value; showLoad("সংরক্ষণ হচ্ছে..."); let r; if (t === "EXPENSE") r = await api({ action: "addOrEditExpense", authPhone: currentUser.WhatsApp, authToken, title: $("ed-tit").value.trim(), amount: $("ed-amt").value || 0, note: $("ed-nt").value.trim() }); else if (t === "NOTICE") r = await api({ action: "addCommunityPost", authPhone: currentUser.WhatsApp, authToken, type: "NOTICE", title: $("ed-tit").value.trim() }); else r = await api({ action: "addDonation", authPhone: currentUser.WhatsApp, authToken, type: t === "DON_IN" ? "INCOME" : "EXPENSE", donorOrReceiver: $("ed-tit").value.trim(), amount: $("ed-amt").value || 0, reason: $("ed-nt").value.trim() }); hideLoad(); toast(r.message || r.error, !r.ok); if (r.ok) { e.target.reset(); syncLive(true); } }
-async function delRow(action, id) { if (!confirm("মুছে ফেলবেন?")) return; const r = await api({ action, authPhone: currentUser.WhatsApp, authToken, id }); toast(r.message || r.error, !r.ok); if (r.ok) syncLive(true); }
+async function delRow(action, id) { const reason=prompt("ডিলিটের কারণ লিখুন (অডিট লগের জন্য):","ভুল এন্ট্রি"); if(reason===null) return; if(!reason.trim()) return toast("কারণ লিখুন",true); const r = await api({ action, authPhone: currentUser.WhatsApp, authToken, id, reason:reason.trim() }); toast(r.message || r.error, !r.ok); if (r.ok) syncLive(true); }
 async function appPost(id, status) { const r = await api({ action: "approveCommunityPost", authPhone: currentUser.WhatsApp, authToken, id, status }); if (r.ok) syncLive(true); }
 async function saveRules() { showLoad("সেভ হচ্ছে..."); const r = await api({ action: "updateSettings", authPhone: currentUser.WhatsApp, authToken, joinCode: $("st-jc").value.trim(), rules: $("st-rl").value }); hideLoad(); toast(r.message || r.error, !r.ok); if (r.ok) syncLive(true); }
-async function downloadBackup() { showLoad("ব্যাকআপ তৈরি হচ্ছে..."); const r = await api({ action: "getBackupData", authPhone: currentUser.WhatsApp, authToken }); hideLoad(); if (!r.ok) return toast(r.error, true); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(r.backup, null, 2)], { type: "application/json" })); a.download = `AMIC_Backup_${new Date().toISOString().slice(0,10)}.json`; a.click(); }
+async function downloadBackup() { showLoad("ব্যাকআপ তৈরি হচ্ছে..."); const r = await api({ action: "getBackupData", authPhone: currentUser.WhatsApp, authToken }); hideLoad(); if (!r.ok) return toast(r.error, true); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(r.backup, null, 2)], { type: "application/json" })); a.download = `AMIC_Backup_${new Date().toISOString().slice(0,10)}.json`; a.click(); try{localStorage.setItem("amic_last_backup",String(Date.now()));}catch(e){} }
 
 async function submitChgPass(e) { e.preventDefault(); showLoad("আপডেট হচ্ছে..."); const r = await api({ action: "changePassword", authPhone: currentUser.WhatsApp, authToken, oldPassword: $("cp-o").value, newPassword: $("cp-n").value }); hideLoad(); if (!r.ok) return toast(r.error, true); authToken = r.newToken; saveSess(); e.target.reset(); toast(r.message); }
 async function submitChgWA(e) { e.preventDefault(); showLoad("আপডেট হচ্ছে..."); const r = await api({ action: "updateWhatsApp", authPhone: currentUser.WhatsApp, authToken, newWhatsApp: $("cw-n").value.trim(), password: $("cw-p").value }); hideLoad(); if (!r.ok) return toast(r.error, true); currentUser.WhatsApp = r.newWhatsApp; saveSess(); e.target.reset(); toast(r.message); syncLive(true); }
@@ -2301,7 +2345,7 @@ document.addEventListener("touchend",e=>{if(!qFlip||$("q-reader-wrap").classList
 
 
 // ==================== ISLAMIC BOOKS (legal free links only) ====================
-const BOOK_CATS=[["all","সব"],["sirah","সিরাত"],["history","ইতিহাস"],["khilafat","খেলাফত"],["hadith","হাদিস"],["juma","জুমার বয়ান"]];
+const BOOK_CATS=[["all","সব"],["fav","⭐ পছন্দের"],["series","🎧 ইসলামিক সিরিজ"],["sirah","সিরাত"],["history","ইতিহাস"],["khilafat","খেলাফত"],["hadith","হাদিস"],["aqida","আকিদা"],["fiqh","ফিকহ ও মাসআলা"],["dua","দোয়া ও যিকির"],["family","পরিবার"],["kids","শিশুদের"],["ramadan","রমজান"],["business","হালাল ব্যবসা"],["juma","জুমার বয়ান"]];
 let bookCat="all";
 const BOOKS=[
  {c:"sirah",t:"নবীজির (সা.) সংক্ষিপ্ত জীবনী ও গুণাবলি — বাংলা PDF",s:"IslamHouse (ফ্রি বিতরণ)",u:"https://islamhouse.com/en/category/398196/showall/bn/1"},
@@ -2317,14 +2361,32 @@ const BOOKS=[
  {c:"hadith",t:"হাদিসসহ সব বাংলা বই PDF",s:"IslamHouse বাংলা সংগ্রহ",u:"https://islamhouse.com/en/showall/bn/1"},
  {c:"juma",t:"জুমার খুতবা ও বয়ান (অফলাইন অ্যাপ)",s:"Google Play — ফ্রি অ্যাপে পড়ুন",u:"https://play.google.com/store/apps/details?id=com.bangla.khutba"},
  {c:"juma",t:"খুতবাতুল ইসলাম — ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর (অ্যাপ)",s:"Google Play — ফ্রি অ্যাপে পড়ুন",u:"https://play.google.com/store/apps/details?id=com.pgappsbd.kutbatulislam&"},
- {c:"juma",t:"বয়ান ও খুতবা ১-২-৩ খণ্ড (অ্যাপ)",s:"Google Play — ফ্রি অ্যাপে পড়ুন",u:"https://play.google.com/store/apps/details?id=com.ebooklibrary.bayankhutba"}
+ {c:"juma",t:"বয়ান ও খুতবা ১-২-৩ খণ্ড (অ্যাপ)",s:"Google Play — ফ্রি অ্যাপে পড়ুন",u:"https://play.google.com/store/apps/details?id=com.ebooklibrary.bayankhutba"},
+ {c:"series",t:"ইসলামিক লেকচার ও সিরিজ — বাংলা সংগ্রহ",s:"IslamHouse (ফ্রি বিতরণ) — বিষয় ধরে খুঁজুন",u:"https://islamhouse.com/en/showall/bn/1"},
+ {c:"series",t:"হাদিসের ধারাবাহিক পাঠ (সিরিজ আকারে)",s:"Sunnah.com — ফ্রি",u:"https://sunnah.com/"},
+ {c:"series",t:"বাংলা হাদিস ধারাবাহিক পড়া",s:"HadithBD — ফ্রি",u:"https://www.hadithbd.com/"},
+ {c:"aqida",t:"আকিদা ও ঈমান বিষয়ক বাংলা বই",s:"IslamHouse বাংলা সংগ্রহ (ফ্রি PDF)",u:"https://islamhouse.com/en/showall/bn/1"},
+ {c:"aqida",t:"ইসলামিক ফাউন্ডেশন প্রকাশনা",s:"সরকারি ইসলামিক ফাউন্ডেশন",u:"https://islamicfoundation.gov.bd/pages/static-pages/6922dd78933eb65569e15274"},
+ {c:"fiqh",t:"নামাজ, রোজা, যাকাতের মাসআলা — বাংলা বই",s:"IslamHouse বাংলা সংগ্রহ (ফ্রি PDF)",u:"https://islamhouse.com/en/showall/bn/1"},
+ {c:"fiqh",t:"হাদিস থেকে মাসআলা খুঁজুন",s:"HadithBD — ফ্রি",u:"https://www.hadithbd.com/"},
+ {c:"dua",t:"মাসনূন দোয়া ও যিকিরের বই",s:"IslamHouse বাংলা সংগ্রহ (ফ্রি PDF)",u:"https://islamhouse.com/en/showall/bn/1"},
+ {c:"dua",t:"দোয়ার হাদিস সংগ্রহ",s:"Sunnah.com — ফ্রি",u:"https://sunnah.com/"},
+ {c:"family",t:"পরিবার, বিয়ে ও সন্তান লালন — বাংলা বই",s:"IslamHouse বাংলা সংগ্রহ (ফ্রি PDF)",u:"https://islamhouse.com/en/showall/bn/1"},
+ {c:"kids",t:"শিশুদের ইসলামিক গল্প ও শিক্ষা",s:"IslamHouse বাংলা সংগ্রহ (ফ্রি PDF)",u:"https://islamhouse.com/en/showall/bn/1"},
+ {c:"ramadan",t:"রমজান, তারাবি ও কদরের আমল",s:"IslamHouse বাংলা সংগ্রহ (ফ্রি PDF)",u:"https://islamhouse.com/en/showall/bn/1"},
+ {c:"business",t:"হালাল ব্যবসা ও সুদ বর্জন — বাংলা বই",s:"IslamHouse বাংলা সংগ্রহ (ফ্রি PDF)",u:"https://islamhouse.com/en/showall/bn/1"},
+ {c:"business",t:"ব্যবসা-বাণিজ্যের হাদিস",s:"Sunnah.com — ফ্রি",u:"https://sunnah.com/"},
+ {c:"history",t:"পুরনো ইসলামিক ইতিহাসের বই (ফ্রি আর্কাইভ)",s:"Internet Archive",u:"https://archive.org/"},
+ {c:"sirah",t:"সাহাবাদের জীবনী — বাংলা বই",s:"IslamHouse বাংলা সংগ্রহ (ফ্রি PDF)",u:"https://islamhouse.com/en/showall/bn/1"}
 ];
 function setBookCat(c){ bookCat=c; renderBooks(); }
+function bookFavs(){ try{return JSON.parse(localStorage.getItem("amic_book_favs")||"[]");}catch(e){return[];} }
+function togBookFav(t){ let f=bookFavs(); f=f.includes(t)?f.filter(x=>x!==t):[...f,t]; try{localStorage.setItem("amic_book_favs",JSON.stringify(f));}catch(e){} renderBooks(); }
 function renderBooks(){ const list=$("book-list"),cats=$("book-cats"); if(!list||!cats) return;
  cats.innerHTML=BOOK_CATS.map(x=>`<button onclick="setBookCat('${x[0]}')" class="btn bsm ${bookCat===x[0]?"b-navy":"b-gray"}">${x[1]}</button>`).join("");
- const q=(($("book-q")||{}).value||"").trim();
- const items=BOOKS.filter(b=>(bookCat==="all"||b.c===bookCat)&&(!q||b.t.includes(q)||b.s.includes(q)));
- list.innerHTML=items.map(b=>`<a href="${b.u}" target="_blank" rel="noopener" class="card-3d flex aic jcb g2" style="text-decoration:none;color:inherit"><div><div class="t14 b navy">${esc(b.t)}</div><div class="t11 mut">${esc(b.s)}</div></div><span class="btn bsm b-gold">পড়ুন ↗</span></a>`).join("")||'<div class="card-3d t12 mut tc">বই পাওয়া যায়নি</div>'; }
+ const q=(($("book-q")||{}).value||"").trim(); const favs=bookFavs();
+ const items=BOOKS.filter(b=>(bookCat==="all"||(bookCat==="fav"?favs.includes(b.t):b.c===bookCat))&&(!q||b.t.includes(q)||b.s.includes(q)));
+ list.innerHTML=(items.length?`<div class="t11 mut">${bn(items.length)}টি বই/সিরিজ • ⭐ চাপলে পছন্দের তালিকায় থাকবে</div>`:"")+(items.map(b=>`<div class="card-3d flex aic jcb g2"><div><div class="t14 b navy">${esc(b.t)}</div><div class="t11 mut">${esc(b.s)}</div></div><span class="flex g1 aic"><button onclick="togBookFav('${esc(b.t).replace(/'/g,"\\'")}')" class="btn bsm ${favs.includes(b.t)?"b-gold":"b-soft"}" aria-label="পছন্দের">${favs.includes(b.t)?"⭐":"☆"}</button><a href="${b.u}" target="_blank" rel="noopener" class="btn bsm b-gold" style="text-decoration:none;">পড়ুন ↗</a></span></div>`).join("")||'<div class="card-3d t12 mut tc">বই পাওয়া যায়নি</div>'); }
 
 // ==================== SUPER-SMART FULL LIVE-DATA CONNECTED AI CHATBOT ====================
 function openBot() {
@@ -2412,9 +2474,78 @@ function sendBotMsg(e) {
   chat.scrollTop = chat.scrollHeight;
 }
 
+
+// ===== Notification board, settings tools, unified edit/delete manager =====
+function renderNotifBoard(notices){
+  const list=$("notif-list"); if(!list) return;
+  const seen=(()=>{try{return JSON.parse(localStorage.getItem("amic_notif_seen")||"[]");}catch(e){return[];}})();
+  const items=(notices||[]).slice(0,5);
+  const unread=items.filter(n=>!seen.includes(String(n.ID||n.Title))).length;
+  const badge=$("notif-badge"); if(badge){ badge.textContent=bn(unread)+"টি নতুন"; badge.classList.toggle("hidden",unread===0); }
+  list.innerHTML=items.length?items.map(n=>{ const isNew=!seen.includes(String(n.ID||n.Title));
+    return `<div class="p3" style="background:${isNew?"#fffbeb":"#f8fafc"};border:1px solid ${isNew?"#f59e0b":"#e2e8f0"};border-radius:12px;"><div class="flex aic jcb g2"><b class="t13 navy">${esc(n.Title)}</b>${isNew?'<span class="pill" style="background:#dc2626;color:#fff;">নতুন</span>':""}</div>${n.Body?`<div class="t12 mt1" style="white-space:pre-wrap;">${esc(n.Body)}</div>`:""}<div class="t11 mut mt1">${esc(n.Author||"পরিচালনা প্যানেল")}${n.Date?" • "+esc(n.Date):""}</div></div>`; }).join("")
+    :'<div class="t12 mut tc p2">এখন কোনো নোটিফিকেশন নেই। পরিচালনা প্যানেল থেকে নোটিশ দিলে এখানে সব সদস্য দেখবেন।</div>';
+}
+function markNotifsRead(){ const ids=(appData.community||[]).filter(c=>c.Type==="NOTICE"&&c.Status==="ACTIVE").map(n=>String(n.ID||n.Title));
+  try{localStorage.setItem("amic_notif_seen",JSON.stringify(ids));}catch(e){} renderNotifBoard((appData.community||[]).filter(c=>c.Type==="NOTICE"&&c.Status==="ACTIVE")); toast("সব নোটিফিকেশন পড়া হয়েছে"); }
+function filterSettings(){ const q=(($("set-q")||{}).value||"").trim();
+  document.querySelectorAll("#view-profile details.set-acc").forEach(d=>{ const hit=!q||d.textContent.includes(q); d.style.display=hit?"":"none"; if(q&&hit) d.open=true; }); }
+function setFontScale(v){ try{localStorage.setItem("amic_font_scale",String(v));}catch(e){} applyFontScale(); toast("লেখার আকার বদল হয়েছে"); }
+function applyFontScale(){ const v=Number(localStorage.getItem("amic_font_scale")||1); const el=$("app-screen"); if(el) el.style.zoom=v===1?"":String(v); }
+function exportCsv(kind){ const rows = kind==="members" ? (appData.members||[]).map(m=>[m.MemberID,m.Name,m.Designation,m.Shares,m.WhatsApp,m.Village,m.Thana,m.District])
+  : kind==="expenses" ? (appData.expenses||[]).map(e=>[e.ID,e.Date,e.Title,e.Amount,e.Note||""])
+  : (appData.donations||[]).map(d=>[d.ID,d.Date,d.Type,d.DonorOrReceiver,d.Amount,d.Reason||""]);
+  const head = kind==="members" ? ["ID","Name","Designation","Shares","WhatsApp","Village","Thana","District"]
+  : kind==="expenses" ? ["ID","Date","Title","Amount","Note"] : ["ID","Date","Type","Name","Amount","Reason"];
+  const csv=[head,...rows].map(r=>r.map(x=>`"${String(x==null?"":x).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"})); a.download=`AMIC_${kind}_${new Date().toISOString().slice(0,10)}.csv`; a.click(); }
+async function editExpenseRow(id){ const e=(appData.expenses||[]).find(x=>String(x.ID)===String(id)); if(!e) return;
+  const title=(prompt("ব্যয়ের বিবরণ:",e.Title)||"").trim(); if(!title) return;
+  const amount=prompt("টাকার পরিমাণ:",e.Amount); if(amount===null||amount==="") return;
+  const note=prompt("মন্তব্য:",e.Note||""); if(note===null) return;
+  showLoad("সেভ হচ্ছে..."); const r=await api({action:"addOrEditExpense",authPhone:currentUser.WhatsApp,authToken,id:e.ID,expenseId:e.ID,title,amount:Number(amount),note:note.trim()}); hideLoad();
+  toast(r.message||r.error,!r.ok); if(r.ok) syncLive(true); }
+async function editDonationRow(id){ const d=(appData.donations||[]).find(x=>String(x.ID)===String(id)); if(!d) return;
+  const name=(prompt("দাতা / গ্রহীতার নাম:",d.DonorOrReceiver)||"").trim(); if(!name) return;
+  const amount=prompt("টাকার পরিমাণ:",d.Amount); if(amount===null||amount==="") return;
+  const reason=prompt("কারণ / মন্তব্য:",d.Reason||""); if(reason===null) return;
+  if(!confirm("ডোনেশন এডিটে নতুন এন্ট্রি যোগ করে পুরনোটা ডিলিট করা হবে। ঠিক আছে?")) return;
+  showLoad("সেভ হচ্ছে..."); const r=await api({action:"addDonation",authPhone:currentUser.WhatsApp,authToken,type:d.Type,donorOrReceiver:name,amount:Number(amount),reason:reason.trim()});
+  if(!r.ok){ hideLoad(); return toast(r.error||"এডিট হয়নি",true); }
+  const r2=await api({action:"deleteDonation",authPhone:currentUser.WhatsApp,authToken,id:d.ID,reason:"এডিট করে নতুন এন্ট্রি করা হয়েছে"}); hideLoad();
+  toast(r2.ok?"ডোনেশন এডিট হয়েছে!":"নতুন এন্ট্রি হয়েছে কিন্তু পুরনোটা ডিলিট হয়নি — এক জায়গা থেকে ডিলিট করুন",!r2.ok); syncLive(true); }
+async function editPostRow(id){ const c=(appData.community||[]).find(x=>String(x.ID)===String(id)); if(!c) return;
+  const title=(prompt("শিরোনাম:",c.Title)||"").trim(); if(!title) return;
+  const body=prompt("বিস্তারিত:",c.Body||""); if(body===null) return;
+  if(!confirm("এডিটে নতুন পোস্ট দিয়ে পুরনোটা ডিলিট করা হবে। ঠিক আছে?")) return;
+  showLoad("সেভ হচ্ছে..."); const r=await api({action:"addCommunityPost",authPhone:currentUser.WhatsApp,authToken,type:c.Type,title,body:body.trim()});
+  if(!r.ok){ hideLoad(); return toast(r.error||"এডিট হয়নি",true); }
+  const r2=await api({action:"deleteCommunityPost",authPhone:currentUser.WhatsApp,authToken,id:c.ID,reason:"এডিট করে নতুন পোস্ট করা হয়েছে"}); hideLoad();
+  toast(r2.ok?"এডিট হয়েছে!":"নতুনটা হয়েছে কিন্তু পুরনোটা ডিলিট হয়নি — এক জায়গা থেকে ডিলিট করুন",!r2.ok); syncLive(true); }
+function renderMgr(){ const list=$("mgr-list"); if(!list||!appData) return;
+  const q=(($("mgr-q")||{}).value||"").trim(), type=(($("mgr-type")||{}).value||"all");
+  const s=appData.summary||{}; const expSum=(appData.expenses||[]).reduce((a,e)=>a+Number(e.Amount||0),0);
+  const st=$("mgr-stats"); if(st) st.innerHTML=`সদস্য ${bn((appData.members||[]).length)} জন • ব্যয় এন্ট্রি ${bn((appData.expenses||[]).length)}টি (মোট ৳ ${bn(expSum)}) • ডোনেশন ${bn((appData.donations||[]).length)}টি • নোটিশ ${bn((appData.community||[]).filter(c=>c.Type==="NOTICE").length)}টি${s.totalExpenses!=null&&Number(s.totalExpenses)!==expSum?` <span class="red">• ⚠️ ড্যাশবোর্ডের মোট ব্যয় (৳ ${bn(s.totalExpenses)}) এন্ট্রির যোগফলের সঙ্গে মিলছে না — যাচাই করুন</span>`:""}`;
+  const row=(label,sub,btns)=>`<div class="flex aic jcb g2 p2" style="background:#f8fafc;border-radius:10px;"><div class="t12"><b>${esc(label)}</b><div class="t11 mut">${esc(sub||"")}</div></div><span class="flex g1">${btns}</span></div>`;
+  const eb=(fn)=>`<button onclick="${fn}" class="btn bsm b-soft" style="padding:2px 9px;">✏️ এডিট</button>`;
+  const db=(fn)=>`<button onclick="${fn}" class="btn bsm b-red" style="padding:2px 9px;">✕ ডিলিট</button>`;
+  let out=[];
+  if(type==="all"||type==="desig") getDesigs().forEach((d,i)=>{ const n=(appData.members||[]).filter(m=>m.Designation===d).length; const core=(d==="পরিচালক"||d==="সদস্য");
+    out.push({t:"পদবি: "+d,html:row("🏷️ "+d,bn(n)+" জন এই পদবিতে",eb(`editDesig(${i})`)+(core?"":db(`delDesig(${i})`)))}); });
+  if(type==="all"||type==="notice") (appData.community||[]).filter(c=>c.Type==="NOTICE").forEach(c=>out.push({t:c.Title,html:row("🔔 "+c.Title,(c.Date||"")+" "+(c.Body||""),eb(`editPostRow('${esc(c.ID)}')`)+db(`delRow('deleteCommunityPost','${esc(c.ID)}')`))}));
+  if(type==="all"||type==="post") (appData.community||[]).filter(c=>c.Type!=="NOTICE").forEach(c=>out.push({t:c.Title,html:row("📣 "+c.Title,(c.Type||"")+" • "+(c.Author||"")+" • "+(c.Status||""),eb(`editPostRow('${esc(c.ID)}')`)+db(`delRow('deleteCommunityPost','${esc(c.ID)}')`))}));
+  if(type==="all"||type==="expense") (appData.expenses||[]).forEach(e=>out.push({t:e.Title,html:row("💸 "+e.Title,(e.Date||"")+" • ৳ "+bn(e.Amount),eb(`editExpenseRow('${esc(e.ID)}')`)+db(`delRow('deleteExpense','${esc(e.ID)}')`))}));
+  if(type==="all"||type==="donation") (appData.donations||[]).forEach(d=>out.push({t:d.DonorOrReceiver,html:row("🤲 "+d.DonorOrReceiver,(d.Type||"")+" • "+(d.Date||"")+" • ৳ "+bn(d.Amount),eb(`editDonationRow('${esc(d.ID)}')`)+db(`delRow('deleteDonation','${esc(d.ID)}')`))}));
+  if(type==="all"||type==="member") (appData.members||[]).forEach((m,i)=>out.push({t:m.Name,html:row("👤 "+memberLabel(m,i),(m.Designation||"সদস্য")+" • "+(m.WhatsApp||""),eb(`openEditMem('${esc(m.MemberID)}')`)+(m.MemberID==="AM-07"?"":db(`admStatus('${esc(m.MemberID)}','DELETE',${Number(m.Shares||1)})`)))}));
+  if(type==="all"||type==="link") ((appData.publicInfo&&appData.publicInfo.customLinks)||[]).forEach((l,i)=>out.push({t:l.title,html:row("🔗 "+l.title,l.url,eb(`editLink(${i})`)+db(`delLink(${i})`))}));
+  out=out.filter(x=>!q||String(x.t).includes(q)||x.html.includes(q));
+  list.innerHTML=out.length?out.map(x=>x.html).join(""):'<div class="t12 mut tc p2">কিছু পাওয়া যায়নি</div>';
+}
+
 document.addEventListener("DOMContentLoaded",()=>{
+  try{applyFontScale();}catch(e){}
   document.querySelectorAll("#view-profile .card-3d").forEach((c,i)=>{
-    if(i<1)return; const h=c.querySelector("h3,h4"); if(!h)return;
+    if(i<2)return; const h=c.querySelector("h3,h4"); if(!h)return;
     const d=document.createElement("details"); d.className=c.className+" set-acc"; d.style.cssText=c.style.cssText; if(c.id)d.id=c.id;
     const sm=document.createElement("summary"); sm.innerHTML=h.innerHTML; d.appendChild(sm);
     [...c.childNodes].forEach(n=>{if(n!==h)d.appendChild(n)}); c.replaceWith(d);
