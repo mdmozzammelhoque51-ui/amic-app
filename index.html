@@ -1065,7 +1065,7 @@ const bn = n => Number(n || 0).toLocaleString("bn-BD");
 const bnY = y => String(y == null ? "" : y).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]); // সাল: কমা ছাড়া
 function yearOptions(sel){ const cy=new Date().getFullYear(), end=Math.max(cy+30,2055); let h=""; for(let y=2025;y<=end;y++) h+=`<option value="${y}" ${y===(sel||cy)?"selected":""}>${bnY(y)} ইং</option>`; return h; }
 function displayMemberId(m){ if(!m) return "—"; const n=parseInt(String(m.MemberID||"").replace(/\D/g,""),10); if(n>0) return bnY(2500+n); const i=(appData&&appData.members||[]).findIndex(x=>x.MemberID===m.MemberID); return i>=0?bnY(2501+i):"—"; }
-function memberLabel(m,i){ return `${memberLabel(m,i)}`; }
+function memberLabel(m,i){ m=m||{}; return `${bn((i==null?0:i)+1)}. ${m.Name||m.name||"সদস্য"} — ${bn(m.Shares||m.shares||0)} শেয়ার`; }
 function goFunds(tab){ goView('funds'); setTimeout(()=>{ const id=tab==='expense'?'fn-exp-card':tab==='donation'?'fn-don-card':'fn-report-card'; const el=$(id); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },80); }
 const esc = s => { const d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; };
 function showLoad(t = "অপেক্ষা করুন...") { $("l-txt").textContent = t; $("loader").classList.remove("hidden"); }
@@ -1104,7 +1104,19 @@ function anim(id, val, pref = "৳ ") {
 
 async function api(payload) {
   const r = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload), redirect: "follow" });
-  return await r.json();
+  const t = await r.text();
+  let j; try { j = JSON.parse(t); } catch (e) { throw new Error("BAD_JSON_" + r.status); }
+  if (!r.ok && j && j.ok == null) j.ok = false;
+  return j;
+}
+function _mergeNonEmpty(base, next) { const o = Object.assign({}, base || {}); Object.keys(next || {}).forEach(k => { const v = next[k]; if (v !== "" && v != null && !(Array.isArray(v) && !v.length)) o[k] = v; }); return o; }
+function normalizeAuth(res) {
+  const d = (res && res.data && typeof res.data === "object") ? res.data : {};
+  const user = _mergeNonEmpty(currentUser, res.user || d.user || d.currentUser || {});
+  const dash = res.dashboard || d.dashboard || d.appData || (d.summary || d.members ? d : null);
+  const dashboard = dash ? Object.assign({}, appData || {}, dash) : appData;
+  if (dashboard && dash && dash.summary) dashboard.summary = Object.assign({}, (appData && appData.summary) || {}, dash.summary);
+  return { user, dashboard, token: res.token || d.token || authToken };
 }
 
 function readImg(e, cb, max = 900) {
@@ -1141,7 +1153,7 @@ window.addEventListener("DOMContentLoaded", () => {
   try { const p = JSON.parse(localStorage.getItem(P_KEY) || "null"); if (p) applyPub(p); } catch (e) {}
   try {
     const s = JSON.parse(localStorage.getItem(S_KEY) || "null");
-    if (s && s.user && s.token && s.dashboard) { currentUser = s.user; authToken = s.token; appData = s.dashboard; renderApp(); syncLive(false); }
+    if (s && s.user && s.token && s.dashboard) { currentUser = s.user; authToken = s.token; appData = s.dashboard; try { renderApp(); } catch (e) { console.warn("cached render", e); } syncLive(false); }
     else warmPub(false);
   } catch (e) { warmPub(false); }
   const qv = new URLSearchParams(location.search).get("verify");
@@ -1168,27 +1180,45 @@ async function submitLogin(e) {
   e.preventDefault(); warmApi();
   const phone=$("l-phone").value.trim(), pass=$("l-pass").value; let optimistic=false;
   try{ const s=JSON.parse(localStorage.getItem(S_KEY)||"null");
-    if(s&&s.user&&s.token&&s.dashboard&&String(s.user.WhatsApp)===phone){ currentUser=s.user; authToken=s.token; appData=s.dashboard; renderApp(); optimistic=true; toast("ঢুকছেন... তথ্য যাচাই হচ্ছে"); }
+    if(s&&s.user&&s.token&&s.dashboard&&String(s.user.WhatsApp)===phone){ currentUser=s.user; authToken=s.token; appData=s.dashboard; optimistic=true; try { renderApp(); } catch (e) { console.warn("optimistic render", e); } toast("ঢুকছেন... তথ্য যাচাই হচ্ছে"); }
   }catch(err){}
   if(!optimistic) showLoad("লগইন হচ্ছে...");
   try {
     let res; try { res = await api({ action: "login", whatsapp: phone, password: pass }); } catch(e1) { await new Promise(r=>setTimeout(r,900)); res = await api({ action: "login", whatsapp: phone, password: pass }); }
     hideLoad(); if (!res.ok) { if(optimistic) doLogout(); return toast(res.error, true); }
-    currentUser = res.user; authToken = res.token; appData = res.dashboard; saveSess(); renderApp();
+    const _n = normalizeAuth(res); if (!_n.user || !_n.dashboard) throw new Error("BAD_LOGIN_SHAPE");
+    currentUser = _n.user; authToken = _n.token; appData = _n.dashboard; saveSess(); try { renderApp(); } catch (e) { console.warn("login render", e); syncLive(false); }
     toast("আহলান সাহলান! সফলভাবে প্রবেশ করেছেন।");
   } catch (err) { hideLoad(); if(!optimistic && navigator.onLine===false) toast("ইন্টারনেট সংযোগ চেক করুন!", true); else if(!optimistic) toast("সার্ভারে পৌঁছানো যাচ্ছে না, আবার চাপ দিন।", true); }
 }
 function saveSess() { try { if(currentUser&&currentUser.WhatsApp) localStorage.setItem("amic_last_phone",String(currentUser.WhatsApp)); localStorage.setItem(S_KEY, JSON.stringify({ user: currentUser, token: authToken, dashboard: appData })); if (appData && appData.publicInfo) localStorage.setItem(P_KEY, JSON.stringify(appData.publicInfo)); } catch (e) {} }
+let _syncing = false, _lastSyncAt = 0;
 async function syncLive(show) {
-  if (!currentUser || !authToken) return;
-  $("sync-badge").classList.remove("hidden");
+  if (!currentUser || !authToken || _syncing) return;
+  _syncing = true; _lastSyncAt = Date.now();
+  const badge = $("sync-badge"); if (badge) badge.classList.remove("hidden");
   try {
-    let res; try { res = await api({ action: "getDashboardData", authPhone: currentUser.WhatsApp, authToken, force: show }); } catch(e1) { await new Promise(r=>setTimeout(r,900)); res = await api({ action: "getDashboardData", authPhone: currentUser.WhatsApp, authToken, force: show }); }
-    $("sync-badge").classList.add("hidden");
-    if (!res.ok) { doLogout(); return toast(res.error, true); }
-    currentUser = res.user; appData = res.dashboard; saveSess(); renderApp();
+    let res, lastErr;
+    for (let i = 0; i < 3; i++) {
+      try { res = await api({ action: "getDashboardData", authPhone: currentUser.WhatsApp, authToken, force: !!show }); break; }
+      catch (e) { lastErr = e; if (i < 2) await new Promise(r => setTimeout(r, 900 * (i + 1))); }
+    }
+    if (!res) throw lastErr || new Error("SYNC_FAILED");
+    if (!res.ok) {
+      const msg = String(res.error || "");
+      if (/সেশন|টোকেন|লগইন|পাসওয়ার্ড|অনুমতি|session|token|unauthor/i.test(msg)) { doLogout(); return toast(msg, true); }
+      if (show) toast(msg || "তথ্য আপডেট হয়নি, আবার চাপ দিন।", true);
+      return;
+    }
+    const _n = normalizeAuth(res);
+    if (!_n.dashboard || !_n.dashboard.summary) { if (show) toast("তথ্য আপডেট হয়নি, আবার চাপ দিন।", true); return; }
+    currentUser = _n.user; appData = _n.dashboard; saveSess();
+    try { renderApp(); } catch (e) { console.warn("sync render", e); }
     if (show) toast("সর্বশেষ লাইভ তথ্য আপডেট হয়েছে!");
-  } catch (e) { $("sync-badge").classList.add("hidden"); }
+  } catch (e) {
+    console.warn("syncLive", e);
+    if (show) toast(navigator.onLine === false ? "ইন্টারনেট সংযোগ চেক করুন!" : "সার্ভারে পৌঁছানো যাচ্ছে না, আবার চাপ দিন।", true);
+  } finally { _syncing = false; if (badge) badge.classList.add("hidden"); }
 }
 function doLogout() {
   localStorage.removeItem(S_KEY); currentUser = null; authToken = null; appData = null;
@@ -1254,11 +1284,11 @@ function renderApp() {
   const _digits = v => String(v||"").replace(/\D/g,"").slice(-11);
   const _me = (appData.members || []).find(m => (currentUser.MemberID && m.MemberID === currentUser.MemberID) || (_digits(m.WhatsApp) && _digits(m.WhatsApp) === _digits(currentUser.WhatsApp))) || currentUser;
   const _pick = (...vs) => { for (const v of vs) { const t = String(v==null?"":v).trim(); if (t && t !== "সদস্যের নাম") return t; } return ""; };
-  const _dname = _pick(_me.Name,_me.name,_me.FullName,currentUser.Name,currentUser.name,currentUser.FullName) || (isSuperDirector() ? "মোজাম্মেল হক" : "সদস্য");
+  const _dname = _pick(_me.Name,_me.name,_me.FullName,currentUser.Name,currentUser.name,currentUser.FullName,(isAdmin && appData.publicInfo ? appData.publicInfo.adminName : "")) || (isSuperDirector() ? "মোজাম্মেল হক" : "সদস্য");
   const _desig = (isSuperDirector() || isAdmin) ? "👑 পরিচালক" : (_pick(_me.Designation,_me.designation,currentUser.Designation,currentUser.designation) || "সদস্য");
   $("h-name").textContent = _dname;
   $("h-badge").textContent = "পদবি: " + _desig;
-  let _photo = _pick(_me.PhotoURL,_me.Photo,_me.photoUrl,_me.photo,_me.ImageURL,currentUser.PhotoURL,currentUser.Photo,currentUser.photoUrl,currentUser.photo, (isSuperDirector() && appData.publicInfo ? appData.publicInfo.adminPhotoUrl : ""));
+  let _photo = _pick(_me.PhotoURL,_me.Photo,_me.photoUrl,_me.photo,_me.ImageURL,currentUser.PhotoURL,currentUser.Photo,currentUser.photoUrl,currentUser.photo, ((isSuperDirector() || isAdmin) && appData.publicInfo ? appData.publicInfo.adminPhotoUrl : ""));
   const _dm = _photo.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?[^"']*id=)([\w-]{10,})/); if (_dm) _photo = "https://drive.google.com/thumbnail?id=" + _dm[1] + "&sz=w400";
   $("h-photo").innerHTML = `<span>${esc(_dname.slice(0, 1))}</span>` + (_photo ? `<img src="${esc(_photo)}" alt="${esc(_dname)}" referrerpolicy="no-referrer" onerror="this.remove()">` : "");
   $("h-meta").textContent = `আইডি: ${displayMemberId(currentUser)} • শেয়ার: ${bn(currentUser.Shares)}টি (মাসিক ৳${bn(currentUser.Shares * 1000)})`;
@@ -1290,10 +1320,10 @@ function setInvSlotMode(m) {
   renderMonthlyKistiCards();
 }
 
-let _zeroSyncTried = false;
+let _zeroSyncAt = 0;
 function renderHome() {
   const s = appData.summary || {}, isAdmin = isUserAdmin();
-  if (s.visible && !_zeroSyncTried && !num(s.totalWealth) && !num(s.totalCapital) && !num(s.totalInvested) && currentUser && authToken) { _zeroSyncTried = true; setTimeout(() => syncLive(false), 60); }
+  if (s.visible && Date.now() - _zeroSyncAt > 10000 && !num(s.totalWealth) && !num(s.totalCapital) && !num(s.totalInvested) && currentUser && authToken) { _zeroSyncAt = Date.now(); setTimeout(() => syncLive(false), 60); }
   $("fin-hero-wrap").classList.toggle("hidden", !s.visible);
   $("share-val-card").classList.toggle("hidden", !s.visible);
   $("fin-hidden-msg").classList.toggle("hidden", s.visible);
