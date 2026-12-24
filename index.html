@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#0b4c84">
 <link rel="preconnect" href="https://script.google.com" crossorigin><link rel="dns-prefetch" href="https://script.google.com">
-<meta name="amic-version" content="2026.12.24-books-pdf1">
+<meta name="amic-version" content="2026.12.24-dini-amol1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AMIC App">
 <link rel="manifest" href="manifest.json">
@@ -260,6 +260,22 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
 .q-page-block{margin-bottom:12px}
 .q-scroll-sentinel{height:10px}
 .q-scroll-hint{text-align:center;font-size:12px;font-weight:700;color:#065f46;padding:8px 0 2px}
+
+/* দ্বীনি আমল beautify 2026-12-24 */
+#view-islamic .btn,#view-islamic button{-webkit-tap-highlight-color:transparent;transition:transform .13s ease,background .18s ease,color .18s ease,box-shadow .18s ease,border-color .18s ease}
+#view-islamic .btn:active,#view-islamic button:active{transform:scale(.96)}
+#view-islamic [id^="isb-"]{border-radius:999px;padding:11px 16px;white-space:nowrap;border:1.5px solid #0b4c8426;background:linear-gradient(160deg,#ffffff,#e8f4ee);color:#0b3d5c;box-shadow:0 3px 10px rgba(11,76,132,.10)}
+#view-islamic [id^="isb-"].b-navy{background:linear-gradient(140deg,#065f46,#059669 60%,#0b7a5c);color:#fff;border-color:#d4af37;box-shadow:0 8px 20px rgba(5,150,105,.38),inset 0 1px 0 #ffffff55}
+#view-islamic [id^="isb-"]:active{background:linear-gradient(140deg,#b45309,#f59e0b);color:#fff;border-color:#fde68a;box-shadow:0 6px 18px rgba(245,158,11,.5)}
+#view-islamic .card-3d{border:1px solid #d9eadf;box-shadow:0 10px 24px -8px rgba(6,78,59,.18),inset 0 1px 0 #fff}
+#view-islamic .qchip:active,#view-islamic .qtile:active{background:linear-gradient(150deg,#b45309,#f59e0b);color:#fff;border-color:#fde68a;box-shadow:0 8px 20px rgba(245,158,11,.45)}
+#view-islamic .qtile:active small{color:#fff7ed}
+#view-islamic .qbtn:active,#view-islamic .qbtn2:active{background:linear-gradient(140deg,#b45309,#f59e0b);color:#fff;border-color:#fde68a}
+#view-islamic .qmode{padding:10px 14px}
+#view-islamic .qmode-on{background:linear-gradient(140deg,#d97706,#f59e0b)!important;color:#fff!important;border-color:#fde68a!important;box-shadow:0 6px 16px rgba(245,158,11,.45);font-weight:800}
+#view-islamic #book-list .card-3d:active,#view-islamic #duas-container .card-3d:active,#view-islamic #amal-checklist>*:active{background:linear-gradient(160deg,#fef3c7,#fde68a);border-color:#f59e0b;transform:scale(.99)}
+#view-islamic [id^="zk-"]:active{background:linear-gradient(140deg,#b45309,#f59e0b);color:#fff}
+#view-islamic #book-cats .btn:active{background:linear-gradient(140deg,#065f46,#059669);color:#fff}
 </style>
 <link rel="preconnect" href="https://script.google.com" crossorigin><link rel="dns-prefetch" href="https://script.google.com"></head>
 <body>
@@ -305,8 +321,8 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
       <div class="mt2 pt2" style="border-top:1px dashed #cbd5e1;"><button onclick="openRegister()" class="btn b-gold w100">প্রথমবার হলে এখানে অ্যাকাউন্ট রেজিস্ট্রেশন করুন</button></div>
       <div class="flex jcb mt2 t12 b"><button onclick="openForgot()" class="red">পাসওয়ার্ড ভুলে গেছেন?</button></div>
       <div class="flex jcc g2 mt2 auth-social">
-        <a href="https://www.facebook.com/profile.php?id=61576482110669" target="_blank" class="btn bsm b-soft"><svg width="18" height="18" viewBox="0 0 24 24" fill="#1877f2"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3v-3.5h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg> ফেসবুক পেজ</a>
-        <a href="https://wa.me/8801855748441" target="_blank" class="btn bsm b-green"><svg width="18" height="18" viewBox="0 0 24 24" fill="#25d366"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg><span class="fab-lbl">WhatsApp-এ যোগাযোগ</span></a>
+        <a href="https://www.facebook.com/profile.php?id=61576482110669" target="_blank" rel="noopener noreferrer" class="btn bsm b-soft"><svg width="18" height="18" viewBox="0 0 24 24" fill="#1877f2"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3v-3.5h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg> ফেসবুক পেজ</a>
+        <a href="https://wa.me/8801855748441" target="_blank" rel="noopener noreferrer" class="btn bsm b-green"><svg width="18" height="18" viewBox="0 0 24 24" fill="#25d366"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg><span class="fab-lbl">WhatsApp-এ যোগাযোগ</span></a>
       </div>
     </div>
 
@@ -510,7 +526,7 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
       <div class="bkash-grid">
         <button onclick="goView('community')" class="tile"><div class="tile-ico" style="background:linear-gradient(135deg,#ffe4e6,#fff1f2);"><svg viewBox="0 0 24 24" fill="none" stroke="#e11d48" stroke-width="2"><path d="M3 11v3l4 1 2 5h2l-1.8-5L21 18V5L7 10H3z"/></svg></div><span class="tile-txt">কমিউনিটি ও চাকরি</span></button>
         <button onclick="goView('blood')" class="tile"><div class="tile-ico" style="background:linear-gradient(135deg,#fee2e2,#fef2f2);"><svg viewBox="0 0 24 24" fill="#dc2626"><path d="M12 2s6 7 6 12a6 6 0 0 1-12 0c0-5 6-12 6-12z"/></svg></div><span class="tile-txt">রক্ত ও জরুরি সেবা</span></button>
-        <a href="https://www.facebook.com/profile.php?id=61576482110669" target="_blank" class="tile" style="text-decoration:none;"><div class="tile-ico" style="background:linear-gradient(135deg,#dbeafe,#eff6ff);"><svg width="24" height="24" viewBox="0 0 24 24" fill="#1877f2"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3v-3.5h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg></div><span class="tile-txt">ফেসবুক পেজ</span></a>
+        <a href="https://www.facebook.com/profile.php?id=61576482110669" target="_blank" rel="noopener noreferrer" class="tile" style="text-decoration:none;"><div class="tile-ico" style="background:linear-gradient(135deg,#dbeafe,#eff6ff);"><svg width="24" height="24" viewBox="0 0 24 24" fill="#1877f2"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3v-3.5h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg></div><span class="tile-txt">ফেসবুক পেজ</span></a>
         <a href="tel:+8801855748441" class="tile" style="text-decoration:none;"><div class="tile-ico" style="background:linear-gradient(135deg,#dcfce7,#f0fdf4);"><svg width="24" height="24" viewBox="0 0 24 24" fill="#16a34a"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></div><span class="tile-txt">পরিচালককে কল</span></a>
       </div>
 
@@ -678,7 +694,7 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
         </div>
         <div id="q-reader-wrap" class="hidden">
           <div class="flex aic jcb wrap g1 mb1"><button class="qbtn2" onclick="qCloseReader()">‹ ফিরুন</button><b id="q-reader-title" class="navy"></b>
-          <div class="flex g1"><button class="qbtn2" id="q-mode-pdf" onclick="qSetReaderMode('pdf')">PDF</button><button class="qbtn2" id="q-mode-text" onclick="qSetReaderMode('text')">টেক্সট</button><button class="qbtn2" id="q-scroll-btn" onclick="qToggleScrollMode()" title="নিচে টানলে পরের পৃষ্ঠা">↕ স্ক্রল</button><button class="qbtn2" onclick="qToggleTheme()">🌙</button><button class="qbtn2" onclick="qBookmark()">🔖</button><button class="qbtn2" onclick="qView('settings')">⚙</button></div></div>
+          <div class="flex g1"><button class="qbtn2 qmode" id="q-mode-pdf" onclick="qSetReaderMode('pdf')">📖 হাফেজি কুরআন পড়ুন</button><button class="qbtn2 qmode" id="q-mode-text" onclick="qSetReaderMode('text')">🌿 অর্থসহ কুরআন পড়ুন</button><button class="qbtn2" id="q-scroll-btn" onclick="qToggleScrollMode()" title="নিচে টানলে পরের পৃষ্ঠা">↕ স্ক্রল</button><button class="qbtn2" onclick="qToggleTheme()">🌙</button><button class="qbtn2" onclick="qBookmark()">🔖</button><button class="qbtn2" onclick="qView('settings')">⚙</button></div></div>
           <audio id="q-audio" controls class="w100" style="height:36px"></audio>
           <div class="q-stage mt1"><div id="q-reader" class="qreader"></div><button class="q-fs-btn" id="q-fs-btn" onclick="qToggleFullscreen()" aria-label="ফুল স্ক্রিন" title="ফুল স্ক্রিন"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5"/><path d="M15 4h5v5"/><path d="M9 20H4v-5"/><path d="M15 20h5v-5"/></svg></button></div>
           <div class="flex jcb aic mt2 q-page-nav"><button class="qbtn" onclick="stepHafezi(-1)">‹ আগের পৃষ্ঠা</button><span id="q-page-label" class="b" style="color:#fde68a"></span><button class="qbtn" onclick="stepHafezi(1)">পরের পৃষ্ঠা ›</button></div>
@@ -718,7 +734,7 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
       </div>
       <div class="card-3d">
         <h3 class="t14 eb green mb2">🎁 পয়েন্টে পণ্যে ছাড় ক্যালকুলেটর</h3>
-        <div class="grid c2 g2 mb2"><div><label class="lbl">পণ্যের ক্রয়মূল্য (৳)</label><input type="number" id="dc-price" value="30000" oninput="runDiscCalc()"></div><div><label class="lbl">লেনদেনের ধরন</label><select id="dc-rate" onchange="runDiscCalc()"><option value="15">৬ মাস (১৫% লাভ)</option><option value="25">১২ মাস (২৫% লাভ)</option></select></div></div>
+        <div class="grid c2 g2 mb2"><div><label class="lbl">পণ্যের ক্রয়মূল্য (৳)</label><input type="number" id="dc-price" min="0" value="30000" oninput="runDiscCalc()"></div><div><label class="lbl">লেনদেনের ধরন</label><select id="dc-rate" onchange="runDiscCalc()"><option value="15">৬ মাস (১৫% লাভ)</option><option value="25">১২ মাস (২৫% লাভ)</option></select></div></div>
         <div id="dc-out" class="p3 t12" style="background:#f0fdf4;border:1px solid #86efac;border-radius:12px;"></div>
       </div>
       <div class="card-3d">
@@ -778,7 +794,7 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
       <div id="ip-app" class="hidden flex col g2"></div>
       <div id="ip-cal" class="hidden card-3d flex col g3">
         <h3 class="t14 eb navy">🧮 মুরাবাহা কিস্তি ক্যালকুলেটর</h3>
-        <input type="number" id="c-pr" value="50000" oninput="runCalc()" style="font-size:17px;font-weight:800;color:var(--navy);">
+        <input type="number" id="c-pr" min="0" value="50000" oninput="runCalc()" style="font-size:17px;font-weight:800;color:var(--navy);">
         <div class="grid c2 g2"><button type="button" onclick="setC(6,15)" id="cp-6" class="btn bsm b-soft">৬ মাস (১৫% লাভ)</button><button type="button" onclick="setC(12,25)" id="cp-12" class="btn bsm b-gray">১২ মাস (২৫% লাভ)</button></div>
         <div class="royal p3 flex col g1 t12" style="border-radius:14px;color:#fff;">
           <div class="flex jcb"><span>ক্রয়মূল্য:</span><b id="cr-c">৳ ৫০,০০০</b></div>
@@ -849,7 +865,7 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
         <h3 class="t16 eb navy">📞 যোগাযোগ করুন</h3>
         <p class="t12 mut">পরিচালক মোজাম্মেল হক — WhatsApp: <b class="green">01855748441</b></p>
         <div class="grid c2 g2">
-          <a href="https://wa.me/8801855748441" target="_blank" class="btn bsm b-green">💬 পরিচালকের WhatsApp</a>
+          <a href="https://wa.me/8801855748441" target="_blank" rel="noopener noreferrer" class="btn bsm b-green">💬 পরিচালকের WhatsApp</a>
           <a href="tel:+8801855748441" class="btn bsm b-navy">📞 পরিচালককে কল</a>
         </div>
         <button onclick="openBot()" class="btn bsm b-gold w100">🤖 এআই চ্যাটবটে প্রশ্ন করুন</button>
@@ -924,7 +940,7 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
       <div class="card-3d">
         <h3 class="t14 eb navy mb2"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h13v18H6z"/><path d="M6 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span>নিয়ম ও সাহায্য</h3>
         <p id="my-rules" class="t12 mut mb2" style="white-space:pre-wrap;">নিয়মাবলী এখনো দেওয়া হয়নি।</p>
-        <div class="grid c2 g2"><a href="tel:+8801855748441" class="btn bsm b-navy"><span class="set-ico green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>পরিচালককে কল</a><a href="https://wa.me/8801855748441" target="_blank" class="btn bsm b-green"><span class="set-ico green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></span>WhatsApp-এ যোগাযোগ</a></div>
+        <div class="grid c2 g2"><a href="tel:+8801855748441" class="btn bsm b-navy"><span class="set-ico green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>পরিচালককে কল</a><a href="https://wa.me/8801855748441" target="_blank" rel="noopener noreferrer" class="btn bsm b-green"><span class="set-ico green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></span>WhatsApp-এ যোগাযোগ</a></div>
       </div>
 
       <div class="set-head" id="admin-hub-head">👑 পরিচালনা প্যানেল (শুধু অ্যাডমিন)</div>
@@ -957,11 +973,11 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
           <h4 class="t14 eb green mb2"><span class="set-ico green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h13v3"/><path d="M3 7v11a2 2 0 0 0 2 2h16a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1.2"/></svg></span>হিসাব এডিট</h4>
           <form onsubmit="saveFinBase(event)" class="flex col g2">
             <div class="grid c3 mc2 g2">
-              <div><label class="lbl">মূলধন (৳)</label><input type="number" id="fb-cap"></div>
-              <div><label class="lbl">মোট লাভ (৳)</label><input type="number" id="fb-prof"></div>
-              <div><label class="lbl">মোট ইনভেস্ট (৳)</label><input type="number" id="fb-inv"></div>
-              <div><label class="lbl">উসুল বাকি (৳)</label><input type="number" id="fb-rec"></div>
-              <div><label class="lbl">হাতে উদ্বৃত্ত (৳)</label><input type="number" id="fb-cash"></div>
+              <div><label class="lbl">মূলধন (৳)</label><input type="number" id="fb-cap" min="0"></div>
+              <div><label class="lbl">মোট লাভ (৳)</label><input type="number" id="fb-prof" min="0"></div>
+              <div><label class="lbl">মোট ইনভেস্ট (৳)</label><input type="number" id="fb-inv" min="0"></div>
+              <div><label class="lbl">উসুল বাকি (৳)</label><input type="number" id="fb-rec" min="0"></div>
+              <div><label class="lbl">হাতে উদ্বৃত্ত (৳)</label><input type="number" id="fb-cash" min="0"></div>
             </div>
             <div id="entry-totals" class="t11 p2" style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;">এন্ট্রি থেকে হিসাব লোড হচ্ছে...</div>
             <p class="t11 mut">উপরের ঘরগুলো প্রারম্ভিক জেরের জন্য। বদলালে কারণ লিখতে হবে, অডিটে থাকবে।</p>
@@ -1017,7 +1033,7 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
           <h4 class="t14 eb gold mb2"><span class="set-ico gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 3-3 3 3 0 0 1 3 3v2"/><path d="M3 13h18"/></svg></span>মুরাবাহা</h4>
           <form onsubmit="addInvSubmit(event)" class="flex col g2">
             <div class="grid c2 mc1 g2"><input type="text" id="ai-cn" required placeholder="গ্রাহকের নাম"><input type="tel" id="ai-cp" required placeholder="মোবাইল"><input type="text" id="ai-ca" placeholder="ঠিকানা"><input type="text" id="ai-pr" required placeholder="পণ্যের নাম"></div>
-            <div class="grid c3 g2"><input type="number" id="ai-cost" required placeholder="ক্রয়মূল্য"><select id="ai-mo" onchange="$('ai-rt').value=this.value=='12'?25:15"><option value="3">৩ মাস</option><option value="6" selected>৬ মাস</option><option value="9">৯ মাস</option><option value="12">১২ মাস</option><option value="18">১৮ মাস</option><option value="24">২৪ মাস</option></select><input type="number" id="ai-rt" required value="15" placeholder="লাভ %"></div>
+            <div class="grid c3 g2"><input type="number" id="ai-cost" min="0" required placeholder="ক্রয়মূল্য"><select id="ai-mo" onchange="$('ai-rt').value=this.value=='12'?25:15"><option value="3">৩ মাস</option><option value="6" selected>৬ মাস</option><option value="9">৯ মাস</option><option value="12">১২ মাস</option><option value="18">১৮ মাস</option><option value="24">২৪ মাস</option></select><input type="number" id="ai-rt" required value="15" placeholder="লাভ %"></div>
             <div class="grid c2 mc1 g2"><select id="ai-day"><option value="১৫ তারিখ">১৫ তারিখের কিস্তি</option><option value="৩০ তারিখ">৩০ তারিখের কিস্তি</option></select><input type="text" id="ai-wk" required placeholder="উকিলের নাম"><input type="text" id="ai-w1" placeholder="সাক্ষী ১"><input type="text" id="ai-w2" placeholder="সাক্ষী ২"><input type="text" id="ai-guar" placeholder="জামিনদারের নাম"></div>
             <div class="p2 grid c2 mc1 g2 t11" style="background:#f8fafc;border-radius:12px;">
               <div>স্ট্যাম্প: <input type="file" accept="image/*" onchange="readImg(event,b=>dImgs.stamp=b,900)"></div>
@@ -1039,8 +1055,8 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
               <input type="tel" id="am-p" placeholder="মোবাইল (ঐচ্ছিক)"><button type="submit" class="btn b-navy bsm">সদস্য যুক্ত করুন</button>
             </form>
           </div>
-          <div class="card-3d"><h4 class="t14 eb red mb2">ব্যয়</h4><form onsubmit="addSeparate('EXPENSE',event)" class="flex col g2"><input type="text" id="ex-tit" required placeholder="ব্যয়ের বিবরণ"><div class="grid c2 g2"><input type="number" id="ex-amt" required placeholder="টাকা"><input type="text" id="ex-nt" placeholder="মন্তব্য"></div><button class="btn b-green bsm">ব্যয় যোগ করুন</button></form></div>
-          <div class="card-3d"><h4 class="t14 eb green mb2">ডোনেশন</h4><form onsubmit="addSeparate('DONATION',event)" class="flex col g2"><select id="dn-type"><option value="INCOME">ডোনেশন আয়</option><option value="EXPENSE">ডোনেশন ব্যয়</option></select><input type="text" id="dn-tit" required placeholder="দাতা / গ্রহীতার নাম"><div class="grid c2 g2"><input type="number" id="dn-amt" required placeholder="টাকা"><input type="text" id="dn-nt" placeholder="কারণ / মন্তব্য"></div><button class="btn b-green bsm">ডোনেশন যোগ করুন</button></form></div>
+          <div class="card-3d"><h4 class="t14 eb red mb2">ব্যয়</h4><form onsubmit="addSeparate('EXPENSE',event)" class="flex col g2"><input type="text" id="ex-tit" required placeholder="ব্যয়ের বিবরণ"><div class="grid c2 g2"><input type="number" id="ex-amt" min="0" required placeholder="টাকা"><input type="text" id="ex-nt" placeholder="মন্তব্য"></div><button class="btn b-green bsm">ব্যয় যোগ করুন</button></form></div>
+          <div class="card-3d"><h4 class="t14 eb green mb2">ডোনেশন</h4><form onsubmit="addSeparate('DONATION',event)" class="flex col g2"><select id="dn-type"><option value="INCOME">ডোনেশন আয়</option><option value="EXPENSE">ডোনেশন ব্যয়</option></select><input type="text" id="dn-tit" required placeholder="দাতা / গ্রহীতার নাম"><div class="grid c2 g2"><input type="number" id="dn-amt" min="0" required placeholder="টাকা"><input type="text" id="dn-nt" placeholder="কারণ / মন্তব্য"></div><button class="btn b-green bsm">ডোনেশন যোগ করুন</button></form></div>
           <div class="card-3d"><h4 class="t14 eb navy mb2">🔔 নোটিফিকেশন / নোটিশ বোর্ডে দিন</h4><form onsubmit="addSeparate('NOTICE',event)" class="flex col g2"><input type="text" id="nt-tit" required placeholder="শিরোনাম (হেডলাইন)"><textarea id="nt-body" rows="3" placeholder="বিস্তারিত লিখুন (সব সদস্য ড্যাশবোর্ডের বোর্ডে দেখবেন)"></textarea><input type="url" id="nt-url" placeholder="লিংক URL (ঐচ্ছিক)"><div><label class="lbl">পোস্টার ছবি (ঐচ্ছিক)</label><input type="file" id="nt-img" accept="image/*" onchange="readImg(event,b=>ntPhoto=b,1000)" style="padding:6px;"></div><div class="grid c2 g2"><select id="nt-pri"><option value="">সাধারণ</option><option value="🔴 জরুরি: ">🔴 জরুরি</option><option value="🟡 গুরুত্বপূর্ণ: ">🟡 গুরুত্বপূর্ণ</option></select><select id="nt-days"><option value="1">ড্যাশবোর্ডে ১ দিন</option><option value="2">ড্যাশবোর্ডে ২ দিন</option><option value="3">ড্যাশবোর্ডে ৩ দিন</option><option value="5" selected>ড্যাশবোর্ডে ৫ দিন</option><option value="7">ড্যাশবোর্ডে ৭ দিন</option><option value="15">ড্যাশবোর্ডে ১৫ দিন</option><option value="30">ড্যাশবোর্ডে ৩০ দিন</option><option value="0">মেয়াদ ছাড়া (লুকানো পর্যন্ত)</option></select></div><p class="t11 mut">মেয়াদ শেষ হলে ড্যাশবোর্ড থেকে নিজে নিজে লুকিয়ে যাবে, কিন্তু নোটিফিকেশন বোর্ডের হিস্টোরিতে সবার জন্য থেকে যাবে। পরে এডিট / লুকানো / আবার দেখানো যাবে।</p><button class="btn b-navy bsm">বোর্ডে প্রকাশ করুন</button></form></div>
         </div>
 
@@ -1104,7 +1120,7 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
     </div>
   </div>
   <div class="no-print p3 flex col g2" style="background:#f1f5f9;">
-    <div class="grid c2 g2"><a id="v-pdf-link" href="#" target="_blank" class="btn bsm b-gold hidden">📄 সরাসরি PDF খুলুন</a><button onclick="sendVoucherMsg('WHATSAPP')" class="btn bsm b-green">💬 শুধু WhatsApp-এ দিন</button></div>
+    <div class="grid c2 g2"><a id="v-pdf-link" href="#" target="_blank" rel="noopener noreferrer" class="btn bsm b-gold hidden">📄 সরাসরি PDF খুলুন</a><button onclick="sendVoucherMsg('WHATSAPP')" class="btn bsm b-green">💬 শুধু WhatsApp-এ দিন</button></div>
     <div class="grid c2 g2"><button onclick="sendVoucherMsg('GMAIL')" class="btn bsm b-navy">📧 শুধু Gmail-এ দিন</button><button onclick="sendVoucherMsg('BOTH')" class="btn bsm b-gold">📧💬 Gmail + WhatsApp উভয়ই</button></div>
     <div class="grid c2 g2"><button onclick="printTarget('v-paper')" class="btn bsm b-navy">🖨️ PDF সেভ / প্রিন্ট</button><button onclick="closeModal('v-modal')" class="btn bsm b-gray">বন্ধ করুন ✕</button></div>
   </div>
@@ -1202,7 +1218,8 @@ function goLedger(which,tab){
   else { if(typeof renderInvestViews==="function") renderInvestViews(); if(typeof swInv==="function") swInv(tab||"s15"); }
   window.scrollTo({top:0,behavior:"smooth"});
 }
-const esc = s => { const d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; };
+const esc = s => { const d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML.replace(/"/g,"&quot;").replace(/'/g,"&#39;"); };
+const safeUrl = u => { const t = String(u==null?"":u).trim(); if(!t) return "#"; if(/^(https?:|tel:|mailto:)/i.test(t)) return esc(t); if(/^(books\/|\.\/|#)/.test(t)) return esc(t); return "#"; };
 function showLoad(t = "অপেক্ষা করুন...") { $("l-txt").textContent = t; $("loader").classList.remove("hidden"); }
 function hideLoad() { $("loader").classList.add("hidden"); }
 function toast(m, err = false) {
@@ -1857,7 +1874,7 @@ function openMem(mId) {
   const isAdmin = isUserAdmin(), isDir = m.MemberID === "AM-07", b = m.points.breakdown || {};
   const av = m.PhotoURL ? `<img src="${esc(m.PhotoURL)}" class="face">` : `<span class="t22">${esc(m.Name.slice(0, 1))}</span>`;
   const addr = [m.Village, m.PostOffice, m.Thana, m.District].filter(Boolean).join(", ");
-  const soc = [m.WhatsApp ? `<a href="https://wa.me/88${m.WhatsApp}" target="_blank" class="btn bsm b-green">💬 WhatsApp</a>` : "", m.FacebookURL ? `<a href="${esc(m.FacebookURL)}" target="_blank" class="btn bsm b-soft">📘 Facebook</a>` : "", m.YouTubeURL ? `<a href="${esc(m.YouTubeURL)}" target="_blank" class="btn bsm b-red">▶️ YouTube</a>` : "", m.WebsiteURL ? `<a href="${esc(m.WebsiteURL)}" target="_blank" class="btn bsm b-gray">🌐 Website</a>` : ""].filter(Boolean).join("");
+  const soc = [m.WhatsApp ? `<a href="https://wa.me/88${m.WhatsApp}" target="_blank" rel="noopener noreferrer" class="btn bsm b-green">💬 WhatsApp</a>` : "", m.FacebookURL ? `<a href="${safeUrl(m.FacebookURL)}" target="_blank" rel="noopener noreferrer" class="btn bsm b-soft">📘 Facebook</a>` : "", m.YouTubeURL ? `<a href="${safeUrl(m.YouTubeURL)}" target="_blank" rel="noopener noreferrer" class="btn bsm b-red">▶️ YouTube</a>` : "", m.WebsiteURL ? `<a href="${safeUrl(m.WebsiteURL)}" target="_blank" rel="noopener noreferrer" class="btn bsm b-gray">🌐 Website</a>` : ""].filter(Boolean).join("");
   const adm = isAdmin ? `<div class="p3 flex col g2" style="background:#fffbeb;border:1px solid #fcd34d;border-radius:12px;"><div class="t11 b gold">👑 এডমিন কন্ট্রোল:</div><div class="grid c2 g2">
     <button onclick="openCrop('MEMBER','${esc(m.MemberID)}')" class="btn bsm b-navy">📷 ছবি দিন</button>
     ${(!isDir || isSuperDirector()) ? `<button onclick="openEditMem('${esc(m.MemberID)}')" class="btn bsm b-gold">✏️ এডিট</button><button onclick="admPass('${esc(m.MemberID)}')" class="btn bsm b-soft">🔑 পাসওয়ার্ড</button>` : ""}
@@ -2132,7 +2149,7 @@ function openVault(idx) {
     ${row("জামিনদার", esc(i.Guarantor || i.GuarantorName || "দেওয়া নেই"))}
   </div>
   <div class="t12 eb navy">📂 স্ট্যাম্প ও নথিপত্রের ছবি</div>
-  <div class="grid c2 g2">${docs.map(d => d[1] ? `<a href="${esc(d[1])}" target="_blank" class="card p2 tc t11 b navy" style="text-decoration:none;"><img src="${esc(d[1])}" style="width:100%;height:90px;object-fit:cover;border-radius:8px;margin-bottom:4px;">${d[0]}</a>` : `<div class="card p3 tc t11 mut">${d[0]}<br>(ছবি নেই)</div>`).join("")}</div>
+  <div class="grid c2 g2">${docs.map(d => d[1] ? `<a href="${safeUrl(d[1])}" target="_blank" rel="noopener noreferrer" class="card p2 tc t11 b navy" style="text-decoration:none;"><img src="${safeUrl(d[1])}" style="width:100%;height:90px;object-fit:cover;border-radius:8px;margin-bottom:4px;">${d[0]}</a>` : `<div class="card p3 tc t11 mut">${d[0]}<br>(ছবি নেই)</div>`).join("")}</div>
   ${isAdmin ? `<div class="p3 flex col g2" style="background:#fffbeb;border:1px solid #fcd34d;border-radius:12px;"><div class="t11 b gold">অ্যাডমিন: নথি / জামিনদার হালনাগাদ</div>
     <label class="lbl">স্ট্যাম্পের ছবি তুলে দিন</label><input type="file" accept="image/*" onchange="uploadInvDoc(${idx},'stamp',event)" style="padding:6px;background:#fff;">
     <label class="lbl">অন্য নথির ছবি</label><input type="file" accept="image/*" onchange="uploadInvDoc(${idx},'extra',event)" style="padding:6px;background:#fff;">
@@ -2359,7 +2376,7 @@ function renderPostCard(c, compact = false, isNew = false) {
   const photo=postPhotoUrl(c);
   const reactionBtns=AMIC_REACTIONS.map(r=>`<button onclick="reactPost('${esc(c.ID)}','${r[0]}')" title="${r[2]}" aria-label="${r[2]}" aria-pressed="${mine===r[0]}" class="btn bsm ${mine===r[0]?"b-gold":"b-gray"}" style="min-width:44px;padding:6px 8px;font-size:16px;${mine===r[0]?"outline:2px solid #d97706;":""}">${r[1]}${counts[r[0]]?` <span class="t11 b">${bn(counts[r[0]])}</span>`:""}</button>`).join("");
   const noticeAdmin=(c.Type==="NOTICE"&&typeof isUserAdmin==="function"&&isUserAdmin())?`<div class="flex wrap g1" style="border-top:1px dashed #cbd5e1;padding-top:8px;"><span class="pill b-soft">${noticeStateLabel(c)}${noticeHideAfter(c)?" • "+new Date(noticeHideAfter(c)).toLocaleDateString("bn-BD")+" পর্যন্ত":""}</span><button onclick="editPostRow('${esc(c.ID)}')" class="btn bsm b-soft">✏️ এডিট</button><button onclick="setNoticePinned('${esc(c.ID)}')" class="btn bsm ${noticePinned(c)?"b-gold":"b-soft"}">${noticePinned(c)?"📌 পিন করা (খুলতে চাপুন)":"📌 পিন করুন"}</button><button onclick="setNoticeDays('${esc(c.ID)}')" class="btn bsm b-soft">⏳ মেয়াদ</button>${noticeOnDashboard(c)?`<button onclick="setNoticeHidden('${esc(c.ID)}',true)" class="btn bsm b-gray">🙈 ড্যাশবোর্ড থেকে লুকান</button>`:`<button onclick="setNoticeHidden('${esc(c.ID)}',false)" class="btn bsm b-green">👁️ আবার দেখান</button>`}</div>`:"";
-  return `<div class="card-3d p3 flex col g2" style="${cols[c.Type] || ""}"><div class="flex aic jcb"><span class="pill b-soft">${tags[c.Type] || c.Type}</span><span class="flex aic g1">${noticePinned(c)?'<span class="pill" style="background:#f59e0b;color:#fff;">📌 পিন</span>':""}${isNew?'<span class="pill" style="background:#dc2626;color:#fff;">নতুন</span>':""}<span class="t11 mut">${esc(c.Date)} • ${esc(c.Author)}</span></span></div><div class="t14 eb">${esc(c.Title)}</div>${cleanBody ? `<p class="t12" style="white-space:pre-wrap;">${esc(cleanBody)}</p>` : ""}${photo ? `<img src="${esc(photo)}" alt="${esc(c.Title||"পোস্টার")}" referrerpolicy="no-referrer" style="display:block;width:100%;max-height:420px;object-fit:contain;background:#f8fafc;border-radius:10px;" loading="lazy" onerror="this.style.display='none'">` : ""}<div class="flex wrap g1" style="border-top:1px solid #e2e8f0;padding-top:8px;">${reactionBtns}<button onclick="cmtPost('${esc(c.ID)}')" class="btn bsm b-soft">💬 কমেন্ট (${bn(cmts.length)})</button>${c.Phone ? `<a href="tel:${esc(c.Phone)}" class="btn bsm b-green">📞 ${esc(c.Phone)}</a>` : ""}${c.ExtraURL && c.ExtraURL!==photo ? `<a href="${esc(c.ExtraURL)}" target="_blank" class="btn bsm b-soft">🔗 লিংক</a>` : ""}</div>${noticeAdmin}${cmts.length > 0 ? `<div class="p2 flex col g1 t11" style="background:rgba(255,255,255,.75);border-radius:8px;">${cmts.map(m => `<div><b>${esc(m.author)}:</b> ${esc(m.text)}</div>`).join("")}</div>` : ""}</div>`;
+  return `<div class="card-3d p3 flex col g2" style="${cols[c.Type] || ""}"><div class="flex aic jcb"><span class="pill b-soft">${tags[c.Type] || c.Type}</span><span class="flex aic g1">${noticePinned(c)?'<span class="pill" style="background:#f59e0b;color:#fff;">📌 পিন</span>':""}${isNew?'<span class="pill" style="background:#dc2626;color:#fff;">নতুন</span>':""}<span class="t11 mut">${esc(c.Date)} • ${esc(c.Author)}</span></span></div><div class="t14 eb">${esc(c.Title)}</div>${cleanBody ? `<p class="t12" style="white-space:pre-wrap;">${esc(cleanBody)}</p>` : ""}${photo ? `<img src="${safeUrl(photo)}" alt="${esc(c.Title||"পোস্টার")}" referrerpolicy="no-referrer" style="display:block;width:100%;max-height:420px;object-fit:contain;background:#f8fafc;border-radius:10px;" loading="lazy" onerror="this.style.display='none'">` : ""}<div class="flex wrap g1" style="border-top:1px solid #e2e8f0;padding-top:8px;">${reactionBtns}<button onclick="cmtPost('${esc(c.ID)}')" class="btn bsm b-soft">💬 কমেন্ট (${bn(cmts.length)})</button>${c.Phone ? `<a href="tel:${esc(c.Phone)}" class="btn bsm b-green">📞 ${esc(c.Phone)}</a>` : ""}${c.ExtraURL && c.ExtraURL!==photo ? `<a href="${safeUrl(c.ExtraURL)}" target="_blank" rel="noopener noreferrer" class="btn bsm b-soft">🔗 লিংক</a>` : ""}</div>${noticeAdmin}${cmts.length > 0 ? `<div class="p2 flex col g1 t11" style="background:rgba(255,255,255,.75);border-radius:8px;">${cmts.map(m => `<div><b>${esc(m.author)}:</b> ${esc(m.text)}</div>`).join("")}</div>` : ""}</div>`;
 }
 function renderCommunity() { const list = (appData.community || []).filter(c => c.Status === "ACTIVE" && c.Type !== "NOTICE" && c.Type !== "INVEST_APP"); $("cm-feed").innerHTML = list.length === 0 ? `<div class="card tc mut t12">এখনো কোনো পোস্ট নেই।</div>` : list.map(c => renderPostCard(c, false)).join(""); }
 async function submitCommunityPost(e) { e.preventDefault(); showLoad("পোস্ট যাচ্ছে..."); const r = await api({ action: "addCommunityPost", authPhone: currentUser.WhatsApp, authToken, type: $("cm-type").value, title: $("cm-title").value.trim(), body: $("cm-body").value.trim(), phone: $("cm-ph").value.trim(), extraUrl: $("cm-url").value.trim(), photoBase64: cmPhoto }); hideLoad(); if (!r.ok) return toast(r.error, true); e.target.reset(); cmPhoto = ""; toast(r.message); syncLive(true); }
@@ -2457,7 +2474,7 @@ function renderAdminHub() {
 
   const pend = (appData.payments || []).filter(p => p.Status === "PENDING");
   $("adm-pcnt").textContent = bn(pend.length);
-  $("adm-paylist").innerHTML = pend.length === 0 ? `<p class="t12 mut tc">কোনো পেন্ডিং পেমেন্ট নেই।</p>` : pend.map(p => `<div class="p3 flex col g2" style="background:#fff5f5;border-radius:12px;border:1px solid #fecaca;"><div class="flex jcb"><div><b class="t14">${esc(p.Name)}</b> (${esc(p.WhatsApp)})<div class="t12 navy b">${esc(p.Category)} • ${esc(p.Detail)} (${esc(p.Year)})</div><div class="t11 mut">${esc(p.Method)} (${esc(p.SenderNo)}) • ${esc(p.DeliveryPref)}</div></div><b class="t16 navy">৳ ${bn(p.Amount)}</b></div><div class="flex g2 wrap">${p.ScreenshotURL ? `<a href="${esc(p.ScreenshotURL)}" target="_blank" class="btn bsm b-soft">📷 স্ক্রিনশট</a>` : ""}<button onclick="admApprovePay('${esc(p.ID)}')" class="btn bsm b-green f1">✓ Approve (PAID PDF)</button><button onclick="admRejectPay('${esc(p.ID)}')" class="btn bsm b-red">✕ Reject</button></div></div>`).join("");
+  $("adm-paylist").innerHTML = pend.length === 0 ? `<p class="t12 mut tc">কোনো পেন্ডিং পেমেন্ট নেই।</p>` : pend.map(p => `<div class="p3 flex col g2" style="background:#fff5f5;border-radius:12px;border:1px solid #fecaca;"><div class="flex jcb"><div><b class="t14">${esc(p.Name)}</b> (${esc(p.WhatsApp)})<div class="t12 navy b">${esc(p.Category)} • ${esc(p.Detail)} (${esc(p.Year)})</div><div class="t11 mut">${esc(p.Method)} (${esc(p.SenderNo)}) • ${esc(p.DeliveryPref)}</div></div><b class="t16 navy">৳ ${bn(p.Amount)}</b></div><div class="flex g2 wrap">${p.ScreenshotURL ? `<a href="${safeUrl(p.ScreenshotURL)}" target="_blank" rel="noopener noreferrer" class="btn bsm b-soft">📷 স্ক্রিনশট</a>` : ""}<button onclick="admApprovePay('${esc(p.ID)}')" class="btn bsm b-green f1">✓ Approve (PAID PDF)</button><button onclick="admRejectPay('${esc(p.ID)}')" class="btn bsm b-red">✕ Reject</button></div></div>`).join("");
 
   const bf = appData.baseFinance || {};
   $("fb-cap").value = bf.baseCapital || 0; $("fb-prof").value = bf.baseProfit || 0; $("fb-inv").value = bf.baseInvested || 0; $("fb-rec").value = bf.baseReceivable || 0; $("fb-cash").value = bf.baseCashSurplus || 0;
@@ -2555,7 +2572,7 @@ async function sendBroadcast(e) {
     const text = encodeURIComponent("*" + sub + "*\n" + msg + "\n— আল মিসবাহ ইসলামিক সোসাইটি (AMIC)");
     $("bc-wa-list").innerHTML = '<p class="t12 b navy">💬 WhatsApp: প্রতিজনের নামে চাপ দিয়ে পাঠান (' + bn(list.length) + ' জন)</p>' + list.map(m => {
       let ph = String(m.WhatsApp).replace(/[^0-9]/g, ""); if (ph.startsWith("01")) ph = "88" + ph;
-      return '<a href="https://wa.me/' + ph + '?text=' + text + '" target="_blank" class="btn bsm b-green" style="justify-content:flex-start;">💬 ' + esc(m.Name) + ' (' + esc(m.WhatsApp) + ')</a>';
+      return '<a href="https://wa.me/' + ph + '?text=' + text + '" target="_blank" rel="noopener noreferrer" class="btn bsm b-green" style="justify-content:flex-start;">💬 ' + esc(m.Name) + ' (' + esc(m.WhatsApp) + ')</a>';
     }).join("");
     if (chan === "WHATSAPP") toast("নিচের তালিকা থেকে প্রতিজনকে WhatsApp-এ পাঠান");
     else if (gmailOk) toast("Gmail পাঠানো হয়েছে — এখন নিচে WhatsApp তালিকা");
@@ -3015,14 +3032,14 @@ function qView(v){document.body.classList.remove("quran-reading");$("q-reader-wr
  else if(v==="para")p.innerHTML=`<button class="qbtn2" onclick="qView('home')">‹ হোম</button><h4 class="mt2 mb2">পারা সমূহ</h4><div class="flex col g1">`+Q_PARA.map((x,i)=>`<button class="qrow" onclick="jumpPara(${i})"><span class="flex aic g2"><span class="qnum">${bn(i+1)}</span><span><b>${x[0]}</b><br><small style="color:#a7f3d0">পৃষ্ঠা ${bn(PARA_START_PAGES[i])} থেকে</small></span></span><span class="qar">${x[1]}</span></button>`).join("")+"</div>";
  else if(v==="search")p.innerHTML=`<button class="qbtn2" onclick="qView('home')">‹ হোম</button><h4 class="mt2 mb2">নির্দিষ্ট পৃষ্ঠায় যান</h4><label class="t12">পারা নম্বর (১-৩০)</label><input id="q-s-para" type="number" min="1" max="30" class="w100 mb2" placeholder="যেমন ১"><label class="t12">পৃষ্ঠা নম্বর (১-৬১১)</label><input id="q-s-page" type="number" min="1" max="611" class="w100 mb1" placeholder="পৃষ্ঠা নম্বর দিন"><div id="q-s-err" class="t12 mb2" style="color:#fca5a5"></div><div class="flex g2"><button class="qbtn2 f1" onclick="qView('home')">বাতিল</button><button class="qbtn f1" onclick="qPageSearch()">পৃষ্ঠায় যান</button></div>`;
  else if(v==="bookmark"){const b=JSON.parse(localStorage.getItem("amic_q_bookmarks")||"[]");p.innerHTML=`<button class="qbtn2" onclick="qView('home')">‹ হোম</button><h4 class="mt2 mb2">বুকমার্ক</h4>`+(b.length?b.map((x,i)=>`<button class="qrow mb1" onclick="loadHafeziPage(${x.page})"><span>🔖 পৃষ্ঠা ${bn(x.page)} — সূরা ${Q_BN[x.surah-1]||""}</span><span onclick="event.stopPropagation();qDelBookmark(${i})">✕</span></button>`).join(""):'<p class="t12">কোনো বুকমার্ক নেই। পড়ার সময় 🔖 চাপুন।</p>');}
- else if(v==="settings")p.innerHTML=`<button class="qbtn2" onclick="qView('home')">‹ হোম</button><h4 class="mt2 mb2">সেটিংস</h4><div class="qcard flex col g2"><label>পড়ার ধরন <select onchange="qSetReaderMode(this.value)"><option value="pdf" ${qReaderMode==="pdf"?"selected":""}>PDF পৃষ্ঠা</option><option value="text" ${qReaderMode==="text"?"selected":""}>টেক্সট</option></select></label><label><input type="checkbox" ${qFlip?"checked":""} onchange="qFlip=this.checked;localStorage.setItem('amic_q_flip',qFlip?'1':'0');qSyncReaderBtns()"> পৃষ্ঠা উল্টে পড়া — আরবি ধাঁচে বাম থেকে ডানে (বন্ধ হলে নিচে টানলেই পরের পৃষ্ঠা)</label><label><input type="checkbox" ${qTrans?"checked":""} onchange="qTrans=this.checked;localStorage.setItem('amic_q_trans',qTrans?'1':'0')"> বাংলা অর্থ দেখান</label><label><input type="checkbox" ${qDark?"checked":""} onchange="qDark=this.checked;localStorage.setItem('amic_q_dark',qDark?'1':'0');qApplyTheme()"> ডার্ক মোড</label><label>আরবি ফন্ট ${bn(qFont)} <input type="range" min="18" max="34" value="${qFont}" oninput="qFont=this.value;localStorage.setItem('amic_q_font',qFont);qApplyTheme()"></label></div>`;}
+ else if(v==="settings")p.innerHTML=`<button class="qbtn2" onclick="qView('home')">‹ হোম</button><h4 class="mt2 mb2">সেটিংস</h4><div class="qcard flex col g2"><label>পড়ার ধরন <select onchange="qSetReaderMode(this.value)"><option value="pdf" ${qReaderMode==="pdf"?"selected":""}>হাফেজি কুরআন পড়ুন</option><option value="text" ${qReaderMode==="text"?"selected":""}>অর্থসহ কুরআন পড়ুন</option></select></label><label><input type="checkbox" ${qFlip?"checked":""} onchange="qFlip=this.checked;localStorage.setItem('amic_q_flip',qFlip?'1':'0');qSyncReaderBtns()"> পৃষ্ঠা উল্টে পড়া — আরবি ধাঁচে বাম থেকে ডানে (বন্ধ হলে নিচে টানলেই পরের পৃষ্ঠা)</label><label><input type="checkbox" ${qTrans?"checked":""} onchange="qTrans=this.checked;localStorage.setItem('amic_q_trans',qTrans?'1':'0')"> বাংলা অর্থ দেখান</label><label><input type="checkbox" ${qDark?"checked":""} onchange="qDark=this.checked;localStorage.setItem('amic_q_dark',qDark?'1':'0');qApplyTheme()"> ডার্ক মোড</label><label>আরবি ফন্ট ${bn(qFont)} <input type="range" min="18" max="34" value="${qFont}" oninput="qFont=this.value;localStorage.setItem('amic_q_font',qFont);qApplyTheme()"></label></div>`;}
 function qListSurah(f){f=(f||"").trim();const rows=[];for(let i=1;i<=114;i++){const m=qMeta[i-1]||{};if(f&&!(Q_BN[i-1].includes(f)||String(i)===f||(m.englishName||"").toLowerCase().includes(f.toLowerCase())))continue;rows.push(`<button class="qrow" onclick="loadSurah(${i})"><span class="flex aic g2"><span class="qnum">${bn(i)}</span><span><b>সূরা ${Q_BN[i-1]}</b><br><small style="color:#a7f3d0">${m.numberOfAyahs?bn(m.numberOfAyahs)+" আয়াত":""}</small></span></span><span class="qar">${m.name||""}</span></button>`)};$("q-list").innerHTML=rows.join("")||'<p class="t12">পাওয়া যায়নি</p>';}
 function qPageSearch(){const pa=Number($("q-s-para").value),pg=Number($("q-s-page").value),e=$("q-s-err");if(!pa||pa<1||pa>30){e.textContent="পারা নম্বর ১ থেকে ৩০-এর মধ্যে দিন।";return}const start=PARA_START_PAGES[pa-1],end=pa<30?PARA_START_PAGES[pa]-1:611;if(!pg||pg<start||pg>end){e.textContent=`পারা ${bn(pa)}-এর পৃষ্ঠা ${bn(start)} থেকে ${bn(end)}-এর মধ্যে দিন।`;return}loadHafeziPage(pg);}
 function qContinue(){loadHafeziPage(qLast().page||curHafeziPage||1)}
 function qCloseReader(){qStopScrollObs();qResetZoom();const w=$("q-reader-wrap");w.classList.remove("q-pseudo-fs");if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});document.body.classList.remove("quran-reading");w.classList.add("hidden");qView("home")}
 function qApplyTheme(){$("q-reader").classList.toggle("dark",qDark);document.querySelectorAll("#q-reader .quran-ar").forEach(x=>x.style.fontSize=qFont+"px");}
 function qToggleTheme(){qDark=!qDark;localStorage.setItem("amic_q_dark",qDark?"1":"0");qApplyTheme();if(qReaderMode==="pdf"&&!$("q-reader-wrap").classList.contains("hidden"))qRenderPdf();}
-function qSetReaderMode(m){qReaderMode=m;localStorage.setItem("amic_q_rmode",m);if(!$("q-reader-wrap").classList.contains("hidden"))loadHafeziPage(curHafeziPage);}
+function qSetReaderMode(m){qReaderMode=m;localStorage.setItem("amic_q_rmode",m);if(m==="text"){qTrans=true;localStorage.setItem("amic_q_trans","1");}qSyncReaderBtns();if(!$("q-reader-wrap").classList.contains("hidden"))loadHafeziPage(curHafeziPage);}
 function qBookmark(){const b=JSON.parse(localStorage.getItem("amic_q_bookmarks")||"[]");if(!b.some(x=>x.page===curHafeziPage))b.unshift({page:curHafeziPage,surah:qCurSurah});localStorage.setItem("amic_q_bookmarks",JSON.stringify(b));toast("বুকমার্ক সেভ হয়েছে 🔖");}
 function qDelBookmark(i){const b=JSON.parse(localStorage.getItem("amic_q_bookmarks")||"[]");b.splice(i,1);localStorage.setItem("amic_q_bookmarks",JSON.stringify(b));qView("bookmark");}
 function qShowReader(title){document.body.classList.add("quran-reading");$("q-home").classList.add("hidden");$("q-panel").classList.add("hidden");$("q-reader-wrap").classList.remove("hidden");$("q-reader-title").textContent=title;$("q-page-label").textContent="পৃষ্ঠা "+bn(curHafeziPage)+" / ৬১১";qApplyTheme();qSyncReaderBtns();qInitZoom();$("q-reader-wrap").scrollIntoView({behavior:"smooth"});}
@@ -3045,7 +3062,7 @@ function qInitZoom(){if(qZoomInit)return;qZoomInit=true;const r=$("q-reader");if
  r.addEventListener("touchmove",e=>{if(mode==="pinch"&&e.touches.length===2){qZoom=Math.max(1,Math.min(4,sz*dist(e.touches)/sdist));if(qZoom<=1.01){qPanX=0;qPanY=0;}qApplyZoom();e.preventDefault();}else if(mode==="pan"&&e.touches.length===1&&qZoom>1.01){qPanX=spx+e.touches[0].clientX-sx;qPanY=spy+e.touches[0].clientY-sy;qApplyZoom();e.preventDefault();}},{passive:false});
  const end=e=>{if(e.touches.length===0)mode="";if(qZoom<=1.01)qResetZoom();};r.addEventListener("touchend",end);r.addEventListener("touchcancel",end);
  r.addEventListener("dblclick",()=>{qZoom=qZoom>1.01?1:2;qPanX=0;qPanY=0;qApplyZoom();});}
-function qSyncReaderBtns(){const b=$("q-scroll-btn");if(b){b.textContent=qFlip?"↕ স্ক্রল":"⇄ উল্টানো";b.title=qFlip?"নিচে টানলে পরের পৃষ্ঠা":"পৃষ্ঠা উল্টে পড়া";}}
+function qSyncReaderBtns(){const mp=$("q-mode-pdf"),mt=$("q-mode-text");if(mp)mp.classList.toggle("qmode-on",qReaderMode==="pdf");if(mt)mt.classList.toggle("qmode-on",qReaderMode!=="pdf");const b=$("q-scroll-btn");if(b){b.textContent=qFlip?"↕ স্ক্রল":"⇄ উল্টানো";b.title=qFlip?"নিচে টানলে পরের পৃষ্ঠা":"পৃষ্ঠা উল্টে পড়া";}}
 function qToggleScrollMode(){qFlip=!qFlip;localStorage.setItem("amic_q_flip",qFlip?"1":"0");qSyncReaderBtns();qResetZoom();loadHafeziPage(curHafeziPage);toast(qFlip?"পৃষ্ঠা উল্টে পড়া চালু ⇄":"নিচে টানলেই পরের পৃষ্ঠা আসবে ↕");}
 async function qToggleFullscreen(){const w=$("q-reader-wrap");try{if(document.fullscreenElement){await document.exitFullscreen();}else if(w.classList.contains("q-pseudo-fs")){w.classList.remove("q-pseudo-fs");qAfterFs();}else if(w.requestFullscreen){await w.requestFullscreen();}else{w.classList.add("q-pseudo-fs");qAfterFs();}}catch(e){w.classList.toggle("q-pseudo-fs");qAfterFs();}}
 function qAfterFs(){qResetZoom();const w=$("q-reader-wrap"),fs=!!document.fullscreenElement||w.classList.contains("q-pseudo-fs"),b=$("q-fs-btn");if(b){b.title=fs?"ফুল স্ক্রিন বন্ধ":"ফুল স্ক্রিন";b.setAttribute("aria-label",b.title);}if(fs)toast("ফুল স্ক্রিন — দুই আঙুলে জুম, টেনে সরান");if(qReaderMode==="pdf"&&!w.classList.contains("hidden"))setTimeout(()=>{if(!$("q-reader-wrap").classList.contains("hidden"))qRenderPdf();},90);}
@@ -3077,13 +3094,13 @@ document.addEventListener("touchend",e=>{if(!qFlip||qZoom>1.01||$("q-reader-wrap
 const BOOK_CATS=[["all","সব"],["fav","⭐ পছন্দের"],["series","🎧 ইসলামিক সিরিজ"],["sirah","সিরাত"],["history","ইতিহাস"],["khilafat","খেলাফত"],["hadith","হাদিস"],["aqida","আকিদা"],["fiqh","ফিকহ ও মাসআলা"],["dua","দোয়া ও যিকির"],["family","পরিবার"],["kids","শিশুদের"],["ramadan","রমজান"],["business","হালাল ব্যবসা"],["juma","জুমার বয়ান"],["sahitya","সাহিত্য"]];
 let bookCat="all";
 const BOOKS=[
- {c:"sirah",t:"নবী জীবনী — বাংলা PDF",s:"IslamHouse (ফ্রি বিতরণ)",u:"books/nobi-jiboni.pdf"},
+ {c:"sirah",t:"নবী জীবনী",s:"IslamHouse (ফ্রি বিতরণ)",u:"books/nobi-jiboni.pdf"},
  {c:"sirah",t:"রাসূলুল্লাহর (সা.) ঘরে একদিন",s:"আব্দুল মালেক আল-কাসেম • IslamHouse",u:"books/a-day-in-prophets-house.pdf"},
  {c:"sirah",t:"সাহাবীগণের মর্যাদা",s:"IslamHouse (ফ্রি বিতরণ)",u:"books/sahaba-morjada.pdf"},
  {c:"history",t:"History of the Muslim World — Khan Bahadur Ahsanullah (1931)",s:"Internet Archive (পুরনো বই)",u:"books/history-of-muslim-world.pdf"},
  {c:"history",t:"Islam in Bengal (13th–19th Century)",s:"Internet Archive",u:"books/islam-in-bengal.pdf"},
  {c:"khilafat",t:"Islam under the Khalifs of Baghdad (1878)",s:"Internet Archive (পুরনো বই)",u:"books/islam-under-khalifs-baghdad.pdf"},
- {c:"hadith",t:"আন-নওয়াবীর চল্লিশ হাদিস — বাংলা PDF",s:"ইমাম নওয়াবী • IslamHouse",u:"books/nawawi-forty-hadith.pdf"},
+ {c:"hadith",t:"আন-নওয়াবীর চল্লিশ হাদিস",s:"ইমাম নওয়াবী • IslamHouse",u:"books/nawawi-forty-hadith.pdf"},
  {c:"hadith",t:"নির্বাচিত হাদীস — পঞ্চম খণ্ড",s:"IslamHouse (ফ্রি বিতরণ)",u:"books/selected-hadith-5.pdf"},
  {c:"aqida",t:"বাংলাদেশে প্রচলিত শির্ক, বিদ‘আত ও কুসংস্কার পর্যালোচনা",s:"IslamHouse (ফ্রি বিতরণ)",u:"books/shirk-bidat-bangladesh.pdf"},
  {c:"fiqh",t:"যাকাত বিধানের সারসংক্ষেপ",s:"IslamHouse (ফ্রি বিতরণ)",u:"books/zakat-rules.pdf"},
@@ -3109,7 +3126,7 @@ function renderBooks(){ const list=$("book-list"),cats=$("book-cats"); if(!list|
  cats.innerHTML=BOOK_CATS.map(x=>`<button onclick="setBookCat('${x[0]}')" class="btn bsm ${bookCat===x[0]?"b-navy":"b-gray"}">${x[1]}</button>`).join("");
  const q=(($("book-q")||{}).value||"").trim(); const favs=bookFavs();
  const items=BOOKS.filter(b=>(bookCat==="all"||(bookCat==="fav"?favs.includes(b.t):b.c===bookCat))&&(!q||b.t.includes(q)||b.s.includes(q)));
- list.innerHTML=(items.length?`<div class="t11 mut">${bn(items.length)}টি বই/সিরিজ • ⭐ পছন্দের • পড়ুন চাপলে অ্যাপের ভিতরেই খুলবে</div>`:"")+(items.map(b=>{const i=BOOKS.indexOf(b);return `<div class="card-3d flex aic jcb g2"><div><div class="t14 b navy">${esc(b.t)}</div><div class="t11 mut">${esc(b.s)} • ${bookKind(b)==="text"?"অ্যাপে টেক্সট":bookKind(b)==="pdf"?"অ্যাপে PDF":bookKind(b)==="sum"?"অ্যাপে সারসংক্ষেপ":"অ্যাপে রিডার"}</div></div><span class="flex g1 aic"><button onclick="togBookFav('${esc(b.t).replace(/'/g,"\\'")}')" class="btn bsm ${favs.includes(b.t)?"b-gold":"b-soft"}" aria-label="পছন্দের">${favs.includes(b.t)?"⭐":"☆"}</button><button onclick="openBook(${i})" class="btn bsm b-gold">পড়ুন</button></span></div>`;}).join("")||'<div class="card-3d t12 mut tc">বই পাওয়া যায়নি</div>'); }
+ list.innerHTML=(items.length?`<div class="t11 mut">${bn(items.length)}টি বই/সিরিজ • ⭐ পছন্দের • পড়ুন চাপলে অ্যাপের ভিতরেই খুলবে</div>`:"")+(items.map(b=>{const i=BOOKS.indexOf(b);return `<div class="card-3d flex aic jcb g2"><div><div class="t14 b navy">${esc(b.t)}</div><div class="t11 mut">${esc(b.s)} • ${bookKind(b)==="text"?"অ্যাপে টেক্সট":bookKind(b)==="pdf"?"অ্যাপে পড়ুন":bookKind(b)==="sum"?"অ্যাপে সারসংক্ষেপ":"অ্যাপে রিডার"}</div></div><span class="flex g1 aic"><button onclick="togBookFav('${esc(b.t).replace(/'/g,"\\'")}')" class="btn bsm ${favs.includes(b.t)?"b-gold":"b-soft"}" aria-label="পছন্দের">${favs.includes(b.t)?"⭐":"☆"}</button><button onclick="openBook(${i})" class="btn bsm b-gold">পড়ুন</button></span></div>`;}).join("")||'<div class="card-3d t12 mut tc">বই পাওয়া যায়নি</div>'); }
 function bookKind(b){ if(b.k) return b.k; if(/_djvu\.txt($|\?)/.test(b.u)) return "text"; if(/\/pdf\/|\.pdf($|\?)/i.test(b.u)) return "pdf"; return "web"; }
 function bookSummary(b){ if(b.d) return b.d; const cat=(BOOK_CATS.find(x=>x[0]===b.c)||[])[1]||"ইসলামিক জ্ঞান";
  return `এটি “${cat}” বিষয়ের ফ্রি বিতরণ/পাবলিক ডোমেইন উৎস (${b.s})। নিচে অ্যাপের ভিতরেই পড়ার চেষ্টা করা হচ্ছে; উৎস সাইট ভিতরে খুলতে না দিলে এখানেই সারসংক্ষেপ ও মূল লিংক দেখাবে—জোর করে বাইরে পাঠানো হবে না।`; }
@@ -3124,7 +3141,7 @@ async function openBook(i){ const b=BOOKS[i]; if(!b) return; const kind=bookKind
  $("book-list").classList.add("hidden"); $("book-reader").classList.remove("hidden");
  $("book-r-title").textContent=b.t; $("book-r-src").textContent=b.s; $("book-r-sum").textContent=bookSummary(b);
  $("book-r-nav").classList.add("hidden"); $("book-r-note").innerHTML="";
- const ext=b.u?`<a href="${esc(b.u)}" target="_blank" rel="noopener" class="btn bsm b-soft" style="text-decoration:none;">PDF সরাসরি খুলুন ↗</a>`:"";
+ const ext=b.u?`<a href="${esc(b.u)}" target="_blank" rel="noopener" class="btn bsm b-soft" style="text-decoration:none;">সরাসরি খুলুন ↗</a>`:"";
  if(kind==="sum"){ $("book-r-body").innerHTML=`<div class="t14" style="line-height:1.9;background:#fffdf5;border:1px solid #fde68a;border-radius:14px;padding:14px;">${esc(b.d||bookSummary(b))}</div>`; $("book-r-note").innerHTML="এই লেখা AMIC-এর নিজের সারসংক্ষেপ, কোনো অ্যাপ/বই থেকে কপি নয়। "+ext; return; }
  if(kind==="text"){ $("book-r-body").innerHTML='<div class="tc p4"><div class="spinner" style="margin:auto;"></div><div class="t12 mut mt2">অ্যাপের ভিতরে বই লোড হচ্ছে...</div></div>';
    try{ const r=await fetch(b.u); if(!r.ok) throw 0; _bookText=(await r.text()).replace(/\n{3,}/g,"\n\n"); _bookPg=0; renderBookText();
@@ -3133,7 +3150,7 @@ async function openBook(i){ const b=BOOKS[i]; if(!b) return; const kind=bookKind
  // pdf / web: embedded viewer inside app
  const src = kind==="pdf" ? b.u : b.u;
  $("book-r-body").innerHTML=`<iframe id="book-r-frame" src="${esc(src)}" title="${esc(b.t)}" style="width:100%;height:68vh;border:1px solid #cbd5e1;border-radius:14px;background:#fff;" loading="lazy" referrerpolicy="no-referrer"></iframe>`;
- $("book-r-note").innerHTML="বইটি অ্যাপের ভিতরেই PDF আকারে খুলেছে—অন্য ওয়েবসাইটে যেতে হবে না। "+ext;
+ $("book-r-note").innerHTML="বইটি অ্যাপের ভিতরেই খুলেছে—অন্য ওয়েবসাইটে যেতে হবে না। "+ext;
  window.scrollTo(0,0); }
 
 // ==================== SUPER-SMART FULL LIVE-DATA CONNECTED AI CHATBOT ====================
@@ -3209,13 +3226,13 @@ function sendBotMsg(e) {
   } else if (lq.includes("বকেয়া") || lq.includes("বাকি")) {
     ans=`📌 চলতি মাসের কিস্তির বাকি ড্যাশবোর্ডের <b>চলতি মাসের কিস্তি আদায়</b> অংশে লাইভ দেখা যায়। আপনার মাসিক কিস্তি ৳${bn(me.Shares*1000)} (${bn(me.Shares)} শেয়ার)।`;
   } else if (lq.includes("পরিচালক") || lq.includes("এডমিন") || lq.includes("admin") || lq.includes("যোগাযোগ")) {
-    ans=`👑 পরিচালক: <b>মোজাম্মেল হক</b><br>WhatsApp: <a href="https://wa.me/${ADMIN_WA}" target="_blank"><b>01855748441</b></a>`;
+    ans=`👑 পরিচালক: <b>মোজাম্মেল হক</b><br>WhatsApp: <a href="https://wa.me/${ADMIN_WA}" target="_blank" rel="noopener noreferrer"><b>01855748441</b></a>`;
   } else if (lq.includes("সদস্য হব") || lq.includes("যোগ দ") || lq.includes("রেজিস্ট্রেশন") || lq.includes("join")) {
     ans="✍️ লগইন পেজে <b>প্রথমবার হলে এখানে অ্যাকাউন্ট রেজিস্ট্রেশন করুন</b> বাটনে চাপ দিয়ে তালিকা থেকে নাম বেছে তথ্য ও ছবি দিন। অনুমোদনের পর লগইন করতে পারবেন।";
   } else if (lq.includes("নোটিশ") || lq.includes("ঘোষণা")) {
     const n=(appData.community||[]).filter(c=>typeof noticeOnDashboard==="function"?noticeOnDashboard(c):(c.Type==="NOTICE"&&c.Status==="ACTIVE")).slice(0,3); ans=n.length?`📣 <b>সর্বশেষ নোটিশ:</b><br>`+n.map(c=>`• ${esc(c.Title)}`).join("<br>"):"এখন কোনো নোটিশ নেই। কমিউনিটি পেজে সর্বশেষ পোস্ট দেখুন।";
   } else {
-    ans = `দুঃখিত, এই বিষয়ে আমাদের জানা নেই। অনুগ্রহ করে অ্যাডমিনের সাথে যোগাযোগ করুন — WhatsApp: <b>01855748441</b><br> এই বিষয়ে বিস্তারিত জানার জন্য অনুগ্রহ করে আমাদের পরিচালক <b>মোজাম্মেল হক</b> ভাইয়ের সাথে যোগাযোগ করুন:<br><a href="https://wa.me/${ADMIN_WA}" target="_blank" class="btn bsm b-green mt2">💬 পরিচালকের সাথে যোগাযোগ করুন</a>`;
+    ans = `দুঃখিত, এই বিষয়ে আমাদের জানা নেই। অনুগ্রহ করে অ্যাডমিনের সাথে যোগাযোগ করুন — WhatsApp: <b>01855748441</b><br> এই বিষয়ে বিস্তারিত জানার জন্য অনুগ্রহ করে আমাদের পরিচালক <b>মোজাম্মেল হক</b> ভাইয়ের সাথে যোগাযোগ করুন:<br><a href="https://wa.me/${ADMIN_WA}" target="_blank" rel="noopener noreferrer" class="btn bsm b-green mt2">💬 পরিচালকের সাথে যোগাযোগ করুন</a>`;
   }
 
   chat.innerHTML += `<div class="p3 t12" style="background:#fff;border-radius:14px;border:1px solid #cbd5e1;align-self:flex-start;max-width:90%;line-height:1.55;">${ans}</div>`;
