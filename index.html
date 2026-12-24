@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#0b4c84">
 <link rel="preconnect" href="https://script.google.com" crossorigin><link rel="dns-prefetch" href="https://script.google.com">
-<meta name="amic-version" content="2026.12.25-approval-count1">
+<meta name="amic-version" content="2026.12.25-back-button1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AMIC App">
 <link rel="manifest" href="manifest.json">
@@ -604,10 +604,10 @@ body.quran-reading .q-page-nav .qbtn{padding:8px 13px;font-size:13px}
           <div><label class="lbl">সদস্যের নাম <span class="req">*</span></label><select id="ce-member" required onchange="cePrefill()" style="font-size:13px;"></select></div>
           <div class="grid c2 mc1 g2">
             <div><label class="lbl">খাত <span class="req">*</span></label><select id="ce-cat" onchange="cePrefill()"><option value="সদস্যদের মাসিক কিস্তি">সদস্য মাসিক কিস্তি</option><option value="বিনিয়োগ কিস্তি">বিনিয়োগ কিস্তি</option><option value="জরিমানা">জরিমানা</option><option value="অন্যান্য আয়">অন্যান্য আয়</option></select></div>
-            <div><label class="lbl">মাস <span class="req">*</span></label><select id="ce-month"></select></div>
-          </div>
-          <div class="grid c2 mc1 g2">
             <div><label class="lbl">সাল <span class="req">*</span></label><select id="ce-year"></select></div>
+          </div>
+          <div><label class="lbl">মাস নির্বাচন (এক মাস বা একাধিক মাস একসাথে) <span class="req">*</span></label><div id="ce-mchips" class="grid c4 g1"></div><div class="t11 mut mt1">ভাউচারে শুধু সিলেক্ট করা মাসের কিস্তিই আসবে।</div></div>
+          <div>
             <div><label class="lbl">কিস্তি / আয়ের টাকা (৳)</label><input type="number" id="ce-amt" min="0" placeholder="যেমন: ১০০০" style="font-weight:800;color:var(--navy);font-size:16px;"><div id="ce-hint" class="t11 mut mt1"></div></div>
           </div>
           <div class="grid c2 mc1 g2">
@@ -632,7 +632,7 @@ body.quran-reading .q-page-nav .qbtn{padding:8px 13px;font-size:13px}
             <div id="p-mwrap"><label class="lbl">মাস নির্বাচন (একাধিক মাস দেওয়া যাবে) <span class="req">*</span></label><div id="p-mchips" class="grid c4 g1"></div></div>
             <div id="p-swrap" class="hidden grid c2 g2">
               <div><label class="lbl">তারিখ <span class="req">*</span></label><select id="p-slot"><option value="১৫ তারিখের কিস্তি">১৫ তারিখের কিস্তি</option><option value="৩০ তারিখের কিস্তি">৩০ তারিখের কিস্তি</option></select></div>
-              <div><label class="lbl">মাস <span class="req">*</span></label><select id="p-imonth"></select></div>
+              <div><label class="lbl">মাস নির্বাচন (একাধিক মাস দেওয়া যাবে) <span class="req">*</span></label><div id="p-imchips" class="grid c4 g1"></div></div>
             </div>
           </div>
           <div class="grid c2 mc1 g2"><div><label class="lbl">নাম <span class="req">*</span></label><input type="text" id="p-name" required></div><div><label class="lbl">হোয়াটসঅ্যাপ নম্বর <span class="req">*</span></label><input type="tel" id="p-wa" required></div></div>
@@ -798,6 +798,7 @@ body.quran-reading .q-page-nav .qbtn{padding:8px 13px;font-size:13px}
         <div id="pb-print" class="p3" style="border:1.5px solid #cbd5e1;border-radius:12px;"><div class="tc pb2 mb2" style="border-bottom:1.5px solid var(--navy);"><b class="t14 navy">আল মিসবাহ ইসলামিক সোসাইটি (AMIC)</b><div id="pb-user-hdr" class="t12 mut"></div></div><div id="pb-rows" class="flex col g1 t12"></div></div>
       </div>
       <div class="card-3d"><h3 class="t14 eb navy mb2">🥇 টপ রিওয়ার্ড পয়েন্ট লিডারবোর্ড</h3><div id="pb-leader" class="flex col g2"></div></div>
+      <div id="pb-points-reason" class="flex col g3"></div>
     </section>
 
     <!-- VIEW 5: MEMBERS DIRECTORY -->
@@ -1199,6 +1200,8 @@ body.quran-reading .q-page-nav .qbtn{padding:8px 13px;font-size:13px}
     <div class="v-row"><span class="mut">নাম:</span><b id="v-nm"></b></div>
     <div class="v-row"><span class="mut">হোয়াটসঅ্যাপ:</span><b id="v-wa"></b></div>
     <div class="v-row"><span class="mut">খাত:</span><b id="v-cat" class="navy tr"></b></div>
+    <div class="v-row"><span class="mut">কিস্তির মাস:</span><b id="v-months" class="navy tr"></b></div>
+    <div id="v-mlines" class="mt2 p2 t12" style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;color:var(--navy);"></div>
     <div class="v-row"><span class="mut">মাধ্যম:</span><span id="v-mth" class="b tr"></span></div>
     <div class="v-row"><span class="mut">TrxID:</span><span id="v-trx" class="mono t11 b"></span></div>
     <div id="v-rbox" class="hidden mt2 p2 t12 red" style="background:#fef2f2;border-radius:8px;"><b>কারণ:</b> <span id="v-rtxt"></span></div>
@@ -1222,7 +1225,7 @@ body.quran-reading .q-page-nav .qbtn{padding:8px 13px;font-size:13px}
   <div class="flex jcb aic"><h3 class="t16 eb navy">✏️ সদস্য এডিট (পরিচালক)</h3><button onclick="closeModal('em-modal')">✕</button></div>
   <form onsubmit="submitEditMem(event)" class="flex col g2">
     <input type="hidden" id="em-id"><input type="text" id="em-nm" required placeholder="নাম"><input type="text" id="em-fn" placeholder="পিতার নাম">
-    <div class="grid c2 g2"><input type="number" id="em-sh" required min="1" placeholder="শেয়ার"><select id="em-dg"></select></div>
+    <div class="grid c2 g2"><div><label class="lbl">শেয়ার সংখ্যা</label><input type="number" id="em-sh" required min="1" max="100" step="1" placeholder="শেয়ার সংখ্যা"></div><div><label class="lbl">পদবি</label><select id="em-dg"></select></div></div><p class="t11 mut">শেয়ার বদলালে কারণ লিখতে হবে, মাসিক কিস্তি হবে শেয়ার × ৳১,০০০।</p>
     <label class="flex aic g2 t12 b"><input type="checkbox" id="em-com" style="width:auto;"> পরিচালনা / বিনিয়োগ কমিটিতে রাখুন</label>
     <div class="grid c2 g2"><input type="tel" id="em-wa" placeholder="মোবাইল"><input type="email" id="em-em" placeholder="জিমেইল"></div>
     <div class="grid c2 g2"><input type="text" id="em-vl" placeholder="গ্রাম"><input type="text" id="em-po" placeholder="পোস্ট"><input type="text" id="em-th" placeholder="থানা"><input type="text" id="em-ds" placeholder="জেলা"></div>
@@ -1317,8 +1320,50 @@ function toast(m, err = false) {
   $("t-ico").textContent = err ? "⚠️" : "✅"; $("t-msg").textContent = m; t.classList.remove("hidden");
   clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.add("hidden"), 4000);
 }
-function openModal(id) { $(id).classList.remove("hidden"); }
-function closeModal(id) { $(id).classList.add("hidden"); }
+/* ===== ফোনের ব্যাক বাটন: পুরো অ্যাপে আগের স্ক্রিনে ফেরা (2026-12-25) =====
+   প্রতিটি স্ক্রিন/ট্যাব/পপআপ/রিডার history-তে এক ধাপ; ব্যাক চাপলে আগের ধাপে ফেরে।
+   মূল ড্যাশবোর্ডে (root) ব্যাক চাপলে সাধারণ অ্যাপের মতোই বের হয়ে যাবে — আটকে রাখা হয় না। */
+let _navRestoring=false, _pendingClose=new Set();
+let _curState={amic:1,view:"home",isl:"pray",modal:null,sub:null,settings:null,scroll:0};
+function _navUrl(st){ return st.settings ? "#settings/"+st.settings : location.pathname+location.search; }
+function _navPush(patch){
+  if(_navRestoring) return;
+  try{ history.replaceState({..._curState,scroll:window.scrollY},"",location.href); }catch(e){}
+  _curState={..._curState,...patch,scroll:0};
+  try{ history.pushState({..._curState},"",_navUrl(_curState)); }catch(e){}
+}
+function _navRestore(st){
+  if(!st||!st.amic) return;
+  /* সেভের পর একসাথে বন্ধ করা পপআপে ব্যাক গেলে সেটা পেরিয়ে যাও */
+  if(st.modal && _pendingClose.has(st.modal)){ _pendingClose.delete(st.modal); history.back(); return; }
+  _navRestoring=true;
+  try{
+    _curState={..._curState,...st};
+    /* পপআপ: শুধু এই ধাপেরটাই খোলা থাকবে */
+    document.querySelectorAll(".modal-bg").forEach(el=>el.classList.toggle("hidden",el.id!==st.modal));
+    const tp=$("temp-pass-modal"); if(tp&&st.modal!=="temp-pass-modal"){ tp.innerHTML=""; tp.classList.add("hidden"); }
+    /* বই/কুরআন রিডার ও প্যানেল */
+    if(st.sub!=="book" && !$("book-reader").classList.contains("hidden")) closeBook();
+    if(st.sub==="book"){ $("book-list").classList.add("hidden"); $("book-reader").classList.remove("hidden"); }
+    if(st.sub!=="quran" && document.body.classList.contains("quran-reading")) qCloseReader();
+    if(st.sub && st.sub.startsWith("qpanel:")) qView(st.sub.slice(7));
+    else if(st.sub!=="quran" && st.isl==="quran") qView("home");
+    /* মূল স্ক্রিন + দ্বীনি আমল ট্যাব + সেটিংস পেজ */
+    if(typeof goView==="function") goView(st.view||"home");
+    if(st.view==="islamic" && typeof swIsl==="function") swIsl(st.isl||"pray");
+    if(st.view==="profile" && typeof applySettingsHash==="function") applySettingsHash(st.settings||null);
+    const y=st.scroll||0;
+    requestAnimationFrame(()=>window.scrollTo(0,y));
+  }catch(e){ console.warn("navRestore",e); }
+  _navRestoring=false;
+}
+window.addEventListener("popstate",e=>{ _navRestore(e.state); });
+try{ history.replaceState({..._curState},"",location.href); }catch(e){}
+function openModal(id) { const el=$(id); if(!el||!el.classList.contains("hidden")) return; el.classList.remove("hidden"); _navPush({modal:id}); }
+function closeModal(id) { const el=$(id); if(!el||el.classList.contains("hidden")) return;
+  if(!_navRestoring && _curState.modal===id){ history.back(); return; } /* ব্যাকের ধাপেই বন্ধ হবে */
+  if(!_navRestoring && _curState.modal) _pendingClose.add(id); /* নিচের পপআপও বন্ধ: ধাপ পেরিয়ে যাও */
+  el.classList.add("hidden"); }
 function toggleEye(id, b) { const i = $(id); i.type = i.type === "password" ? "text" : "password"; b.innerHTML=i.type==="password"?'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#606770" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg>':'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#606770" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'; }
 
 function isSuperDirector() { return currentUser && (currentUser.MemberID === "AM-07" || String(currentUser.WhatsApp).includes("1855748441")); }
@@ -1644,6 +1689,7 @@ const VIEW_TITLES = {
   community:"📣 কমিউনিটি ও কমিটি", blood:"🩸 রক্ত ও জরুরি সেবা", profile:"⚙️ সেটিংস ও কন্ট্রোল"
 };
 function goView(v) {
+  if(!_navRestoring && v!==curView) _navPush({view:v,modal:null,sub:(v==="islamic"?_curState.sub:null),settings:(v==="profile"?_curState.settings:null)});
   if(v!=="islamic")document.body.classList.remove("quran-reading");
   curView = v;
   ["home","pay","islamic","passbook","members","kisti","invest","funds","community","blood","profile"].forEach(k => $("view-" + k).classList.add("hidden"));
@@ -1652,9 +1698,8 @@ function goView(v) {
   $("sub-title").textContent = VIEW_TITLES[v] || "";
   ["home","pay","islamic","profile"].forEach(b => $("bn-" + b).classList.toggle("active", b === v));
   if(_dirtyViews.has(v)) _renderView(v);
-  if(v==="profile" && typeof applySettingsHash==="function") applySettingsHash();
-  else if(location.hash.startsWith("#settings/")) history.replaceState(null,"",location.pathname+location.search);
-  if(!(v==="profile" && location.hash.startsWith("#settings/"))) window.scrollTo({ top: 0, behavior: "smooth" });
+  if(v==="profile" && typeof applySettingsHash==="function") applySettingsHash(_curState.settings||null);
+  if(!_navRestoring && !(v==="profile" && _curState.settings)) window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function renderApp() {
@@ -1799,10 +1844,18 @@ function initPaySelects() {
   const cy = new Date().getFullYear(); let yh = "";
   yh = yearOptions(cy);
   $("p-year").innerHTML = yh;
-  $("p-imonth").innerHTML = MONTHS_BN.map((m, i) => `<option value="${m}" ${i === new Date().getMonth() ? "selected" : ""}>${m}</option>`).join("");
-  renderMChips();
+  renderMChips(); renderInvChips();
 }
+let ceMonths=[MONTHS_BN[new Date().getMonth()]], invMonths=[MONTHS_BN[new Date().getMonth()]];
+function _sortMonths(a){ return [...a].sort((x,y)=>MONTHS_BN.indexOf(x)-MONTHS_BN.indexOf(y)); }
+function voucherMonths(detail){ const d=String(detail||""); const found=[]; MONTHS_BN.forEach(m=>{ const i=d.indexOf(m); if(i>=0) found.push([i,m]); }); return found.sort((a,b)=>a[0]-b[0]).map(x=>x[1]); }
+function voucherMonthText(detail,year){ const ms=voucherMonths(detail); return ms.length?ms.join(", ")+(year?" "+year:""):(String(detail||"")+(year?" "+year:"")); }
+function voucherMonthLines(detail,year,amount){ const ms=voucherMonths(detail); if(!ms.length) return ""; const amt=Number(amount||0); const per=ms.length&&amt%ms.length===0?amt/ms.length:0; return ms.map(m=>`<div class="flex jcb"><span>${esc(m)}${year?" "+esc(year):""} কিস্তি</span>${per?`<b>৳ ${bn(per)}</b>`:""}</div>`).join("")+(ms.length>1?`<div class="flex jcb mt1 pt1" style="border-top:1px dashed #86efac;"><span>মোট (${bn(ms.length)} মাস)</span><b>৳ ${bn(amt)}</b></div>`:""); }
 function renderMChips() { $("p-mchips").innerHTML = MONTHS_BN.map(m => `<button type="button" onclick="togChip('${m}')" class="chip ${selMonths.includes(m) ? "on" : ""}">${m}</button>`).join(""); }
+function renderCeChips(){ const b=$("ce-mchips"); if(b) b.innerHTML=MONTHS_BN.map(m=>`<button type="button" onclick="togCeChip('${m}')" class="chip ${ceMonths.includes(m)?"on":""}">${m}</button>`).join(""); }
+function togCeChip(m){ if(ceMonths.includes(m)){ if(ceMonths.length>1) ceMonths=ceMonths.filter(x=>x!==m); } else ceMonths.push(m); renderCeChips(); cePrefill(); }
+function renderInvChips(){ const b=$("p-imchips"); if(b) b.innerHTML=MONTHS_BN.map(m=>`<button type="button" onclick="togInvChip('${m}')" class="chip ${invMonths.includes(m)?"on":""}">${m}</button>`).join(""); }
+function togInvChip(m){ if(invMonths.includes(m)){ if(invMonths.length>1) invMonths=invMonths.filter(x=>x!==m); } else invMonths.push(m); renderInvChips(); }
 function togChip(m) { if (selMonths.includes(m)) { if (selMonths.length > 1) selMonths = selMonths.filter(x => x !== m); } else selMonths.push(m); renderMChips(); updateMAmt(); }
 function updateMAmt() { if (document.querySelector('input[name="pcat"]:checked').value === "সদস্যদের মাসিক কিস্তি" && currentUser) $("p-amt").value = (currentUser.Shares || 1) * 1000 * selMonths.length; }
 function onPayCat() {
@@ -1816,7 +1869,10 @@ function onDeliv() { const v = $("p-deliv").value, need = v === "Gmail" || v.inc
 async function submitPayment(e) {
   e.preventDefault(); if (!payShot) return toast("পেমেন্ট স্ক্রিনশট আপলোড করা বাধ্যতামূলক!", true);
   const cat = document.querySelector('input[name="pcat"]:checked').value;
-  const detail = cat === "সদস্যদের মাসিক কিস্তি" ? selMonths.join(", ") : `${$("p-slot").value} (${$("p-imonth").value})`;
+  const _months = cat === "সদস্যদের মাসিক কিস্তি" ? _sortMonths(selMonths) : _sortMonths(invMonths);
+  const detail = cat === "সদস্যদের মাসিক কিস্তি" ? _months.join(", ") : `${$("p-slot").value} (${_months.join(", ")})`;
+  const _dupM=_months.filter(mn=>(appData.payments||[]).some(x=>(x.MemberID===currentUser.MemberID||String(x.WhatsApp)===String(currentUser.WhatsApp))&&x.Category===cat&&String(x.Year)===String($("p-year").value)&&voucherMonths(x.Detail).includes(mn)&&x.Status!=="REJECTED"));
+  if(_dupM.length&&!confirm("সতর্কতা: "+_dupM.join(", ")+" "+$("p-year").value+"-এর "+cat+" আগেই এন্ট্রি আছে। তবুও আবার জমা দেবেন?")) return;
   showLoad("স্ক্রিনশট ও তথ্য পাঠানো হচ্ছে...");
   const res = await api({
     action: "submitPayment", authPhone: currentUser.WhatsApp, authToken, memberId: currentUser.MemberID,
@@ -1835,12 +1891,12 @@ function cePrefill(){
   const cat=$("ce-cat")?$("ce-cat").value:"";
   if(!m){ if(hint)hint.textContent=""; return; }
   if(cat==="সদস্যদের মাসিক কিস্তি"){
-    const exp=Number(m.Shares||1)*1000; $("ce-amt").value=exp;
-    if(hint)hint.textContent=m.Name+" — "+bn(m.Shares||0)+" শেয়ার × ৳১,০০০ = মাসিক কিস্তি ৳"+bn(exp)+" (বদলাতে পারবেন)";
+    const exp=Number(m.Shares||1)*1000, n=ceMonths.length; $("ce-amt").value=exp*n;
+    if(hint)hint.textContent=m.Name+" — "+bn(m.Shares||0)+" শেয়ার × ৳১,০০০ = মাসিক ৳"+bn(exp)+(n>1?" × "+bn(n)+" মাস ("+_sortMonths(ceMonths).join(", ")+") = ৳"+bn(exp*n):"")+" (বদলাতে পারবেন)";
   } else if(cat==="বিনিয়োগ কিস্তি"){
     const inv=(appData.investments||[]).find(i=>i.Status!=="COMPLETED"&&Number(i.Months||0)>Number(i.PaidInstallments||0)&&(i.CustomerName===m.Name||String(i.CustomerPhone||"")===String(m.WhatsApp||"")));
-    if(inv&&Number(inv.MonthlyInstallment)>0){ $("ce-amt").value=Number(inv.MonthlyInstallment);
-      if(hint)hint.textContent=m.Name+" — বিনিয়োগের মাসিক কিস্তি ৳"+bn(inv.MonthlyInstallment)+" (বদলাতে পারবেন)"; }
+    if(inv&&Number(inv.MonthlyInstallment)>0){ const n=ceMonths.length; $("ce-amt").value=Number(inv.MonthlyInstallment)*n;
+      if(hint)hint.textContent=m.Name+" — বিনিয়োগের মাসিক কিস্তি ৳"+bn(inv.MonthlyInstallment)+(n>1?" × "+bn(n)+" মাস ("+_sortMonths(ceMonths).join(", ")+") = ৳"+bn(Number(inv.MonthlyInstallment)*n):"")+" (বদলাতে পারবেন)"; }
     else { $("ce-amt").value=""; if(hint)hint.textContent=m.Name+"-এর চলমান বিনিয়োগ পাওয়া যায়নি — টাকার পরিমাণ নিজে লিখুন।"; }
   } else if(hint) hint.textContent="";
 }
@@ -1849,7 +1905,7 @@ function renderCashEntry() {
   const cur = sel.value;
   sel.innerHTML = (appData.members || []).filter(m=>m.Status!=="SUSPENDED").map((m,i) => `<option value="${esc(m.MemberID)}">${memberLabel(m,i)}</option>`).join("");
   if (cur) sel.value = cur;
-  if (!$("ce-month").options.length) $("ce-month").innerHTML = MONTHS_BN.map((m, i) => `<option value="${m}" ${i === new Date().getMonth() ? "selected" : ""}>${m}</option>`).join("");
+  renderCeChips();
   const _cy=$("ce-year").value; $("ce-year").innerHTML = yearOptions(_cy?Number(_cy):new Date().getFullYear());
   if ($("ce-date") && !$("ce-date").value) $("ce-date").value = new Date().toISOString().slice(0,10);
   renderCashToday(); cePrefill();
@@ -1934,19 +1990,20 @@ async function submitCashEntry(e) {
   if (!isUserAdmin()) return toast("শুধু অ্যাডমিন নগদ এন্ট্রি করতে পারবেন।", true);
   const m = (appData.members || []).find(x => x.MemberID === $("ce-member").value);
   if (!m) return toast("সদস্য বেছে নিন।", true);
-  const cat = $("ce-cat").value, month = $("ce-month").value, year = $("ce-year").value;
+  const cat = $("ce-cat").value, months = _sortMonths(ceMonths), month = months.join(", "), year = $("ce-year").value;
+  if(!months.length) return toast("মাস সিলেক্ট করুন।", true);
   const amt = Number($("ce-amt").value || 0), fine = Number(($("ce-fine") && $("ce-fine").value) || 0);
   const entryDate = ($("ce-date") && $("ce-date").value) || new Date().toISOString().slice(0,10);
   if (amt < 0 || fine < 0 || (amt < 1 && fine < 1)) return toast("কিস্তির টাকা অথবা জরিমানার টাকা—অন্তত একটি দিন।", true);
   if (amt >= 1 && (cat === "সদস্যদের মাসিক কিস্তি" || cat === "বিনিয়োগ কিস্তি")) {
-    const dup = (appData.payments || []).find(x => (x.MemberID === m.MemberID || String(x.WhatsApp) === String(m.WhatsApp)) && x.Category === cat && String(x.Year) === String(year) && String(x.Detail || "").includes(month) && x.Status !== "REJECTED");
-    if (dup && !confirm(`সতর্কতা: ${m.Name}-এর ${month} ${year} ${cat} আগেই এন্ট্রি আছে (৳${bn(dup.Amount)}, ${dup.Status})। তবুও আবার এন্ট্রি করবেন?`)) return;
+    const dupMonths = months.filter(mn => (appData.payments || []).some(x => (x.MemberID === m.MemberID || String(x.WhatsApp) === String(m.WhatsApp)) && x.Category === cat && String(x.Year) === String(year) && voucherMonths(x.Detail).includes(mn) && x.Status !== "REJECTED"));
+    if (dupMonths.length && !confirm(`সতর্কতা: ${m.Name}-এর ${dupMonths.join(", ")} ${year} ${cat} আগেই এন্ট্রি আছে। তবুও আবার এন্ট্রি করবেন?`)) return;
   }
   const _catLabel = cat==="সদস্যদের মাসিক কিস্তি" ? "সদস্য ফি (মাসিক কিস্তি)" : cat;
-  if(!confirm("হাতে জমা তুলবেন?\n\nসদস্য: "+m.Name+"\nখাত: "+_catLabel+" — "+month+" "+year+(amt>=1?"\nটাকা: ৳"+bn(amt):"")+(fine>=1?"\nজরিমানা: ৳"+bn(fine):"")+"\nতারিখ: "+entryDate)) return;
+  if(!confirm("হাতে জমা তুলবেন?\n\nসদস্য: "+m.Name+"\nখাত: "+_catLabel+"\nকিস্তির মাস: "+month+" "+year+(months.length>1?" ("+bn(months.length)+" মাস একসাথে)":"")+(amt>=1?"\nটাকা: ৳"+bn(amt):"")+(fine>=1?"\nজরিমানা: ৳"+bn(fine):"")+"\nতারিখ: "+entryDate+"\n\nভাউচারে শুধু এই মাসের কিস্তিই আসবে।")) return;
   _ceBusy=true; const _ceb=$("ce-btn"); if(_ceb){_ceb.disabled=true;_ceb.textContent="জমা হচ্ছে...";}
   const _ceDone=()=>{ _ceBusy=false; if(_ceb){_ceb.disabled=false;_ceb.textContent="💵 হাতে জমা তুলুন →";} };
-  const note = [$("ce-note").value.trim(), "জমার তারিখ: " + entryDate, "জমা তুলেছেন: " + collectorLabel()].filter(Boolean).join(" • ");
+  const note = [$("ce-note").value.trim(), "কিস্তির মাস: " + month + " " + year, "জমার তারিখ: " + entryDate, "জমা তুলেছেন: " + collectorLabel()].filter(Boolean).join(" • ");
   const sendOne = (category, detail, amount, extra) => api({
     action: "submitPayment", authPhone: currentUser.WhatsApp, authToken, memberId: m.MemberID,
     name: m.Name, whatsapp: m.WhatsApp, email: m.Email || "", category, detail, year,
@@ -2035,7 +2092,9 @@ function openVoucher(v) {
   activeVoucher = v;
   $("v-no").textContent = v.receiptNo || "—"; $("v-dt").textContent = v.date || v.approvedAt || "";
   $("v-nm").textContent = v.name; $("v-wa").textContent = v.whatsapp;
-  $("v-cat").textContent = `${v.category} (${v.detail} - ${v.year})`; $("v-mth").textContent = `${v.method} (${v.senderNo})`;
+  $("v-cat").textContent = v.category; $("v-months").textContent = voucherMonthText(v.detail, v.year);
+  const _ml=voucherMonthLines(v.detail, v.year, v.amount); $("v-mlines").innerHTML=_ml; $("v-mlines").classList.toggle("hidden",!_ml);
+  $("v-mth").textContent = `${v.method} (${v.senderNo})`;
   $("v-trx").textContent = v.trxId || "দেওয়া হয়নি"; $("v-amt").textContent = "৳ " + bn(v.amount);
   if (v.status === "REJECTED") { $("v-st").textContent = "✕ REJECTED"; $("v-st").className = "st-rej"; $("v-rbox").classList.remove("hidden"); $("v-rtxt").textContent = v.rejectReason || "বাতিল"; }
   else { $("v-st").textContent = "✓ PAID"; $("v-st").className = "st-paid"; $("v-rbox").classList.add("hidden"); }
@@ -2047,7 +2106,7 @@ function openVoucher(v) {
 }
 function sendVoucherMsg(chan) {
   if (!activeVoucher) return; const v = activeVoucher;
-  const plain = v.pdfUrl ? `আসসালামু আলাইকুম ${v.name},\nআল মিসবাহ ইসলামিক সোসাইটি (AMIC)-এর অফিসিয়াল PDF ভাউচার (${v.receiptNo} — ৳${bn(v.amount)}):\n${v.pdfUrl}` : `আসসালামু আলাইকুম ${v.name}, AMIC রশিদ নং: ${v.receiptNo}, টাকা: ৳${bn(v.amount)} (${v.status})`;
+  const plain = v.pdfUrl ? `আসসালামু আলাইকুম ${v.name},\nআল মিসবাহ ইসলামিক সোসাইটি (AMIC)-এর অফিসিয়াল PDF ভাউচার (${v.receiptNo} — ${v.category}, কিস্তির মাস: ${voucherMonthText(v.detail,v.year)} — ৳${bn(v.amount)}):\n${v.pdfUrl}` : `আসসালামু আলাইকুম ${v.name}, AMIC রশিদ নং: ${v.receiptNo}, ${v.category}, কিস্তির মাস: ${voucherMonthText(v.detail,v.year)}, টাকা: ৳${bn(v.amount)} (${v.status})`;
   if (chan === "GMAIL" || chan === "BOTH") {
     const em = v.email || ((appData.members || []).find(m => String(m.WhatsApp) === String(v.whatsapp)) || {}).Email || "";
     if (em) window.open(`mailto:${em}?subject=${encodeURIComponent("AMIC ভাউচার " + v.receiptNo)}&body=${encodeURIComponent(plain)}`, "_blank");
@@ -2070,13 +2129,62 @@ function renderPassbook() {
   $("pb-in").textContent = bn(me.points.earned); $("pb-out").textContent = bn(me.points.used); $("pb-net").textContent = bn(net);
   $("pb-bar").style.width = (lvl >= 10 ? 100 : Math.min(100, Math.round(net % 100))) + "%";
   $("pb-hint").textContent = lvl >= 10 ? "সর্বোচ্চ লেভেল ১০ অর্জিত!" : `লেভেল ${bn(lvl + 1)}-এ উঠতে আর ${bn(Math.round((((lvl + 1) * 100) - net) * 10) / 10)} পয়েন্ট বাকি`;
-  runDiscCalc();
+  runDiscCalc(); renderPointsReason();
   $("pb-user-hdr").textContent = `${me.Name} (আইডি: ${displayMemberId(me)}) • শেয়ার: ${bn(me.Shares)}টি`;
   const recs = me.savingsRecords || [];
   $("pb-rows").innerHTML = recs.length === 0 ? `<div class="mut tc">কোনো রেকর্ড নেই</div>` : recs.map(r => `<div class="flex jcb p2" style="background:#f8fafc;border-radius:8px;"><span>${esc(r.Year)} • ${esc(r.Month)}</span><b>৳ ${bn(r.PaidAmount)}</b></div>`).join("");
   const top = appData.members.slice().sort((a, b) => b.points.net - a.points.net).slice(0, 10);
   $("pb-leader").innerHTML = top.map((m, i) => `<div onclick="openMem('${esc(m.MemberID)}')" class="flex aic jcb p2" style="cursor:pointer;background:#f8fafc;border-radius:10px;"><div class="flex aic g2"><b class="navy">#${bn(i + 1)}</b><span class="t12 b">${esc(m.Name)}</span></div><div class="flex aic g2"><span class="pill lvl-${Math.min(10, Math.max(0, m.points.level))}">লেভেল ${bn(m.points.level)}</span><b class="t12 navy">${bn(m.points.net)}</b></div></div>`).join("");
 }
+
+// ===== পয়েন্ট কারণসহ (2026-12-25) =====
+function _pointEntries(){ return (appData.community||[]).filter(c=>c.Type==="POINTS"||String(c.Body||"").includes("__AMIC_POINTS__:")).map(c=>{
+  let d={}; const m=String(c.Body||"").match(/__AMIC_POINTS__:(\{[^\n]*\})/); if(m){try{d=JSON.parse(m[1]);}catch(e){}}
+  return {id:c.ID,memberId:d.memberId||"",memberName:d.memberName||"",points:Number(d.points||0),reason:d.reason||"",by:d.by||c.Author||"",byDesignation:d.byDesignation||"",date:d.date||c.Date||""};
+}).filter(x=>x.memberId&&x.points!==0); }
+function _manualPoints(memberId){ return _pointEntries().filter(x=>String(x.memberId)===String(memberId)).reduce((a,x)=>a+x.points,0); }
+function pointsHistoryHtml(m){ const list=_pointEntries().filter(x=>String(x.memberId)===String(m.MemberID)).slice().reverse();
+  const manual=_manualPoints(m.MemberID), total=(m.points?m.points.net:0)+manual;
+  return `<div class="p3 flex col g2" style="background:#fffbeb;border:1px solid #fcd34d;border-radius:12px;"><b class="t12 navy">🏆 পয়েন্টের হিসাব — মোট ${bn(total)} পয়েন্ট</b>
+  <div class="t11 mut">আগের হিসাবের পয়েন্ট ${bn(m.points?m.points.net:0)} + কারণসহ দেওয়া পয়েন্ট ${manual>=0?"+":""}${bn(manual)}</div>
+  ${list.length?list.map(x=>`<div class="flex jcb g2 p2" style="background:#fff;border-radius:8px;"><div><div class="t12 b">${esc(x.reason)}</div><div class="t11 mut">${esc(x.date)}${x.by?` • দিয়েছেন: ${esc(x.by)}${x.byDesignation?" ("+esc(x.byDesignation)+")":""}`:""}</div></div><b class="${x.points>0?"green":"red"}">${x.points>0?"+":""}${bn(x.points)}</b></div>`).join(""):`<div class="t11 mut">কারণসহ কোনো পয়েন্ট এন্ট্রি এখনো নেই।</div>`}</div>`; }
+function renderPointsReason(){ const box=$("pb-points-reason"); if(!box||!appData||!currentUser) return;
+  if(box.contains(document.activeElement)&&["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)) return;
+  const me=(appData.members||[]).find(m=>m.MemberID===currentUser.MemberID);
+  let html=me?`<div class="card-3d flex col g2"><h3 class="t14 eb navy">🏆 আমার পয়েন্ট — কি বাবদ পেলাম</h3>${pointsHistoryHtml(me)}</div>`:"";
+  if(isUserAdmin()){
+    const opts=(appData.members||[]).filter(m=>m.Status!=="SUSPENDED").map((m,i)=>`<option value="${esc(m.MemberID)}">${bn(i+1)}. ${esc(m.Name)} — ${bn(m.Shares)} শেয়ার</option>`).join("");
+    const today=new Date().toISOString().slice(0,10);
+    const rows=(appData.members||[]).filter(m=>m.Status!=="SUSPENDED").map(m=>({m,total:(m.points?m.points.net:0)+_manualPoints(m.MemberID)})).sort((a,b)=>b.total-a.total);
+    html+=`<div class="card-3d flex col g2"><h3 class="t14 eb navy">⭐ পয়েন্ট দিন — কারণসহ (শুধু অ্যাডমিন)</h3>
+    <form onsubmit="givePoints(event)" class="flex col g2">
+    <div><label class="lbl">সদস্য বেছে নিন *</label><select id="pt-member" required><option value="">— সদস্য বেছে নিন —</option>${opts}</select></div>
+    <div class="grid c2 g2"><div><label class="lbl">পয়েন্ট (+ যোগ / − কাটা) *</label><input type="number" id="pt-amount" required placeholder="যেমন: ১০ বা -৫"></div>
+    <div><label class="lbl">তারিখ</label><input type="date" id="pt-date" value="${today}"></div></div>
+    <div><label class="lbl">কি বাবদ পয়েন্ট পেলেন — কারণ *</label><input id="pt-reason" required placeholder="কারণ লিখুন"></div>
+    <div class="flex wrap g1">${["সময়মতো কিস্তি দিয়েছেন","নতুন সদস্য এনেছেন","সভায় উপস্থিতি","সমিতির কাজে সাহায্য"].map(r=>`<button type="button" class="btn bsm b-soft" onclick="document.getElementById('pt-reason').value='${r}'">${r}</button>`).join("")}</div>
+    <button class="btn b-navy" id="pt-btn">⭐ পয়েন্ট দিন</button></form></div>
+    <div class="card-3d flex col g2"><h3 class="t14 eb navy">👥 সবার পয়েন্ট — নামে চাপ দিলে কারণসহ হিসাব</h3>
+    ${rows.map((r,i)=>`<div onclick="openMem('${esc(r.m.MemberID)}')" class="flex aic jcb p2" style="cursor:pointer;background:#f8fafc;border-radius:10px;"><span class="t12 b">${bn(i+1)}. ${esc(r.m.Name)}</span><b class="t12 navy">${bn(r.total)} পয়েন্ট</b></div>`).join("")}</div>`;
+  }
+  box.innerHTML=html; }
+async function givePoints(e){ e.preventDefault(); if(!isUserAdmin()) return toast("শুধু অ্যাডমিন পয়েন্ট দিতে পারবেন",true);
+  const memberId=$("pt-member").value, pts=Number($("pt-amount").value||0), reason=($("pt-reason").value||"").trim(), date=$("pt-date").value||new Date().toISOString().slice(0,10);
+  const m=(appData.members||[]).find(x=>String(x.MemberID)===String(memberId));
+  if(!m) return toast("সদস্য বেছে নিন",true);
+  if(!pts) return toast("পয়েন্টের পরিমাণ দিন (০ হবে না)",true);
+  if(reason.length<3) return toast("কি বাবদ পয়েন্ট — কারণ লিখুন",true);
+  if(!confirm(`${m.Name}-কে ${pts>0?"+":""}${bn(pts)} পয়েন্ট দেবেন?\nকারণ: ${reason}`)) return;
+  const d={memberId:m.MemberID,memberName:m.Name,points:pts,reason,by:currentUser.Name,byDesignation:currentUser.Designation||"",date};
+  const btn=$("pt-btn"); if(btn){btn.disabled=true;btn.textContent="দেওয়া হচ্ছে...";}
+  showLoad("পয়েন্ট দেওয়া হচ্ছে...");
+  const r=await api({action:"addCommunityPost",authPhone:currentUser.WhatsApp,authToken,type:"POINTS",
+    title:"পয়েন্ট: "+m.Name+" "+(pts>0?"+":"")+pts,body:"__AMIC_POINTS__:"+JSON.stringify(d),phone:m.WhatsApp||""});
+  hideLoad(); if(btn){btn.disabled=false;btn.textContent="⭐ পয়েন্ট দিন";}
+  if(r.ok){ appData.community=appData.community||[]; appData.community.push({ID:"local-"+Date.now(),Type:"POINTS",Status:"ACTIVE",Title:"পয়েন্ট: "+m.Name,Body:"__AMIC_POINTS__:"+JSON.stringify(d),Author:currentUser.Name,Date:date});
+    toast(`✅ ${m.Name}-কে ${pts>0?"+":""}${bn(pts)} পয়েন্ট দেওয়া হয়েছে — কারণ: ${reason}`); e.target.reset(); renderPassbook(); setTimeout(()=>syncLive(false),4000);
+  } else toast(r.message||r.error||"পয়েন্ট সেভ হয়নি, আবার চেষ্টা করুন।",true); }
+
 function runDiscCalc() {
   const me = appData.members.find(m => m.MemberID === currentUser.MemberID) || { points: { net: 0, level: 0 } };
   const price = Number($("dc-price").value || 0), rate = Number($("dc-rate").value || 15);
@@ -2109,12 +2217,13 @@ function openMem(mId) {
   const soc = [m.WhatsApp ? `<a href="https://wa.me/88${m.WhatsApp}" target="_blank" rel="noopener noreferrer" class="btn bsm b-green">💬 WhatsApp</a>` : "", m.FacebookURL ? `<a href="${safeUrl(m.FacebookURL)}" target="_blank" rel="noopener noreferrer" class="btn bsm b-soft">📘 Facebook</a>` : "", m.YouTubeURL ? `<a href="${safeUrl(m.YouTubeURL)}" target="_blank" rel="noopener noreferrer" class="btn bsm b-red">▶️ YouTube</a>` : "", m.WebsiteURL ? `<a href="${safeUrl(m.WebsiteURL)}" target="_blank" rel="noopener noreferrer" class="btn bsm b-gray">🌐 Website</a>` : ""].filter(Boolean).join("");
   const adm = isAdmin ? `<div class="p3 flex col g2" style="background:#fffbeb;border:1px solid #fcd34d;border-radius:12px;"><div class="t11 b gold">👑 এডমিন কন্ট্রোল:</div><div class="grid c2 g2">
     <button onclick="openCrop('MEMBER','${esc(m.MemberID)}')" class="btn bsm b-navy">📷 ছবি দিন</button>
-    ${(!isDir || isSuperDirector()) ? `<button onclick="openEditMem('${esc(m.MemberID)}')" class="btn bsm b-gold">✏️ এডিট</button><button onclick="admPass('${esc(m.MemberID)}')" class="btn bsm b-soft">🔑 পাসওয়ার্ড</button>` : ""}
+    ${(!isDir || isSuperDirector()) ? `<button onclick="openEditMem('${esc(m.MemberID)}')" class="btn bsm b-gold">✏️ এডিট</button><button onclick="admPass('${esc(m.MemberID)}')" class="btn bsm b-soft">🔑 পাসওয়ার্ড রিসেট করুন</button>` : ""}
     ${!isDir ? `<button onclick="admStatus('${esc(m.MemberID)}','${m.Status === "SUSPENDED" ? "ACTIVATE" : "SUSPEND"}')" class="btn bsm b-gray">${m.Status === "SUSPENDED" ? "✓ সক্রিয়" : "⏸️ স্থগিত"}</button>` : ""}
     ${!isDir && m.Registered === "YES" ? `<button onclick="admStatus('${esc(m.MemberID)}','UNLOCK_REG')" class="btn bsm b-gray">🔓 আনলক</button>` : ""}
     ${isDir ? `<span class="pill b-soft">🔒 মূল পরিচালক সুরক্ষিত</span>` : (isSuperDirector() && m.Status !== "SUSPENDED" ? `<button onclick="removeMember('${esc(m.MemberID)}')" class="btn bsm b-red">🚫 সদস্য রিমুভ করুন</button>` : "")}
-  </div></div>` : "";
+  </div>${(!isDir || isSuperDirector()) ? `<div class="p2 flex col g1" style="background:#fff;border-radius:10px;"><label class="lbl">💎 শেয়ার সংখ্যা হাতে লিখুন (এখন ${bn(m.Shares)}টি • মাসিক কিস্তি ৳${bn(Number(m.Shares||0)*1000)})</label><div class="flex aic g1"><input type="number" inputmode="numeric" pattern="[0-9]*" placeholder="শেয়ার সংখ্যা হাতে লিখুন" id="sh-in-${esc(m.MemberID)}" value="${Number(m.Shares||1)}" min="1" max="100" step="1" style="text-align:center;"><button type="button" class="btn bsm b-gold" onclick="editShares('${esc(m.MemberID)}')">শেয়ার সেভ করুন</button></div></div>` : ""}</div>` : "";
   $("m-mbody").innerHTML = `<div class="flex aic g3"><div class="avatar" style="width:70px;height:70px;border:3px solid ${isDir ? "#fbbf24" : "var(--navy)"};">${av}</div><div><span class="pill" style="background:${isDir ? "#fbbf24;color:#041e38" : "#eff6ff;color:var(--navy)"};">${isDir ? "👑 পরিচালনায়" : esc(m.Designation)}</span><h3 class="t16 eb mt1">${esc(m.Name)}</h3>${m.FatherName ? `<div class="t11 mut">পিতা: ${esc(m.FatherName)}</div>` : ""}${addr ? `<div class="t11 mut">📍 ${esc(addr)}</div>` : ""}${m.BloodGroup ? `<span class="pill mt1" style="background:#fee2e2;color:#dc2626;">🩸 ${esc(m.BloodGroup)}</span>` : ""}</div></div>${soc ? `<div class="flex wrap g2">${soc}</div>` : ""}${adm}${m.NomineeName ? `<div class="p2 t11" style="background:#f8fafc;border-radius:10px;">🛡️ <b>নমিনি:</b> ${esc(m.NomineeName)} (${esc(m.NomineeRelation)}) • ${esc(m.NomineePhone)}${m.NomineeAddress ? `<br>📍 নমিনির ঠিকানা: ${esc(m.NomineeAddress)}` : ""}${m.NomineeFacebookURL ? `<br>📘 <a href="${safeUrl(m.NomineeFacebookURL)}" target="_blank" rel="noopener noreferrer">নমিনির Facebook ID link</a>` : ""}${m.NomineeYouTubeURL ? `<br>▶️ <a href="${safeUrl(m.NomineeYouTubeURL)}" target="_blank" rel="noopener noreferrer">নমিনির YouTube link</a>` : ""}${m.NomineeWebsiteURL ? `<br>🌐 <a href="${safeUrl(m.NomineeWebsiteURL)}" target="_blank" rel="noopener noreferrer">নমিনির Website link</a>` : ""}</div>` : ""}<div class="grid c3 g2 tc p2" style="background:#f8fafc;border-radius:12px;"><div><div class="t11 mut">শেয়ার</div><b class="t12 navy">${bn(m.Shares)}টি</b></div><div><div class="t11 mut">লেভেল</div><b class="t12">লেভেল ${bn(m.points.level)}</b></div><div><div class="t11 mut">পয়েন্ট</div><b class="t12 green">${bn(m.points.net)}</b></div></div><div class="p3 t11" style="background:#f0fdf4;border-radius:12px;"><b class="green">পয়েন্ট আয় (${bn(m.points.earned)}):</b> সদস্য ${bn(b.member)} • কিস্তি ${bn(b.installment)} • এককালীন ${bn(b.onetime)} • গ্রাহক সংগ্রহ ${bn(b.collectCustomer)} • উকিল ${bn(b.wakeel)} • পরিচালনা ${bn(b.manageInvest)} • অর্থ সম্পাদক ${bn(b.financeSec)}<br><b class="red">ব্যয় (${bn(m.points.used)}):</b> পণ্যে ছাড় ${bn(b.discount)} • জরিমানা মাফ ${bn(b.fineWaiver)}</div>`;
+  $("m-mbody").innerHTML += pointsHistoryHtml(m);
   openModal("m-modal");
 }
 
@@ -2610,7 +2719,7 @@ function renderPostCard(c, compact = false, isNew = false) {
   const noticeAdmin=(c.Type==="NOTICE"&&typeof isUserAdmin==="function"&&isUserAdmin())?`<div class="flex wrap g1" style="border-top:1px dashed #cbd5e1;padding-top:8px;"><span class="pill b-soft">${noticeStateLabel(c)}${noticeHideAfter(c)?" • "+new Date(noticeHideAfter(c)).toLocaleDateString("bn-BD")+" পর্যন্ত":""}</span><button onclick="editPostRow('${esc(c.ID)}')" class="btn bsm b-soft">✏️ এডিট</button><button onclick="setNoticePinned('${esc(c.ID)}')" class="btn bsm ${noticePinned(c)?"b-gold":"b-soft"}">${noticePinned(c)?"📌 পিন করা (খুলতে চাপুন)":"📌 পিন করুন"}</button><button onclick="setNoticeDays('${esc(c.ID)}')" class="btn bsm b-soft">⏳ মেয়াদ</button>${noticeOnDashboard(c)?`<button onclick="setNoticeHidden('${esc(c.ID)}',true)" class="btn bsm b-gray">🙈 ড্যাশবোর্ড থেকে লুকান</button>`:`<button onclick="setNoticeHidden('${esc(c.ID)}',false)" class="btn bsm b-green">👁️ আবার দেখান</button>`}</div>`:"";
   return `<div class="card-3d p3 flex col g2" style="${cols[c.Type] || ""}"><div class="flex aic jcb"><span class="pill b-soft">${tags[c.Type] || c.Type}</span><span class="flex aic g1">${noticePinned(c)?'<span class="pill" style="background:#f59e0b;color:#fff;">📌 পিন</span>':""}${isNew?'<span class="pill" style="background:#dc2626;color:#fff;">নতুন</span>':""}<span class="t11 mut">${esc(c.Date)} • ${esc(c.Author)}</span></span></div><div class="t14 eb">${esc(c.Title)}</div>${cleanBody ? `<p class="t12" style="white-space:pre-wrap;">${esc(cleanBody)}</p>` : ""}${photo ? `<img src="${safeUrl(photo)}" alt="${esc(c.Title||"পোস্টার")}" referrerpolicy="no-referrer" style="display:block;width:100%;max-height:420px;object-fit:contain;background:#f8fafc;border-radius:10px;" loading="lazy" onerror="this.style.display='none'">` : ""}<div class="flex wrap g1" style="border-top:1px solid #e2e8f0;padding-top:8px;">${reactionBtns}<button onclick="cmtPost('${esc(c.ID)}')" class="btn bsm b-soft">💬 কমেন্ট (${bn(cmts.length)})</button>${c.Phone ? `<a href="tel:${esc(c.Phone)}" class="btn bsm b-green">📞 ${esc(c.Phone)}</a>` : ""}${c.ExtraURL && c.ExtraURL!==photo ? `<a href="${safeUrl(c.ExtraURL)}" target="_blank" rel="noopener noreferrer" class="btn bsm b-soft">🔗 লিংক</a>` : ""}</div>${noticeAdmin}${cmts.length > 0 ? `<div class="p2 flex col g1 t11" style="background:rgba(255,255,255,.75);border-radius:8px;">${cmts.map(m => `<div><b>${esc(m.author)}:</b> ${esc(m.text)}</div>`).join("")}</div>` : ""}</div>`;
 }
-function renderCommunity() { const list = (appData.community || []).filter(c => c.Status === "ACTIVE" && c.Type !== "NOTICE" && c.Type !== "INVEST_APP"); $("cm-feed").innerHTML = list.length === 0 ? `<div class="card tc mut t12">এখনো কোনো পোস্ট নেই।</div>` : list.map(c => renderPostCard(c, false)).join(""); }
+function renderCommunity() { const list = (appData.community || []).filter(c => c.Status === "ACTIVE" && c.Type !== "NOTICE" && c.Type !== "INVEST_APP" && c.Type !== "POINTS"); $("cm-feed").innerHTML = list.length === 0 ? `<div class="card tc mut t12">এখনো কোনো পোস্ট নেই।</div>` : list.map(c => renderPostCard(c, false)).join(""); }
 async function submitCommunityPost(e) { e.preventDefault(); showLoad("পোস্ট যাচ্ছে..."); const r = await api({ action: "addCommunityPost", authPhone: currentUser.WhatsApp, authToken, type: $("cm-type").value, title: $("cm-title").value.trim(), body: $("cm-body").value.trim(), phone: $("cm-ph").value.trim(), extraUrl: $("cm-url").value.trim(), photoBase64: cmPhoto }); hideLoad(); if (!r.ok) return toast(r.error, true); e.target.reset(); cmPhoto = ""; toast(r.message); syncLive(true); }
 const _reactSending={}, _reactQueued={};
 function _applyMyReactionLocal(c,reaction){
@@ -2711,7 +2820,7 @@ async function submitOwnProfile(e) {
 function pendingCounts(){
   const pay=((appData&&appData.payments)||[]).filter(x=>x.Status==="PENDING").length;
   const mem=((appData&&appData.pendingMembers)||[]).length;
-  const post=((appData&&appData.community)||[]).filter(c=>c.Status==="PENDING"&&c.Type!=="INVEST_APP").length;
+  const post=((appData&&appData.community)||[]).filter(c=>c.Status==="PENDING"&&c.Type!=="INVEST_APP"&&c.Type!=="POINTS").length;
   let inv=0; try{ inv=_invApps().filter(a=>a.st==="PENDING").length; }catch(e){}
   return {pay,mem,post,inv,total:pay+mem+post+inv};
 }
@@ -2773,7 +2882,7 @@ function renderAdminHub() {
   $("adm-newmem").classList.toggle("hidden", pMem.length === 0);
   $("adm-nmlist").innerHTML = pMem.map(m => `<div class="p2 flex aic jcb g2" style="background:#fff;border-radius:10px;"><div><b class="t12">${esc(m.Name)}</b> (${esc(m.WhatsApp)}) • শেয়ার ${bn(m.Shares)}</div><div class="flex g1"><button onclick="admStatus('${esc(m.MemberID)}','ACTIVATE',${m.Shares})" class="btn bsm b-green">✓</button><button onclick="admStatus('${esc(m.MemberID)}','DELETE')" class="btn bsm b-red">✕</button></div></div>`).join("");
 
-  const pPosts = (appData.community || []).filter(c => c.Status === "PENDING");
+  const pPosts = (appData.community || []).filter(c => c.Status === "PENDING" && c.Type !== "POINTS" && c.Type !== "INVEST_APP");
   $("adm-posts").classList.toggle("hidden", pPosts.length === 0);
   $("adm-plist").innerHTML = pPosts.map(c => `<div class="p2 flex aic jcb g2" style="background:#f8fafc;border-radius:10px;"><div class="t12"><b>${esc(c.Title)}</b> — ${esc(c.Author)}</div><div class="flex g1"><button onclick="appPost('${esc(c.ID)}','ACTIVE')" class="btn bsm b-green">✓</button><button onclick="delRow('deleteCommunityPost','${esc(c.ID)}')" class="btn bsm b-red">✕</button></div></div>`).join("");
 
@@ -2852,9 +2961,28 @@ async function removeMember(mId) {
   closeModal("m-modal"); toast(m.Name + "-কে রিমুভ করা হয়েছে। দরকার হলে আবার সক্রিয় করা যাবে।"); syncLive(true);
 }
 async function admStatus(mId, mode, sh) { if (mId === "AM-07") return toast("মূল পরিচালককে পরিবর্তন করা যাবে না!", true); let _delReason=""; if (mode === "DELETE") { _delReason=(prompt("সদস্য ডিলিটের কারণ নিজে লিখুন (অডিটের জন্য):","")||"").trim(); if(_delReason.length<4) return toast("কারণ না লিখলে ডিলিট হবে না",true); if(!confirm("স্থায়ীভাবে ডিলিট নিশ্চিত?\nকারণ: "+_delReason)) return; } showLoad("আপডেট হচ্ছে..."); const r = await api({ action: "manageMemberStatus", authPhone: currentUser.WhatsApp, authToken, memberId: mId, mode, shares: sh, reason:_delReason }); hideLoad(); if (!r.ok) return toast(r.error, true); closeModal("m-modal"); toast(r.message); syncLive(true); }
-async function admPass(mId) { const t = prompt("নতুন অস্থায়ী পাসওয়ার্ড:", "123456"); if (!t) return; showLoad("রিসেট হচ্ছে..."); const r = await api({ action: "adminResetPassword", authPhone: currentUser.WhatsApp, authToken, memberId: mId, tempPassword: t }); hideLoad(); toast(r.message || r.error, !r.ok); }
+function _genTempPass(){ const cs="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789"; const a=new Uint32Array(8); (window.crypto||{}).getRandomValues?a.fill(0):0; if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(a); else for(let i=0;i<8;i++)a[i]=Math.floor(Math.random()*4294967296); return Array.from(a,v=>cs[v%cs.length]).join(""); }
+function _showTempPass(name,temp){ let d=document.getElementById("temp-pass-modal"); if(!d){ d=document.createElement("div"); d.id="temp-pass-modal"; d.className="modal-bg hidden"; d.style.zIndex="90"; document.body.appendChild(d); }
+ d.innerHTML=`<div class="modal p4 flex col g3"><h3 class="t16 eb">🔑 অস্থায়ী পাসওয়ার্ড</h3><p class="t12">${esc(name)}-এর পাসওয়ার্ড রিসেট হয়েছে। এই পাসওয়ার্ডটা <b>একবারই</b> দেখানো হচ্ছে — এখনই সদস্যকে জানিয়ে দিন, আর বলুন প্রথম লগইনের পর সেটিংস থেকে নিজের পাসওয়ার্ড বদলে নিতে।</p><div class="tc p3" style="background:#f0fdf4;border:2px dashed #16a34a;border-radius:12px;"><b id="temp-pass-val" class="t22" style="letter-spacing:2px;">${esc(temp)}</b></div><button class="btn b-green" onclick="_copyTempPass()">📋 পাসওয়ার্ড কপি করুন</button><button class="btn b-gray" onclick="_closeTempPass()">বন্ধ করুন</button></div>`;
+ d.classList.remove("hidden"); _navPush({modal:"temp-pass-modal"}); }
+async function _copyTempPass(){ const el=document.getElementById("temp-pass-val"); const t=el?el.textContent:""; if(t&&await _copyTxt(t)) toast("পাসওয়ার্ড কপি হয়েছে — সদস্যকে পাঠিয়ে দিন"); else toast("কপি হয়নি — পাসওয়ার্ডটা দেখে লিখে নিন",true); }
+function _closeTempPass(){ if(!_navRestoring && _curState.modal==="temp-pass-modal"){ history.back(); return; } const d=document.getElementById("temp-pass-modal"); if(d){ d.innerHTML=""; d.classList.add("hidden"); } }
+async function admPass(mId) {
+  if (!isUserAdmin()) return toast("শুধু পরিচালক/এডমিন পাসওয়ার্ড রিসেট করতে পারবেন!", true);
+  if (mId === "AM-07" && !isSuperDirector()) return toast("মূল পরিচালকের পাসওয়ার্ড শুধু তিনি নিজেই বদলাতে পারবেন!", true);
+  const m = (appData.members || []).find(x => x.MemberID === mId); if (!m) return;
+  if (!confirm("🔑 " + m.Name + "-এর পাসওয়ার্ড রিসেট করবেন?\n\n• তাঁর পুরনো পাসওয়ার্ড আর কাজ করবে না\n• নতুন অস্থায়ী পাসওয়ার্ড তৈরি হয়ে একবার দেখানো হবে\n• সেটা সদস্যকে জানিয়ে দিতে হবে")) return;
+  const temp = _genTempPass();
+  showLoad("পাসওয়ার্ড রিসেট হচ্ছে...");
+  const r = await api({ action: "adminResetPassword", authPhone: currentUser.WhatsApp, authToken, memberId: mId, tempPassword: temp });
+  hideLoad();
+  if (!r.ok) return toast(r.error || "রিসেট হয়নি, আবার চেষ্টা করুন", true);
+  _showTempPass(m.Name, temp);
+}
 function openEditMem(mId) { const m = appData.members.find(x => x.MemberID === mId); if (!m) return; $("em-id").value = m.MemberID; $("em-nm").value = m.Name; $("em-fn").value = m.FatherName; $("em-sh").value = m.Shares; $("em-dg").value = m.Designation; $("em-com").checked = String(m.Committee).toUpperCase() === "YES"; $("em-wa").value = m.WhatsApp; $("em-em").value = m.Email; $("em-vl").value = m.Village; $("em-po").value = m.PostOffice; $("em-th").value = m.Thana; $("em-ds").value = m.District; openModal("em-modal"); }
-async function submitEditMem(e) { e.preventDefault(); showLoad("সেভ হচ্ছে..."); const r = await api({ action: "editMember", authPhone: currentUser.WhatsApp, authToken, memberId: $("em-id").value, name: $("em-nm").value.trim(), fatherName: $("em-fn").value.trim(), shares: Number($("em-sh").value), designation: $("em-dg").value, committee: $("em-com").checked, whatsapp: $("em-wa").value.trim(), email: $("em-em").value.trim(), village: $("em-vl").value.trim(), postOffice: $("em-po").value.trim(), thana: $("em-th").value.trim(), district: $("em-ds").value.trim() }); hideLoad(); if (!r.ok) return toast(r.error, true); closeModal("em-modal"); closeModal("m-modal"); toast(r.message); syncLive(true); }
+function _sharesGuard(v){ v=Number(v); if(!Number.isInteger(v)||v<1||v>100) return 0; return v; }
+async function editShares(mId){ const m=(appData.members||[]).find(x=>x.MemberID===mId); if(!m) return; const el=$("sh-in-"+mId); const nv=_sharesGuard(el?el.value:0); if(!nv) return toast("শেয়ার সংখ্যা ১ থেকে ১০০-এর মধ্যে পূর্ণ সংখ্যা দিন",true); const ov=Number(m.Shares||0); if(nv===ov) return toast("শেয়ার সংখ্যা আগেরটাই আছে, বদল হয়নি"); const reason=(prompt("শেয়ার বদলের কারণ নিজে লিখুন (অডিটের জন্য, কমপক্ষে ৪ অক্ষর):","")||"").trim(); if(reason.length<4) return toast("কারণ না লিখলে শেয়ার বদল হবে না",true); if(!confirm("শেয়ার সংখ্যা বদল নিশ্চিত করবেন?\n\nসদস্য: "+m.Name+"\nশেয়ার: "+bn(ov)+"টি → "+bn(nv)+"টি\nনতুন মাসিক কিস্তি: ৳"+bn(nv*1000)+" ("+bn(nv)+" × ৳১,০০০)\nকারণ: "+reason)) return; showLoad("শেয়ার সেভ হচ্ছে..."); const r=await api({action:"editMember",authPhone:currentUser.WhatsApp,authToken,memberId:m.MemberID,name:m.Name,fatherName:m.FatherName||"",shares:nv,designation:m.Designation||"",committee:String(m.Committee).toUpperCase()==="YES",whatsapp:m.WhatsApp||"",email:m.Email||"",village:m.Village||"",postOffice:m.PostOffice||"",thana:m.Thana||"",district:m.District||"",reason:"শেয়ার বদল "+bn(ov)+"→"+bn(nv)+": "+reason,editReason:reason}); hideLoad(); if(!r.ok) return toast(r.error||"শেয়ার সেভ হয়নি",true); m.Shares=nv; if(currentUser&&currentUser.MemberID===m.MemberID) currentUser.Shares=nv; closeModal("m-modal"); toast("✅ "+m.Name+"-এর শেয়ার এখন "+bn(nv)+"টি, মাসিক কিস্তি ৳"+bn(nv*1000)); syncLive(true); }
+async function submitEditMem(e) { e.preventDefault(); const _m=(appData.members||[]).find(x=>x.MemberID===$("em-id").value); const _nv=_sharesGuard($("em-sh").value); if(!_nv) return toast("শেয়ার সংখ্যা ১ থেকে ১০০-এর মধ্যে পূর্ণ সংখ্যা দিন",true); let _sr=""; if(_m&&_nv!==Number(_m.Shares||0)){ _sr=(prompt("শেয়ার বদলের কারণ নিজে লিখুন (অডিটের জন্য, কমপক্ষে ৪ অক্ষর):","")||"").trim(); if(_sr.length<4) return toast("কারণ না লিখলে শেয়ার বদল হবে না",true); if(!confirm("শেয়ার সংখ্যা বদল নিশ্চিত করবেন?\n\nসদস্য: "+_m.Name+"\nশেয়ার: "+bn(_m.Shares)+"টি → "+bn(_nv)+"টি\nনতুন মাসিক কিস্তি: ৳"+bn(_nv*1000)+"\nকারণ: "+_sr)) return; } showLoad("সেভ হচ্ছে..."); const r = await api({ action: "editMember", authPhone: currentUser.WhatsApp, authToken, memberId: $("em-id").value, name: $("em-nm").value.trim(), fatherName: $("em-fn").value.trim(), shares: _nv, reason:_sr?("শেয়ার বদল: "+_sr):"", editReason:_sr, designation: $("em-dg").value, committee: $("em-com").checked, whatsapp: $("em-wa").value.trim(), email: $("em-em").value.trim(), village: $("em-vl").value.trim(), postOffice: $("em-po").value.trim(), thana: $("em-th").value.trim(), district: $("em-ds").value.trim() }); hideLoad(); if (!r.ok) return toast(r.error, true); closeModal("em-modal"); closeModal("m-modal"); toast(r.message); syncLive(true); }
 async function saveFinBase(e) { e.preventDefault(); const _fr=(prompt("হিসাবের প্রারম্ভিক জের বদলের কারণ লিখুন (অডিটের জন্য):","")||"").trim(); if(_fr.length<4) return toast("কারণ না লিখলে সেভ হবে না",true); showLoad("সেভ হচ্ছে..."); const r = await api({ action: "updateFinancialBase", authPhone: currentUser.WhatsApp, authToken, reason:_fr, baseCapital: $("fb-cap").value, baseProfit: $("fb-prof").value, baseInvested: $("fb-inv").value, baseReceivable: $("fb-rec").value, baseCashSurplus: $("fb-cash").value }); hideLoad(); toast(r.message || r.error, !r.ok); if (r.ok) syncLive(true); }
 async function savePerms() {
   const oldCo = (appData.publicInfo && appData.publicInfo.permissions && appData.publicInfo.permissions.coAdmins) || [];
@@ -3085,7 +3213,7 @@ function initIslamicHub() {
   } catch(e) { showLocHelp(false); fetchPrayerTimes(24.875, 90.729, "নেত্রকোণা (ডিফল্ট)", 1); }
 }
 
-function swIsl(s) { if(s!=="quran")document.body.classList.remove("quran-reading"); if(s==="quran"&&typeof qGetPdf==="function")qGetPdf().catch(()=>{}); if(s==="books"&&typeof renderBooks==="function") renderBooks(); ["pray","duas","amal","quran","books"].forEach(k => { $("isp-" + k).classList.toggle("hidden", k !== s); $("isb-" + k).className = k === s ? "btn bsm b-navy" : "btn bsm b-gray"; }); }
+function swIsl(s) { if(!_navRestoring && s!==_curState.isl) _navPush({view:"islamic",isl:s,sub:null,modal:null}); if(s!=="quran")document.body.classList.remove("quran-reading"); if(s==="quran"&&typeof qGetPdf==="function")qGetPdf().catch(()=>{}); if(s==="books"&&typeof renderBooks==="function") renderBooks(); ["pray","duas","amal","quran","books"].forEach(k => { $("isp-" + k).classList.toggle("hidden", k !== s); $("isb-" + k).className = k === s ? "btn bsm b-navy" : "btn bsm b-gray"; }); }
 
 let locResultsCache = [], latestPrayerTz = null;
 function prayerMethodForCountry(code) {
@@ -3402,7 +3530,7 @@ function qLast(){try{return JSON.parse(localStorage.getItem("amic_q_last")||"{}"
 function qSaveLast(o){localStorage.setItem("amic_q_last",JSON.stringify(o));qRenderLast();}
 function qRenderLast(){const l=qLast(),pg=l.page||1,pct=Math.round(pg/611*100);$("q-last-title").textContent="সূরা "+(Q_BN[(l.surah||1)-1]||"আল-ফাতিহা");$("q-last-sub").textContent="পারা "+bn(l.para||1)+" • পৃষ্ঠা "+bn(pg)+" / ৬১১";$("q-last-pct").textContent=bn(pct)+"%";$("q-last-bar").style.width=pct+"%";}
 async function initQuranUI(){qRenderLast();try{const r=await fetch("https://api.alquran.cloud/v1/surah");const j=await r.json();qMeta=j.data||[]}catch(e){}}
-function qView(v){document.body.classList.remove("quran-reading");$("q-reader-wrap").classList.add("hidden");const p=$("q-panel");if(v==="home"){p.classList.add("hidden");$("q-home").classList.remove("hidden");return}$("q-home").classList.add("hidden");p.classList.remove("hidden");
+function qView(v){ if(!_navRestoring){ if(v==="home" && _curState.sub && _curState.sub.startsWith("qpanel:")){ history.back(); return; } if(v!=="home") _navPush({sub:"qpanel:"+v}); else if(_curState.sub) _curState={..._curState,sub:null}; } document.body.classList.remove("quran-reading");$("q-reader-wrap").classList.add("hidden");const p=$("q-panel");if(v==="home"){p.classList.add("hidden");$("q-home").classList.remove("hidden");return}$("q-home").classList.add("hidden");p.classList.remove("hidden");
  if(v==="surah")p.innerHTML=`<button class="qbtn2" onclick="qView('home')">‹ হোম</button><h4 class="mt2 mb1">সূরা সমূহ</h4><input id="q-filter" placeholder="সূরা খুঁজুন (নাম/নম্বর)" oninput="qListSurah(this.value)" class="w100 mb2"><div id="q-list" class="flex col g1"></div>`,qListSurah("");
  else if(v==="para")p.innerHTML=`<button class="qbtn2" onclick="qView('home')">‹ হোম</button><h4 class="mt2 mb2">পারা সমূহ</h4><div class="flex col g1">`+Q_PARA.map((x,i)=>`<button class="qrow" onclick="jumpPara(${i})"><span class="flex aic g2"><span class="qnum">${bn(i+1)}</span><span><b>${x[0]}</b><br><small style="color:#a7f3d0">পৃষ্ঠা ${bn(PARA_START_PAGES[i])} থেকে</small></span></span><span class="qar">${x[1]}</span></button>`).join("")+"</div>";
  else if(v==="search")p.innerHTML=`<button class="qbtn2" onclick="qView('home')">‹ হোম</button><h4 class="mt2 mb2">নির্দিষ্ট পৃষ্ঠায় যান</h4><label class="t12">পারা নম্বর (১-৩০)</label><input id="q-s-para" type="number" min="1" max="30" class="w100 mb2" placeholder="যেমন ১"><label class="t12">পৃষ্ঠা নম্বর (১-৬১১)</label><input id="q-s-page" type="number" min="1" max="611" class="w100 mb1" placeholder="পৃষ্ঠা নম্বর দিন"><div id="q-s-err" class="t12 mb2" style="color:#fca5a5"></div><div class="flex g2"><button class="qbtn2 f1" onclick="qView('home')">বাতিল</button><button class="qbtn f1" onclick="qPageSearch()">পৃষ্ঠায় যান</button></div>`;
@@ -3411,13 +3539,13 @@ function qView(v){document.body.classList.remove("quran-reading");$("q-reader-wr
 function qListSurah(f){f=(f||"").trim();const rows=[];for(let i=1;i<=114;i++){const m=qMeta[i-1]||{};if(f&&!(Q_BN[i-1].includes(f)||String(i)===f||(m.englishName||"").toLowerCase().includes(f.toLowerCase())))continue;rows.push(`<button class="qrow" onclick="loadSurah(${i})"><span class="flex aic g2"><span class="qnum">${bn(i)}</span><span><b>সূরা ${Q_BN[i-1]}</b><br><small style="color:#a7f3d0">${m.numberOfAyahs?bn(m.numberOfAyahs)+" আয়াত":""}</small></span></span><span class="qar">${m.name||""}</span></button>`)};$("q-list").innerHTML=rows.join("")||'<p class="t12">পাওয়া যায়নি</p>';}
 function qPageSearch(){const pa=Number($("q-s-para").value),pg=Number($("q-s-page").value),e=$("q-s-err");if(!pa||pa<1||pa>30){e.textContent="পারা নম্বর ১ থেকে ৩০-এর মধ্যে দিন।";return}const start=PARA_START_PAGES[pa-1],end=pa<30?PARA_START_PAGES[pa]-1:611;if(!pg||pg<start||pg>end){e.textContent=`পারা ${bn(pa)}-এর পৃষ্ঠা ${bn(start)} থেকে ${bn(end)}-এর মধ্যে দিন।`;return}loadHafeziPage(pg);}
 function qContinue(){loadHafeziPage(qLast().page||curHafeziPage||1)}
-function qCloseReader(){qStopScrollObs();qResetZoom();const w=$("q-reader-wrap");w.classList.remove("q-pseudo-fs");if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});document.body.classList.remove("quran-reading");w.classList.add("hidden");qView("home")}
+function qCloseReader(){ if(!_navRestoring && _curState.sub==="quran"){ history.back(); return; } qStopScrollObs();qResetZoom();const w=$("q-reader-wrap");w.classList.remove("q-pseudo-fs");if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});document.body.classList.remove("quran-reading");w.classList.add("hidden");qView("home")}
 function qApplyTheme(){$("q-reader").classList.toggle("dark",qDark);document.querySelectorAll("#q-reader .quran-ar").forEach(x=>x.style.fontSize=qFont+"px");}
 function qToggleTheme(){qDark=!qDark;localStorage.setItem("amic_q_dark",qDark?"1":"0");qApplyTheme();if(qReaderMode==="pdf"&&!$("q-reader-wrap").classList.contains("hidden"))qRenderPdf();}
 function qSetReaderMode(m){qReaderMode=m;localStorage.setItem("amic_q_rmode",m);if(m==="text"){qTrans=true;localStorage.setItem("amic_q_trans","1");}qSyncReaderBtns();if(!$("q-reader-wrap").classList.contains("hidden"))loadHafeziPage(curHafeziPage);}
 function qBookmark(){const b=JSON.parse(localStorage.getItem("amic_q_bookmarks")||"[]");if(!b.some(x=>x.page===curHafeziPage))b.unshift({page:curHafeziPage,surah:qCurSurah});localStorage.setItem("amic_q_bookmarks",JSON.stringify(b));toast("বুকমার্ক সেভ হয়েছে 🔖");}
 function qDelBookmark(i){const b=JSON.parse(localStorage.getItem("amic_q_bookmarks")||"[]");b.splice(i,1);localStorage.setItem("amic_q_bookmarks",JSON.stringify(b));qView("bookmark");}
-function qShowReader(title){document.body.classList.add("quran-reading");$("q-home").classList.add("hidden");$("q-panel").classList.add("hidden");$("q-reader-wrap").classList.remove("hidden");$("q-reader-title").textContent=title;$("q-page-label").textContent="পৃষ্ঠা "+bn(curHafeziPage)+" / ৬১১";qApplyTheme();qSyncReaderBtns();qInitZoom();$("q-reader-wrap").scrollIntoView({behavior:"smooth"});}
+function qShowReader(title){ if(!_navRestoring && _curState.sub!=="quran") _navPush({view:"islamic",isl:"quran",sub:"quran",modal:null}); document.body.classList.add("quran-reading");$("q-home").classList.add("hidden");$("q-panel").classList.add("hidden");$("q-reader-wrap").classList.remove("hidden");$("q-reader-title").textContent=title;$("q-page-label").textContent="পৃষ্ঠা "+bn(curHafeziPage)+" / ৬১১";qApplyTheme();qSyncReaderBtns();qInitZoom();$("q-reader-wrap").scrollIntoView({behavior:"smooth"});}
 async function loadSurah(num){num=Number(num);qCurSurah=num;$("q-audio").src=`https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/${num}.mp3`;qShowReader("সূরা "+Q_BN[num-1]);$("q-reader").innerHTML="লোড হচ্ছে...";try{const r=await fetch(`https://api.alquran.cloud/v1/surah/${num}/editions/quran-uthmani,bn.bengali`);const j=await r.json(),ar=j.data[0],bt=j.data[1];curHafeziPage=ar.ayahs[0].page;qSaveLast({page:curHafeziPage,surah:num,para:ar.ayahs[0].juz});$("q-page-label").textContent="পৃষ্ঠা "+bn(curHafeziPage)+" / ৬১১";$("q-reader").innerHTML=`<div class="tc mb2"><b class="qar">${ar.name}</b><div class="t11 mut">মোট আয়াত ${bn(ar.numberOfAyahs)}</div></div>`+ar.ayahs.map((a,i)=>`<div class="pb2 mb2" style="border-bottom:1px dashed #94a3b8"><div class="quran-ar">${a.text} <span style="color:#d97706">﴿${bn(a.numberInSurah)}﴾</span></div>${qTrans&&bt.ayahs[i]?`<div class="t12 mt1">${bt.ayahs[i].text}</div>`:""}</div>`).join("");qApplyTheme();}catch(e){$("q-reader").innerHTML="ইন্টারনেট সংযোগ চেক করুন।"}}
 async function qAyatulKursi(){qCurSurah=2;qShowReader("আয়াতুল কুরসী");$("q-reader").innerHTML="লোড হচ্ছে...";try{const r=await fetch("https://api.alquran.cloud/v1/ayah/2:255/editions/quran-uthmani,bn.bengali");const j=await r.json();curHafeziPage=j.data[0].page;qSaveLast({page:curHafeziPage,surah:2,para:j.data[0].juz});$("q-reader").innerHTML=`<div class="quran-ar">${j.data[0].text} ﴿২৫৫﴾</div><p class="t13 mt2">${j.data[1].text}</p><p class="t12 mut">ফজিলত: প্রতি ফরজ নামাজের পর পড়লে জান্নাতে প্রবেশে মৃত্যু ছাড়া বাধা থাকে না।</p>`;qApplyTheme();}catch(e){$("q-reader").innerHTML="ইন্টারনেট সংযোগ চেক করুন।"}}
 function jumpPara(idx){loadHafeziPage(PARA_START_PAGES[Number(idx)]||1)}
@@ -3516,12 +3644,12 @@ function bookSummary(b){ if(b.d) return b.d; const cat=(BOOK_CATS.find(x=>x[0]==
  return `এটি “${cat}” বিষয়ের ফ্রি বিতরণ/পাবলিক ডোমেইন উৎস (${b.s})। নিচে অ্যাপের ভিতরেই পড়ার চেষ্টা করা হচ্ছে; উৎস সাইট ভিতরে খুলতে না দিলে এখানেই সারসংক্ষেপ ও মূল লিংক দেখাবে—জোর করে বাইরে পাঠানো হবে না।`; }
 let _bookText="", _bookPg=0, _bookFont=15; const BOOK_CHUNK=9000;
 function bookFont(d){ _bookFont=Math.max(13,Math.min(21,_bookFont+d)); const el=$("book-r-text"); if(el) el.style.fontSize=_bookFont+"px"; }
-function closeBook(){ $("book-reader").classList.add("hidden"); $("book-list").classList.remove("hidden"); const f=$("book-r-frame"); if(f) f.remove(); _bookText=""; }
+function closeBook(){ if(!_navRestoring && _curState.sub==="book"){ history.back(); return; } $("book-reader").classList.add("hidden"); $("book-list").classList.remove("hidden"); const f=$("book-r-frame"); if(f) f.remove(); _bookText=""; }
 function bookPage(d){ const total=Math.max(1,Math.ceil(_bookText.length/BOOK_CHUNK)); _bookPg=Math.max(0,Math.min(total-1,_bookPg+d)); renderBookText(); window.scrollTo(0,0); }
 function renderBookText(){ const total=Math.max(1,Math.ceil(_bookText.length/BOOK_CHUNK));
  $("book-r-body").innerHTML=`<div id="book-r-text" style="font-size:${_bookFont}px;line-height:1.9;white-space:pre-wrap;word-break:break-word;background:#fffdf5;border:1px solid #fde68a;border-radius:14px;padding:14px;max-height:68vh;overflow:auto;">${esc(_bookText.slice(_bookPg*BOOK_CHUNK,(_bookPg+1)*BOOK_CHUNK))}</div>`;
  $("book-r-nav").classList.toggle("hidden",total<=1); $("book-r-pg").textContent=`অংশ ${bn(_bookPg+1)} / ${bn(total)}`; }
-async function openBook(i){ const b=BOOKS[i]; if(!b) return; const kind=bookKind(b);
+async function openBook(i){ const b=BOOKS[i]; if(!b) return; const kind=bookKind(b); if(!_navRestoring && _curState.sub!=="book") _navPush({view:"islamic",isl:"books",sub:"book",modal:null});
  $("book-list").classList.add("hidden"); $("book-reader").classList.remove("hidden");
  $("book-r-title").textContent=b.t; $("book-r-src").textContent=b.s; $("book-r-sum").textContent=bookSummary(b);
  $("book-r-nav").classList.add("hidden"); $("book-r-note").innerHTML="";
@@ -3800,19 +3928,19 @@ function buildSettingsPages(){
   if(hubHead)new MutationObserver(syncAdmin).observe(hubHead,{attributes:true,attributeFilter:["class"]});
   syncAdmin(); if(typeof updateApprovalBadges==="function")updateApprovalBadges();
 }
-function openSetting(id){_setScrollY=window.scrollY;location.hash="settings/"+id;}
-function settingsBack(){if(location.hash.startsWith("#settings/"))history.back();else applySettingsHash();}
-function applySettingsHash(){
+function openSetting(id){_setScrollY=window.scrollY;_navPush({view:"profile",settings:id,modal:null});applySettingsHash(id);}
+function settingsBack(){if(_curState.settings)history.back();else applySettingsHash(null);}
+function applySettingsHash(idOverride){
   buildSettingsPages();
   const view=$("view-profile"); if(!view)return;
-  const m=location.hash.match(/^#settings\/(s\d+)$/);
+  const m=(idOverride===undefined)?location.hash.match(/^#settings\/(s\d+)$/):(idOverride?["",idOverride]:null);
   const page=m?$("set-page-"+m[1]):null;
   [...view.children].forEach(el=>{if(el.id!=="set-pages")el.style.display=page?"none":"";});
   document.querySelectorAll("#set-pages .set-page").forEach(p=>p.classList.toggle("hidden",p!==page));
   if(page){window.scrollTo(0,0);}
   else if(_setScrollY){const y=_setScrollY;_setScrollY=0;requestAnimationFrame(()=>window.scrollTo(0,y));}
 }
-window.addEventListener("hashchange",()=>{if(curView==="profile")applySettingsHash();});
+window.addEventListener("hashchange",()=>{ if(_navRestoring) return; const m=location.hash.match(/^#settings\/(s\d+)$/); if(m && curView==="profile" && _curState.settings!==m[1]){ _curState={..._curState,settings:m[1]}; applySettingsHash(m[1]); } });
 document.addEventListener("DOMContentLoaded",()=>{
   try{applyFontScale();}catch(e){}
   try{buildSettingsPages();}catch(e){}
