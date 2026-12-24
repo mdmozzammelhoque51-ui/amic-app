@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#0b4c84">
-<meta name="amic-version" content="2026.12.19-clean-ledger-contact1">
+<link rel="preconnect" href="https://script.google.com" crossorigin><link rel="dns-prefetch" href="https://script.google.com">
+<meta name="amic-version" content="2026.12.24-safety-lock-speed1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AMIC App">
 <link rel="manifest" href="manifest.json">
@@ -962,8 +963,19 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
               <div><label class="lbl">উসুল বাকি (৳)</label><input type="number" id="fb-rec"></div>
               <div><label class="lbl">হাতে উদ্বৃত্ত (৳)</label><input type="number" id="fb-cash"></div>
             </div>
+            <div id="entry-totals" class="t11 p2" style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;">এন্ট্রি থেকে হিসাব লোড হচ্ছে...</div>
+            <p class="t11 mut">উপরের ঘরগুলো প্রারম্ভিক জেরের জন্য। বদলালে কারণ লিখতে হবে, অডিটে থাকবে।</p>
             <button type="submit" class="btn b-green bsm">আর্থিক হিসাব সেভ করুন</button>
           </form>
+        </div>
+
+                <div class="card-3d" style="border-left:4px solid #0b4c84;">
+          <h4 class="t14 eb navy mb2">🔒 মাস বন্ধ / লক ও ব্যাকআপ</h4>
+          <p class="t11 mut mb2">মাস বন্ধ করলে ওই মাসের ব্যয়/ডোনেশন/কিস্তি টিক আর বদলানো যাবে না। খুলতে পারবেন শুধু মূল পরিচালক, কারণ লিখে।</p>
+          <div class="grid c2 mc1 g2 mb2"><input type="month" id="lock-month"><div class="flex g2"><button onclick="toggleMonthLock(true)" class="btn bsm b-navy f1">🔒 মাস বন্ধ করুন</button><button onclick="toggleMonthLock(false)" class="btn bsm b-gray f1">🔓 খুলুন</button></div></div>
+          <div id="lock-list" class="t12 mb2"></div>
+          <div class="flex g2 wrap"><button onclick="downloadBackup()" class="btn bsm b-gold">💾 এখনই ব্যাকআপ নিন</button><button onclick="setReport('month');printReport()" class="btn bsm b-navy">🖨️ মাসিক রিপোর্ট PDF</button></div>
+          <div id="backup-hint2" class="t11 mut mt2"></div>
         </div>
 
         <div class="card-3d"><h4 class="t14 eb navy mb2"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h9M18 7h1M5 17h3M12 17h7"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></span>অনুমতি</h4><div id="perm-switches" class="flex col"></div><button onclick="savePerms()" class="btn b-navy bsm w100 mt3">পারমিশন সেভ করুন</button></div>
@@ -1215,7 +1227,7 @@ function anim(id, val, pref = "৳ ") {
   const el = $(id); if (!el) return;
   if (el._raf) cancelAnimationFrame(el._raf);
   if (hideM && pref.includes("৳")) { el.textContent = "৳ ••••••"; return; }
-  const end = num(val), dur = 550, t0 = performance.now();
+  const end = num(val), dur = 350, t0 = performance.now();
   el.textContent = pref + bn(0);
   function fr(now) {
     const p = Math.min((now - t0) / dur, 1), e = 1 - Math.pow(1 - p, 4);
@@ -1443,7 +1455,7 @@ function syncLive(show, manual){
   if(manual) toast("আপডেট হচ্ছে, একটু পরেই নতুন তথ্য আসবে...");
   if(show) _syncQueuedShow = true;
   if(_syncTimer) return Promise.resolve();
-  const wait = manual ? 0 : (show ? 1200 : 400);
+  const wait = manual ? 0 : (show ? 600 : 250);
   _syncTimer = setTimeout(()=>{ _syncTimer=null; const sh=_syncQueuedShow; _syncQueuedShow=false; _syncLiveNow(sh); }, wait);
   return Promise.resolve();
 }
@@ -1901,7 +1913,7 @@ function renderDues(){ const box=$("ip-due"); if(!box||!appData) return; const n
   <div class="grid c3 mc1 g1"><label class="flex aic g1 t12 b p2" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;"><input type="radio" name="due-chan" value="GMAIL" style="width:auto;"> শুধু Gmail</label>
   <label class="flex aic g1 t12 b p2" style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;"><input type="radio" name="due-chan" value="WHATSAPP" style="width:auto;"> শুধু WhatsApp</label>
   <label class="flex aic g1 t12 b p2" style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;"><input type="radio" name="due-chan" value="BOTH" checked style="width:auto;"> Gmail + WhatsApp উভয়ই</label></div>
-  <div class="flex g2 wrap"><button onclick="printDues()" class="btn bsm b-navy">🖨️ বকেয়া তালিকা প্রিন্ট</button>
+  <div class="flex g2 wrap"><button onclick="printDues()" class="btn bsm b-navy">🖨️ বকেয়া তালিকা PDF / প্রিন্ট</button><button onclick="setReport('month');printReport()" class="btn bsm b-soft">🖨️ মাসিক রিপোর্ট PDF</button>
   <button onclick="msgAllDues()" class="btn bsm b-green">✉️ সবাইকে এক ক্লিকে মেসেজ</button></div>
   <div id="due-all-list" class="flex col g1"></div></div><div id="due-list" class="flex col g2"></div><div id="due-print" class="hidden"></div>`; }
  const _lm=(typeof ledgerMode!=="undefined"&&ledgerMode==="kisti")?"kisti":"invest";
@@ -1918,7 +1930,7 @@ function renderDues(){ const box=$("ip-due"); if(!box||!appData) return; const n
    <div class="t11 mut">কিস্তি ৳${bn(r.exp)} • দেওয়া ৳${bn(r.paid)} • বকেয়া ৳${bn(r.unpaid)}${r.fine?` • জরিমানা ৳${bn(r.fine)} (প্রতি হাজারে ৫ টাকা)`:""}${r.phone?` • 📱 ${esc(r.phone)}`:""}</div>
    <div class="flex g2 wrap"><button onclick="sendDueMsg(${i},'WA')" class="btn bsm b-green">💬 WhatsApp-এ মেসেজ${r.phone?"":" (নম্বর নেই)"}</button>
    <button onclick="sendDueMsg(${i},'GMAIL')" class="btn bsm b-soft">✉️ Gmail-এ মেসেজ${r.email?"":" (Gmail নেই)"}</button>
-   <button onclick="copyDueMsg(${i})" class="btn bsm b-gray">📋 মেসেজ কপি</button>
+   ${r.phone?`<a href="tel:${esc(String(r.phone).replace(/[^0-9+]/g,""))}" class="btn bsm b-navy" style="text-decoration:none;">📞 কল করুন</a>`:""}<button onclick="copyDueMsg(${i})" class="btn bsm b-gray">📋 মেসেজ কপি</button>
    <button onclick="toggleDuePin(${i})" class="btn bsm ${_duePins().includes(r.key)?"b-gold":"b-gray"}">${_duePins().includes(r.key)?"📌 পিন করা (খুলতে চাপুন)":"📌 পিন করুন"}</button></div></div>`; }).join("")
  :`<div class="card tc mut t12">আলহামদুলিল্লাহ, এই মাসে কারো বকেয়া নেই।</div>`); }
 function printDues(){ const {rows,mo,yr,day,t}=computeDues(); const tot=rows.reduce((a,r)=>a+r.total,0);
@@ -2177,7 +2189,7 @@ function printReport(){ if(!appData) return; const r=reportData();
  <tr><th colspan="2">নিট (আয় − ব্যয়)</th><th colspan="2">৳ ${bn(r.inc-r.exp)}</th></tr></tbody></table>
  <div style="margin-top:36px;display:flex;justify-content:space-between"><span>প্রস্তুতকারী: ____________</span><span>পরিচালক: ____________</span></div>`;
  $("report-print").classList.remove("hidden"); printTarget("report-print"); setTimeout(()=>$("report-print").classList.add("hidden"),600); }
-async function addSeparate(kind,e){ e.preventDefault(); showLoad("সংরক্ষণ হচ্ছে..."); let r;
+async function addSeparate(kind,e){ e.preventDefault(); if(kind!=="NOTICE"&&typeof guardMonth==="function"&&!guardMonth(new Date().toISOString().slice(0,10))) return; showLoad("সংরক্ষণ হচ্ছে..."); let r;
   if(kind==="EXPENSE") r=await api({action:"addOrEditExpense",authPhone:currentUser.WhatsApp,authToken,title:$("ex-tit").value.trim(),amount:$("ex-amt").value||0,note:$("ex-nt").value.trim()});
   else if(kind==="NOTICE"){ const days=Number((($("nt-days")||{}).value)||5); const meta={days,hidden:false,createdAt:Date.now(),hideAfter:days>0?Date.now()+days*864e5:0};
     r=await api({action:"addCommunityPost",authPhone:currentUser.WhatsApp,authToken,type:"NOTICE",title:(($("nt-pri")||{}).value||"")+$("nt-tit").value.trim(),body:noticeBodyWithMeta((($("nt-body")||{}).value||"").trim(),meta),extraUrl:(($("nt-url")||{}).value||"").trim(),photoBase64:ntPhoto||""}); if(r.ok) ntPhoto=""; }
@@ -2489,11 +2501,11 @@ async function removeCoAdmin(id) {
 
 async function admApprovePay(id) { if (!confirm("PAID অনুমোদন ও PDF তৈরি করবেন?")) return; showLoad("PDF ভাউচার তৈরি হচ্ছে..."); const r = await api({ action: "approvePayment", authPhone: currentUser.WhatsApp, authToken, paymentId: id }); hideLoad(); if (!r.ok) return toast(r.error, true); toast(`রশিদ ${r.voucher.receiptNo} তৈরি হয়েছে!`); openVoucher(r.voucher); syncLive(true); }
 async function admRejectPay(id) { const rs = prompt("বাতিলের কারণ:", "টাকা পাওয়া যায়নি"); if (rs === null) return; showLoad("আপডেট হচ্ছে..."); const r = await api({ action: "rejectPayment", authPhone: currentUser.WhatsApp, authToken, paymentId: id, reason: rs }); hideLoad(); toast(r.message || r.error, !r.ok); if (r.ok) syncLive(true); }
-async function admStatus(mId, mode, sh) { if (mId === "AM-07") return toast("মূল পরিচালককে পরিবর্তন করা যাবে না!", true); if (mode === "DELETE" && !confirm("সদস্যকে স্থায়ীভাবে ডিলিট করবেন?")) return; showLoad("আপডেট হচ্ছে..."); const r = await api({ action: "manageMemberStatus", authPhone: currentUser.WhatsApp, authToken, memberId: mId, mode, shares: sh }); hideLoad(); if (!r.ok) return toast(r.error, true); closeModal("m-modal"); toast(r.message); syncLive(true); }
+async function admStatus(mId, mode, sh) { if (mId === "AM-07") return toast("মূল পরিচালককে পরিবর্তন করা যাবে না!", true); let _delReason=""; if (mode === "DELETE") { _delReason=(prompt("সদস্য ডিলিটের কারণ নিজে লিখুন (অডিটের জন্য):","")||"").trim(); if(_delReason.length<4) return toast("কারণ না লিখলে ডিলিট হবে না",true); if(!confirm("স্থায়ীভাবে ডিলিট নিশ্চিত?\nকারণ: "+_delReason)) return; } showLoad("আপডেট হচ্ছে..."); const r = await api({ action: "manageMemberStatus", authPhone: currentUser.WhatsApp, authToken, memberId: mId, mode, shares: sh, reason:_delReason }); hideLoad(); if (!r.ok) return toast(r.error, true); closeModal("m-modal"); toast(r.message); syncLive(true); }
 async function admPass(mId) { const t = prompt("নতুন অস্থায়ী পাসওয়ার্ড:", "123456"); if (!t) return; showLoad("রিসেট হচ্ছে..."); const r = await api({ action: "adminResetPassword", authPhone: currentUser.WhatsApp, authToken, memberId: mId, tempPassword: t }); hideLoad(); toast(r.message || r.error, !r.ok); }
 function openEditMem(mId) { const m = appData.members.find(x => x.MemberID === mId); if (!m) return; $("em-id").value = m.MemberID; $("em-nm").value = m.Name; $("em-fn").value = m.FatherName; $("em-sh").value = m.Shares; $("em-dg").value = m.Designation; $("em-com").checked = String(m.Committee).toUpperCase() === "YES"; $("em-wa").value = m.WhatsApp; $("em-em").value = m.Email; $("em-vl").value = m.Village; $("em-po").value = m.PostOffice; $("em-th").value = m.Thana; $("em-ds").value = m.District; openModal("em-modal"); }
 async function submitEditMem(e) { e.preventDefault(); showLoad("সেভ হচ্ছে..."); const r = await api({ action: "editMember", authPhone: currentUser.WhatsApp, authToken, memberId: $("em-id").value, name: $("em-nm").value.trim(), fatherName: $("em-fn").value.trim(), shares: Number($("em-sh").value), designation: $("em-dg").value, committee: $("em-com").checked, whatsapp: $("em-wa").value.trim(), email: $("em-em").value.trim(), village: $("em-vl").value.trim(), postOffice: $("em-po").value.trim(), thana: $("em-th").value.trim(), district: $("em-ds").value.trim() }); hideLoad(); if (!r.ok) return toast(r.error, true); closeModal("em-modal"); closeModal("m-modal"); toast(r.message); syncLive(true); }
-async function saveFinBase(e) { e.preventDefault(); showLoad("সেভ হচ্ছে..."); const r = await api({ action: "updateFinancialBase", authPhone: currentUser.WhatsApp, authToken, baseCapital: $("fb-cap").value, baseProfit: $("fb-prof").value, baseInvested: $("fb-inv").value, baseReceivable: $("fb-rec").value, baseCashSurplus: $("fb-cash").value }); hideLoad(); toast(r.message || r.error, !r.ok); if (r.ok) syncLive(true); }
+async function saveFinBase(e) { e.preventDefault(); const _fr=(prompt("হিসাবের প্রারম্ভিক জের বদলের কারণ লিখুন (অডিটের জন্য):","")||"").trim(); if(_fr.length<4) return toast("কারণ না লিখলে সেভ হবে না",true); showLoad("সেভ হচ্ছে..."); const r = await api({ action: "updateFinancialBase", authPhone: currentUser.WhatsApp, authToken, reason:_fr, baseCapital: $("fb-cap").value, baseProfit: $("fb-prof").value, baseInvested: $("fb-inv").value, baseReceivable: $("fb-rec").value, baseCashSurplus: $("fb-cash").value }); hideLoad(); toast(r.message || r.error, !r.ok); if (r.ok) syncLive(true); }
 async function savePerms() {
   const oldCo = (appData.publicInfo && appData.publicInfo.permissions && appData.publicInfo.permissions.coAdmins) || [];
   const p = { dashboardFinance:$("pm-dashboardFinance").value, membersInfo:$("pm-membersInfo").value, rewardPoints:$("pm-rewardPoints").value, investments:$("pm-investments").value, schedule1530:$("pm-schedule1530").value, customerQueue:$("pm-customerQueue").value, expenses:$("pm-expenses").value, donationFund:$("pm-donationFund").value, docVault:$("pm-docVault").value, allowRegistration:$("pm-reg").checked, allowPaymentForm:$("pm-pay").checked, requireDocPhotos:$("pm-doc").checked, maintenanceMode:$("pm-mnt").checked, coAdmins: oldCo };
@@ -2554,12 +2566,12 @@ async function sendBroadcast(e) {
 }
 async function addInvSubmit(e) { e.preventDefault(); showLoad("সেভ হচ্ছে..."); const r = await api({ action: "addInvestment", authPhone: currentUser.WhatsApp, authToken, customerName: $("ai-cn").value.trim(), customerPhone: $("ai-cp").value.trim(), customerAddress: $("ai-ca").value.trim(), productName: $("ai-pr").value.trim(), purchasePrice: $("ai-cost").value, months: $("ai-mo").value, profitRate: $("ai-rt").value, installmentDay: $("ai-day").value, wakeelName: $("ai-wk").value.trim(), guarantor: ($("ai-guar") ? $("ai-guar").value.trim() : ""), guarantorName: ($("ai-guar") ? $("ai-guar").value.trim() : ""), witness1: $("ai-w1").value.trim(), witness2: $("ai-w2").value.trim(), docStampBase64: dImgs.stamp || "", docNidBase64: dImgs.nid || "", docProductBase64: dImgs.prod || "", docHandoverBase64: dImgs.hand || "", docExtraBase64: dImgs.extra || "" }); hideLoad(); toast(r.message || r.error, !r.ok); if (r.ok) { e.target.reset(); dImgs = {}; syncLive(true); } }
 async function recInv(id, amt) { if (!confirm(`৳${bn(amt)} কিস্তি রেকর্ড করবেন?`)) return; const r = await api({ action: "recordInvestPayment", authPhone: currentUser.WhatsApp, authToken, investId: id, amount: amt }); toast(r.message || r.error, !r.ok); if (r.ok) syncLive(true); }
-async function togSch(id) { const r = await api({ action: "toggleScheduleStatus", authPhone: currentUser.WhatsApp, authToken, id }); if (r.ok) syncLive(true); }
-async function resetSch(d) { if (!confirm(`${d} তারিখের তালিকা নতুন মাসের জন্য রিসেট করবেন?`)) return; const r = await api({ action: "toggleScheduleStatus", authPhone: currentUser.WhatsApp, authToken, resetDay: d }); if (r.ok) syncLive(true); }
+async function togSch(id) { if(typeof guardMonth==="function"&&!guardMonth(new Date().toISOString().slice(0,10))) return; const r = await api({ action: "toggleScheduleStatus", authPhone: currentUser.WhatsApp, authToken, id }); if (r.ok) syncLive(true); }
+async function resetSch(d) { if(typeof guardMonth==="function"&&!guardMonth(new Date().toISOString().slice(0,10))) return; if (!confirm(`${d} তারিখের তালিকা নতুন মাসের জন্য রিসেট করবেন? আগের মাস বন্ধ/লক থাকলে রিসেট হবে না।`)) return; const r = await api({ action: "toggleScheduleStatus", authPhone: currentUser.WhatsApp, authToken, resetDay: d }); if (r.ok) syncLive(true); }
 async function qDec(id, dec) { const r = await api({ action: "updateQueueDecision", authPhone: currentUser.WhatsApp, authToken, id, decision: dec }); if (r.ok) syncLive(true); }
 async function addMemberSubmit(e) { e.preventDefault(); showLoad("যুক্ত হচ্ছে..."); const r = await api({ action: "addMember", authPhone: currentUser.WhatsApp, authToken, name: $("am-n").value.trim(), fatherName: $("am-f").value.trim(), shares: $("am-s").value, designation: $("am-d").value, whatsapp: $("am-p").value.trim() }); hideLoad(); toast(r.message || r.error, !r.ok); if (r.ok) { e.target.reset(); syncLive(true); } }
 async function addExpDonNot(e) { e.preventDefault(); const t = $("ed-type").value; showLoad("সংরক্ষণ হচ্ছে..."); let r; if (t === "EXPENSE") r = await api({ action: "addOrEditExpense", authPhone: currentUser.WhatsApp, authToken, title: $("ed-tit").value.trim(), amount: $("ed-amt").value || 0, note: $("ed-nt").value.trim() }); else if (t === "NOTICE") r = await api({ action: "addCommunityPost", authPhone: currentUser.WhatsApp, authToken, type: "NOTICE", title: $("ed-tit").value.trim() }); else r = await api({ action: "addDonation", authPhone: currentUser.WhatsApp, authToken, type: t === "DON_IN" ? "INCOME" : "EXPENSE", donorOrReceiver: $("ed-tit").value.trim(), amount: $("ed-amt").value || 0, reason: $("ed-nt").value.trim() }); hideLoad(); toast(r.message || r.error, !r.ok); if (r.ok) { e.target.reset(); syncLive(true); } }
-async function delRow(action, id) { const reason=prompt("ডিলিটের কারণ লিখুন (অডিট লগের জন্য):","ভুল এন্ট্রি"); if(reason===null) return; if(!reason.trim()) return toast("কারণ লিখুন",true); const r = await api({ action, authPhone: currentUser.WhatsApp, authToken, id, reason:reason.trim() }); toast(r.message || r.error, !r.ok); if (r.ok) syncLive(true); }
+async function delRow(action, id) { const reason=prompt("ডিলিটের কারণ নিজে লিখুন (অডিট লগের জন্য, কমপক্ষে ৪ অক্ষর):",""); if(reason===null) return; if(reason.trim().length<4) return toast("স্পষ্ট কারণ লিখুন, তারপর ডিলিট হবে",true); if(!confirm("কারণসহ ডিলিট নিশ্চিত করছেন?\nকারণ: "+reason.trim())) return; const r = await api({ action, authPhone: currentUser.WhatsApp, authToken, id, reason:reason.trim() }); toast(r.message || r.error, !r.ok); if (r.ok) syncLive(true); }
 async function appPost(id, status) { const r = await api({ action: "approveCommunityPost", authPhone: currentUser.WhatsApp, authToken, id, status }); if (r.ok) syncLive(true); }
 async function saveRules() { showLoad("সেভ হচ্ছে..."); const r = await api({ action: "updateSettings", authPhone: currentUser.WhatsApp, authToken, joinCode: $("st-jc").value.trim(), rules: $("st-rl").value }); hideLoad(); toast(r.message || r.error, !r.ok); if (r.ok) syncLive(true); }
 async function downloadBackup() { showLoad("ব্যাকআপ তৈরি হচ্ছে..."); const r = await api({ action: "getBackupData", authPhone: currentUser.WhatsApp, authToken }); hideLoad(); if (!r.ok) return toast(r.error, true); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(r.backup, null, 2)], { type: "application/json" })); a.download = `AMIC_Backup_${new Date().toISOString().slice(0,10)}.json`; a.click(); try{localStorage.setItem("amic_last_backup",String(Date.now()));}catch(e){} }
@@ -3453,6 +3465,40 @@ async function downloadCard() {
 }
 
 
+
+// ===== 2026-12-24: month lock, entry totals, backup reminder =====
+function lockedMonths(){ try{ const p=appData&&appData.publicInfo&&appData.publicInfo.permissions; if(p&&Array.isArray(p.lockedMonths)) return p.lockedMonths; }catch(e){}
+  try{ return JSON.parse(localStorage.getItem("amic_locked_months")||"[]"); }catch(e){ return []; } }
+function isMonthLocked(ym){ return lockedMonths().includes(String(ym||"").slice(0,7)); }
+function guardMonth(dateStr){ const ym=String(dateStr||"").slice(0,7); if(ym&&isMonthLocked(ym)){ toast("🔒 "+ym+" মাস বন্ধ/লক করা আছে — এই মাসের হিসাব বদলানো যাবে না। দরকার হলে মূল পরিচালক কারণ লিখে খুলবেন।",true); return false; } return true; }
+async function toggleMonthLock(lock){ const inp=$("lock-month"); const ym=(inp&&inp.value)||new Date().toISOString().slice(0,7);
+  if(!lock&&!isSuperDirector()) return toast("মাস খুলতে পারবেন শুধু মূল পরিচালক",true);
+  const reason=(prompt((lock?"মাস বন্ধ":"মাস খোলা")+"র কারণ লিখুন (অডিটের জন্য):","")||"").trim();
+  if(reason.length<4) return toast("কারণ না লিখলে হবে না",true);
+  let list=lockedMonths().filter(x=>x!==ym); if(lock) list.push(ym); list.sort();
+  let serverOk=false;
+  try{ const perms=Object.assign({},(appData&&appData.publicInfo&&appData.publicInfo.permissions)||{},{lockedMonths:list,monthLockReason:reason,monthLockBy:(currentUser&&currentUser.Name)||"",monthLockAt:new Date().toISOString()});
+    const r=await api({action:"updatePermissions",authPhone:currentUser.WhatsApp,authToken,permissions:perms}); serverOk=!!(r&&r.ok);
+    if(serverOk&&appData&&appData.publicInfo) appData.publicInfo.permissions=perms; }catch(e){}
+  try{ localStorage.setItem("amic_locked_months",JSON.stringify(list)); }catch(e){}
+  toast(serverOk?((lock?"🔒 মাস বন্ধ হয়েছে: ":"🔓 মাস খোলা হয়েছে: ")+ym):((lock?"মাস বন্ধ এই ফোনে সেভ হয়েছে, সার্ভারে নিশ্চিত হয়নি: ":"মাস খোলা এই ফোনে সেভ হয়েছে, সার্ভারে নিশ্চিত হয়নি: ")+ym),!serverOk);
+  renderMonthLock(); if(serverOk) syncLive(true); }
+function renderMonthLock(){ const box=$("lock-list"); if(!box) return; const list=lockedMonths();
+  const inp=$("lock-month"); if(inp&&!inp.value) inp.value=new Date().toISOString().slice(0,7);
+  box.innerHTML=list.length?("বন্ধ মাস: "+list.map(x=>'<span class="pill b-gray">🔒 '+esc(x)+'</span>').join(" ")):'<span class="mut">কোনো মাস বন্ধ করা নেই।</span>';
+  const bh=$("backup-hint2"); if(bh){ const lb=Number(localStorage.getItem("amic_last_backup")||0);
+    bh.textContent=lb?("শেষ ব্যাকআপ: "+new Date(lb).toLocaleDateString("bn-BD")+(Date.now()-lb>30*864e5?" — ৩০ দিনের বেশি, আবার ব্যাকআপ নিন।":"")):"এখনো এই ফোন থেকে ব্যাকআপ নেওয়া হয়নি।"; }
+  renderEntryTotals(); }
+function renderEntryTotals(){ const box=$("entry-totals"); if(!box||!appData) return;
+  const sum=(a,f)=> (a||[]).filter(f||(()=>true)).reduce((x,y)=>x+Number(y.Amount||0),0);
+  const paid=sum(appData.payments,x=>x.Status==="PAID"), exp=sum(appData.expenses), donIn=sum(appData.donations,d=>d.Type!=="EXPENSE"), donOut=sum(appData.donations,d=>d.Type==="EXPENSE");
+  box.innerHTML="<b>এন্ট্রি থেকে হিসাব (নিজে যোগ করা):</b> অনুমোদিত জমা ৳"+bn(paid)+" • ব্যয় ৳"+bn(exp)+" • ডোনেশন আয় ৳"+bn(donIn)+" • ডোনেশন ব্যয় ৳"+bn(donOut)+"<br><span class='mut'>ড্যাশবোর্ডের সংখ্যার সাথে না মিললে প্রারম্ভিক জের/বাদ পড়া এন্ট্রি দেখুন।</span>"; }
+let _backupReminded=false;
+function backupReminder(){ if(_backupReminded||!currentUser||!(typeof isUserAdmin==="function"&&isUserAdmin())) return;
+  const lb=Number(localStorage.getItem("amic_last_backup")||0);
+  if(!lb||Date.now()-lb>30*864e5){ _backupReminded=true; toast("💾 ব্যাকআপ মনে করিয়ে দিচ্ছি: পরিচালনা প্যানেল থেকে পূর্ণ ব্যাকআপ ডাউনলোড করে রাখুন (মাসে অন্তত একবার)।"); } }
+setInterval(()=>{ try{ renderMonthLock(); backupReminder(); }catch(e){} },6000);
+document.addEventListener("DOMContentLoaded",()=>setTimeout(()=>{try{renderMonthLock();}catch(e){}},1200));
 </script>
 </body>
 </html>
