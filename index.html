@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#0b4c84">
 <link rel="preconnect" href="https://script.google.com" crossorigin><link rel="dns-prefetch" href="https://script.google.com">
-<meta name="amic-version" content="2026.12.24-dini-amol1">
+<meta name="amic-version" content="2026.12.24-settings-pages1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AMIC App">
 <link rel="manifest" href="manifest.json">
@@ -276,6 +276,31 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
 #view-islamic #book-list .card-3d:active,#view-islamic #duas-container .card-3d:active,#view-islamic #amal-checklist>*:active{background:linear-gradient(160deg,#fef3c7,#fde68a);border-color:#f59e0b;transform:scale(.99)}
 #view-islamic [id^="zk-"]:active{background:linear-gradient(140deg,#b45309,#f59e0b);color:#fff}
 #view-islamic #book-cats .btn:active{background:linear-gradient(140deg,#065f46,#059669);color:#fff}
+
+/* ===== Settings Facebook-style pages 2026-12-24 ===== */
+#set-home{display:flex;flex-direction:column;gap:14px}
+.set-group{background:#fff;border:1px solid #dbe7f3;border-radius:20px;overflow:hidden;box-shadow:0 12px 28px -12px rgba(4,30,56,.28),inset 0 1px 0 #fff}
+.set-group-title{padding:13px 16px 9px;font-size:12px;font-weight:800;letter-spacing:.4px;color:#075985;text-transform:none;background:linear-gradient(120deg,#eff6ff,#fffbeb)}
+.set-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:0;border-top:1px solid #eef2f7;padding:13px 15px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,transform .12s}
+.set-row:first-of-type{border-top:0}
+.set-row:active{background:linear-gradient(120deg,#fef3c7,#ffedd5);transform:scale(.992)}
+.set-row-ico{width:42px;height:42px;flex:0 0 42px;border-radius:13px;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(145deg,#0b4c84,#1565c0);box-shadow:0 6px 14px rgba(11,76,132,.32),inset 0 1px 0 #ffffff66;font-size:19px}
+.set-row-ico .set-ico{background:transparent;border:0;box-shadow:none;color:#fff;width:auto;height:auto;flex:none;margin:0}
+.set-row-ico .set-ico svg{width:21px;height:21px}
+.set-row:nth-child(3n) .set-row-ico{background:linear-gradient(145deg,#065f46,#059669);box-shadow:0 6px 14px rgba(5,150,105,.32),inset 0 1px 0 #ffffff66}
+.set-row:nth-child(4n) .set-row-ico{background:linear-gradient(145deg,#b45309,#f59e0b);box-shadow:0 6px 14px rgba(245,158,11,.35),inset 0 1px 0 #ffffff66}
+.set-row-main{flex:1;min-width:0}
+.set-row-title{display:block;font-size:14.5px;font-weight:800;color:#0f2f4d;line-height:1.35;white-space:normal;overflow:visible}
+.set-row-sub{display:block;font-size:11.5px;color:#64748b;margin-top:2px;line-height:1.4}
+.set-chev{font-size:24px;line-height:1;color:#94a3b8;font-weight:700;flex:none}
+.set-page{display:flex;flex-direction:column;gap:12px;animation:setPageIn .22s ease-out}
+@keyframes setPageIn{from{opacity:.35;transform:translateX(18px)}to{opacity:1;transform:none}}
+.set-page-head{display:flex;align-items:center;gap:11px;background:linear-gradient(130deg,#041e38,#0b4c84 65%,#065f46);color:#fff;border:1.5px solid #d4af37;border-radius:18px;padding:12px 14px;box-shadow:0 12px 26px -10px rgba(4,30,56,.55)}
+.set-back{width:40px;height:40px;flex:0 0 40px;border-radius:50%;border:1.5px solid #fbbf24;background:rgba(255,255,255,.12);color:#fde68a;font-size:24px;font-weight:800;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.set-back:active{background:#f59e0b;color:#fff;transform:scale(.94)}
+.set-page-title{font-size:16px;font-weight:800;line-height:1.35;min-width:0}
+.set-page .set-orig-title{display:none!important}
+#set-pages:empty{display:none}
 </style>
 <link rel="preconnect" href="https://script.google.com" crossorigin><link rel="dns-prefetch" href="https://script.google.com"></head>
 <body>
@@ -1562,7 +1587,9 @@ function goView(v) {
   $("sub-title").textContent = VIEW_TITLES[v] || "";
   ["home","pay","islamic","profile"].forEach(b => $("bn-" + b).classList.toggle("active", b === v));
   if(_dirtyViews.has(v)) _renderView(v);
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  if(v==="profile" && typeof applySettingsHash==="function") applySettingsHash();
+  else if(location.hash.startsWith("#settings/")) history.replaceState(null,"",location.pathname+location.search);
+  if(!(v==="profile" && location.hash.startsWith("#settings/"))) window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function renderApp() {
@@ -3263,7 +3290,8 @@ function renderNotifBoard(notices){
 function markNotifsRead(){ const ids=(appData.community||[]).filter(c=>noticeOnDashboard(c)).map(n=>String(n.ID||n.Title));
   try{localStorage.setItem("amic_notif_seen",JSON.stringify(ids));}catch(e){} renderNotifBoard((appData.community||[]).filter(c=>c.Type==="NOTICE"&&c.Status==="ACTIVE")); toast("সব নোটিফিকেশন পড়া হয়েছে"); }
 function filterSettings(){ const q=(($("set-q")||{}).value||"").trim();
-  document.querySelectorAll("#view-profile details.set-acc").forEach(d=>{ const hit=!q||d.textContent.includes(q); d.style.display=hit?"":"none"; if(q&&hit) d.open=true; }); }
+  document.querySelectorAll("#set-home .set-row").forEach(r=>{ const hit=!q||(r.dataset.search||"").includes(q); r.style.display=hit?"":"none"; });
+  document.querySelectorAll("#set-home .set-group").forEach(g=>{ const any=[...g.querySelectorAll(".set-row")].some(r=>r.style.display!=="none"); g.style.display=any?"":"none"; }); }
 function setFontScale(v){ try{localStorage.setItem("amic_font_scale",String(v));}catch(e){} applyFontScale(); toast("লেখার আকার বদল হয়েছে"); }
 function applyFontScale(){ const v=Number(localStorage.getItem("amic_font_scale")||1); const el=$("app-screen"); if(el) el.style.zoom=v===1?"":String(v); }
 function exportCsv(kind){ const rows = kind==="members" ? (appData.members||[]).map(m=>[m.MemberID,m.Name,m.Designation,m.Shares,m.WhatsApp,m.Village,m.Thana,m.District])
@@ -3367,21 +3395,69 @@ function renderMgr(){ const list=$("mgr-list"); if(!list||!appData) return;
   list.innerHTML=out.length?out.map(x=>x.html).join(""):'<div class="t12 mut tc p2">কিছু পাওয়া যায়নি</div>';
 }
 
+/* ===== Settings: Facebook-style list -> separate page per setting ===== */
+let _setScrollY=0,_setBuilt=false;
+const SET_SUBS=[["ডিজিটাল কার্ড","আপনার সদস্য কার্ড দেখুন ও ডাউনলোড করুন"],["পাসওয়ার্ড","পাসওয়ার্ড ও WhatsApp নম্বর বদলান"],["আমার তথ্য","নিজের তথ্য দেখুন ও ঠিক করুন"],["নিয়ম","সমিতির নিয়মাবলী ও সাহায্য"],["পরিচালনা প্যানেল","ব্যাকআপ ও পরিচালনার কাজ"],["অ্যাডমিন নিয়ন্ত্রণ","এডমিন বানানো বা বাদ দেওয়া"],["এডিট / ডিলিট","সব রেকর্ড এক জায়গা থেকে ঠিক করুন"],["নতুন সদস্য অনুমোদন","নতুন আবেদন যাচাই করুন"],["পোস্ট অনুমোদন","সদস্যদের পোস্ট যাচাই করুন"],["পেমেন্ট অনুমোদন","জমা টাকা যাচাই করুন"],["হিসাব এডিট","মূলধন ও লাভের হিসাব"],["মাস বন্ধ","মাস লক ও ব্যাকআপ"],["অনুমতি","কার কী অনুমতি থাকবে"],["পদবি","পদবি ও লিংক সাজান"],["সবাইকে মেসেজ","সব সদস্যকে বার্তা পাঠান"],["মুরাবাহা","মুরাবাহা হিসাব"],["নতুন সদস্য যোগ","নতুন সদস্য যোগ করুন"],["ব্যয়","ব্যয় যোগ করুন"],["ডোনেশন","ডোনেশন যোগ করুন"],["নোটিফিকেশন","নোটিশ বোর্ডে দিন"],["ব্র্যান্ডিং","লোগো, ছবি ও পরিচিতি"],["অডিট","কাজের ইতিহাস দেখুন"]];
+function _setSub(t){const f=SET_SUBS.find(x=>t.includes(x[0]));return f?f[1]:"চাপ দিয়ে খুলুন";}
+function buildSettingsPages(){
+  if(_setBuilt)return; const view=$("view-profile"); if(!view)return; _setBuilt=true;
+  const cards=[...view.querySelectorAll(".card-3d")];
+  const home=document.createElement("div"); home.id="set-home";
+  const pages=document.createElement("div"); pages.id="set-pages";
+  const gMine=document.createElement("div"); gMine.className="set-group";
+  gMine.innerHTML='<div class="set-group-title">আমার অ্যাকাউন্ট</div>';
+  const gAdmin=document.createElement("div"); gAdmin.className="set-group"; gAdmin.id="set-admin-group";
+  gAdmin.innerHTML='<div class="set-group-title">👑 পরিচালনা প্যানেল (শুধু অ্যাডমিন)</div>';
+  home.append(gMine,gAdmin);
+  const tools=$("set-tools"); tools.after(home); home.after(pages);
+  let n=0;
+  cards.forEach((c,i)=>{
+    if(i<2)return; /* যোগাযোগ কার্ড + সেটিংস খুঁজুন হোমেই থাকবে */
+    const h=c.querySelector("h3,h4"); if(!h)return;
+    n++; const id="s"+n; const isAdmin=!!c.closest("#admin-hub");
+    const title=(h.textContent||"সেটিংস").trim().replace(/\s+/g," ");
+    const page=document.createElement("div"); page.className="set-page hidden"; page.id="set-page-"+id; page.dataset.admin=isAdmin?"1":"";
+    const head=document.createElement("div"); head.className="set-page-head";
+    head.innerHTML='<button type="button" class="set-back" aria-label="ফিরে যান" onclick="settingsBack()">‹</button><div class="set-page-title"></div>';
+    head.querySelector(".set-page-title").textContent=title;
+    h.classList.add("set-orig-title");
+    page.appendChild(head); page.appendChild(c); pages.appendChild(page);
+    const row=document.createElement("button"); row.type="button"; row.className="set-row"; row.id="set-row-"+id;
+    row.dataset.search=title+" "+page.textContent;
+    const ico=h.querySelector(".set-ico");
+    row.innerHTML='<span class="set-row-ico"></span><span class="set-row-main"><span class="set-row-title"></span><span class="set-row-sub"></span></span><span class="set-chev">›</span>';
+    if(ico)row.querySelector(".set-row-ico").appendChild(ico.cloneNode(true));
+    else row.querySelector(".set-row-ico").textContent=(title.match(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u)||["⚙️"])[0];
+    row.querySelector(".set-row-title").textContent=title.replace(/^[\u{1F300}-\u{1FAFF}\u2600-\u27BF️\s]+/u,"");
+    row.querySelector(".set-row-sub").textContent=_setSub(title);
+    row.onclick=()=>openSetting(id);
+    (isAdmin?gAdmin:gMine).appendChild(row);
+    const sync=()=>{row.style.display=c.classList.contains("hidden")?"none":"";};
+    new MutationObserver(sync).observe(c,{attributes:true,attributeFilter:["class"]}); sync();
+  });
+  const hub=$("admin-hub"),hubHead=$("admin-hub-head");
+  if(hub&&hub.firstElementChild){const hh=hub.firstElementChild;hh.style.padding="12px 15px";gAdmin.insertBefore(hh,gAdmin.children[1]||null);}
+  const syncAdmin=()=>{const off=!hub||hub.classList.contains("hidden");gAdmin.style.display=off?"none":"";if(hub)hub.style.display="none";if(hubHead)hubHead.style.display="none";};
+  if(hub)new MutationObserver(syncAdmin).observe(hub,{attributes:true,attributeFilter:["class"]});
+  if(hubHead)new MutationObserver(syncAdmin).observe(hubHead,{attributes:true,attributeFilter:["class"]});
+  syncAdmin();
+}
+function openSetting(id){_setScrollY=window.scrollY;location.hash="settings/"+id;}
+function settingsBack(){if(location.hash.startsWith("#settings/"))history.back();else applySettingsHash();}
+function applySettingsHash(){
+  buildSettingsPages();
+  const view=$("view-profile"); if(!view)return;
+  const m=location.hash.match(/^#settings\/(s\d+)$/);
+  const page=m?$("set-page-"+m[1]):null;
+  [...view.children].forEach(el=>{if(el.id!=="set-pages")el.style.display=page?"none":"";});
+  document.querySelectorAll("#set-pages .set-page").forEach(p=>p.classList.toggle("hidden",p!==page));
+  if(page){window.scrollTo(0,0);}
+  else if(_setScrollY){const y=_setScrollY;_setScrollY=0;requestAnimationFrame(()=>window.scrollTo(0,y));}
+}
+window.addEventListener("hashchange",()=>{if(curView==="profile")applySettingsHash();});
 document.addEventListener("DOMContentLoaded",()=>{
   try{applyFontScale();}catch(e){}
-  document.querySelectorAll("#view-profile .card-3d").forEach((c,i)=>{
-    if(i<2)return; const h=c.querySelector("h3,h4"); if(!h)return;
-    const d=document.createElement("details"); d.className=c.className+" set-acc"; d.style.cssText=c.style.cssText; if(c.id)d.id=c.id;
-    const sm=document.createElement("summary"); sm.innerHTML=h.innerHTML; d.appendChild(sm);
-    [...c.childNodes].forEach(n=>{if(n!==h)d.appendChild(n)}); c.replaceWith(d);
-  });
-  // Exclusive accordion: opening one settings section closes every other one.
-  document.querySelectorAll("#view-profile details.set-acc").forEach(d=>{
-    d.addEventListener("toggle",()=>{
-      if(!d.open)return;
-      document.querySelectorAll("#view-profile details.set-acc[open]").forEach(o=>{if(o!==d)o.open=false;});
-    });
-  });
+  try{buildSettingsPages();}catch(e){}
 });
 
 async function downloadCard() {
