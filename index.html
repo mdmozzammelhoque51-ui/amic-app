@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#0b4c84">
 <link rel="preconnect" href="https://script.google.com" crossorigin><link rel="dns-prefetch" href="https://script.google.com">
-<meta name="amic-version" content="2026.12.24-settings-pages1">
+<meta name="amic-version" content="2026.12.24-dini-amol2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AMIC App">
 <link rel="manifest" href="manifest.json">
@@ -301,6 +301,33 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
 .set-page-title{font-size:16px;font-weight:800;line-height:1.35;min-width:0}
 .set-page .set-orig-title{display:none!important}
 #set-pages:empty{display:none}
+
+/* ===== দ্বীনি আমল sizing fix 2026-12-24 (dini-amol2) ===== */
+/* 5 tabs: all fit one page width, no sideways swipe */
+#view-islamic .isl-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;overflow:visible;padding:2px 0}
+#view-islamic .isl-tabs [id^="isb-"]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:52px;padding:7px 2px;border-radius:15px;font-size:11px;font-weight:800;line-height:1.28;white-space:normal;text-align:center;word-break:keep-all}
+#view-islamic .isl-tabs [id^="isb-"] svg{width:15px;height:15px;flex:none}
+@media(max-width:380px){#view-islamic .isl-tabs{gap:4px}#view-islamic .isl-tabs [id^="isb-"]{font-size:10.5px;padding:6px 1px;border-radius:13px}}
+/* Quran mode buttons: small premium segmented control */
+#view-islamic .q-reader-bar{display:flex;align-items:center;gap:6px}
+#view-islamic .q-reader-bar .qbtn2{padding:6px 10px;font-size:12px}
+#view-islamic .q-ico-btn{width:32px;height:32px;flex:0 0 32px;padding:0!important;display:inline-flex;align-items:center;justify-content:center;font-size:14px;border-radius:50%}
+#view-islamic .q-mode-seg{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:rgba(2,44,34,.55);border:1px solid #d4af3766;border-radius:999px;padding:4px;margin:6px 0 2px}
+#view-islamic .q-mode-seg .qmode{padding:7px 6px;font-size:12.5px;font-weight:800;line-height:1.3;white-space:normal;text-align:center;border-radius:999px}
+#q-audio{display:none}
+#q-audio[src]{display:block;height:32px;margin-top:6px}
+/* Quran reader: full screen only, no banner/clutter above */
+body.quran-reading .topbar,body.quran-reading #sub-nav,body.quran-reading .bottom-nav,body.quran-reading .isl-tabs,body.quran-reading #isp-quran .qhome{display:none!important}
+body.quran-reading #app-screen{padding-bottom:0!important}
+body.quran-reading main.wrap-box{padding:0;max-width:none;margin:0}
+body.quran-reading #view-islamic,body.quran-reading #isp-quran{gap:0}
+body.quran-reading #q-reader-wrap{position:fixed;inset:0;z-index:90;background:linear-gradient(180deg,#04352a,#022c22);overflow-y:auto;padding:8px 8px calc(10px + env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch}
+body.quran-reading .q-reader-head{position:sticky;top:0;z-index:8;background:rgba(2,44,34,.94);backdrop-filter:blur(8px);border:1px solid #d4af3755;border-radius:16px;padding:7px 8px;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+body.quran-reading #q-reader-title{color:#fde68a;font-size:13.5px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+body.quran-reading .q-stage{border-radius:16px;margin-top:8px}
+body.quran-reading .qreader{min-height:calc(100dvh - 168px);border-radius:16px}
+body.quran-reading .q-page-nav{position:sticky;bottom:calc(6px + env(safe-area-inset-bottom,0px));margin-top:8px;padding:6px}
+body.quran-reading .q-page-nav .qbtn{padding:8px 13px;font-size:13px}
 </style>
 <link rel="preconnect" href="https://script.google.com" crossorigin><link rel="dns-prefetch" href="https://script.google.com"></head>
 <body>
@@ -629,9 +656,9 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
 
     <!-- VIEW 3: DAILY ISLAMIC LIFE -->
     <section id="view-islamic" class="hidden anim flex col g3">
-      <div class="flex g1" style="overflow-x:auto;padding-bottom:2px;">
+      <div class="isl-tabs">
         <button onclick="swIsl('pray')" id="isb-pray" class="btn bsm b-navy">☪ নামাজ ও তাসবীহ</button>
-        <button onclick="swIsl('duas')" id="isb-duas" class="btn bsm b-gray"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-3px"><path d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm2 5h8v2H8zm0 4h8v2H8zm0 4h5v2H8z"/></svg> মাসনূন আমল (৭টি)</button>
+        <button onclick="swIsl('duas')" id="isb-duas" class="btn bsm b-gray"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-3px"><path d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm2 5h8v2H8zm0 4h8v2H8zm0 4h5v2H8z"/></svg> মাসনূন আমল</button>
         <button onclick="swIsl('amal')" id="isb-amal" class="btn bsm b-gray">☑ দৈনিক রুটিন</button>
         <button onclick="swIsl('quran')" id="isb-quran" class="btn bsm b-gray"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-4px"><path d="M12 3c-2-1.8-4.7-2.6-8-2.6v11c3.3 0 6 .8 8 2.6 2-1.8 4.7-2.6 8-2.6V.4C16.7.4 14 1.2 12 3z" transform="translate(0 1)"/><path d="M4 16l8 5 8-5v3l-8 5-8-5z" transform="translate(0 -1)"/></svg> আল-কুরআন</button>
         <button onclick="swIsl('books')" id="isb-books" class="btn bsm b-gray">📚 ইসলামিক বই</button>
@@ -718,9 +745,11 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
           <div id="q-panel" class="hidden mt2"></div>
         </div>
         <div id="q-reader-wrap" class="hidden">
-          <div class="flex aic jcb wrap g1 mb1"><button class="qbtn2" onclick="qCloseReader()">‹ ফিরুন</button><b id="q-reader-title" class="navy"></b>
-          <div class="flex g1"><button class="qbtn2 qmode" id="q-mode-pdf" onclick="qSetReaderMode('pdf')">📖 হাফেজি কুরআন পড়ুন</button><button class="qbtn2 qmode" id="q-mode-text" onclick="qSetReaderMode('text')">🌿 অর্থসহ কুরআন পড়ুন</button><button class="qbtn2" id="q-scroll-btn" onclick="qToggleScrollMode()" title="নিচে টানলে পরের পৃষ্ঠা">↕ স্ক্রল</button><button class="qbtn2" onclick="qToggleTheme()">🌙</button><button class="qbtn2" onclick="qBookmark()">🔖</button><button class="qbtn2" onclick="qView('settings')">⚙</button></div></div>
-          <audio id="q-audio" controls class="w100" style="height:36px"></audio>
+          <div class="q-reader-head">
+            <div class="q-reader-bar"><button class="qbtn2" onclick="qCloseReader()">‹ ফিরুন</button><b id="q-reader-title"></b><button class="qbtn2 q-ico-btn" id="q-scroll-btn" onclick="qToggleScrollMode()" title="নিচে টানলে পরের পৃষ্ঠা" aria-label="স্ক্রল মোড">↕</button><button class="qbtn2 q-ico-btn" onclick="qToggleTheme()" aria-label="ডার্ক মোড">🌙</button><button class="qbtn2 q-ico-btn" onclick="qBookmark()" aria-label="বুকমার্ক">🔖</button><button class="qbtn2 q-ico-btn" onclick="qView('settings')" aria-label="সেটিংস">⚙</button></div>
+            <div class="q-mode-seg"><button class="qbtn2 qmode" id="q-mode-pdf" onclick="qSetReaderMode('pdf')">📖 হাফেজি কুরআন পড়ুন</button><button class="qbtn2 qmode" id="q-mode-text" onclick="qSetReaderMode('text')">🌿 অর্থসহ কুরআন পড়ুন</button></div>
+          </div>
+          <audio id="q-audio" controls class="w100"></audio>
           <div class="q-stage mt1"><div id="q-reader" class="qreader"></div><button class="q-fs-btn" id="q-fs-btn" onclick="qToggleFullscreen()" aria-label="ফুল স্ক্রিন" title="ফুল স্ক্রিন"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5"/><path d="M15 4h5v5"/><path d="M9 20H4v-5"/><path d="M15 20h5v-5"/></svg></button></div>
           <div class="flex jcb aic mt2 q-page-nav"><button class="qbtn" onclick="stepHafezi(-1)">‹ আগের পৃষ্ঠা</button><span id="q-page-label" class="b" style="color:#fde68a"></span><button class="qbtn" onclick="stepHafezi(1)">পরের পৃষ্ঠা ›</button></div>
         </div>
@@ -3089,7 +3118,7 @@ function qInitZoom(){if(qZoomInit)return;qZoomInit=true;const r=$("q-reader");if
  r.addEventListener("touchmove",e=>{if(mode==="pinch"&&e.touches.length===2){qZoom=Math.max(1,Math.min(4,sz*dist(e.touches)/sdist));if(qZoom<=1.01){qPanX=0;qPanY=0;}qApplyZoom();e.preventDefault();}else if(mode==="pan"&&e.touches.length===1&&qZoom>1.01){qPanX=spx+e.touches[0].clientX-sx;qPanY=spy+e.touches[0].clientY-sy;qApplyZoom();e.preventDefault();}},{passive:false});
  const end=e=>{if(e.touches.length===0)mode="";if(qZoom<=1.01)qResetZoom();};r.addEventListener("touchend",end);r.addEventListener("touchcancel",end);
  r.addEventListener("dblclick",()=>{qZoom=qZoom>1.01?1:2;qPanX=0;qPanY=0;qApplyZoom();});}
-function qSyncReaderBtns(){const mp=$("q-mode-pdf"),mt=$("q-mode-text");if(mp)mp.classList.toggle("qmode-on",qReaderMode==="pdf");if(mt)mt.classList.toggle("qmode-on",qReaderMode!=="pdf");const b=$("q-scroll-btn");if(b){b.textContent=qFlip?"↕ স্ক্রল":"⇄ উল্টানো";b.title=qFlip?"নিচে টানলে পরের পৃষ্ঠা":"পৃষ্ঠা উল্টে পড়া";}}
+function qSyncReaderBtns(){const mp=$("q-mode-pdf"),mt=$("q-mode-text");if(mp)mp.classList.toggle("qmode-on",qReaderMode==="pdf");if(mt)mt.classList.toggle("qmode-on",qReaderMode!=="pdf");const b=$("q-scroll-btn");if(b){b.textContent=qFlip?"↕":"⇄";b.title=qFlip?"নিচে টানলে পরের পৃষ্ঠা":"পৃষ্ঠা উল্টে পড়া";}}
 function qToggleScrollMode(){qFlip=!qFlip;localStorage.setItem("amic_q_flip",qFlip?"1":"0");qSyncReaderBtns();qResetZoom();loadHafeziPage(curHafeziPage);toast(qFlip?"পৃষ্ঠা উল্টে পড়া চালু ⇄":"নিচে টানলেই পরের পৃষ্ঠা আসবে ↕");}
 async function qToggleFullscreen(){const w=$("q-reader-wrap");try{if(document.fullscreenElement){await document.exitFullscreen();}else if(w.classList.contains("q-pseudo-fs")){w.classList.remove("q-pseudo-fs");qAfterFs();}else if(w.requestFullscreen){await w.requestFullscreen();}else{w.classList.add("q-pseudo-fs");qAfterFs();}}catch(e){w.classList.toggle("q-pseudo-fs");qAfterFs();}}
 function qAfterFs(){qResetZoom();const w=$("q-reader-wrap"),fs=!!document.fullscreenElement||w.classList.contains("q-pseudo-fs"),b=$("q-fs-btn");if(b){b.title=fs?"ফুল স্ক্রিন বন্ধ":"ফুল স্ক্রিন";b.setAttribute("aria-label",b.title);}if(fs)toast("ফুল স্ক্রিন — দুই আঙুলে জুম, টেনে সরান");if(qReaderMode==="pdf"&&!w.classList.contains("hidden"))setTimeout(()=>{if(!$("q-reader-wrap").classList.contains("hidden"))qRenderPdf();},90);}
