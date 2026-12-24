@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#0b4c84">
 <link rel="preconnect" href="https://script.google.com" crossorigin><link rel="dns-prefetch" href="https://script.google.com">
-<meta name="amic-version" content="2026.12.25-back-button1">
+<meta name="amic-version" content="2026.12.25-card-theme1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AMIC App">
 <link rel="manifest" href="manifest.json">
@@ -15,7 +15,7 @@
 <title>AMIC — আল মিসবাহ ইসলামিক সোসাইটি</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Serif+Bengali:wght@700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
 :root{--navy-d:#041e38;--navy:#0b4c84;--navy-l:#1565c0;--gold:#d97706;--gold-b:#fbbf24;--red:#b91c1c;--green:#15803d;--bg:#eef2f7;--card:#ffffff;--txt:#0f172a;--mut:#475569;--bdr:#dbe3ee;}
@@ -223,6 +223,36 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
 #idc-ph{position:relative;background:#0b4c84}
 #idc-ph .idc-photo-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(9px) brightness(.92);transform:scale(1.25)}
 #idc-ph .idc-photo-fg{position:relative;width:100%;height:100%;object-fit:contain;object-position:center}
+/* ===== Digital card themes + language (2026-12-25) ===== */
+#idc-el{--ct-h1:#041e38;--ct-h2:#0b4c84;--ct-h3:#1565c0;--ct-ac:#fbbf24;--ct-b1:#ffffff;--ct-b2:#eff6ff;--ct-name:#041e38;--ct-pill:#e0f2fe;--ct-pilltx:#075985;--ct-sub:#bfdbfe;--ct-box:#f8fafc;--ct-line:#e2e8f0;border:3px solid var(--ct-ac)!important;background:linear-gradient(160deg,var(--ct-b1),var(--ct-b2))!important}
+#idc-el[data-theme="green"]{--ct-h1:#022c22;--ct-h2:#065f46;--ct-h3:#059669;--ct-ac:#f59e0b;--ct-b1:#ffffff;--ct-b2:#ecfdf5;--ct-name:#022c22;--ct-pill:#d1fae5;--ct-pilltx:#065f46;--ct-sub:#a7f3d0;--ct-box:#f0fdf4;--ct-line:#bbf7d0}
+#idc-el[data-theme="black"]{--ct-h1:#000000;--ct-h2:#1c1917;--ct-h3:#44403c;--ct-ac:#fbbf24;--ct-b1:#1c1917;--ct-b2:#292524;--ct-name:#fde68a;--ct-pill:#451a03;--ct-pilltx:#fcd34d;--ct-sub:#d6d3d1;--ct-box:#292524;--ct-line:#57534e}
+#idc-el[data-theme="white"]{--ct-h1:#ecfdf5;--ct-h2:#d1fae5;--ct-h3:#a7f3d0;--ct-ac:#059669;--ct-b1:#ffffff;--ct-b2:#f0fdf4;--ct-name:#064e3b;--ct-pill:#d1fae5;--ct-pilltx:#065f46;--ct-sub:#047857;--ct-box:#ffffff;--ct-line:#bbf7d0}
+#idc-el[data-theme="maroon"]{--ct-h1:#2a0a12;--ct-h2:#7f1d2d;--ct-h3:#be123c;--ct-ac:#fbbf24;--ct-b1:#ffffff;--ct-b2:#fff1f2;--ct-name:#4c0519;--ct-pill:#ffe4e6;--ct-pilltx:#881337;--ct-sub:#fecdd3;--ct-box:#fff1f2;--ct-line:#fecdd3}
+#idc-el .idc-head{background:linear-gradient(135deg,var(--ct-h1) 0%,var(--ct-h2) 55%,var(--ct-h3) 100%)!important;color:#fff}
+#idc-el[data-theme="white"] .idc-head{color:#064e3b}
+#idc-motto{color:var(--ct-ac);font-weight:700;letter-spacing:.02em}
+#idc-el[data-theme="white"] #idc-motto{color:#b45309}
+#idc-soc{font-family:'Noto Serif Bengali',serif;font-weight:900;font-size:19px;line-height:1.35}
+#idc-el[data-lang="en"] #idc-soc{font-family:'Playfair Display',serif;letter-spacing:.01em}
+#idc-el[data-lang="ar"] #idc-soc{font-family:'Amiri',serif;font-size:22px}
+#idc-office{color:var(--ct-sub)}
+#idc-ph{border-color:var(--ct-ac)!important;background:var(--ct-h2)!important;color:var(--ct-ac)!important}
+#idc-dg{background:var(--ct-pill)!important;color:var(--ct-pilltx)!important;font-weight:800}
+#idc-nm{font-family:'Noto Serif Bengali',serif;font-weight:900;font-size:23px;line-height:1.4;letter-spacing:.01em;color:var(--ct-name);margin-top:2px}
+#idc-el[data-lang="en"] #idc-nm{font-family:'Playfair Display','Noto Serif Bengali',serif}
+#idc-el[data-lang="ar"] #idc-nm{font-family:'Amiri','Noto Serif Bengali',serif;font-size:25px}
+#idc-el .idc-box{background:var(--ct-box)!important;border:1px solid var(--ct-line)!important}
+#idc-el .idc-row{border-bottom:1px solid var(--ct-line)}
+#idc-el[data-theme="black"] .idc-row b{color:#fef3c7}
+#idc-el[data-theme="black"] .idc-row .mut{color:#d6d3d1}
+#idc-el[data-lang="ar"] .idc-box{direction:rtl}
+#idc-el[data-lang="ar"] .idc-row b{text-align:right}
+.idc-chip{padding:7px 12px;border-radius:999px;border:1.5px solid #cbd5e1;background:#fff;font-weight:800;font-size:12.5px;color:#334155}
+.idc-chip.on{background:linear-gradient(135deg,#065f46,#059669);color:#fff;border-color:#059669;box-shadow:0 4px 12px rgba(5,150,105,.35)}
+.idc-swatch{width:34px;height:34px;border-radius:50%;border:2.5px solid #e2e8f0;padding:0}
+.idc-swatch.on{border-color:#d97706;box-shadow:0 0 0 2px #fff,0 0 0 4.5px #d97706}
+
 .btn .set-ico{width:22px;height:22px;flex-basis:22px;border-radius:7px;margin-right:2px;vertical-align:-6px;background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35);color:inherit;box-shadow:none}
 .btn .set-ico svg{width:14px;height:14px}
 
@@ -941,20 +971,30 @@ body.quran-reading .q-page-nav .qbtn{padding:8px 13px;font-size:13px}
       <div class="card-3d">
         <div class="flex aic jcb mb2"><h3 class="t14 eb navy"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5.5 16c.6-1.4 1.5-2 2.5-2s1.9.6 2.5 2"/><path d="M14 9h5M14 13h5"/></svg></span>ডিজিটাল কার্ড</h3><button onclick="downloadCard()" class="btn bsm b-navy"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg></span>কার্ড ডাউনলোড</button></div>
         <div id="idc-el" style="max-width:340px;margin:0 auto;border:3px solid #fbbf24;border-radius:20px;overflow:hidden;background:linear-gradient(160deg,#fff,#eff6ff);box-shadow:0 12px 30px rgba(4,30,56,.25);">
-          <div class="royal tc" style="color:#fff;padding:14px 12px 40px;"><div class="t11" style="color:#fbbf24;">উম্মাহর স্বার্থে সততা নিষ্ঠার সাথে</div><div class="t16 eb">আল মিসবাহ ইসলামিক সোসাইটি</div><div class="t11" style="color:#bfdbfe;">অস্থায়ী কার্যালয়: ছোট কাইলাটি, নেত্রকোণা</div></div>
+          <div class="idc-head tc" style="padding:14px 12px 40px;"><div id="idc-motto" class="t11">উম্মাহর স্বার্থে সততা নিষ্ঠার সাথে</div><div id="idc-soc">আল মিসবাহ ইসলামিক সোসাইটি</div><div id="idc-office" class="t11">অস্থায়ী কার্যালয়: ছোট কাইলাটি, নেত্রকোণা</div></div>
           <div class="tc flex col aic g1" style="padding:0 14px 16px;">
             <div id="idc-ph" class="avatar" style="width:96px;height:96px;margin-top:-34px;border:3.5px solid #fbbf24;box-shadow:0 8px 20px rgba(4,30,56,.3);font-size:34px;color:#fbbf24;"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></div>
-            <span id="idc-dg" class="pill b-soft">সদস্য</span><h3 id="idc-nm" class="t16 eb"></h3>
-            <div class="w100 mt1" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;">
-              <div class="idc-row"><span class="t11 mut">সদস্য আইডি</span><span class="idc-colon">:</span><b id="idc-id" class="t12 navy"></b></div>
-              <div class="idc-row"><span class="t11 mut">ঠিকানা</span><span class="idc-colon">:</span><b id="idc-ad" class="t12"></b></div>
-              <div class="idc-row"><span class="t11 mut">শেয়ার</span><span class="idc-colon">:</span><b id="idc-sh" class="t12 navy"></b></div>
-              <div class="idc-row"><span class="t11 mut">লেভেল</span><span class="idc-colon">:</span><b id="idc-lv" class="t12"></b></div>
-              <div class="idc-row"><span class="t11 mut">পয়েন্ট</span><span class="idc-colon">:</span><b id="idc-pt" class="t12 green"></b></div>
-              <div class="idc-row" id="idc-bl-row" style="display:none;"><span class="t11 mut">রক্তের গ্রুপ</span><span class="idc-colon">:</span><b id="idc-bl" class="t12 red"></b></div>
-              <div class="idc-row"><span class="t11 mut">মোবাইল</span><span class="idc-colon">:</span><b class="t12 green"><svg width="15" height="15" viewBox="0 0 24 24" fill="#16a34a" style="vertical-align:-2px"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg> <span id="idc-wa"></span></b></div>
+            <span id="idc-dg" class="pill">সদস্য</span><h3 id="idc-nm"></h3>
+            <div class="w100 mt1 idc-box" style="border-radius:12px;overflow:hidden;">
+              <div class="idc-row"><span class="t11 mut idc-lbl" data-k="id">সদস্য আইডি</span><span class="idc-colon">:</span><b id="idc-id" class="t12 navy"></b></div>
+              <div class="idc-row"><span class="t11 mut idc-lbl" data-k="addr">ঠিকানা</span><span class="idc-colon">:</span><b id="idc-ad" class="t12"></b></div>
+              <div class="idc-row"><span class="t11 mut idc-lbl" data-k="shares">শেয়ার</span><span class="idc-colon">:</span><b id="idc-sh" class="t12 navy"></b></div>
+              <div class="idc-row"><span class="t11 mut idc-lbl" data-k="level">লেভেল</span><span class="idc-colon">:</span><b id="idc-lv" class="t12"></b></div>
+              <div class="idc-row"><span class="t11 mut idc-lbl" data-k="points">পয়েন্ট</span><span class="idc-colon">:</span><b id="idc-pt" class="t12 green"></b></div>
+              <div class="idc-row" id="idc-bl-row" style="display:none;"><span class="t11 mut idc-lbl" data-k="blood">রক্তের গ্রুপ</span><span class="idc-colon">:</span><b id="idc-bl" class="t12 red"></b></div>
+              <div class="idc-row"><span class="t11 mut idc-lbl" data-k="mobile">মোবাইল</span><span class="idc-colon">:</span><b class="t12 green"><svg width="15" height="15" viewBox="0 0 24 24" fill="#16a34a" style="vertical-align:-2px"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg> <span id="idc-wa"></span></b></div>
             </div>
           </div>
+        </div>
+        <div class="tc mt3">
+          <div class="t12 eb navy mb2">কার্ডের ভাষা ও থিম বেছে নিন</div>
+          <div class="flex g1 jcc wrap mb2">
+            <button type="button" class="idc-chip" data-lang-chip="bn" onclick="setCardLang('bn')">বাংলা</button>
+            <button type="button" class="idc-chip" data-lang-chip="en" onclick="setCardLang('en')">English</button>
+            <button type="button" class="idc-chip" data-lang-chip="ar" onclick="setCardLang('ar')">العربية</button>
+          </div>
+          <div class="flex g2 jcc wrap" id="idc-themes"></div>
+          <div id="idc-theme-name" class="t11 mut mt1"></div>
         </div>
       </div>
 
@@ -2774,6 +2814,7 @@ function renderProfile() {
   $("idc-sh").textContent = bn(me.Shares) + "টি"; $("idc-lv").textContent = bn(me.points ? me.points.level : 0);
   $("idc-pt").textContent = bn(me.points ? me.points.net : 0); $("idc-wa").textContent = me.WhatsApp || "—";
   const _blRow = $("idc-bl-row"); if (_blRow) { _blRow.style.display = me.BloodGroup ? "grid" : "none"; if (me.BloodGroup) $("idc-bl").textContent = me.BloodGroup; }
+  window._idcMe = me; applyCardStyle();
   const _rl = $("my-rules"); if (_rl) _rl.textContent = (appData.publicInfo && appData.publicInfo.rules) || "নিয়মাবলী এখনো দেওয়া হয়নি।";
   $("op-nm").value = me.Name || ""; $("op-fn").value = me.FatherName || "";
   $("op-dg").value = isDir ? "👑 পরিচালক" : (me.Designation || "সদস্য");
@@ -3946,44 +3987,90 @@ document.addEventListener("DOMContentLoaded",()=>{
   try{buildSettingsPages();}catch(e){}
 });
 
+
+// ===== Digital card: beautiful name font, বাংলা/English/العربية, themes (2026-12-25) =====
+const CARD_THEMES={
+ blue:{name:"নীল-সোনালি",h:["#041e38","#0b4c84","#1565c0"],ac:"#fbbf24",body:["#ffffff","#eff6ff"],nameC:"#041e38",pill:"#e0f2fe",pillTx:"#075985",sub:"#bfdbfe",box:"#f8fafc",line:"#e2e8f0",headTx:"#ffffff",rowTx:"#041e38",lblTx:"#64748b"},
+ green:{name:"সবুজ-সোনালি",h:["#022c22","#065f46","#059669"],ac:"#f59e0b",body:["#ffffff","#ecfdf5"],nameC:"#022c22",pill:"#d1fae5",pillTx:"#065f46",sub:"#a7f3d0",box:"#f0fdf4",line:"#bbf7d0",headTx:"#ffffff",rowTx:"#022c22",lblTx:"#64748b"},
+ black:{name:"কালো-সোনালি প্রিমিয়াম",h:["#000000","#1c1917","#44403c"],ac:"#fbbf24",body:["#1c1917","#292524"],nameC:"#fde68a",pill:"#451a03",pillTx:"#fcd34d",sub:"#d6d3d1",box:"#292524",line:"#57534e",headTx:"#ffffff",rowTx:"#fef3c7",lblTx:"#d6d3d1"},
+ white:{name:"সাদা-সবুজ হালকা",h:["#ecfdf5","#d1fae5","#a7f3d0"],ac:"#059669",body:["#ffffff","#f0fdf4"],nameC:"#064e3b",pill:"#d1fae5",pillTx:"#065f46",sub:"#047857",box:"#ffffff",line:"#bbf7d0",headTx:"#064e3b",rowTx:"#064e3b",lblTx:"#64748b"},
+ maroon:{name:"মেরুন-সোনালি",h:["#2a0a12","#7f1d2d","#be123c"],ac:"#fbbf24",body:["#ffffff","#fff1f2"],nameC:"#4c0519",pill:"#ffe4e6",pillTx:"#881337",sub:"#fecdd3",box:"#fff1f2",line:"#fecdd3",headTx:"#ffffff",rowTx:"#4c0519",lblTx:"#64748b"}
+};
+const CARD_LANGS={
+ bn:{motto:"উম্মাহর স্বার্থে সততা নিষ্ঠার সাথে",soc:"আল মিসবাহ ইসলামিক সোসাইটি",office:"অস্থায়ী কার্যালয়: ছোট কাইলাটি, নেত্রকোণা",lbl:{id:"সদস্য আইডি",addr:"ঠিকানা",shares:"শেয়ার",level:"লেভেল",points:"পয়েন্ট",blood:"রক্তের গ্রুপ",mobile:"মোবাইল"},shareSuffix:"টি",member:"সদস্য",director:"👑 পরিচালক"},
+ en:{motto:"With honesty and devotion for the Ummah",soc:"Al Misbah Islamic Society",office:"Temporary Office: Chhoto Kailati, Netrokona",lbl:{id:"Member ID",addr:"Address",shares:"Shares",level:"Level",points:"Points",blood:"Blood Group",mobile:"Mobile"},shareSuffix:"",member:"Member",director:"👑 Director"},
+ ar:{motto:"بصدق وإخلاص من أجل الأمة",soc:"جمعية المصباح الإسلامية",office:"المكتب المؤقت: تشوتو كايلاتي، نيتروكونا",lbl:{id:"رقم العضوية",addr:"العنوان",shares:"الأسهم",level:"المستوى",points:"النقاط",blood:"فصيلة الدم",mobile:"الجوال"},shareSuffix:"",member:"عضو",director:"👑 المدير"}
+};
+const CARD_DG={en:{"পরিচালক":"Director","সভাপতি":"President","সহ-সভাপতি":"Vice President","সাধারণ সম্পাদক":"General Secretary","অর্থ সম্পাদক":"Treasurer","প্রচার সম্পাদক":"Publicity Secretary","সদস্য":"Member"},ar:{"পরিচালক":"المدير","সভাপতি":"الرئيس","সহ-সভাপতি":"نائب الرئيس","সাধারণ সম্পাদক":"الأمين العام","অর্থ সম্পাদক":"أمين المال","প্রচার সম্পাদক":"أمين الإعلام","সদস্য":"عضو"}};
+function cardTheme(){const t=localStorage.getItem("amic_card_theme")||"blue";return CARD_THEMES[t]?t:"blue";}
+function cardLang(){const l=localStorage.getItem("amic_card_lang")||"bn";return CARD_LANGS[l]?l:"bn";}
+function cardNum(v,lang){const s=String(v==null?"":v);if(lang==="bn")return bn(s);if(lang==="ar")return s.replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);return s;}
+function setCardTheme(t){try{localStorage.setItem("amic_card_theme",t);}catch(e){}applyCardStyle();}
+function setCardLang(l){try{localStorage.setItem("amic_card_lang",l);}catch(e){}applyCardStyle();}
+function applyCardStyle(){
+ const el=$("idc-el");if(!el)return;const th=cardTheme(),lang=cardLang(),L=CARD_LANGS[lang];
+ el.dataset.theme=th;el.dataset.lang=lang;
+ const set=(id,txt)=>{const e=$(id);if(e)e.textContent=txt;};
+ set("idc-motto",L.motto);set("idc-soc",L.soc);set("idc-office",L.office);
+ document.querySelectorAll("#idc-el .idc-lbl").forEach(e=>{e.textContent=L.lbl[e.dataset.k]||e.textContent;});
+ const me=window._idcMe;
+ if(me){const isDir=me.MemberID==="AM-07";
+  set("idc-dg",isDir?L.director:((CARD_DG[lang]||{})[me.Designation]||me.Designation||L.member));
+  set("idc-nm",me.Name||"");
+  set("idc-id",cardNum(String(displayMemberId(me)).replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)),lang));
+  set("idc-sh",cardNum(me.Shares||0,lang)+L.shareSuffix);
+  set("idc-lv",cardNum(me.points?me.points.level:0,lang));
+  set("idc-pt",cardNum(me.points?me.points.net:0,lang));
+ }
+ document.querySelectorAll("[data-lang-chip]").forEach(b=>b.classList.toggle("on",b.dataset.langChip===lang));
+ const box=$("idc-themes");
+ if(box&&!box.dataset.built){box.dataset.built="1";box.innerHTML=Object.keys(CARD_THEMES).map(k=>{const t=CARD_THEMES[k];return `<button type="button" class="idc-swatch" data-theme-chip="${k}" title="${t.name}" aria-label="${t.name}" onclick="setCardTheme('${k}')" style="background:linear-gradient(135deg,${t.h[1]} 55%,${t.ac} 56%)"></button>`;}).join("");}
+ document.querySelectorAll("[data-theme-chip]").forEach(b=>b.classList.toggle("on",b.dataset.themeChip===th));
+ set("idc-theme-name","থিম: "+CARD_THEMES[th].name);
+}
+try{applyCardStyle();}catch(e){}
+
 async function downloadCard() {
   const me = (appData && appData.members || []).find(m => m.MemberID === (currentUser && currentUser.MemberID)) || currentUser || {};
-  const role = me.MemberID === "AM-07" ? "👑 পরিচালক" : (me.Designation || "সদস্য");
+  const _lang = cardLang(), _L = CARD_LANGS[_lang], _T = CARD_THEMES[cardTheme()];
+  const role = me.MemberID === "AM-07" ? _L.director : ((CARD_DG[_lang]||{})[me.Designation] || me.Designation || _L.member);
   const addr = [me.Village, me.Thana, me.District].filter(Boolean).join(", ") || "—";
   try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch(e) {}
   // Same portrait card as the on-screen preview (#idc-el): royal header,
   // white/blue body, gold border, rounded corners, overlapping round photo.
+  const _idNum = String(displayMemberId(me)).replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯".indexOf(d));
   const rows = [
-    ["সদস্য আইডি", displayMemberId(me)],
-    ["ঠিকানা", addr],
-    ["শেয়ার", bn(me.Shares || 0) + "টি"],
-    ["লেভেল", bn(me.points ? me.points.level : 0)],
-    ["পয়েন্ট", bn(me.points ? me.points.net : 0)],
-    ...(me.BloodGroup ? [["রক্তের গ্রুপ", me.BloodGroup]] : []),
-    ["মোবাইল", me.WhatsApp || "—", "phone"]
+    [_L.lbl.id, cardNum(_idNum, _lang)],
+    [_L.lbl.addr, addr],
+    [_L.lbl.shares, cardNum(me.Shares || 0, _lang) + _L.shareSuffix],
+    [_L.lbl.level, cardNum(me.points ? me.points.level : 0, _lang)],
+    [_L.lbl.points, cardNum(me.points ? me.points.net : 0, _lang)],
+    ...(me.BloodGroup ? [[_L.lbl.blood, me.BloodGroup, "blood"]] : []),
+    [_L.lbl.mobile, me.WhatsApp || "—", "phone"]
   ];
   const W = 1080, rh = 92, infoY = 1010, H = infoY + rh * rows.length + 56;
   const c = document.createElement("canvas"); c.width = W; c.height = H;
   const x = c.getContext("2d");
   const F = (w, sz) => `${w} ${sz}px 'Noto Sans Bengali', sans-serif`;
+  const FN = (w, sz) => `${w} ${sz}px 'Noto Serif Bengali', 'Playfair Display', 'Amiri', serif`;
   const rr = (a,b,w,h,r) => { x.beginPath(); if (x.roundRect) x.roundRect(a,b,w,h,r); else x.rect(a,b,w,h); };
   // Card body clipped to rounded corners (transparent outside, like preview)
   rr(6, 6, W-12, H-12, 64); x.save(); x.clip();
   const body = x.createLinearGradient(0, 0, W, H);
-  body.addColorStop(0, "#ffffff"); body.addColorStop(1, "#eff6ff");
+  body.addColorStop(0, _T.body[0]); body.addColorStop(1, _T.body[1]);
   x.fillStyle = body; x.fillRect(0, 0, W, H);
   // Royal header (same gradient as preview .royal)
   const head = x.createLinearGradient(0, 0, W, 430);
-  head.addColorStop(0, "#041e38"); head.addColorStop(.55, "#0b4c84"); head.addColorStop(1, "#1565c0");
+  head.addColorStop(0, _T.h[0]); head.addColorStop(.55, _T.h[1]); head.addColorStop(1, _T.h[2]);
   x.fillStyle = head; x.fillRect(0, 0, W, 430);
   x.textAlign = "center";
-  x.fillStyle = "#fbbf24"; x.font = F(700, 36); x.fillText("উম্মাহর স্বার্থে সততা নিষ্ঠার সাথে", W/2, 92);
-  x.fillStyle = "#ffffff"; x.font = F(800, 64); x.fillText("আল মিসবাহ ইসলামিক সোসাইটি", W/2, 176);
-  x.fillStyle = "#bfdbfe"; x.font = F(500, 36); x.fillText("অস্থায়ী কার্যালয়: ছোট কাইলাটি, নেত্রকোণা", W/2, 238);
+  x.fillStyle = _T.ac; x.font = F(700, 36); x.fillText(_L.motto, W/2, 92);
+  x.fillStyle = _T.headTx; x.font = FN(900, 64); x.fillText(_L.soc, W/2, 176);
+  x.fillStyle = _T.sub; x.font = F(500, 36); x.fillText(_L.office, W/2, 238);
   // Photo overlapping header/body boundary, gold ring (preview: margin-top:-34px)
   const cx = W/2, cy = 430, r = 152;
   x.save(); x.shadowColor = "rgba(4,30,56,.35)"; x.shadowBlur = 28; x.shadowOffsetY = 12;
-  x.beginPath(); x.arc(cx, cy, r, 0, Math.PI*2); x.fillStyle = "#0b4c84"; x.fill(); x.restore();
+  x.beginPath(); x.arc(cx, cy, r, 0, Math.PI*2); x.fillStyle = _T.h[1]; x.fill(); x.restore();
   let drewPhoto = false;
   if (me.PhotoURL) {
     try {
@@ -3997,41 +4084,42 @@ async function downloadCard() {
       x.drawImage(img, cx-w/2, cy-h/2, w, h); x.restore(); drewPhoto = true;
     } catch(e) {}
   }
-  if (!drewPhoto) { x.fillStyle = "#fbbf24"; x.font = F(800, 120); x.textAlign = "center"; x.fillText((me.Name || "?").slice(0,1), cx, cy+42); }
-  x.beginPath(); x.arc(cx, cy, r, 0, Math.PI*2); x.strokeStyle = "#fbbf24"; x.lineWidth = 11; x.stroke();
+  if (!drewPhoto) { x.fillStyle = _T.ac; x.font = F(800, 120); x.textAlign = "center"; x.fillText((me.Name || "?").slice(0,1), cx, cy+42); }
+  x.beginPath(); x.arc(cx, cy, r, 0, Math.PI*2); x.strokeStyle = _T.ac; x.lineWidth = 11; x.stroke();
   // Designation pill (preview .pill.b-soft), then name in navy on light body
   x.font = F(800, 38); const pw = Math.min(W-160, x.measureText(role).width + 72);
-  rr(cx-pw/2, 622, pw, 64, 32); x.fillStyle = "#e0f2fe"; x.fill();
-  x.strokeStyle = "#bae6fd"; x.lineWidth = 2; x.stroke();
-  x.fillStyle = "#075985"; x.textAlign = "center"; x.fillText(role, cx, 666);
-  x.fillStyle = "#041e38"; let nfs = 60; x.font = F(800, nfs);
-  while (x.measureText(me.Name || "").width > W-140 && nfs > 34) { nfs -= 2; x.font = F(800, nfs); }
+  rr(cx-pw/2, 622, pw, 64, 32); x.fillStyle = _T.pill; x.fill();
+  x.strokeStyle = _T.line; x.lineWidth = 2; x.stroke();
+  x.fillStyle = _T.pillTx; x.textAlign = "center"; x.fillText(role, cx, 666);
+  x.fillStyle = _T.nameC; let nfs = 66; x.font = FN(900, nfs);
+  while (x.measureText(me.Name || "").width > W-140 && nfs > 34) { nfs -= 2; x.font = FN(900, nfs); }
   x.fillText(me.Name || "", cx, 770);
   // Info box (preview: #f8fafc, #e2e8f0 border, label : value rows)
   const tx = 72, tw = W - 144;
-  rr(tx, infoY-120, tw, rh*rows.length+24, 36); x.fillStyle = "#f8fafc"; x.fill();
-  x.strokeStyle = "#e2e8f0"; x.lineWidth = 3; x.stroke();
+  rr(tx, infoY-120, tw, rh*rows.length+24, 36); x.fillStyle = _T.box; x.fill();
+  x.strokeStyle = _T.line; x.lineWidth = 3; x.stroke();
   rows.forEach((row, i) => {
     const yy = infoY - 108 + i*rh;
-    if (i > 0) { x.strokeStyle = "#e2e8f0"; x.lineWidth = 2; x.beginPath(); x.moveTo(tx+28, yy); x.lineTo(tx+tw-28, yy); x.stroke(); }
-    x.textAlign = "left"; x.fillStyle = "#64748b"; x.font = F(700, 36); x.fillText(row[0], tx+40, yy+58);
-    x.textAlign = "center"; x.fillStyle = "#94a3b8"; x.font = F(800, 36); x.fillText(":", tx+330, yy+58);
-    let vx = tx + 372;
+    if (i > 0) { x.strokeStyle = _T.line; x.lineWidth = 2; x.beginPath(); x.moveTo(tx+28, yy); x.lineTo(tx+tw-28, yy); x.stroke(); }
+    const _rtl = _lang === "ar";
+    x.textAlign = _rtl ? "right" : "left"; x.fillStyle = _T.lblTx; x.font = F(700, 36); x.fillText(row[0], _rtl ? tx+tw-40 : tx+40, yy+58);
+    x.textAlign = "center"; x.fillStyle = "#94a3b8"; x.font = F(800, 36); x.fillText(":", _rtl ? tx+tw-330 : tx+330, yy+58);
+    let vx = _rtl ? tx + tw - 372 : tx + 372;
     if (row[2] === "phone") {
       x.save(); x.translate(vx, yy+22); x.scale(1.7, 1.7); x.fillStyle = "#16a34a";
       x.fill(new Path2D("M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"));
-      x.restore(); vx += 58;
+      x.restore(); vx += _rtl ? -58 : 58;
     }
-    x.textAlign = "left"; x.fillStyle = row[0] === "রক্তের গ্রুপ" ? "#dc2626" : "#041e38";
+    x.textAlign = _rtl ? "right" : "left"; x.fillStyle = row[2] === "blood" ? "#dc2626" : _T.rowTx;
     let val = String(row[1]), fs = 40; x.font = F(800, fs);
-    const maxW = tx + tw - 40 - vx;
+    const maxW = _rtl ? vx - tx - 40 : tx + tw - 40 - vx;
     while (x.measureText(val).width > maxW && fs > 26) { fs -= 1; x.font = F(800, fs); }
     while (x.measureText(val).width > maxW && val.length > 4) val = val.slice(0, -2);
     x.fillText(val, vx, yy+58);
   });
   x.restore();
   // Gold border on rounded sides (preview: 3px solid #fbbf24, radius 20px)
-  rr(8, 8, W-16, H-16, 62); x.strokeStyle = "#fbbf24"; x.lineWidth = 10; x.stroke();
+  rr(8, 8, W-16, H-16, 62); x.strokeStyle = _T.ac; x.lineWidth = 10; x.stroke();
   const a = document.createElement("a"); a.download = "AMIC-card.png";
   try { a.href = c.toDataURL("image/png"); } catch(e) { return toast("ছবির কারণে কার্ড তৈরি হয়নি—আবার চেষ্টা করুন।", true); }
   a.click(); toast("কার্ড ডাউনলোড হচ্ছে।");
