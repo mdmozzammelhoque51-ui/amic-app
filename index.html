@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#0b4c84">
 <link rel="preconnect" href="https://script.google.com" crossorigin><link rel="dns-prefetch" href="https://script.google.com">
-<meta name="amic-version" content="2026.12.24-location-nominee1">
+<meta name="amic-version" content="2026.12.24-link-labels1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AMIC App">
 <link rel="manifest" href="manifest.json">
@@ -992,15 +992,15 @@ body.quran-reading .q-page-nav .qbtn{padding:8px 13px;font-size:13px}
               <div><label class="lbl">নমিনির সাথে সম্পর্ক</label><input type="text" id="op-nr" placeholder="যেমন: স্ত্রী / বাবা / ভাই"></div>
               <div><label class="lbl">নমিনির মোবাইল নম্বর</label><input type="tel" id="op-np" placeholder="নমিনির মোবাইল নম্বর"></div>
               <div><label class="lbl">নমিনির ঠিকানা</label><input type="text" id="op-na" placeholder="নমিনির ঠিকানা (গ্রাম, থানা, জেলা)"></div>
-              <div><label class="lbl">নমিনির ফেসবুক লিংক</label><input type="url" id="op-nfb" placeholder="নমিনির ফেসবুক লিংক (https://...)"></div>
-              <div><label class="lbl">নমিনির ইউটিউব লিংক</label><input type="url" id="op-nyt" placeholder="নমিনির ইউটিউব লিংক (https://...)"></div>
-              <div><label class="lbl">নমিনির ওয়েবসাইট লিংক</label><input type="url" id="op-nwb" placeholder="নমিনির ওয়েবসাইট লিংক (https://...)"></div>
+              <div><label class="lbl">নমিনির Facebook ID link</label><input type="url" id="op-nfb" placeholder="নমিনির Facebook ID link (https://...)"></div>
+              <div><label class="lbl">নমিনির YouTube link</label><input type="url" id="op-nyt" placeholder="নমিনির YouTube link (https://...)"></div>
+              <div><label class="lbl">নমিনির Website link</label><input type="url" id="op-nwb" placeholder="নমিনির Website link (https://...)"></div>
             </div>
           </div>
           <div class="t12 eb navy">🔗 আপনার নিজের লিংক</div>
-          <div><label class="lbl">আপনার ফেসবুক লিংক</label><input type="url" id="op-fb" placeholder="আপনার ফেসবুক লিংক (https://...)"></div>
-          <div><label class="lbl">আপনার ইউটিউব লিংক</label><input type="url" id="op-yt" placeholder="আপনার ইউটিউব লিংক (https://...)"></div>
-          <div><label class="lbl">আপনার ওয়েবসাইট লিংক</label><input type="url" id="op-wb" placeholder="আপনার ওয়েবসাইট লিংক (https://...)"></div>
+          <div><label class="lbl">আপনার Facebook ID link</label><input type="url" id="op-fb" placeholder="আপনার Facebook ID link (https://...)"></div>
+          <div><label class="lbl">আপনার YouTube link</label><input type="url" id="op-yt" placeholder="আপনার YouTube link (https://...)"></div>
+          <div><label class="lbl">আপনার Website link</label><input type="url" id="op-wb" placeholder="আপনার Website link (https://...)"></div>
           <button type="submit" class="btn b-navy bsm">তথ্য সেভ করুন</button>
         </form>
       </div>
@@ -1952,7 +1952,7 @@ function openMem(mId) {
     ${!isDir && m.Registered === "YES" ? `<button onclick="admStatus('${esc(m.MemberID)}','UNLOCK_REG')" class="btn bsm b-gray">🔓 আনলক</button>` : ""}
     ${!isDir ? `<button onclick="admStatus('${esc(m.MemberID)}','DELETE')" class="btn bsm b-red">🗑️ ডিলিট</button>` : `<span class="pill b-soft">🔒 মূল পরিচালক সুরক্ষিত</span>`}
   </div></div>` : "";
-  $("m-mbody").innerHTML = `<div class="flex aic g3"><div class="avatar" style="width:70px;height:70px;border:3px solid ${isDir ? "#fbbf24" : "var(--navy)"};">${av}</div><div><span class="pill" style="background:${isDir ? "#fbbf24;color:#041e38" : "#eff6ff;color:var(--navy)"};">${isDir ? "👑 পরিচালনায়" : esc(m.Designation)}</span><h3 class="t16 eb mt1">${esc(m.Name)}</h3>${m.FatherName ? `<div class="t11 mut">পিতা: ${esc(m.FatherName)}</div>` : ""}${addr ? `<div class="t11 mut">📍 ${esc(addr)}</div>` : ""}${m.BloodGroup ? `<span class="pill mt1" style="background:#fee2e2;color:#dc2626;">🩸 ${esc(m.BloodGroup)}</span>` : ""}</div></div>${soc ? `<div class="flex wrap g2">${soc}</div>` : ""}${adm}${m.NomineeName ? `<div class="p2 t11" style="background:#f8fafc;border-radius:10px;">🛡️ <b>নমিনি:</b> ${esc(m.NomineeName)} (${esc(m.NomineeRelation)}) • ${esc(m.NomineePhone)}${m.NomineeAddress ? `<br>📍 নমিনির ঠিকানা: ${esc(m.NomineeAddress)}` : ""}${m.NomineeFacebookURL ? `<br>📘 <a href="${safeUrl(m.NomineeFacebookURL)}" target="_blank" rel="noopener noreferrer">নমিনির ফেসবুক লিংক</a>` : ""}${m.NomineeYouTubeURL ? `<br>▶️ <a href="${safeUrl(m.NomineeYouTubeURL)}" target="_blank" rel="noopener noreferrer">নমিনির ইউটিউব লিংক</a>` : ""}${m.NomineeWebsiteURL ? `<br>🌐 <a href="${safeUrl(m.NomineeWebsiteURL)}" target="_blank" rel="noopener noreferrer">নমিনির ওয়েবসাইট লিংক</a>` : ""}</div>` : ""}<div class="grid c3 g2 tc p2" style="background:#f8fafc;border-radius:12px;"><div><div class="t11 mut">শেয়ার</div><b class="t12 navy">${bn(m.Shares)}টি</b></div><div><div class="t11 mut">লেভেল</div><b class="t12">লেভেল ${bn(m.points.level)}</b></div><div><div class="t11 mut">পয়েন্ট</div><b class="t12 green">${bn(m.points.net)}</b></div></div><div class="p3 t11" style="background:#f0fdf4;border-radius:12px;"><b class="green">পয়েন্ট আয় (${bn(m.points.earned)}):</b> সদস্য ${bn(b.member)} • কিস্তি ${bn(b.installment)} • এককালীন ${bn(b.onetime)} • গ্রাহক সংগ্রহ ${bn(b.collectCustomer)} • উকিল ${bn(b.wakeel)} • পরিচালনা ${bn(b.manageInvest)} • অর্থ সম্পাদক ${bn(b.financeSec)}<br><b class="red">ব্যয় (${bn(m.points.used)}):</b> পণ্যে ছাড় ${bn(b.discount)} • জরিমানা মাফ ${bn(b.fineWaiver)}</div>`;
+  $("m-mbody").innerHTML = `<div class="flex aic g3"><div class="avatar" style="width:70px;height:70px;border:3px solid ${isDir ? "#fbbf24" : "var(--navy)"};">${av}</div><div><span class="pill" style="background:${isDir ? "#fbbf24;color:#041e38" : "#eff6ff;color:var(--navy)"};">${isDir ? "👑 পরিচালনায়" : esc(m.Designation)}</span><h3 class="t16 eb mt1">${esc(m.Name)}</h3>${m.FatherName ? `<div class="t11 mut">পিতা: ${esc(m.FatherName)}</div>` : ""}${addr ? `<div class="t11 mut">📍 ${esc(addr)}</div>` : ""}${m.BloodGroup ? `<span class="pill mt1" style="background:#fee2e2;color:#dc2626;">🩸 ${esc(m.BloodGroup)}</span>` : ""}</div></div>${soc ? `<div class="flex wrap g2">${soc}</div>` : ""}${adm}${m.NomineeName ? `<div class="p2 t11" style="background:#f8fafc;border-radius:10px;">🛡️ <b>নমিনি:</b> ${esc(m.NomineeName)} (${esc(m.NomineeRelation)}) • ${esc(m.NomineePhone)}${m.NomineeAddress ? `<br>📍 নমিনির ঠিকানা: ${esc(m.NomineeAddress)}` : ""}${m.NomineeFacebookURL ? `<br>📘 <a href="${safeUrl(m.NomineeFacebookURL)}" target="_blank" rel="noopener noreferrer">নমিনির Facebook ID link</a>` : ""}${m.NomineeYouTubeURL ? `<br>▶️ <a href="${safeUrl(m.NomineeYouTubeURL)}" target="_blank" rel="noopener noreferrer">নমিনির YouTube link</a>` : ""}${m.NomineeWebsiteURL ? `<br>🌐 <a href="${safeUrl(m.NomineeWebsiteURL)}" target="_blank" rel="noopener noreferrer">নমিনির Website link</a>` : ""}</div>` : ""}<div class="grid c3 g2 tc p2" style="background:#f8fafc;border-radius:12px;"><div><div class="t11 mut">শেয়ার</div><b class="t12 navy">${bn(m.Shares)}টি</b></div><div><div class="t11 mut">লেভেল</div><b class="t12">লেভেল ${bn(m.points.level)}</b></div><div><div class="t11 mut">পয়েন্ট</div><b class="t12 green">${bn(m.points.net)}</b></div></div><div class="p3 t11" style="background:#f0fdf4;border-radius:12px;"><b class="green">পয়েন্ট আয় (${bn(m.points.earned)}):</b> সদস্য ${bn(b.member)} • কিস্তি ${bn(b.installment)} • এককালীন ${bn(b.onetime)} • গ্রাহক সংগ্রহ ${bn(b.collectCustomer)} • উকিল ${bn(b.wakeel)} • পরিচালনা ${bn(b.manageInvest)} • অর্থ সম্পাদক ${bn(b.financeSec)}<br><b class="red">ব্যয় (${bn(m.points.used)}):</b> পণ্যে ছাড় ${bn(b.discount)} • জরিমানা মাফ ${bn(b.fineWaiver)}</div>`;
   openModal("m-modal");
 }
 
@@ -2528,12 +2528,12 @@ async function submitOwnProfile(e) {
   e.preventDefault();
   let fb, yt, wb, nfb, nyt, nwb;
   try {
-    fb = cleanProfileUrl($("op-fb").value, "আপনার ফেসবুক লিংক");
-    yt = cleanProfileUrl($("op-yt").value, "আপনার ইউটিউব লিংক");
-    wb = cleanProfileUrl($("op-wb").value, "আপনার ওয়েবসাইট লিংক");
-    nfb = cleanProfileUrl($("op-nfb").value, "নমিনির ফেসবুক লিংক");
-    nyt = cleanProfileUrl($("op-nyt").value, "নমিনির ইউটিউব লিংক");
-    nwb = cleanProfileUrl($("op-nwb").value, "নমিনির ওয়েবসাইট লিংক");
+    fb = cleanProfileUrl($("op-fb").value, "আপনার Facebook ID link");
+    yt = cleanProfileUrl($("op-yt").value, "আপনার YouTube link");
+    wb = cleanProfileUrl($("op-wb").value, "আপনার Website link");
+    nfb = cleanProfileUrl($("op-nfb").value, "নমিনির Facebook ID link");
+    nyt = cleanProfileUrl($("op-nyt").value, "নমিনির YouTube link");
+    nwb = cleanProfileUrl($("op-nwb").value, "নমিনির Website link");
   } catch(err) { toast(err.message, true); return; }
   const nomPhone = $("op-np").value.trim();
   if (nomPhone && !/^[0-9+\- ]{6,20}$/.test(nomPhone)) { toast("নমিনির মোবাইল নম্বর ঠিকমতো লিখুন।", true); return; }
