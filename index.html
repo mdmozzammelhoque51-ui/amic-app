@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#0b4c84">
 <link rel="preconnect" href="https://script.google.com" crossorigin><link rel="dns-prefetch" href="https://script.google.com">
-<meta name="amic-version" content="2026.12.25-card-lang1">
+<meta name="amic-version" content="2026.12.25-card-mobile1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AMIC App">
 <link rel="manifest" href="manifest.json">
@@ -982,7 +982,7 @@ body.quran-reading .q-page-nav .qbtn{padding:8px 13px;font-size:13px}
               <div class="idc-row"><span class="t11 mut idc-lbl" data-k="level">লেভেল</span><span class="idc-colon">:</span><b id="idc-lv" class="t12"></b></div>
               <div class="idc-row"><span class="t11 mut idc-lbl" data-k="points">পয়েন্ট</span><span class="idc-colon">:</span><b id="idc-pt" class="t12 green"></b></div>
               <div class="idc-row" id="idc-bl-row" style="display:none;"><span class="t11 mut idc-lbl" data-k="blood">রক্তের গ্রুপ</span><span class="idc-colon">:</span><b id="idc-bl" class="t12 red"></b></div>
-              <div class="idc-row"><span class="t11 mut idc-lbl" data-k="mobile">মোবাইল</span><span class="idc-colon">:</span><b class="t12 green"><svg width="15" height="15" viewBox="0 0 24 24" fill="#16a34a" style="vertical-align:-2px"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg> <span id="idc-wa"></span></b></div>
+              <div class="idc-row"><span class="t11 mut idc-lbl" data-k="mobile">মোবাইল</span><span class="idc-colon">:</span><b class="t12 green"><svg width="15" height="15" viewBox="0 0 24 24" fill="#16a34a" style="vertical-align:-2px"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg> <span id="idc-wa" dir="ltr" style="unicode-bidi:embed;display:inline-block"></span></b></div>
             </div>
           </div>
         </div>
@@ -4021,7 +4021,8 @@ const CARD_LANGS={
 const CARD_DG={en:{"পরিচালক":"Director","সভাপতি":"President","সহ-সভাপতি":"Vice President","সাধারণ সম্পাদক":"General Secretary","সহকারী সাধারণ সম্পাদক":"Assistant General Secretary","অর্থ সম্পাদক":"Finance Secretary","কোষাধ্যক্ষ":"Treasurer","প্রচার সম্পাদক":"Publicity Secretary","সাংগঠনিক সম্পাদক":"Organizing Secretary","দপ্তর সম্পাদক":"Office Secretary","সহকারী সম্পাদক":"Assistant Secretary","উপদেষ্টা":"Advisor","কার্যকরী সদস্য":"Executive Member","সাধারণ সদস্য":"General Member","সদস্য":"Member"},ar:{"পরিচালক":"المدير","সভাপতি":"الرئيس","সহ-সভাপতি":"نائب الرئيس","সাধারণ সম্পাদক":"الأمين العام","সহকারী সাধারণ সম্পাদক":"الأمين العام المساعد","অর্থ সম্পাদক":"أمين المال","কোষাধ্যক্ষ":"أمين الصندوق","প্রচার সম্পাদক":"أمين الإعلام","সাংগঠনিক সম্পাদক":"أمين التنظيم","দপ্তর সম্পাদক":"أمين المكتب","সহকারী সম্পাদক":"الأمين المساعد","উপদেষ্টা":"المستشار","কার্যকরী সদস্য":"عضو تنفيذي","সাধারণ সদস্য":"عضو عام","সদস্য":"عضو"}};
 function cardTheme(){const t=localStorage.getItem("amic_card_theme")||"blue";return CARD_THEMES[t]?t:"blue";}
 function cardLang(){const l=localStorage.getItem("amic_card_lang")||"bn";return CARD_LANGS[l]?l:"bn";}
-function cardNum(v,lang){const s=String(v==null?"":v);if(lang==="bn")return bn(s);if(lang==="ar")return s.replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);return s;}
+function cardNum(v,lang){let s=String(v==null?"":v).replace(/,/g,"").replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));if(lang==="bn")return s.replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);if(lang==="ar")return s.replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);return s;}
+function cardMobile(v,lang){let d=String(v==null?"":v).replace(/[০-৯]/g,x=>"০১২৩৪৫৬৭৮৯".indexOf(x)).replace(/[٠-٩]/g,x=>"٠١٢٣٤٥٦٧٨٩".indexOf(x)).replace(/\D/g,"");if(!d)return "—";if(d.startsWith("880")&&d.length>=13)d="0"+d.slice(3);else if(d.startsWith("88")&&d.length===13)d="0"+d.slice(2);if(d.length===10&&d.startsWith("1"))d="0"+d;if(d.length>11&&d.startsWith("01"))d=d.slice(0,11);return cardNum(d,lang);}
 function setCardTheme(t){try{localStorage.setItem("amic_card_theme",t);}catch(e){}applyCardStyle();}
 function setCardLang(l){try{localStorage.setItem("amic_card_lang",l);}catch(e){}applyCardStyle();}
 
@@ -4113,7 +4114,7 @@ function applyCardStyle(){
   set("idc-nm",cardName(me,lang));
   set("idc-ad",cardAddress(me,lang));
   set("idc-bl",cardBlood(me.BloodGroup,lang));
-  set("idc-wa",cardNum(me.WhatsApp||"—",lang));
+  set("idc-wa",cardMobile(me.WhatsApp,lang));const _wa=$("idc-wa");if(_wa){_wa.dir="ltr";_wa.style.unicodeBidi="embed";_wa.style.display="inline-block";}
   set("idc-id",cardNum(String(displayMemberId(me)).replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)),lang));
   set("idc-sh",cardNum(me.Shares||0,lang)+L.shareSuffix);
   set("idc-lv",cardNum(me.points?me.points.level:0,lang));
@@ -4144,7 +4145,7 @@ async function downloadCard() {
     [_L.lbl.level, cardNum(me.points ? me.points.level : 0, _lang)],
     [_L.lbl.points, cardNum(me.points ? me.points.net : 0, _lang)],
     ...(me.BloodGroup ? [[_L.lbl.blood, cardBlood(me.BloodGroup, _lang), "blood"]] : []),
-    [_L.lbl.mobile, cardNum(me.WhatsApp || "—", _lang), "phone"]
+    [_L.lbl.mobile, cardMobile(me.WhatsApp, _lang), "phone"]
   ];
   const W = 1080, rh = 92, infoY = 1010, H = infoY + rh * rows.length + 56;
   const c = document.createElement("canvas"); c.width = W; c.height = H;
@@ -4213,7 +4214,7 @@ async function downloadCard() {
     const maxW = _rtl ? vx - tx - 40 : tx + tw - 40 - vx;
     while (x.measureText(val).width > maxW && fs > 26) { fs -= 1; x.font = F(800, fs); }
     while (x.measureText(val).width > maxW && val.length > 4) val = val.slice(0, -2);
-    x.fillText(val, vx, yy+58);
+    if(row[2]==="phone"){try{x.direction="ltr";}catch(e){}} x.fillText(val, vx, yy+58); try{x.direction="inherit";}catch(e){}
   });
   x.restore();
   // Gold border on rounded sides (preview: 3px solid #fbbf24, radius 20px)
