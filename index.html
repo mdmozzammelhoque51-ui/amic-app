@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#0b4c84">
 <link rel="preconnect" href="https://script.google.com" crossorigin><link rel="dns-prefetch" href="https://script.google.com">
-<meta name="amic-version" content="2026.12.24-books-bangla1">
+<meta name="amic-version" content="2026.12.24-prayer-location1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AMIC App">
 <link rel="manifest" href="manifest.json">
@@ -657,7 +657,7 @@ body.quran-reading .q-page-nav .qbtn{padding:8px 13px;font-size:13px}
     <!-- VIEW 3: DAILY ISLAMIC LIFE -->
     <section id="view-islamic" class="hidden anim flex col g3">
       <div class="isl-tabs">
-        <button onclick="swIsl('pray')" id="isb-pray" class="btn bsm b-navy">☪ নামাজ ও তাসবীহ</button>
+        <button onclick="swIsl('pray')" id="isb-pray" class="btn bsm b-navy">☪ নামাজের সময়সূচি ও তাসবীহ</button>
         <button onclick="swIsl('duas')" id="isb-duas" class="btn bsm b-gray"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-3px"><path d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm2 5h8v2H8zm0 4h8v2H8zm0 4h5v2H8z"/></svg> মাসনূন আমল</button>
         <button onclick="swIsl('amal')" id="isb-amal" class="btn bsm b-gray">☑ দৈনিক রুটিন</button>
         <button onclick="swIsl('quran')" id="isb-quran" class="btn bsm b-gray"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-4px"><path d="M12 3c-2-1.8-4.7-2.6-8-2.6v11c3.3 0 6 .8 8 2.6 2-1.8 4.7-2.6 8-2.6V.4C16.7.4 14 1.2 12 3z" transform="translate(0 1)"/><path d="M4 16l8 5 8-5v3l-8 5-8-5z" transform="translate(0 -1)"/></svg> আল-কুরআন</button>
@@ -667,12 +667,12 @@ body.quran-reading .q-page-nav .qbtn{padding:8px 13px;font-size:13px}
       <div id="isp-pray" class="flex col g3">
         <div class="card-3d" style="color:#fff;background:linear-gradient(150deg,#041e38,#0b4c84 55%,#065f46);border:1.5px solid rgba(251,191,36,.55);">
           <div class="flex aic jcb wrap g2 mb2">
-            <div><span id="pr-loc-badge" class="pill" style="background:#fbbf24;color:#041e38;">📍 নেত্রকোণা</span><h3 class="t16 eb mt1">৫ ওয়াক্ত নামাজের শুরু ও শেষ সময়</h3><p id="pr-hijri" class="t12 eb" style="color:#fbbf24;"></p></div>
+            <div><span id="pr-loc-badge" class="pill" style="background:#fbbf24;color:#041e38;">📍 নেত্রকোণা</span><h3 class="t16 eb mt1">নামাজের সময়সূচি ও তাসবীহ</h3><p class="t11" style="color:#bfdbfe;">৫ ওয়াক্ত নামাজের শুরু ও শেষ সময়</p><p id="pr-hijri" class="t12 eb" style="color:#fbbf24;"></p></div>
             <button id="loc-btn" onclick="detectLocationPrayer()" class="btn bsm b-gold">📍 আমার লোকেশন দিন</button>
           </div>
           <div class="t11 mb2" style="color:#bfdbfe;">এক চাপে <b style="color:#fde68a;">Allow</b> করলেই আপনার এলাকার নামাজের সময় আসবে।</div>
           <div id="loc-status" class="hidden t12 eb mb2 p2" style="border-radius:10px;line-height:1.6;"></div>
-          <div id="loc-help" class="hidden t12 eb mb2 p2" style="background:rgba(220,38,38,.18);border:1.5px solid #f87171;border-radius:10px;color:#fecaca;line-height:1.6;">ফোনের Location চালু করে আবার চাপ দিন।</div>
+          <div id="loc-help" class="hidden t12 eb mb2 p2" style="background:rgba(220,38,38,.18);border:1.5px solid #f87171;border-radius:10px;color:#fecaca;line-height:1.6;">লোকেশন Allow হয়নি। ফোনের Location চালু করুন, তারপর Chrome-এর ঠিকানার পাশের তালা/ⓘ চিহ্নে চাপ দিয়ে Permissions → Location → Allow করুন। তারপর আবার “আমার লোকেশন দিন” চাপুন। ততক্ষণ নেত্রকোণার সময় দেখানো হচ্ছে।</div>
           <div class="mb2"><button type="button" id="loc-manual-link" onclick="toggleLocManual()" style="color:#bfdbfe;font-size:11.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px;">এলাকা লিখে সেট করুন</button></div>
           <div class="mb2 hidden" id="loc-search-wrap">
             <label class="lbl" style="color:#bfdbfe;" for="loc-search">অথবা নিজের এলাকা লিখে সেট করুন (গ্রাম / শহর / দেশ)</label>
@@ -2786,10 +2786,11 @@ function renderDailyHadith(){
     hl.innerHTML=[a,b].map(h=>`<div class="p2" style="background:#fffbeb;border-radius:10px;border:1px solid #fde68a;">${h}</div>`).join(""); }
 }
 function initIslamicHub() {
-  renderTasbeehTotal();
+  try{ const _c=JSON.parse(localStorage.getItem("amic_prayer_cache")||"null"); if(_c&&_c.t) renderPrayerTable(_c.t,_c.label||"নেত্রকোণা"); else renderPrayerTable({Fajr:"05:12",Sunrise:"06:32",Dhuhr:"11:58",Asr:"15:12",Maghrib:"17:24",Isha:"18:42",Imsak:"05:02"},"নেত্রকোণা (ডিফল্ট)"); }catch(e){}
+  try{renderTasbeehTotal();}catch(e){}
   /* halal-business hadiths are rendered (rotating) by renderDailyHadith */
-  renderDuas(); renderAmalChecklist(); initQuranUI();
-  renderDailyHadith();
+  try{renderDuas();}catch(e){} try{renderAmalChecklist();}catch(e){} try{initQuranUI();}catch(e){}
+  try{renderDailyHadith();}catch(e){}
   showLocHelp(false);
   bindLocSearchDock();
   try { const _sv = getSavedPrayerLocation();
@@ -2907,9 +2908,9 @@ function detectLocationPrayer(auto) {
   };
   const onErr = err => { done(); locAttemptFailed(auto); };
   navigator.geolocation.getCurrentPosition(onOk, err => {
-    if (err && err.code === 1) return onErr(err);
-    navigator.geolocation.getCurrentPosition(onOk, onErr, { timeout: 10000, enableHighAccuracy: false, maximumAge: 300000 });
-  }, { timeout: 15000, enableHighAccuracy: true, maximumAge: 60000 });
+    if (err && err.code === 1) { done(); if(!auto){ setLocStatus("লোকেশন Allow বন্ধ আছে — নিচের নির্দেশনা দেখুন, অথবা এলাকা লিখে সেট করুন।",false); showLocHelp(true); const w=$("loc-search-wrap"); if(w)w.classList.remove("hidden"); } return; }
+    navigator.geolocation.getCurrentPosition(onOk, onErr, { timeout: 12000, enableHighAccuracy: true, maximumAge: 0 });
+  }, { timeout: 8000, enableHighAccuracy: false, maximumAge: 300000 });
 }
 async function searchLocationPrayer() {
   const inp = $("loc-search"), btn = $("loc-search-btn"), box = $("loc-results");
@@ -2968,18 +2969,27 @@ function to12h(hhmm) {
   return `${bn(h12)}:${String(m).padStart(2,"0").replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d])} ${ap}`;
 }
 
+function renderPrayerTable(t,label){
+  latestPrayerTimes=t; if(label) latestPrayerLoc=label;
+  const b=$("pr-loc-badge"); if(b&&label)b.textContent="📍 "+label;
+  const waqts=[["🌅 ফজর",t.Fajr,t.Sunrise],["☀️ যোহর",t.Dhuhr,t.Asr],["🌤️ আসর",t.Asr,t.Maghrib],["🌇 মাগরিব",t.Maghrib,t.Isha],["🌙 এশা",t.Isha,t.Fajr]];
+  const tbl=$("pr-table"); if(tbl)tbl.innerHTML=waqts.map(([nm,st,en])=>`<div class="p2 flex jcb aic" style="border-radius:12px;background:rgba(4,30,56,.55);border:1px solid rgba(251,191,36,.35);color:#fff;"><b style="color:#fff;">${nm}</b><span>শুরু: <b style="color:#fde68a;">${to12h(st)}</b> • শেষ: <b>${to12h(en)}</b></span></div>`).join("");
+  if($("pr-sehri"))$("pr-sehri").textContent=to12h(t.Imsak||t.Fajr);
+  if($("pr-iftar"))$("pr-iftar").textContent=to12h(t.Maghrib);
+  try{highlightCurrentWaqt(t);}catch(e){}
+}
 async function fetchPrayerTimes(lat, lng, label, method) { method = method || 1;
   latestPrayerLoc = label;
   $("pr-loc-badge").textContent = "📍 " + label;
   try {
-    const r = await fetch(`https://api.aladhan.com/v1/timings?latitude=${lat}&longitude=${lng}&method=${method}&school=1`);
+    const _ctl=new AbortController(); const _to=setTimeout(()=>_ctl.abort(),9000); const r = await fetch(`https://api.aladhan.com/v1/timings?latitude=${lat}&longitude=${lng}&method=${method}&school=1`,{signal:_ctl.signal}); clearTimeout(_to);
     const j = await r.json();
     if (j.code === 200 && j.data) {
       const t = j.data.timings; let h = j.data.date.hijri; latestPrayerTz = (j.data.meta && j.data.meta.timezone) || null;
       try { const mg = t.Maghrib.split(" ")[0].split(":").map(Number); const now = nowInPrayerTz();
         if (now.h*60+now.m >= mg[0]*60+mg[1]) { const tm = new Date(Date.UTC(now.y, now.mo-1, now.d) + 864e5); const dd = String(tm.getUTCDate()).padStart(2,"0")+"-"+String(tm.getUTCMonth()+1).padStart(2,"0")+"-"+tm.getUTCFullYear();
           const j2 = await (await fetch(`https://api.aladhan.com/v1/timings/${dd}?latitude=${lat}&longitude=${lng}&method=${method}&school=1`)).json(); if (j2.data) h = j2.data.date.hijri; } } catch(e) {}
-      latestPrayerTimes = t;
+      latestPrayerTimes = t; try{localStorage.setItem("amic_prayer_cache",JSON.stringify({t,label,at:Date.now()}));}catch(e){} renderPrayerTable(t,label);
       $("pr-hijri").textContent = `হিজরি: ${bn(h.day)} ${["মুহাররম","সফর","রবিউল আউয়াল","রবিউস সানি","জুমাদাল উলা","জুমাদাস সানি","রজব","শাবান","রমজান","শাওয়াল","জিলকদ","জিলহজ"][h.month.number-1]||h.month.en} ${bnY(h.year)} হি.`;
       $("pr-sehri").textContent = to12h(t.Imsak || t.Fajr);
       $("pr-iftar").textContent = to12h(t.Maghrib);
@@ -2992,9 +3002,10 @@ async function fetchPrayerTimes(lat, lng, label, method) { method = method || 1;
       ];
       $("pr-table").innerHTML = waqts.map(([nm, st, en]) => `<div class="p2 flex jcb aic" style="border-radius:12px;background:rgba(4,30,56,.55);border:1px solid rgba(251,191,36,.35);color:#fff;"><b style="color:#fff;">${nm}</b><span>শুরু: <b style="color:#fde68a;">${to12h(st)}</b> • শেষ: <b>${to12h(en)}</b></span></div>`).join("");
       highlightCurrentWaqt(t);
-    }
+    } else { throw new Error("prayer api"); }
   } catch (e) {
-    $("pr-table").innerHTML = `<div class="t11" style="color:#fde68a;">ইন্টারনেট সংযুক্ত হলে আপনার এলাকার সঠিক নামাজের সময় আপডেট হবে।</div>`;
+    try{ const _c=JSON.parse(localStorage.getItem("amic_prayer_cache")||"null"); if(_c&&_c.t) renderPrayerTable(_c.t,_c.label||label); else renderPrayerTable({Fajr:"05:12",Sunrise:"06:32",Dhuhr:"11:58",Asr:"15:12",Maghrib:"17:24",Isha:"18:42",Imsak:"05:02"},"নেত্রকোণা (ডিফল্ট)"); }catch(_e){}
+    setLocStatus("ইন্টারনেটে সময় আনা যায়নি — সংরক্ষিত/ডিফল্ট সময় দেখানো হচ্ছে।",false);
   }
 }
 
