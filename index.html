@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#0b4c84">
 <link rel="preconnect" href="https://script.google.com" crossorigin><link rel="dns-prefetch" href="https://script.google.com">
-<meta name="amic-version" content="2026.12.24-safety-lock-speed1">
+<meta name="amic-version" content="2026.12.24-books-pdf1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AMIC App">
 <link rel="manifest" href="manifest.json">
@@ -3074,39 +3074,33 @@ document.addEventListener("touchend",e=>{if(!qFlip||qZoom>1.01||$("q-reader-wrap
 
 
 // ==================== ISLAMIC BOOKS (legal free links only) ====================
-const BOOK_CATS=[["all","সব"],["fav","⭐ পছন্দের"],["series","🎧 ইসলামিক সিরিজ"],["sirah","সিরাত"],["history","ইতিহাস"],["khilafat","খেলাফত"],["hadith","হাদিস"],["aqida","আকিদা"],["fiqh","ফিকহ ও মাসআলা"],["dua","দোয়া ও যিকির"],["family","পরিবার"],["kids","শিশুদের"],["ramadan","রমজান"],["business","হালাল ব্যবসা"],["juma","জুমার বয়ান"]];
+const BOOK_CATS=[["all","সব"],["fav","⭐ পছন্দের"],["series","🎧 ইসলামিক সিরিজ"],["sirah","সিরাত"],["history","ইতিহাস"],["khilafat","খেলাফত"],["hadith","হাদিস"],["aqida","আকিদা"],["fiqh","ফিকহ ও মাসআলা"],["dua","দোয়া ও যিকির"],["family","পরিবার"],["kids","শিশুদের"],["ramadan","রমজান"],["business","হালাল ব্যবসা"],["juma","জুমার বয়ান"],["sahitya","সাহিত্য"]];
 let bookCat="all";
 const BOOKS=[
- {c:"sirah",t:"নবীজির (সা.) সংক্ষিপ্ত জীবনী ও গুণাবলি — বাংলা PDF",s:"IslamHouse (ফ্রি বিতরণ)",u:"https://islamhouse.com/en/category/398196/showall/bn/1"},
- {c:"sirah",t:"রাসূলুল্লাহর (সা.) ঘরে একদিনসহ সিরাতের বাংলা বইসমূহ",s:"IslamHouse সিরাত ক্যাটাগরি — অনেক বই PDF",u:"https://islamhouse.com/en/category/398196/showall/bn/1"},
- {c:"sirah",t:"সব বাংলা ইসলামিক বই (PDF)",s:"IslamHouse বাংলা সংগ্রহ",u:"https://islamhouse.com/en/showall/bn/1"},
- {c:"history",t:"ইসলামিক ফাউন্ডেশন প্রকাশনা (সিরাত, ইতিহাস, হাদিস)",s:"সরকারি ইসলামিক ফাউন্ডেশন",u:"https://islamicfoundation.gov.bd/pages/static-pages/6922dd78933eb65569e15274"},
- {c:"history",t:"History of the Muslim World — Khan Bahadur Ahsanullah (1931)",s:"Internet Archive (পুরনো বই)",u:"https://archive.org/stream/HistoryOfTheMuslimWorld-KhanBahadurAhsanullah/History+of+the+Muslim+World_djvu.txt"},
- {c:"history",t:"Islam in Bengal (13th–19th Century)",s:"Internet Archive",u:"https://archive.org/stream/IslamInBengalThirteenthToNineteenthCentury-JagadishNarayanSarkar/119634121-islam-in-bengal-jagadish-narayan-sarkar_djvu.txt"},
- {c:"khilafat",t:"খেলাফত: প্রথম খলিফা থেকে তুর্কি খেলাফত (অধ্যায়সহ)",s:"History of the Muslim World — Archive",u:"https://archive.org/stream/HistoryOfTheMuslimWorld-KhanBahadurAhsanullah/History+of+the+Muslim+World_djvu.txt"},
- {c:"khilafat",t:"Islam under the Khalifs of Baghdad (1878)",s:"Internet Archive (পুরনো বই)",u:"https://archive.org/stream/islamunderkhalif00osbo/islamunderkhalif00osbo_djvu.txt"},
- {c:"hadith",t:"আন-নওয়াবীর চল্লিশ হাদিস — বাংলা PDF",s:"IslamHouse (ফ্রি PDF)",u:"https://islamhouse.com/en/books/340528/"},
- {c:"hadith",t:"রিয়াদুস সালেহীন — বাংলা হাদিস PDF",s:"HadithBD",u:"https://www.hadithbd.com/hadith/pdf/?id=22306"},
- {c:"hadith",t:"হাদিসসহ সব বাংলা বই PDF",s:"IslamHouse বাংলা সংগ্রহ",u:"https://islamhouse.com/en/showall/bn/1"},
- {c:"juma",t:"জুমার খুতবা: বিষয় ও প্রস্তুতি (অ্যাপের ভিতরে)",s:"AMIC সারসংক্ষেপ — নিজের ভাষায়",u:"https://islamhouse.com/en/showall/bn/1",k:"sum",d:"জুমার দিনের ফজিলত, খুতবা মনোযোগ দিয়ে শোনা, আগে মসজিদে যাওয়া, দরুদ ও দোয়ার আমল—এই বিষয়গুলোর সংক্ষিপ্ত আলোচনা অ্যাপের ভিতরেই পড়ুন। বিস্তারিত বইয়ের জন্য নিচের মূল উৎসের লিংক দেওয়া আছে।"},
- {c:"juma",t:"জুমার বয়ানের বিষয় বাছাই (অ্যাপের ভিতরে)",s:"AMIC সারসংক্ষেপ — নিজের ভাষায়",u:"https://islamhouse.com/en/showall/bn/1",k:"sum",d:"ঈমান, নামাজ, হালাল উপার্জন, পরিবার ও আখিরাত—জুমার বয়ানে কোন বিষয় কখন উপযোগী, তার সংক্ষিপ্ত ধারণা। কোনো অ্যাপের লেখা কপি করা হয়নি।"},
- {c:"juma",t:"খুতবার আদব ও শ্রোতার করণীয় (অ্যাপের ভিতরে)",s:"AMIC সারসংক্ষেপ — নিজের ভাষায়",u:"https://islamhouse.com/en/showall/bn/1",k:"sum",d:"খতিবের জন্য সংক্ষিপ্ত ও স্পষ্ট খুতবা, শ্রোতার জন্য চুপ করে শোনা ও আমলের নিয়ত—সংক্ষেপে অ্যাপের ভিতরেই।"},
- {c:"series",t:"ইসলামিক লেকচার ও সিরিজ — বাংলা সংগ্রহ",s:"IslamHouse (ফ্রি বিতরণ) — বিষয় ধরে খুঁজুন",u:"https://islamhouse.com/en/showall/bn/1"},
- {c:"series",t:"হাদিসের ধারাবাহিক পাঠ (সিরিজ আকারে)",s:"Sunnah.com — ফ্রি",u:"https://sunnah.com/"},
- {c:"series",t:"বাংলা হাদিস ধারাবাহিক পড়া",s:"HadithBD — ফ্রি",u:"https://www.hadithbd.com/"},
- {c:"aqida",t:"আকিদা ও ঈমান বিষয়ক বাংলা বই",s:"IslamHouse বাংলা সংগ্রহ (ফ্রি PDF)",u:"https://islamhouse.com/en/showall/bn/1"},
- {c:"aqida",t:"ইসলামিক ফাউন্ডেশন প্রকাশনা",s:"সরকারি ইসলামিক ফাউন্ডেশন",u:"https://islamicfoundation.gov.bd/pages/static-pages/6922dd78933eb65569e15274"},
- {c:"fiqh",t:"নামাজ, রোজা, যাকাতের মাসআলা — বাংলা বই",s:"IslamHouse বাংলা সংগ্রহ (ফ্রি PDF)",u:"https://islamhouse.com/en/showall/bn/1"},
- {c:"fiqh",t:"হাদিস থেকে মাসআলা খুঁজুন",s:"HadithBD — ফ্রি",u:"https://www.hadithbd.com/"},
- {c:"dua",t:"মাসনূন দোয়া ও যিকিরের বই",s:"IslamHouse বাংলা সংগ্রহ (ফ্রি PDF)",u:"https://islamhouse.com/en/showall/bn/1"},
- {c:"dua",t:"দোয়ার হাদিস সংগ্রহ",s:"Sunnah.com — ফ্রি",u:"https://sunnah.com/"},
- {c:"family",t:"পরিবার, বিয়ে ও সন্তান লালন — বাংলা বই",s:"IslamHouse বাংলা সংগ্রহ (ফ্রি PDF)",u:"https://islamhouse.com/en/showall/bn/1"},
- {c:"kids",t:"শিশুদের ইসলামিক গল্প ও শিক্ষা",s:"IslamHouse বাংলা সংগ্রহ (ফ্রি PDF)",u:"https://islamhouse.com/en/showall/bn/1"},
- {c:"ramadan",t:"রমজান, তারাবি ও কদরের আমল",s:"IslamHouse বাংলা সংগ্রহ (ফ্রি PDF)",u:"https://islamhouse.com/en/showall/bn/1"},
- {c:"business",t:"হালাল ব্যবসা ও সুদ বর্জন — বাংলা বই",s:"IslamHouse বাংলা সংগ্রহ (ফ্রি PDF)",u:"https://islamhouse.com/en/showall/bn/1"},
- {c:"business",t:"ব্যবসা-বাণিজ্যের হাদিস",s:"Sunnah.com — ফ্রি",u:"https://sunnah.com/"},
- {c:"history",t:"পুরনো ইসলামিক ইতিহাসের বই (ফ্রি আর্কাইভ)",s:"Internet Archive",u:"https://archive.org/"},
- {c:"sirah",t:"সাহাবাদের জীবনী — বাংলা বই",s:"IslamHouse বাংলা সংগ্রহ (ফ্রি PDF)",u:"https://islamhouse.com/en/showall/bn/1"}
+ {c:"sirah",t:"নবী জীবনী — বাংলা PDF",s:"IslamHouse (ফ্রি বিতরণ)",u:"books/nobi-jiboni.pdf"},
+ {c:"sirah",t:"রাসূলুল্লাহর (সা.) ঘরে একদিন",s:"আব্দুল মালেক আল-কাসেম • IslamHouse",u:"books/a-day-in-prophets-house.pdf"},
+ {c:"sirah",t:"সাহাবীগণের মর্যাদা",s:"IslamHouse (ফ্রি বিতরণ)",u:"books/sahaba-morjada.pdf"},
+ {c:"history",t:"History of the Muslim World — Khan Bahadur Ahsanullah (1931)",s:"Internet Archive (পুরনো বই)",u:"books/history-of-muslim-world.pdf"},
+ {c:"history",t:"Islam in Bengal (13th–19th Century)",s:"Internet Archive",u:"books/islam-in-bengal.pdf"},
+ {c:"khilafat",t:"Islam under the Khalifs of Baghdad (1878)",s:"Internet Archive (পুরনো বই)",u:"books/islam-under-khalifs-baghdad.pdf"},
+ {c:"hadith",t:"আন-নওয়াবীর চল্লিশ হাদিস — বাংলা PDF",s:"ইমাম নওয়াবী • IslamHouse",u:"books/nawawi-forty-hadith.pdf"},
+ {c:"hadith",t:"নির্বাচিত হাদীস — পঞ্চম খণ্ড",s:"IslamHouse (ফ্রি বিতরণ)",u:"books/selected-hadith-5.pdf"},
+ {c:"aqida",t:"বাংলাদেশে প্রচলিত শির্ক, বিদ‘আত ও কুসংস্কার পর্যালোচনা",s:"IslamHouse (ফ্রি বিতরণ)",u:"books/shirk-bidat-bangladesh.pdf"},
+ {c:"fiqh",t:"যাকাত বিধানের সারসংক্ষেপ",s:"IslamHouse (ফ্রি বিতরণ)",u:"books/zakat-rules.pdf"},
+ {c:"fiqh",t:"সদকাতুল ফিতর",s:"শাইখ মুহাম্মাদ সালেহ আল-উসাইমীন • IslamHouse",u:"books/sadaqatul-fitr.pdf"},
+ {c:"fiqh",t:"সালাম ও তার বিধি-বিধান",s:"IslamHouse (ফ্রি বিতরণ)",u:"books/salam-rules.pdf"},
+ {c:"dua",t:"জান্নাতের পথে — দৈনন্দিন যিকির ও দোয়া",s:"Osoul Centre • IslamHouse",u:"books/jannater-pothe-dua.pdf"},
+ {c:"family",t:"সদ্য বিবাহিত ছেলে-মেয়েদের জন্য অমূল্য উপদেশ",s:"আলী হাসান তৈয়ব • IslamHouse",u:"books/newly-married-advice.pdf"},
+ {c:"family",t:"নারীর অধিকার প্রতিষ্ঠায় ইসলাম",s:"Osoul Centre • IslamHouse",u:"books/women-in-islam.pdf"},
+ {c:"kids",t:"শিশুদের তাওহীদ শিক্ষা",s:"IslamHouse (ফ্রি বিতরণ)",u:"books/kids-tawhid.pdf"},
+ {c:"kids",t:"শিশুদের প্রতি রাসূল (সা.)-এর ভালোবাসা",s:"IslamHouse (ফ্রি বিতরণ)",u:"books/prophet-love-for-children.pdf"},
+ {c:"ramadan",t:"রামাদান মাসে একজন মুমিনের দায়িত্ব ও কর্তব্য",s:"ড. মুহাম্মাদ মানজুরে ইলাহী • IslamHouse",u:"books/ramadan-duty.pdf"},
+ {c:"business",t:"উপার্জন: ইসলামী দৃষ্টিকোণ — হালাল ব্যবসা",s:"IslamHouse (ফ্রি বিতরণ)",u:"books/halal-earning.pdf"},
+ {c:"business",t:"কবীরা গুনাহ — সুদসহ বড় গুনাহ",s:"IslamHouse (ফ্রি বিতরণ)",u:"books/major-sins.pdf"},
+ {c:"sahitya",t:"এসো কলম মেরামত করি",s:"আবু তাহের মেসবাহ",u:"books/eso-kolom-meramot-kori.pdf"},
+ {c:"juma",t:"জুমার খুতবা: বিষয় ও প্রস্তুতি (অ্যাপের ভিতরে)",s:"AMIC সারসংক্ষেপ — নিজের ভাষায়",u:"",k:"sum",d:"জুমার দিনের ফজিলত, খুতবা মনোযোগ দিয়ে শোনা, আগে মসজিদে যাওয়া, দরুদ ও দোয়ার আমল—এই বিষয়গুলোর সংক্ষিপ্ত আলোচনা অ্যাপের ভিতরেই পড়ুন।"},
+ {c:"juma",t:"জুমার বয়ানের বিষয় বাছাই (অ্যাপের ভিতরে)",s:"AMIC সারসংক্ষেপ — নিজের ভাষায়",u:"",k:"sum",d:"ঈমান, নামাজ, হালাল উপার্জন, পরিবার ও আখিরাত—জুমার বয়ানে কোন বিষয় কখন উপযোগী, তার সংক্ষিপ্ত ধারণা। কোনো অ্যাপের লেখা কপি করা হয়নি।"},
+ {c:"juma",t:"খুতবার আদব ও শ্রোতার করণীয় (অ্যাপের ভিতরে)",s:"AMIC সারসংক্ষেপ — নিজের ভাষায়",u:"",k:"sum",d:"খতিবের জন্য সংক্ষিপ্ত ও স্পষ্ট খুতবা, শ্রোতার জন্য চুপ করে শোনা ও আমলের নিয়ত—সংক্ষেপে অ্যাপের ভিতরেই।"}
 ];
 function setBookCat(c){ bookCat=c; renderBooks(); }
 function bookFavs(){ try{return JSON.parse(localStorage.getItem("amic_book_favs")||"[]");}catch(e){return[];} }
@@ -3130,7 +3124,7 @@ async function openBook(i){ const b=BOOKS[i]; if(!b) return; const kind=bookKind
  $("book-list").classList.add("hidden"); $("book-reader").classList.remove("hidden");
  $("book-r-title").textContent=b.t; $("book-r-src").textContent=b.s; $("book-r-sum").textContent=bookSummary(b);
  $("book-r-nav").classList.add("hidden"); $("book-r-note").innerHTML="";
- const ext=`<a href="${esc(b.u)}" target="_blank" rel="noopener" class="btn bsm b-soft" style="text-decoration:none;">মূল উৎসের লিংক (শুধু দরকার হলে) ↗</a>`;
+ const ext=b.u?`<a href="${esc(b.u)}" target="_blank" rel="noopener" class="btn bsm b-soft" style="text-decoration:none;">PDF সরাসরি খুলুন ↗</a>`:"";
  if(kind==="sum"){ $("book-r-body").innerHTML=`<div class="t14" style="line-height:1.9;background:#fffdf5;border:1px solid #fde68a;border-radius:14px;padding:14px;">${esc(b.d||bookSummary(b))}</div>`; $("book-r-note").innerHTML="এই লেখা AMIC-এর নিজের সারসংক্ষেপ, কোনো অ্যাপ/বই থেকে কপি নয়। "+ext; return; }
  if(kind==="text"){ $("book-r-body").innerHTML='<div class="tc p4"><div class="spinner" style="margin:auto;"></div><div class="t12 mut mt2">অ্যাপের ভিতরে বই লোড হচ্ছে...</div></div>';
    try{ const r=await fetch(b.u); if(!r.ok) throw 0; _bookText=(await r.text()).replace(/\n{3,}/g,"\n\n"); _bookPg=0; renderBookText();
@@ -3139,7 +3133,7 @@ async function openBook(i){ const b=BOOKS[i]; if(!b) return; const kind=bookKind
  // pdf / web: embedded viewer inside app
  const src = kind==="pdf" ? b.u : b.u;
  $("book-r-body").innerHTML=`<iframe id="book-r-frame" src="${esc(src)}" title="${esc(b.t)}" style="width:100%;height:68vh;border:1px solid #cbd5e1;border-radius:14px;background:#fff;" loading="lazy" referrerpolicy="no-referrer"></iframe>`;
- $("book-r-note").innerHTML="উপরে অ্যাপের ভিতরেই খোলার চেষ্টা হচ্ছে। পৃষ্ঠা ফাঁকা থাকলে উৎস সাইট ভিতরে খুলতে দেয়নি—তখন উপরের সারসংক্ষেপই পড়ুন, চাইলে "+ext;
+ $("book-r-note").innerHTML="বইটি অ্যাপের ভিতরেই PDF আকারে খুলেছে—অন্য ওয়েবসাইটে যেতে হবে না। "+ext;
  window.scrollTo(0,0); }
 
 // ==================== SUPER-SMART FULL LIVE-DATA CONNECTED AI CHATBOT ====================
