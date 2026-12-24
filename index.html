@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#0b4c84">
 <link rel="preconnect" href="https://script.google.com" crossorigin><link rel="dns-prefetch" href="https://script.google.com">
-<meta name="amic-version" content="2026.12.25-card-theme1">
+<meta name="amic-version" content="2026.12.25-card-lang1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AMIC App">
 <link rel="manifest" href="manifest.json">
@@ -969,7 +969,7 @@ body.quran-reading .q-page-nav .qbtn{padding:8px 13px;font-size:13px}
         <div id="backup-hint" class="t11 mut"></div>
       </div>
       <div class="card-3d">
-        <div class="flex aic jcb mb2"><h3 class="t14 eb navy"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5.5 16c.6-1.4 1.5-2 2.5-2s1.9.6 2.5 2"/><path d="M14 9h5M14 13h5"/></svg></span>ডিজিটাল কার্ড</h3><button onclick="downloadCard()" class="btn bsm b-navy"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg></span>কার্ড ডাউনলোড</button></div>
+        <div class="flex aic jcb mb2"><h3 class="t14 eb navy"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5.5 16c.6-1.4 1.5-2 2.5-2s1.9.6 2.5 2"/><path d="M14 9h5M14 13h5"/></svg></span>ডিজিটাল কার্ড</h3><button onclick="downloadCard()" class="btn bsm b-navy"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg></span><span id="idc-dl-tx">কার্ড ডাউনলোড</span></button></div>
         <div id="idc-el" style="max-width:340px;margin:0 auto;border:3px solid #fbbf24;border-radius:20px;overflow:hidden;background:linear-gradient(160deg,#fff,#eff6ff);box-shadow:0 12px 30px rgba(4,30,56,.25);">
           <div class="idc-head tc" style="padding:14px 12px 40px;"><div id="idc-motto" class="t11">উম্মাহর স্বার্থে সততা নিষ্ঠার সাথে</div><div id="idc-soc">আল মিসবাহ ইসলামিক সোসাইটি</div><div id="idc-office" class="t11">অস্থায়ী কার্যালয়: ছোট কাইলাটি, নেত্রকোণা</div></div>
           <div class="tc flex col aic g1" style="padding:0 14px 16px;">
@@ -1024,6 +1024,16 @@ body.quran-reading .q-page-nav .qbtn{padding:8px 13px;font-size:13px}
         <h3 class="t14 eb navy mb2"><span class="set-ico red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S3 15 3 8.8A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 2.8C21 15 12 20.5 12 20.5z"/></svg></span>আমার তথ্য</h3>
         <form onsubmit="submitOwnProfile(event)" class="flex col g2">
           <div class="grid c2 mc1 g2"><div><label class="lbl">নাম</label><input type="text" id="op-nm" required placeholder="আপনার নাম"></div><div><label class="lbl">পিতার নাম</label><input type="text" id="op-fn" placeholder="পিতার নাম"></div></div>
+          <div class="p2" style="background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:12px;">
+            <div class="t12 eb navy mb2">🪪 কার্ডের ইংরেজি ও আরবী নাম-ঠিকানা (ঐচ্ছিক)</div>
+            <p class="t11 mut mb2">কার্ড English করলে সব ইংরেজি, العربية করলে সব আরবী হবে। এখানে লিখে দিলে ঠিক এভাবেই কার্ডে আসবে; খালি রাখলে বাংলা নাম-ঠিকানা থেকে নিজে নিজে ইংরেজি/আরবী হরফে বানিয়ে দেওয়া হবে।</p>
+            <div class="grid c2 mc1 g2">
+              <div><label class="lbl">English Name</label><input type="text" id="op-nme" placeholder="e.g. Mozammel Haque" dir="ltr"></div>
+              <div><label class="lbl">الاسم بالعربية (আরবী নাম)</label><input type="text" id="op-nma" placeholder="مثال: مزمل الحق" dir="rtl"></div>
+              <div><label class="lbl">English Address</label><input type="text" id="op-ade" placeholder="Village, Thana, District" dir="ltr"></div>
+              <div><label class="lbl">العنوان بالعربية (আরবী ঠিকানা)</label><input type="text" id="op-ada" placeholder="القرية، المركز، المنطقة" dir="rtl"></div>
+            </div>
+          </div>
           <div><label class="lbl">পদবি (অ্যাডমিন দেবেন, নিজে বদলানো যাবে না)</label><input type="text" id="op-dg" readonly placeholder="সদস্য" style="background:#f1f5f9;color:#475569;"></div>
           <div><label class="lbl">Gmail</label><input type="email" id="op-em" placeholder="example@gmail.com"></div>
           <div class="grid c2 mc1 g2"><div><label class="lbl">গ্রাম</label><input type="text" id="op-vl" placeholder="গ্রাম"></div><div><label class="lbl">ডাকঘর</label><input type="text" id="op-po" placeholder="ডাকঘর"></div><div><label class="lbl">থানা / উপজেলা</label><input type="text" id="op-th" placeholder="থানা / উপজেলা"></div><div><label class="lbl">জেলা</label><input type="text" id="op-ds" placeholder="জেলা"></div></div>
@@ -2827,6 +2837,11 @@ function renderProfile() {
   $("op-nyt").value = me.NomineeYouTubeURL || _nomLocal.nomineeYoutubeUrl || "";
   $("op-nwb").value = me.NomineeWebsiteURL || _nomLocal.nomineeWebsiteUrl || "";
   $("op-fb").value = me.FacebookURL || ""; $("op-yt").value = me.YouTubeURL || ""; $("op-wb").value = me.WebsiteURL || "";
+  const _cl=(()=>{try{return JSON.parse(localStorage.getItem("amic_cardlang_"+(me.MemberID||me.WhatsApp||""))||"{}");}catch(e){return {};}})();
+  if($("op-nme"))$("op-nme").value=me.NameEnglish||_cl.nameEnglish||"";
+  if($("op-nma"))$("op-nma").value=me.NameArabic||_cl.nameArabic||"";
+  if($("op-ade"))$("op-ade").value=me.AddressEnglish||_cl.addressEnglish||"";
+  if($("op-ada"))$("op-ada").value=me.AddressArabic||_cl.addressArabic||"";
 }
 
 function cleanProfileUrl(v, label) {
@@ -2851,8 +2866,10 @@ async function submitOwnProfile(e) {
   if (nomPhone && !/^[0-9+\- ]{6,20}$/.test(nomPhone)) { toast("নমিনির মোবাইল নম্বর ঠিকমতো লিখুন।", true); return; }
   const nomineeExtra = { nomineeAddress: $("op-na").value.trim(), nomineeFacebookUrl: nfb, nomineeYoutubeUrl: nyt, nomineeWebsiteUrl: nwb };
   try { localStorage.setItem("amic_nominee_" + (currentUser.MemberID || currentUser.WhatsApp || ""), JSON.stringify(nomineeExtra)); } catch(err) {}
+  const cardLangExtra={nameEnglish:$("op-nme")?$("op-nme").value.trim():"",nameArabic:$("op-nma")?$("op-nma").value.trim():"",addressEnglish:$("op-ade")?$("op-ade").value.trim():"",addressArabic:$("op-ada")?$("op-ada").value.trim():""};
+  try { localStorage.setItem("amic_cardlang_" + (currentUser.MemberID || currentUser.WhatsApp || ""), JSON.stringify(cardLangExtra)); } catch(err) {}
   showLoad("সেভ হচ্ছে...");
-  const r = await api({ action: "updateOwnProfile", authPhone: currentUser.WhatsApp, authToken, name: $("op-nm").value.trim(), fatherName: $("op-fn").value.trim(), email: $("op-em").value.trim(), village: $("op-vl").value.trim(), postOffice: $("op-po").value.trim(), thana: $("op-th").value.trim(), district: $("op-ds").value.trim(), bloodGroup: $("op-bl").value, profession: $("op-pr").value.trim(), nomineeName: $("op-nn").value.trim(), nomineeRelation: $("op-nr").value.trim(), nomineePhone: nomPhone, nomineeAddress: nomineeExtra.nomineeAddress, nomineeFacebookUrl: nfb, nomineeYoutubeUrl: nyt, nomineeWebsiteUrl: nwb, facebookUrl: fb, youtubeUrl: yt, websiteUrl: wb });
+  const r = await api({ action: "updateOwnProfile", authPhone: currentUser.WhatsApp, authToken, name: $("op-nm").value.trim(), fatherName: $("op-fn").value.trim(), email: $("op-em").value.trim(), village: $("op-vl").value.trim(), postOffice: $("op-po").value.trim(), thana: $("op-th").value.trim(), district: $("op-ds").value.trim(), bloodGroup: $("op-bl").value, profession: $("op-pr").value.trim(), nomineeName: $("op-nn").value.trim(), nomineeRelation: $("op-nr").value.trim(), nomineePhone: nomPhone, nomineeAddress: nomineeExtra.nomineeAddress, nomineeFacebookUrl: nfb, nomineeYoutubeUrl: nyt, nomineeWebsiteUrl: nwb, facebookUrl: fb, youtubeUrl: yt, websiteUrl: wb, nameEnglish: cardLangExtra.nameEnglish, nameArabic: cardLangExtra.nameArabic, addressEnglish: cardLangExtra.addressEnglish, addressArabic: cardLangExtra.addressArabic });
   hideLoad(); toast(r.message || r.error, !r.ok); if (r.ok) syncLive(true);
 }
 
@@ -3990,33 +4007,113 @@ document.addEventListener("DOMContentLoaded",()=>{
 
 // ===== Digital card: beautiful name font, বাংলা/English/العربية, themes (2026-12-25) =====
 const CARD_THEMES={
- blue:{name:"নীল-সোনালি",h:["#041e38","#0b4c84","#1565c0"],ac:"#fbbf24",body:["#ffffff","#eff6ff"],nameC:"#041e38",pill:"#e0f2fe",pillTx:"#075985",sub:"#bfdbfe",box:"#f8fafc",line:"#e2e8f0",headTx:"#ffffff",rowTx:"#041e38",lblTx:"#64748b"},
- green:{name:"সবুজ-সোনালি",h:["#022c22","#065f46","#059669"],ac:"#f59e0b",body:["#ffffff","#ecfdf5"],nameC:"#022c22",pill:"#d1fae5",pillTx:"#065f46",sub:"#a7f3d0",box:"#f0fdf4",line:"#bbf7d0",headTx:"#ffffff",rowTx:"#022c22",lblTx:"#64748b"},
- black:{name:"কালো-সোনালি প্রিমিয়াম",h:["#000000","#1c1917","#44403c"],ac:"#fbbf24",body:["#1c1917","#292524"],nameC:"#fde68a",pill:"#451a03",pillTx:"#fcd34d",sub:"#d6d3d1",box:"#292524",line:"#57534e",headTx:"#ffffff",rowTx:"#fef3c7",lblTx:"#d6d3d1"},
- white:{name:"সাদা-সবুজ হালকা",h:["#ecfdf5","#d1fae5","#a7f3d0"],ac:"#059669",body:["#ffffff","#f0fdf4"],nameC:"#064e3b",pill:"#d1fae5",pillTx:"#065f46",sub:"#047857",box:"#ffffff",line:"#bbf7d0",headTx:"#064e3b",rowTx:"#064e3b",lblTx:"#64748b"},
- maroon:{name:"মেরুন-সোনালি",h:["#2a0a12","#7f1d2d","#be123c"],ac:"#fbbf24",body:["#ffffff","#fff1f2"],nameC:"#4c0519",pill:"#ffe4e6",pillTx:"#881337",sub:"#fecdd3",box:"#fff1f2",line:"#fecdd3",headTx:"#ffffff",rowTx:"#4c0519",lblTx:"#64748b"}
+ blue:{name:"নীল-সোনালি",nameEn:"Blue & Gold",nameAr:"الأزرق والذهبي",h:["#041e38","#0b4c84","#1565c0"],ac:"#fbbf24",body:["#ffffff","#eff6ff"],nameC:"#041e38",pill:"#e0f2fe",pillTx:"#075985",sub:"#bfdbfe",box:"#f8fafc",line:"#e2e8f0",headTx:"#ffffff",rowTx:"#041e38",lblTx:"#64748b"},
+ green:{name:"সবুজ-সোনালি",nameEn:"Green & Gold",nameAr:"الأخضر والذهبي",h:["#022c22","#065f46","#059669"],ac:"#f59e0b",body:["#ffffff","#ecfdf5"],nameC:"#022c22",pill:"#d1fae5",pillTx:"#065f46",sub:"#a7f3d0",box:"#f0fdf4",line:"#bbf7d0",headTx:"#ffffff",rowTx:"#022c22",lblTx:"#64748b"},
+ black:{name:"কালো-সোনালি প্রিমিয়াম",nameEn:"Premium Black & Gold",nameAr:"الأسود والذهبي الفاخر",h:["#000000","#1c1917","#44403c"],ac:"#fbbf24",body:["#1c1917","#292524"],nameC:"#fde68a",pill:"#451a03",pillTx:"#fcd34d",sub:"#d6d3d1",box:"#292524",line:"#57534e",headTx:"#ffffff",rowTx:"#fef3c7",lblTx:"#d6d3d1"},
+ white:{name:"সাদা-সবুজ হালকা",nameEn:"Light White & Green",nameAr:"الأبيض والأخضر الفاتح",h:["#ecfdf5","#d1fae5","#a7f3d0"],ac:"#059669",body:["#ffffff","#f0fdf4"],nameC:"#064e3b",pill:"#d1fae5",pillTx:"#065f46",sub:"#047857",box:"#ffffff",line:"#bbf7d0",headTx:"#064e3b",rowTx:"#064e3b",lblTx:"#64748b"},
+ maroon:{name:"মেরুন-সোনালি",nameEn:"Maroon & Gold",nameAr:"العنابي والذهبي",h:["#2a0a12","#7f1d2d","#be123c"],ac:"#fbbf24",body:["#ffffff","#fff1f2"],nameC:"#4c0519",pill:"#ffe4e6",pillTx:"#881337",sub:"#fecdd3",box:"#fff1f2",line:"#fecdd3",headTx:"#ffffff",rowTx:"#4c0519",lblTx:"#64748b"}
 };
 const CARD_LANGS={
- bn:{motto:"উম্মাহর স্বার্থে সততা নিষ্ঠার সাথে",soc:"আল মিসবাহ ইসলামিক সোসাইটি",office:"অস্থায়ী কার্যালয়: ছোট কাইলাটি, নেত্রকোণা",lbl:{id:"সদস্য আইডি",addr:"ঠিকানা",shares:"শেয়ার",level:"লেভেল",points:"পয়েন্ট",blood:"রক্তের গ্রুপ",mobile:"মোবাইল"},shareSuffix:"টি",member:"সদস্য",director:"👑 পরিচালক"},
- en:{motto:"With honesty and devotion for the Ummah",soc:"Al Misbah Islamic Society",office:"Temporary Office: Chhoto Kailati, Netrokona",lbl:{id:"Member ID",addr:"Address",shares:"Shares",level:"Level",points:"Points",blood:"Blood Group",mobile:"Mobile"},shareSuffix:"",member:"Member",director:"👑 Director"},
- ar:{motto:"بصدق وإخلاص من أجل الأمة",soc:"جمعية المصباح الإسلامية",office:"المكتب المؤقت: تشوتو كايلاتي، نيتروكونا",lbl:{id:"رقم العضوية",addr:"العنوان",shares:"الأسهم",level:"المستوى",points:"النقاط",blood:"فصيلة الدم",mobile:"الجوال"},shareSuffix:"",member:"عضو",director:"👑 المدير"}
+ bn:{motto:"উম্মাহর স্বার্থে সততা নিষ্ঠার সাথে",soc:"আল মিসবাহ ইসলামিক সোসাইটি",office:"অস্থায়ী কার্যালয়: ছোট কাইলাটি, নেত্রকোণা • স্থাপিত: ২০২৫",cardTitle:"সদস্য কার্ড",download:"কার্ড ডাউনলোড",themeLbl:"থিম",lbl:{id:"সদস্য নম্বর",addr:"ঠিকানা",shares:"শেয়ার",level:"মান",points:"পয়েন্ট",blood:"রক্তের গ্রুপ",mobile:"মোবাইল"},shareSuffix:"টি",member:"সদস্য",director:"👑 পরিচালক"},
+ en:{motto:"With honesty and sincerity for the Ummah",soc:"Al Misbah Islamic Society",office:"Temporary Office: Chhoto Kailati, Netrokona • Established: 2025",cardTitle:"Membership Card",download:"Download Card",themeLbl:"Theme",lbl:{id:"Member ID",addr:"Address",shares:"Shares",level:"Level",points:"Points",blood:"Blood Group",mobile:"Mobile"},shareSuffix:"",member:"Member",director:"👑 Director"},
+ ar:{motto:"بالصدق والإخلاص لخدمة الأمة",soc:"جمعية المصباح الإسلامية",office:"المكتب المؤقت: تشوتو كايلاتي، نيتروكونا • تأسست عام ٢٠٢٥",cardTitle:"بطاقة العضوية",download:"تنزيل البطاقة",themeLbl:"السمة",lbl:{id:"رقم العضوية",addr:"العنوان",shares:"الأسهم",level:"المستوى",points:"النقاط",blood:"فصيلة الدم",mobile:"رقم الجوال"},shareSuffix:"",member:"عضو",director:"👑 المدير"}
 };
-const CARD_DG={en:{"পরিচালক":"Director","সভাপতি":"President","সহ-সভাপতি":"Vice President","সাধারণ সম্পাদক":"General Secretary","অর্থ সম্পাদক":"Treasurer","প্রচার সম্পাদক":"Publicity Secretary","সদস্য":"Member"},ar:{"পরিচালক":"المدير","সভাপতি":"الرئيس","সহ-সভাপতি":"نائب الرئيس","সাধারণ সম্পাদক":"الأمين العام","অর্থ সম্পাদক":"أمين المال","প্রচার সম্পাদক":"أمين الإعلام","সদস্য":"عضو"}};
+const CARD_DG={en:{"পরিচালক":"Director","সভাপতি":"President","সহ-সভাপতি":"Vice President","সাধারণ সম্পাদক":"General Secretary","সহকারী সাধারণ সম্পাদক":"Assistant General Secretary","অর্থ সম্পাদক":"Finance Secretary","কোষাধ্যক্ষ":"Treasurer","প্রচার সম্পাদক":"Publicity Secretary","সাংগঠনিক সম্পাদক":"Organizing Secretary","দপ্তর সম্পাদক":"Office Secretary","সহকারী সম্পাদক":"Assistant Secretary","উপদেষ্টা":"Advisor","কার্যকরী সদস্য":"Executive Member","সাধারণ সদস্য":"General Member","সদস্য":"Member"},ar:{"পরিচালক":"المدير","সভাপতি":"الرئيس","সহ-সভাপতি":"نائب الرئيس","সাধারণ সম্পাদক":"الأمين العام","সহকারী সাধারণ সম্পাদক":"الأمين العام المساعد","অর্থ সম্পাদক":"أمين المال","কোষাধ্যক্ষ":"أمين الصندوق","প্রচার সম্পাদক":"أمين الإعلام","সাংগঠনিক সম্পাদক":"أمين التنظيم","দপ্তর সম্পাদক":"أمين المكتب","সহকারী সম্পাদক":"الأمين المساعد","উপদেষ্টা":"المستشار","কার্যকরী সদস্য":"عضو تنفيذي","সাধারণ সদস্য":"عضو عام","সদস্য":"عضو"}};
 function cardTheme(){const t=localStorage.getItem("amic_card_theme")||"blue";return CARD_THEMES[t]?t:"blue";}
 function cardLang(){const l=localStorage.getItem("amic_card_lang")||"bn";return CARD_LANGS[l]?l:"bn";}
 function cardNum(v,lang){const s=String(v==null?"":v);if(lang==="bn")return bn(s);if(lang==="ar")return s.replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);return s;}
 function setCardTheme(t){try{localStorage.setItem("amic_card_theme",t);}catch(e){}applyCardStyle();}
 function setCardLang(l){try{localStorage.setItem("amic_card_lang",l);}catch(e){}applyCardStyle();}
+
+// ===== Card full-language text: name/address in বাংলা / English / العربية =====
+// Arabic terms checked (MSA): جمعية المصباح الإسلامية، بطاقة العضوية، رقم العضوية،
+// الأسهم، المستوى، النقاط، فصيلة الدم، رقم الجوال، المدير، الرئيس، نائب الرئيس،
+// الأمين العام، أمين المال، أمين الصندوق، أمين الإعلام، عضو. Slogan: بالصدق والإخلاص لخدمة الأمة.
+const _BN_WORD_EN={"মোজাম্মেল হক":"Mozammel Haque","মোহাম্মদ":"Muhammad","মুহাম্মদ":"Muhammad","মোঃ":"Muhammad","মো":"Muhammad","মোজাম্মেল":"Mozammel","হক":"Haque","আহমেদ":"Ahmed","আহমদ":"Ahmed","রহমান":"Rahman","রহিম":"Rahim","করিম":"Karim","ইসলাম":"Islam","হোসেন":"Hossain","হোসাইন":"Hossain","হাসান":"Hasan","আলী":"Ali","আলি":"Ali","ওমর":"Omar","উসমান":"Usman","আব্দুল্লাহ":"Abdullah","আব্দুল":"Abdul","নূর":"Nur","নুর":"Nur","নুরুল":"Nurul","সাইফুল":"Saiful","আরিফুল":"Ariful","শরিফুল":"Shariful","আমিনুল":"Aminul","রফিকুল":"Rafiqul","শফিকুল":"Shafiqul","মাহমুদ":"Mahmud","মামুন":"Mamun","সাকিব":"Sakib","ইমরান":"Imran","ফারুক":"Faruk","হারুন":"Harun","ইউসুফ":"Yusuf","ইব্রাহিম":"Ibrahim","ইসমাইল":"Ismail","সোলাইমান":"Sulaiman","বিলাল":"Bilal","তারেক":"Tarek","নাঈম":"Naim","সাব্বির":"Sabbir","রাকিব":"Rakib","শাকিল":"Shakil","আসিফ":"Asif","তানভীর":"Tanvir","মেহেদী":"Mehedi","রিয়াদ":"Riyad","ফাহিম":"Fahim","নাহিদ":"Nahid","সজীব":"Sajib","রাজু":"Raju","কামরুল":"Kamrul","জাহিদ":"Zahid","শাহিদ":"Shahid","খালিদ":"Khalid","ওয়ালিদ":"Walid","ফাতেমা":"Fatema","আয়েশা":"Ayesha","খাদিজা":"Khadija","মরিয়ম":"Mariam","নুসরাত":"Nusrat","তাসনিম":"Tasnim","জান্নাত":"Jannat","সুমাইয়া":"Sumaiya","রুমা":"Ruma","শারমিন":"Sharmin","নাজমা":"Nazma","হাজী":"Haji","মাওলানা":"Maulana","মুফতি":"Mufti","হাফেজ":"Hafez","মোসাম্মৎ":"Mosammat","মোসাঃ":"Mosammat","উদ্দিন":"Uddin","উদ্দীন":"Uddin","আলম":"Alam","খান":"Khan","চৌধুরী":"Chowdhury","সরকার":"Sarker","মিয়া":"Mia","মিঞা":"Mia","শেখ":"Sheikh","সৈয়দ":"Syed","মোল্লা":"Molla","ভূঁইয়া":"Bhuiyan","তালুকদার":"Talukder","হাওলাদার":"Howlader","পাটোয়ারী":"Patwary","বেগম":"Begum","খাতুন":"Khatun","আক্তার":"Akter","পারভীন":"Parvin","সুলতানা":"Sultana","নেত্রকোণা":"Netrokona","ছোট কাইলাটি":"Chhoto Kailati","ঢাকা":"Dhaka","সাভার":"Savar","আশুলিয়া":"Ashulia","বাংলাদেশ":"Bangladesh","ময়মনসিংহ":"Mymensingh","কিশোরগঞ্জ":"Kishoreganj","জামালপুর":"Jamalpur","শেরপুর":"Sherpur","টাঙ্গাইল":"Tangail","গাজীপুর":"Gazipur","নারায়ণগঞ্জ":"Narayanganj","কুমিল্লা":"Cumilla","চট্টগ্রাম":"Chattogram","সিলেট":"Sylhet","রাজশাহী":"Rajshahi","খুলনা":"Khulna","বরিশাল":"Barisal","রংপুর":"Rangpur","গ্রাম":"Village","পাড়া":"Para","মহল্লা":"Mahalla","রোড":"Road","বাজার":"Bazar","ইউনিয়ন":"Union","ওয়ার্ড":"Ward","পৌরসভা":"Municipality","ডাকঘর":"Post Office","থানা":"Thana","উপজেলা":"Upazila","জেলা":"District","সদর":"Sadar","উত্তর":"North","দক্ষিণ":"South","পূর্ব":"East","পশ্চিম":"West"};
+const _BN_WORD_AR={"মোজাম্মেল হক":"مزمل الحق","মোহাম্মদ":"محمد","মুহাম্মদ":"محمد","মোঃ":"محمد","মো":"محمد","মোজাম্মেল":"مزمل","হক":"الحق","আহমেদ":"أحمد","আহমদ":"أحمد","রহমান":"الرحمن","রহিম":"رحيم","করিম":"كريم","ইসলাম":"الإسلام","হোসেন":"حسين","হোসাইন":"حسين","হাসান":"حسن","আলী":"علي","আলি":"علي","ওমর":"عمر","উসমান":"عثمان","আব্দুল্লাহ":"عبد الله","আব্দুল":"عبد","নূর":"نور","নুর":"نور","নুরুল":"نور","সাইফুল":"سيف","আরিফুল":"عارف","শরিফুল":"شريف","আমিনুল":"أمين","রফিকুল":"رفيق","শফিকুল":"شفيق","মাহমুদ":"محمود","মামুন":"مأمون","সাকিব":"ثاقب","ইমরান":"عمران","ফারুক":"فاروق","হারুন":"هارون","ইউসুফ":"يوسف","ইব্রাহিম":"إبراهيم","ইসমাইল":"إسماعيل","সোলাইমান":"سليمان","বিলাল":"بلال","তারেক":"طارق","নাঈম":"نعيم","সাব্বির":"صابر","রাকিব":"رقيب","শাকিল":"شكيل","আসিফ":"آصف","তানভীর":"تنوير","মেহেদী":"مهدي","রিয়াদ":"رياض","ফাহিম":"فهيم","নাহিদ":"ناهد","সজীব":"سجيب","কামরুল":"قمر","জাহিদ":"زاهد","শাহিদ":"شاهد","খালিদ":"خالد","ওয়ালিদ":"وليد","ফাতেমা":"فاطمة","আয়েশা":"عائشة","খাদিজা":"خديجة","মরিয়ম":"مريم","নুসরাত":"نصرة","তাসনিম":"تسنيم","জান্নাত":"جنة","সুমাইয়া":"سمية","শারমিন":"شارمين","নাজমা":"نجمة","হাজী":"الحاج","মাওলানা":"مولانا","মুফতি":"المفتي","হাফেজ":"الحافظ","মোসাম্মৎ":"مسماة","মোসাঃ":"مسماة","উদ্দিন":"الدين","উদ্দীন":"الدين","আলম":"عالم","খান":"خان","চৌধুরী":"تشودري","সরকার":"سركار","মিয়া":"ميا","মিঞা":"ميا","শেখ":"الشيخ","সৈয়দ":"السيد","মোল্লা":"ملا","বেগম":"بيغم","খাতুন":"خاتون","আক্তার":"أختر","পারভীন":"بارفين","সুলতানা":"سلطانة","নেত্রকোণা":"نيتروكونا","ছোট কাইলাটি":"تشوتو كايلاتي","ঢাকা":"دكا","সাভার":"سافار","আশুলিয়া":"أشوليا","বাংলাদেশ":"بنغلاديش","ময়মনসিংহ":"ميمنسينغ","কিশোরগঞ্জ":"كيشورغانج","জামালপুর":"جمالبور","শেরপুর":"شيربور","টাঙ্গাইল":"تانغايل","গাজীপুর":"غازيبور","নারায়ণগঞ্জ":"نارايانغانج","কুমিল্লা":"كوميلا","চট্টগ্রাম":"شيتاغونغ","সিলেট":"سيلهيت","রাজশাহী":"راجشاهي","খুলনা":"خولنا","বরিশাল":"باريسال","রংপুর":"رانغبور","গ্রাম":"قرية","পাড়া":"حي","মহল্লা":"محلة","রোড":"طريق","বাজার":"سوق","ইউনিয়ন":"اتحاد","ওয়ার্ড":"دائرة","পৌরসভা":"بلدية","ডাকঘর":"مكتب البريد","থানা":"مركز الشرطة","উপজেলা":"أوبازيلا","জেলা":"منطقة","সদর":"المركز","উত্তর":"الشمال","দক্ষিণ":"الجنوب","পূর্ব":"الشرق","পশ্চিম":"الغرب"};
+const _BN_CONS_EN={"ক":"k","খ":"kh","গ":"g","ঘ":"gh","ঙ":"ng","চ":"ch","ছ":"chh","জ":"j","ঝ":"jh","ঞ":"n","ট":"t","ঠ":"th","ড":"d","ঢ":"dh","ণ":"n","ত":"t","থ":"th","দ":"d","ধ":"dh","ন":"n","প":"p","ফ":"f","ব":"b","ভ":"bh","ম":"m","য":"j","র":"r","ল":"l","শ":"sh","ষ":"sh","স":"s","হ":"h","ড়":"r","ঢ়":"rh","য়":"y","ৎ":"t"};
+const _BN_CONS_AR={"ক":"ك","খ":"خ","গ":"غ","ঘ":"غ","ঙ":"نغ","চ":"تش","ছ":"تش","জ":"ج","ঝ":"جه","ঞ":"ن","ট":"ط","ঠ":"ته","ড":"د","ঢ":"ده","ণ":"ن","ত":"ت","থ":"ته","দ":"د","ধ":"ده","ন":"ن","প":"ب","ফ":"ف","ব":"ب","ভ":"به","ম":"م","য":"ج","র":"ر","ল":"ل","শ":"ش","ষ":"ش","স":"س","হ":"ه","ড়":"ر","ঢ়":"ره","য়":"ي","ৎ":"ت"};
+const _BN_VOW_EN={"অ":"o","আ":"a","ই":"i","ঈ":"i","উ":"u","ঊ":"u","ঋ":"ri","এ":"e","ঐ":"oi","ও":"o","ঔ":"ou"};
+const _BN_VOW_AR={"অ":"أ","আ":"ا","ই":"إي","ঈ":"إي","উ":"أو","ঊ":"أو","ঋ":"ري","এ":"إي","ঐ":"أوي","ও":"أو","ঔ":"أو"};
+const _BN_SIGN_EN={"া":"a","ি":"i","ী":"i","ু":"u","ূ":"u","ৃ":"ri","ে":"e","ৈ":"oi","ো":"o","ৌ":"ou"};
+const _BN_SIGN_AR={"া":"ا","ি":"ي","ী":"ي","ু":"و","ূ":"و","ৃ":"ري","ে":"ي","ৈ":"وي","ো":"و","ৌ":"و"};
+function _bnWordTranslit(word,lang){
+ const dict=lang==="ar"?_BN_WORD_AR:_BN_WORD_EN;
+ if(dict[word])return dict[word];
+ const cons=lang==="ar"?_BN_CONS_AR:_BN_CONS_EN, vow=lang==="ar"?_BN_VOW_AR:_BN_VOW_EN, sign=lang==="ar"?_BN_SIGN_AR:_BN_SIGN_EN;
+ const ch=[...word]; let out="";
+ for(let i=0;i<ch.length;i++){const c=ch[i],next=ch[i+1];
+  if(cons[c]){out+=cons[c];
+   if(next==="্"){i++;continue;}
+   if(next&&sign[next]){out+=sign[next];i++;}
+   else if(lang==="en"&&i<ch.length-1)out+="a";
+   continue;}
+  if(vow[c]){out+=vow[c];continue;}
+  if(c==="ং")out+=lang==="ar"?"نغ":"ng";
+  else if(c==="ঃ")out+=lang==="ar"?"ه":"h";
+  else if(c==="ঁ")out+=lang==="ar"?"ن":"n";
+  else if(/[0-9]/.test(c))out+=c;
+  else if(/[০-৯]/.test(c))out+="০১২৩৪৫৬৭৮৯".indexOf(c);
+  else if(lang==="en"&&/[A-Za-z]/.test(c))out+=c;
+ }
+ if(lang==="en"&&out)out=out.charAt(0).toUpperCase()+out.slice(1);
+ return out;
+}
+function bnTranslit(text,lang){
+ if(!text)return "";
+ const dict=lang==="ar"?_BN_WORD_AR:_BN_WORD_EN;
+ let t=String(text).trim();
+ Object.keys(dict).filter(k=>k.includes(" ")).sort((a,b)=>b.length-a.length).forEach(k=>{t=t.split(k).join("\u0001"+dict[k]+"\u0002");});
+ return t.split(/(\u0001[^\u0002]*\u0002)/g).map(part=>{
+  if(part.startsWith("\u0001"))return part.slice(1,-1);
+  return part.split(/(\s+|[,،\-/()]+)/g).map(w=>/[\u0980-\u09FF]/.test(w)?_bnWordTranslit(w,lang):w).join("");
+ }).join("").replace(/\s+,/g,lang==="ar"?"،":",").replace(/,(\S)/g,lang==="ar"?"، $1":", $1").trim();
+}
+function _cardLocal(me){try{return JSON.parse(localStorage.getItem("amic_cardlang_"+(me.MemberID||me.WhatsApp||""))||"{}");}catch(e){return {};}}
+function cardName(me,lang){
+ if(lang==="bn")return me.Name||"";
+ const loc=_cardLocal(me);
+ const v=lang==="en"?(me.NameEnglish||loc.nameEnglish):(me.NameArabic||loc.nameArabic);
+ return (v&&String(v).trim())||bnTranslit(me.Name||"",lang);
+}
+function cardAddress(me,lang){
+ const bnAddr=[me.Village,me.PostOffice,me.Thana,me.District].filter(Boolean).join(", ");
+ if(lang==="bn")return bnAddr||"—";
+ const loc=_cardLocal(me);
+ const v=lang==="en"?(me.AddressEnglish||loc.addressEnglish):(me.AddressArabic||loc.addressArabic);
+ if(v&&String(v).trim())return String(v).trim();
+ const parts=[me.Village,me.PostOffice,me.Thana,me.District].filter(Boolean).map(x=>bnTranslit(x,lang));
+ return parts.length?parts.join(lang==="ar"?"، ":", "):"—";
+}
+function cardDesignation(me,lang){
+ const L=CARD_LANGS[lang];
+ if(me.MemberID==="AM-07")return L.director;
+ const d=me.Designation||"সদস্য";
+ if(lang==="bn")return d;
+ return (CARD_DG[lang]||{})[d]||bnTranslit(d,lang)||L.member;
+}
+function cardBlood(v,lang){
+ if(!v)return "";
+ const m=String(v).trim().toUpperCase();
+ if(lang==="en")return m;
+ if(lang==="bn")return m.replace("AB","এবি").replace("A","এ").replace("B","বি").replace("O","ও");
+ const ar={"A+":"أ موجب","A-":"أ سالب","B+":"ب موجب","B-":"ب سالب","O+":"أو موجب","O-":"أو سالب","AB+":"أب موجب","AB-":"أب سالب"};
+ return ar[m]||m;
+}
 function applyCardStyle(){
  const el=$("idc-el");if(!el)return;const th=cardTheme(),lang=cardLang(),L=CARD_LANGS[lang];
  el.dataset.theme=th;el.dataset.lang=lang;
  const set=(id,txt)=>{const e=$(id);if(e)e.textContent=txt;};
- set("idc-motto",L.motto);set("idc-soc",L.soc);set("idc-office",L.office);
+ set("idc-motto",L.motto);set("idc-soc",L.soc);set("idc-office",L.office);set("idc-dl-tx",L.download);
+ el.dir=lang==="ar"?"rtl":"ltr";
  document.querySelectorAll("#idc-el .idc-lbl").forEach(e=>{e.textContent=L.lbl[e.dataset.k]||e.textContent;});
  const me=window._idcMe;
- if(me){const isDir=me.MemberID==="AM-07";
-  set("idc-dg",isDir?L.director:((CARD_DG[lang]||{})[me.Designation]||me.Designation||L.member));
-  set("idc-nm",me.Name||"");
+ if(me){
+  set("idc-dg",cardDesignation(me,lang));
+  set("idc-nm",cardName(me,lang));
+  set("idc-ad",cardAddress(me,lang));
+  set("idc-bl",cardBlood(me.BloodGroup,lang));
+  set("idc-wa",cardNum(me.WhatsApp||"—",lang));
   set("idc-id",cardNum(String(displayMemberId(me)).replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)),lang));
   set("idc-sh",cardNum(me.Shares||0,lang)+L.shareSuffix);
   set("idc-lv",cardNum(me.points?me.points.level:0,lang));
@@ -4026,15 +4123,16 @@ function applyCardStyle(){
  const box=$("idc-themes");
  if(box&&!box.dataset.built){box.dataset.built="1";box.innerHTML=Object.keys(CARD_THEMES).map(k=>{const t=CARD_THEMES[k];return `<button type="button" class="idc-swatch" data-theme-chip="${k}" title="${t.name}" aria-label="${t.name}" onclick="setCardTheme('${k}')" style="background:linear-gradient(135deg,${t.h[1]} 55%,${t.ac} 56%)"></button>`;}).join("");}
  document.querySelectorAll("[data-theme-chip]").forEach(b=>b.classList.toggle("on",b.dataset.themeChip===th));
- set("idc-theme-name","থিম: "+CARD_THEMES[th].name);
+ set("idc-theme-name",L.themeLbl+": "+(lang==="en"?CARD_THEMES[th].nameEn:lang==="ar"?CARD_THEMES[th].nameAr:CARD_THEMES[th].name));
 }
 try{applyCardStyle();}catch(e){}
 
 async function downloadCard() {
   const me = (appData && appData.members || []).find(m => m.MemberID === (currentUser && currentUser.MemberID)) || currentUser || {};
   const _lang = cardLang(), _L = CARD_LANGS[_lang], _T = CARD_THEMES[cardTheme()];
-  const role = me.MemberID === "AM-07" ? _L.director : ((CARD_DG[_lang]||{})[me.Designation] || me.Designation || _L.member);
-  const addr = [me.Village, me.Thana, me.District].filter(Boolean).join(", ") || "—";
+  const role = cardDesignation(me, _lang);
+  const addr = cardAddress(me, _lang);
+  const dispName = cardName(me, _lang);
   try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch(e) {}
   // Same portrait card as the on-screen preview (#idc-el): royal header,
   // white/blue body, gold border, rounded corners, overlapping round photo.
@@ -4045,13 +4143,13 @@ async function downloadCard() {
     [_L.lbl.shares, cardNum(me.Shares || 0, _lang) + _L.shareSuffix],
     [_L.lbl.level, cardNum(me.points ? me.points.level : 0, _lang)],
     [_L.lbl.points, cardNum(me.points ? me.points.net : 0, _lang)],
-    ...(me.BloodGroup ? [[_L.lbl.blood, me.BloodGroup, "blood"]] : []),
-    [_L.lbl.mobile, me.WhatsApp || "—", "phone"]
+    ...(me.BloodGroup ? [[_L.lbl.blood, cardBlood(me.BloodGroup, _lang), "blood"]] : []),
+    [_L.lbl.mobile, cardNum(me.WhatsApp || "—", _lang), "phone"]
   ];
   const W = 1080, rh = 92, infoY = 1010, H = infoY + rh * rows.length + 56;
   const c = document.createElement("canvas"); c.width = W; c.height = H;
   const x = c.getContext("2d");
-  const F = (w, sz) => `${w} ${sz}px 'Noto Sans Bengali', sans-serif`;
+  const F = (w, sz) => _lang==="ar" ? `${w} ${sz}px 'Amiri','Noto Sans Bengali',serif` : _lang==="en" ? `${w} ${sz}px 'Playfair Display','Noto Sans Bengali',serif` : `${w} ${sz}px 'Noto Sans Bengali', sans-serif`;
   const FN = (w, sz) => `${w} ${sz}px 'Noto Serif Bengali', 'Playfair Display', 'Amiri', serif`;
   const rr = (a,b,w,h,r) => { x.beginPath(); if (x.roundRect) x.roundRect(a,b,w,h,r); else x.rect(a,b,w,h); };
   // Card body clipped to rounded corners (transparent outside, like preview)
@@ -4084,7 +4182,7 @@ async function downloadCard() {
       x.drawImage(img, cx-w/2, cy-h/2, w, h); x.restore(); drewPhoto = true;
     } catch(e) {}
   }
-  if (!drewPhoto) { x.fillStyle = _T.ac; x.font = F(800, 120); x.textAlign = "center"; x.fillText((me.Name || "?").slice(0,1), cx, cy+42); }
+  if (!drewPhoto) { x.fillStyle = _T.ac; x.font = F(800, 120); x.textAlign = "center"; x.fillText((dispName || "?").slice(0,1), cx, cy+42); }
   x.beginPath(); x.arc(cx, cy, r, 0, Math.PI*2); x.strokeStyle = _T.ac; x.lineWidth = 11; x.stroke();
   // Designation pill (preview .pill.b-soft), then name in navy on light body
   x.font = F(800, 38); const pw = Math.min(W-160, x.measureText(role).width + 72);
@@ -4092,8 +4190,8 @@ async function downloadCard() {
   x.strokeStyle = _T.line; x.lineWidth = 2; x.stroke();
   x.fillStyle = _T.pillTx; x.textAlign = "center"; x.fillText(role, cx, 666);
   x.fillStyle = _T.nameC; let nfs = 66; x.font = FN(900, nfs);
-  while (x.measureText(me.Name || "").width > W-140 && nfs > 34) { nfs -= 2; x.font = FN(900, nfs); }
-  x.fillText(me.Name || "", cx, 770);
+  while (x.measureText(dispName).width > W-140 && nfs > 34) { nfs -= 2; x.font = FN(900, nfs); }
+  x.fillText(dispName, cx, 770);
   // Info box (preview: #f8fafc, #e2e8f0 border, label : value rows)
   const tx = 72, tw = W - 144;
   rr(tx, infoY-120, tw, rh*rows.length+24, 36); x.fillStyle = _T.box; x.fill();
