@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#0b4c84">
 <link rel="preconnect" href="https://script.google.com" crossorigin><link rel="dns-prefetch" href="https://script.google.com">
-<meta name="amic-version" content="2026.12.24-link-labels1">
+<meta name="amic-version" content="2026.12.25-admin-list1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AMIC App">
 <link rel="manifest" href="manifest.json">
@@ -2553,11 +2553,12 @@ function renderAdminHub() {
   $("super-admin-adder").classList.toggle("hidden", !isSuper);
   const nonAdmins = (appData.members || []).filter(m => m.MemberID !== "AM-07" && !coAdmins.includes(m.MemberID));
   $("coadm-sel").innerHTML = `<option value="">— সদস্য বেছে নিন —</option>` + nonAdmins.map((m,i) => `<option value="${esc(m.MemberID)}">${memberLabel(m,i)}</option>`).join("");
-  const coListHtml = `<div class="p2 flex aic jcb t12" style="background:#fff;border-radius:10px;border:1px solid #fbbf24;"><div><b>👑 মোজাম্মেল হক</b> <span class="t11 mut">(01855748441)</span></div><span class="pill" style="background:#fbbf24;color:#041e38;">🔒 মূল পরিচালক</span></div>` +
-    coAdmins.map(id => {
-      const m = (appData.members || []).find(x => x.MemberID === id); if (!m) return "";
-      return `<div class="p2 flex aic jcb t12" style="background:#fff;border-radius:10px;border:1px solid #e2e8f0;"><div><b>👑 ${esc(m.Name)}</b> <span class="t11 mut">(${esc(m.WhatsApp)})</span></div>${isSuper ? `<button onclick="removeCoAdmin('${esc(id)}')" class="btn bsm b-red">✕ বাদ দিন</button>` : `<span class="pill b-soft">এডমিন</span>`}</div>`;
-    }).join("");
+  const _coMembers = coAdmins.map(id => (appData.members || []).find(x => x.MemberID === id)).filter(Boolean);
+  const coListHtml = `<div class="t12 b navy mb1">অ্যাডমিন তালিকা (মোট ${bn(_coMembers.length + 1)} জন)</div>` +
+    `<div class="p2 flex aic jcb t12" style="background:#fff;border-radius:10px;border:1px solid #fbbf24;"><div><b>${bn(1)}. 👑 মোজাম্মেল হক</b> <span class="t11 mut">পরিচালক • (01855748441)</span></div><span class="pill" style="background:#fbbf24;color:#041e38;">🔒 মূল পরিচালক</span></div>` +
+    (_coMembers.length ? _coMembers.map((m, i) => {
+      return `<div class="p2 flex aic jcb g2 t12" style="background:#fff;border-radius:10px;border:1px solid #e2e8f0;"><div><b>${bn(i + 2)}. 👑 ${esc(m.Name)}</b> <span class="t11 mut">${esc(m.Designation || "সদস্য")} • (${esc(m.WhatsApp)})</span></div>${isSuper ? `<button onclick="removeCoAdmin('${esc(m.MemberID)}')" class="btn bsm b-red">অ্যাডমিন থেকে সরান</button>` : `<span class="pill b-soft">এডমিন</span>`}</div>`;
+    }).join("") : `<p class="t11 mut">এখনো আর কাউকে অ্যাডমিন বানানো হয়নি। উপরে সদস্য বেছে “👑 এডমিন বানান” চাপ দিলে তিনি এই তালিকায় ২ নম্বরে আসবেন।</p>`);
   $("coadm-list").innerHTML = coListHtml;
 
   const pMem = appData.pendingMembers || [];
@@ -2605,11 +2606,18 @@ async function promoteCoAdmin() {
 async function removeCoAdmin(id) {
   if (!isSuperDirector()) return toast("শুধুমাত্র মূল পরিচালক এডমিন বাদ দিতে পারবেন!", true);
   if (id === "AM-07") return toast("মূল পরিচালককে কখনো বাদ দেওয়া যাবে না!", true);
-  if (!confirm("এই সদস্যকে এডমিন থেকে বাদ দেবেন?")) return;
+  const _m = (appData.members || []).find(x => x.MemberID === id);
+  if (!confirm((_m ? _m.Name + " — " : "") + "এই সদস্যকে অ্যাডমিন থেকে সরিয়ে দেবেন? তিনি সাধারণ সদস্য হয়ে যাবেন, সদস্যপদ থাকবে।")) return;
   const perms = { ...((appData.publicInfo && appData.publicInfo.permissions) || {}) };
   perms.coAdmins = (perms.coAdmins || []).filter(x => x !== id);
   showLoad("আপডেট হচ্ছে..."); const r = await api({ action: "updatePermissions", authPhone: currentUser.WhatsApp, authToken, permissions: perms });
-  hideLoad(); toast(r.ok ? "এডমিন থেকে বাদ দেওয়া হয়েছে!" : r.error, !r.ok); if (r.ok) syncLive(true);
+  hideLoad();
+  if (r.ok) {
+    if (appData.publicInfo) { appData.publicInfo.permissions = perms; }
+    renderAdminHub();
+    toast("অ্যাডমিন থেকে সরিয়ে দেওয়া হয়েছে!");
+    syncLive(true);
+  } else toast(r.error || "সরানো হয়নি, আবার চেষ্টা করুন", true);
 }
 
 async function admApprovePay(id) { if (!confirm("PAID অনুমোদন ও PDF তৈরি করবেন?")) return; showLoad("PDF ভাউচার তৈরি হচ্ছে..."); const r = await api({ action: "approvePayment", authPhone: currentUser.WhatsApp, authToken, paymentId: id }); hideLoad(); if (!r.ok) return toast(r.error, true); toast(`রশিদ ${r.voucher.receiptNo} তৈরি হয়েছে!`); openVoucher(r.voucher); syncLive(true); }
