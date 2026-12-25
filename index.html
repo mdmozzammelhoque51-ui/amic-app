@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#0b4c84">
 <link rel="preconnect" href="https://script.google.com" crossorigin><link rel="dns-prefetch" href="https://script.google.com">
-<meta name="amic-version" content="2026.12.25-studiofix1">
+<meta name="amic-version" content="2026.12.25-studio2-1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AMIS App">
 <link rel="manifest" href="manifest.json">
@@ -559,6 +559,21 @@ body.quran-reading .q-page-nav .qbtn{padding:8px 13px;font-size:13px}
         <div class="tr"><div id="a-share-val" class="t22 eb" style="color:#fef08a;">৳ ০</div><span id="sv-my" class="t11 b" style="color:#ecfdf5;">আপনার শেয়ার মূল্য: ৳ ০</span></div>
       </div>
 
+      <div id="own-status" class="hidden"></div>
+      <div id="admin-desk" class="hidden card-3d" style="border:2px solid #f59e0b;background:linear-gradient(145deg,#fffbeb,#fff);">
+        <div class="flex aic jcb"><h3 class="t14 eb navy">👑 পরিচালনা ডেস্ক <span class="t11 mut">(প্রতিদিনের কাজ)</span></h3><span id="desk-badge" class="pend-badge hidden"></span></div>
+        <div class="grid c4 g1 mt2">
+          <button onclick="openCashCollect()" class="btn bsm b-gold">💵 হাতে জমা</button>
+          <button onclick="deskGo('পেমেন্ট অনুমোদন')" class="btn bsm b-soft">⏳ পেমেন্ট অনুমোদন</button>
+          <button onclick="deskGo('নতুন সদস্য অনুমোদন')" class="btn bsm b-soft">👤 সদস্য অনুমোদন</button>
+          <button onclick="deskGo('পোস্ট অনুমোদন')" class="btn bsm b-soft">📣 পোস্ট অনুমোদন</button>
+          <button onclick="deskGo('ব্যয়')" class="btn bsm b-soft">💸 ব্যয় যোগ</button>
+          <button onclick="deskGo('ডোনেশন')" class="btn bsm b-soft">🤲 ডোনেশন</button>
+          <button onclick="deskGo('দৈনিক জমার রিপোর্ট')" class="btn bsm b-soft">📅 দৈনিক রিপোর্ট</button>
+          <button onclick="deskGo('মুরাবাহা')" class="btn bsm b-soft">🤝 মুরাবাহা</button>
+        </div>
+      </div>
+
       <div class="card-3d flex col g3">
         <div class="flex aic jcb wrap g2">
           <div><h3 class="t14 eb navy">📅 চলতি মাসের কিস্তি আদায় (<span id="m-cur-month">চলতি মাস</span>)</h3><p class="t11 mut">১–১৫ তারিখ ১৫ তারিখের কিস্তি ও ১৬–৩০ তারিখ ৩০ তারিখের কিস্তি অটো দেখায়</p></div>
@@ -667,6 +682,7 @@ body.quran-reading .q-page-nav .qbtn{padding:8px 13px;font-size:13px}
             </div>
           </div>
           <div class="grid c2 mc1 g2"><div><label class="lbl">নাম <span class="req">*</span></label><input type="text" id="p-name" required></div><div><label class="lbl">হোয়াটসঅ্যাপ নম্বর <span class="req">*</span></label><input type="tel" id="p-wa" required></div></div>
+          <div id="pay-numbers" class="hidden p3" style="background:linear-gradient(145deg,#ecfdf5,#fff);border:1.5px solid #6ee7b7;border-radius:12px;"></div>
           <div class="grid c2 mc1 g2">
             <div><label class="lbl">পেমেন্ট মাধ্যম <span class="req">*</span></label><select id="p-method" required><option value="">— বেছে নিন —</option><option value="বিকাশ (bKash)">বিকাশ (bKash)</option><option value="নগদ (Nagad)">নগদ (Nagad)</option><option value="রকেট (Rocket)">রকেট (Rocket)</option><option value="ব্যাংক ট্রান্সফার">ব্যাংক ট্রান্সফার</option><option value="সরাসরি নগদ (Cash)">সরাসরি নগদ (Cash)</option></select></div>
             <div><label class="lbl">প্রেরকের অ্যাকাউন্ট/নম্বর <span class="req">*</span></label><input type="text" id="p-sender" required placeholder="01XXXXXXXXX বা ব্যাংক"></div>
@@ -1197,7 +1213,7 @@ body.quran-reading .q-page-nav .qbtn{padding:8px 13px;font-size:13px}
               <input type="tel" id="am-p" placeholder="মোবাইল (ঐচ্ছিক)"><button type="submit" class="btn b-navy bsm">সদস্য যুক্ত করুন</button>
             </form>
           </div>
-          <div class="card-3d"><h4 class="t14 eb red mb2">ব্যয়</h4><form onsubmit="addSeparate('EXPENSE',event)" class="flex col g2"><input type="text" id="ex-tit" required placeholder="ব্যয়ের বিবরণ"><div class="grid c2 g2"><input type="number" id="ex-amt" min="0" required placeholder="টাকা"><input type="text" id="ex-nt" placeholder="মন্তব্য"></div><button class="btn b-green bsm">ব্যয় যোগ করুন</button></form></div>
+          <div class="card-3d"><h4 class="t14 eb red mb2">ব্যয়</h4><form onsubmit="addSeparate('EXPENSE',event)" class="flex col g2"><select id="ex-cat" required><option value="">— ব্যয়ের খাত বেছে নিন —</option><option>আপ্যায়ন</option><option>কাগজপত্র/ছাপা</option><option>অফিস খরচ</option><option>যাতায়াত</option><option>মোবাইল/ইন্টারনেট</option><option>সভা</option><option>সাহায্য/দান</option><option>মেরামত</option><option>বেতন/ভাতা</option><option>ব্যাংক চার্জ</option><option>প্রচার</option><option>অন্যান্য</option></select><input type="text" id="ex-tit" required placeholder="ব্যয়ের বিবরণ"><div class="grid c2 g2"><input type="number" id="ex-amt" min="0" required placeholder="টাকা"><input type="text" id="ex-nt" placeholder="মন্তব্য"></div><button class="btn b-green bsm">ব্যয় যোগ করুন</button></form></div>
           <div class="card-3d"><h4 class="t14 eb green mb2">ডোনেশন</h4><form onsubmit="addSeparate('DONATION',event)" class="flex col g2"><select id="dn-type"><option value="INCOME">ডোনেশন আয়</option><option value="EXPENSE">ডোনেশন ব্যয়</option></select><input type="text" id="dn-tit" required placeholder="দাতা / গ্রহীতার নাম"><div class="grid c2 g2"><input type="number" id="dn-amt" min="0" required placeholder="টাকা"><input type="text" id="dn-nt" placeholder="কারণ / মন্তব্য"></div><button class="btn b-green bsm">ডোনেশন যোগ করুন</button></form></div>
           <div class="card-3d"><h4 class="t14 eb navy mb2">🔔 নোটিফিকেশন / নোটিশ বোর্ডে দিন</h4><form onsubmit="addSeparate('NOTICE',event)" class="flex col g2"><input type="text" id="nt-tit" required placeholder="শিরোনাম (হেডলাইন)"><textarea id="nt-body" rows="3" placeholder="বিস্তারিত লিখুন (সব সদস্য ড্যাশবোর্ডের বোর্ডে দেখবেন)"></textarea><input type="url" id="nt-url" placeholder="লিংক URL (ঐচ্ছিক)"><div><label class="lbl">পোস্টার ছবি (ঐচ্ছিক)</label><input type="file" id="nt-img" accept="image/*" onchange="readImg(event,b=>ntPhoto=b,1000)" style="padding:6px;"></div><div class="grid c2 g2"><select id="nt-pri"><option value="">সাধারণ</option><option value="🔴 জরুরি: ">🔴 জরুরি</option><option value="🟡 গুরুত্বপূর্ণ: ">🟡 গুরুত্বপূর্ণ</option></select><select id="nt-days"><option value="1">ড্যাশবোর্ডে ১ দিন</option><option value="2">ড্যাশবোর্ডে ২ দিন</option><option value="3">ড্যাশবোর্ডে ৩ দিন</option><option value="5" selected>ড্যাশবোর্ডে ৫ দিন</option><option value="7">ড্যাশবোর্ডে ৭ দিন</option><option value="15">ড্যাশবোর্ডে ১৫ দিন</option><option value="30">ড্যাশবোর্ডে ৩০ দিন</option><option value="0">মেয়াদ ছাড়া (লুকানো পর্যন্ত)</option></select></div><p class="t11 mut">মেয়াদ শেষ হলে ড্যাশবোর্ড থেকে নিজে নিজে লুকিয়ে যাবে, কিন্তু নোটিফিকেশন বোর্ডের হিস্টোরিতে সবার জন্য থেকে যাবে। পরে এডিট / লুকানো / আবার দেখানো যাবে।</p><button class="btn b-navy bsm">বোর্ডে প্রকাশ করুন</button></form></div>
         </div>
@@ -1207,6 +1223,12 @@ body.quran-reading .q-page-nav .qbtn{padding:8px 13px;font-size:13px}
           <div class="grid c2 g2 mb2"><button onclick="openCrop('LOGO','')" class="btn bsm b-soft"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 3 3 3-3 5 5"/></svg></span>লোগো আপলোড</button><button onclick="openCrop('ADMIN_PHOTO',currentUser.MemberID)" class="btn bsm b-gold">👑 পরিচালকের ছবি</button></div>
           <div class="flex g2 mb2"><input type="text" id="st-jc" value="2025" placeholder="জয়েন কোড"><button onclick="saveRules()" class="btn bsm b-navy">সেটিংস সেভ</button></div>
           <textarea id="st-rl" rows="3"></textarea>
+          <div class="mt2 pt2" style="border-top:1px dashed #f59e0b;">
+            <div class="t12 eb navy mb1">💸 সমিতির পেমেন্ট নম্বর (সদস্যরা জমা ফর্মে দেখবেন)</div>
+            <div class="grid c3 mc1 g1"><input type="text" id="pn-bkash" placeholder="বিকাশ নম্বর"><input type="text" id="pn-nagad" placeholder="নগদ নম্বর"><input type="text" id="pn-bank" placeholder="ব্যাংক হিসাব"></div>
+            <button onclick="savePayNumbers()" class="btn bsm b-navy mt1">পেমেন্ট নম্বর সেভ করুন</button>
+            <div class="t11 mut mt1">খালি রাখলে সদস্যদের ফর্মে দেখাবে না।</div>
+          </div>
         </div>
 
         <div class="card-3d"><h4 class="t14 eb mut mb2"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>অডিট লগ</h4><div id="audit-list" class="flex col g1 t11 mut" style="max-height:180px;overflow-y:auto;"></div></div>
@@ -1775,6 +1797,8 @@ function renderApp() {
 
   $("brand-alert").classList.toggle("hidden", !(isAdmin && (!appData.publicInfo.logoUrl || !appData.publicInfo.adminPhotoUrl)));
   $("admin-quick-bar").classList.toggle("hidden", !isCom);
+  const _desk=$("admin-desk"); if(_desk) _desk.classList.toggle("hidden", !isAdmin);
+  try{renderOwnStatus();}catch(e){} try{renderPayNumbers();}catch(e){} try{recallPayPref();}catch(e){}
   $("admin-hub").classList.toggle("hidden", !isAdmin); const _ah=$("admin-hub-head"); if(_ah) _ah.classList.toggle("hidden", !isAdmin); const _ce=$("cash-entry-card"); if(_ce) _ce.classList.toggle("hidden", !isAdmin); if(isAdmin && curView==="pay" && typeof renderCashEntry === "function") renderCashEntry();
   $("cm-opt-talk").classList.toggle("hidden", !isCom);
 
@@ -1820,7 +1844,7 @@ function setInvSlotMode(m) {
 }
 
 let _zeroSyncAt = 0;
-function renderHome() {
+function renderHome() { try{renderOwnStatus();}catch(e){}
   const s = appData.summary || {}, isAdmin = isUserAdmin();
   if (s.visible && Date.now() - _zeroSyncAt > 10000 && !num(s.totalWealth) && !num(s.totalCapital) && !num(s.totalInvested) && currentUser && authToken) { _zeroSyncAt = Date.now(); setTimeout(() => syncLive(false), 60); }
   $("fin-hero-wrap").classList.toggle("hidden", !s.visible);
@@ -2052,6 +2076,7 @@ async function submitPayment(e) {
   }
   const _bk=_due>0?" — "+_bokeyaText(currentUser,cat,_yr,_months,_amt):"";
   const detail = (cat === "সদস্যদের মাসিক কিস্তি" ? _months.join(", ") : `${$("p-slot").value} (${_months.join(", ")})`)+_bk;
+  rememberPayPref();
   showLoad("স্ক্রিনশট ও তথ্য পাঠানো হচ্ছে...");
   const res = await api({
     action: "submitPayment", authPhone: currentUser.WhatsApp, authToken, memberId: currentUser.MemberID,
@@ -2134,6 +2159,86 @@ function dailyReportData(){
     n:pays.filter(x=>_drCat(x.Category)===k).length}));
   return {day,approved,pending,dons,cats,totA:sum(approved),totP:sum(pending),donTot:sum(dons)};
 }
+
+/* ===== Studio research round 2 (2026-12-25): desk, reconciliation, categories, dues collect, own status ===== */
+const EXP_CATS=["আপ্যায়ন","কাগজপত্র/ছাপা","অফিস খরচ","যাতায়াত","মোবাইল/ইন্টারনেট","সভা","সাহায্য/দান","মেরামত","বেতন/ভাতা","ব্যাংক চার্জ","প্রচার","অন্যান্য"];
+function expCatOf(title){ const t=String(title||""); const m=t.match(/^\[([^\]]+)\]/); if(m&&EXP_CATS.includes(m[1].trim())) return m[1].trim(); const f=EXP_CATS.find(c=>t.includes(c)); return f||"অন্যান্য"; }
+function _methodBucket(p){ const m=String((p&&p.Method)||"").trim(); if(!m) return "unknown"; if(/নগদ \(Cash\)|সরাসরি নগদ|হাতে নগদ/i.test(m)) return "cash"; if(/বিকাশ|নগদ \(Nagad\)|রকেট|ব্যাংক|bKash|Nagad|Rocket|Bank/i.test(m)) return "mobile"; return "unknown"; }
+function _cashSplit(pays){ const o={cash:0,mobile:0,unknown:0}; (pays||[]).forEach(p=>{ o[_methodBucket(p)]+=Number(p.Amount||0); }); return o; }
+function _splitBoxes(pays){ const sp=_cashSplit(pays);
+  return `<div class="grid c3 mc1 g1 mt1">
+   <div class="p2 tc" style="background:#ecfdf5;border:1px solid #6ee7b7;border-radius:10px;"><div class="t11 mut">💵 হাতে নগদ</div><b class="t13 green">৳ ${bn(sp.cash)}</b></div>
+   <div class="p2 tc" style="background:#eff6ff;border:1px solid #93c5fd;border-radius:10px;"><div class="t11 mut">📱 বিকাশ/নগদ/ব্যাংক</div><b class="t13 navy">৳ ${bn(sp.mobile)}</b></div>
+   <div class="p2 tc" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;"><div class="t11 mut">❔ অনির্দিষ্ট মাধ্যম</div><b class="t13 mut">৳ ${bn(sp.unknown)}</b></div></div>`; }
+function _openingClosing(from,to){
+  const before=v=>{const d=_d10(v);return d&&d<from;};
+  const sum=a=>a.reduce((x,y)=>x+Number(y.Amount||0),0);
+  const paysB=(appData.payments||[]).filter(x=>x.Status==="PAID"&&before(x.ApprovedAt||x.SubmittedAt));
+  const expsB=(appData.expenses||[]).filter(x=>before(x.Date));
+  const donsB=(appData.donations||[]).filter(x=>before(x.Date));
+  const opening=sum(paysB)+sum(donsB.filter(d=>d.Type!=="EXPENSE"))-sum(expsB)-sum(donsB.filter(d=>d.Type==="EXPENSE"));
+  const r=reportData(); const net=(r.inc+r.donIn)-(r.exp+r.donOut);
+  return {opening,income:r.inc+r.donIn,expense:r.exp+r.donOut,closing:opening+net,hasBefore:!!(paysB.length||expsB.length||donsB.length)};
+}
+function deskGo(title){ goView("profile"); setTimeout(()=>{ buildSettingsPages();
+  const row=[...document.querySelectorAll("#set-home .set-row")].find(r=>(r.dataset.title||"").includes(title));
+  if(row) openSetting(row.id.replace("set-row-","")); else toast("ওই পেজটা পাওয়া যায়নি",true); },120); }
+function renderOwnStatus(){ const box=$("own-status"); if(!box||!appData||!currentUser) return;
+  const me=(appData.members||[]).find(m=>m.MemberID===currentUser.MemberID)||currentUser;
+  if(!me||!Number(me.Shares||0)){ box.classList.add("hidden"); return; }
+  const now=new Date(), mo=now.getMonth(), yr=now.getFullYear();
+  const st=_monthStates(me,"সদস্যদের মাসিক কিস্তি",yr)[mo]; if(!st){ box.classList.add("hidden"); return; }
+  box.classList.remove("hidden");
+  const head=`👤 আপনার ${MONTHS_BN[mo]} ${bnY(yr)}-এর কিস্তি`;
+  if(st.state==="blocked") box.innerHTML=`<div class="card-3d flex aic jcb wrap g2" style="border:2px solid #22c55e;background:linear-gradient(145deg,#f0fdf4,#fff);"><b class="t14 green">${head}: পরিশোধিত ✅</b><span class="pill b-green">🔒 সম্পূর্ণ</span></div>`;
+  else if(st.state==="partial") box.innerHTML=`<div class="card-3d flex aic jcb wrap g2" style="border:2px solid #f59e0b;background:linear-gradient(145deg,#fffbeb,#fff);"><b class="t14" style="color:#92400e;">${head}: আংশিক — বকেয়া ৳${bn(st.remaining)}</b><button onclick="goView('pay')" class="btn bsm b-gold">এখনই জমা দিন →</button></div>`;
+  else box.innerHTML=`<div class="card-3d flex aic jcb wrap g2" style="border:2px solid #fca5a5;background:linear-gradient(145deg,#fef2f2,#fff);"><b class="t14 red">${head}: বাকি ৳${bn(st.remaining)}${st.pending>0?` <span class="t11 mut">(⏳ অপেক্ষায় ৳${bn(st.pending)})</span>`:""}</b><button onclick="goView('pay')" class="btn bsm b-navy">এখনই জমা দিন →</button></div>`;
+}
+function collectFromDue(i){ const {rows,mo,yr,t,day}=computeDues(); const r=rows[i]; if(!r||!isUserAdmin()) return;
+  goView("pay"); setTimeout(()=>{ try{renderCashEntry();}catch(e){}
+    const cat=t==="MEMBER"?"সদস্যদের মাসিক কিস্তি":"বিনিয়োগ কিস্তি";
+    if($("ce-cat")) $("ce-cat").value=cat;
+    if($("ce-year")) $("ce-year").value=String(yr);
+    let mem=null;
+    if(t==="MEMBER") mem=(appData.members||[]).find(m=>"M:"+m.MemberID===r.key);
+    else mem=(appData.members||[]).find(m=>String(r.name||"").includes(m.Name||"###"));
+    if(mem&&$("ce-member")) $("ce-member").value=mem.MemberID;
+    ceMonths=[MONTHS_BN[mo]];
+    if(cat==="বিনিয়োগ কিস্তি"&&$("ce-slot")) $("ce-slot").value=bn(day)==="৩০"?"৩০ তারিখের কিস্তি":"১৫ তারিখের কিস্তি";
+    try{cePrefill();}catch(e){}
+    if($("ce-amt")) $("ce-amt").value=r.unpaid;
+    if($("ce-fine")) $("ce-fine").value=r.fine||"";
+    const c=$("cash-entry-card"); if(c) c.scrollIntoView({behavior:"smooth",block:"start"});
+    toast(mem?("💵 "+r.name+" — "+MONTHS_BN[mo]+" বকেয়া ৳"+bn(r.unpaid)+" বসানো হয়েছে, যাচাই করে জমা তুলুন"):("সদস্যের নামটা বেছে নিন — বাকি সব বসানো হয়েছে"),!mem);
+  },150);
+}
+function payNumbers(){ let n=null; try{ n=JSON.parse(localStorage.getItem("amic_pay_numbers")||"null"); }catch(e){}
+  const pub=appData&&appData.publicInfo&&appData.publicInfo.payNumbers;
+  return Object.assign({bkash:"",nagad:"",bank:""},pub||{},n||{}); }
+function renderPayNumbers(){ const box=$("pay-numbers"); if(!box) return; const n=payNumbers();
+  const items=[["বিকাশ",n.bkash],["নগদ",n.nagad],["ব্যাংক",n.bank]].filter(x=>String(x[1]||"").trim());
+  if(!items.length){ box.classList.add("hidden"); box.innerHTML=""; return; }
+  box.classList.remove("hidden");
+  box.innerHTML=`<div class="t12 eb green mb1">💸 সমিতির নম্বরে টাকা পাঠান</div>`+items.map(x=>
+   `<div class="flex aic jcb g2 p1"><span class="t13"><b>${x[0]}:</b> ${esc(x[1])}</span><button type="button" onclick="copyPayNum('${esc(String(x[1]).replace(/'/g,""))}')" class="btn bsm b-green">📋 কপি করুন</button></div>`).join("");
+  const b=$("pn-bkash"),g=$("pn-nagad"),k=$("pn-bank");
+  if(b&&!b.value)b.value=n.bkash||""; if(g&&!g.value)g.value=n.nagad||""; if(k&&!k.value)k.value=n.bank||"";
+}
+async function copyPayNum(v){ if(await _copyTxt(v)) toast("নম্বর কপি হয়েছে: "+v); else toast("কপি হয়নি, নম্বরটা হাতে লিখে নিন",true); }
+async function savePayNumbers(){ const n={bkash:($("pn-bkash").value||"").trim(),nagad:($("pn-nagad").value||"").trim(),bank:($("pn-bank").value||"").trim()};
+  try{localStorage.setItem("amic_pay_numbers",JSON.stringify(n));}catch(e){}
+  if(appData&&appData.publicInfo) appData.publicInfo.payNumbers=n;
+  renderPayNumbers(); showLoad("সেভ হচ্ছে...");
+  const r=await api({action:"updateSettings",authPhone:currentUser.WhatsApp,authToken,payNumbers:n,
+    joinCode:($("st-jc")||{}).value||"",rules:($("st-rl")||{}).value||""});
+  hideLoad(); toast(r.ok?"পেমেন্ট নম্বর সেভ হয়েছে — সদস্যরা জমা ফর্মে দেখবেন":("এই ফোনে সেভ হয়েছে, সার্ভারে যায়নি: "+(r.message||r.error||"")),!r.ok);
+  if(r.ok) syncLive(true); }
+function rememberPayPref(){ try{ localStorage.setItem("amic_pay_pref_"+(currentUser.MemberID||currentUser.WhatsApp),
+  JSON.stringify({method:$("p-method").value,sender:$("p-sender").value.trim(),deliv:$("p-deliv").value})); }catch(e){} }
+function recallPayPref(){ try{ const p=JSON.parse(localStorage.getItem("amic_pay_pref_"+(currentUser.MemberID||currentUser.WhatsApp))||"null"); if(!p) return;
+  if(p.method&&$("p-method")&&!$("p-method").value)$("p-method").value=p.method;
+  if(p.sender&&$("p-sender")&&!$("p-sender").value)$("p-sender").value=p.sender;
+  if(p.deliv&&$("p-deliv")&&!$("p-deliv").value){$("p-deliv").value=p.deliv; if(typeof onDeliv==="function")onDeliv();} }catch(e){} }
 function renderDailyReport(){
   const box=$("dr-box"); if(!box||!appData) return;
   const dEl=$("dr-date"); if(dEl&&!dEl.value) dEl.value=bdDate();
@@ -2142,6 +2247,7 @@ function renderDailyReport(){
   const row=(t,v,cls,sub)=>`<div class="flex jcb p2 t12" style="background:#f8fafc;border-radius:10px;"><span>${t}${sub?` <span class="t11 mut">${sub}</span>`:""}</span><b class="${cls}">৳ ${bn(v)}</b></div>`;
   let h=`<div class="t12 b navy tc p1">${esc(dayBn)}</div>`;
   h+=`<div class="flex jcb p3" style="background:linear-gradient(135deg,#ecfdf5,#f0fdf4);border:1px solid #86efac;border-radius:12px;"><span class="t13 b green">✅ অনুমোদিত মোট জমা (${bn(r.approved.length)}টি এন্ট্রি)</span><b class="t16 eb green">৳ ${bn(r.totA)}</b></div>`;
+  h+=_splitBoxes(r.approved);
   if(r.totP>0||r.pending.length) h+=`<div class="flex jcb p2 t12" style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;"><span>⏳ অনুমোদনের অপেক্ষায় (${bn(r.pending.length)}টি এন্ট্রি) — এখনো হিসাবে ধরা হয়নি</span><b class="gold">৳ ${bn(r.totP)}</b></div>`;
   r.cats.forEach(c=>{ if(c.a||c.p) h+=row(c.k,c.a,"navy",`(${bn(c.n)}টি${c.p?` • অপেক্ষায় ৳ ${bn(c.p)}`:""})`); });
   if(r.donTot) h+=row("🤲 ডোনেশন আয়",r.donTot,"green",`(${bn(r.dons.length)}টি)`);
@@ -2504,6 +2610,7 @@ function renderDues(){ const box=$("ip-due"); if(!box||!appData) return; const n
    <div class="flex g2 wrap"><button onclick="sendDueMsg(${i},'WA')" class="btn bsm b-green">💬 WhatsApp-এ মেসেজ${r.phone?"":" (নম্বর নেই)"}</button>
    <button onclick="sendDueMsg(${i},'GMAIL')" class="btn bsm b-soft">✉️ Gmail-এ মেসেজ${r.email?"":" (Gmail নেই)"}</button>
    ${r.phone?`<a href="tel:${esc(String(r.phone).replace(/[^0-9+]/g,""))}" class="btn bsm b-navy" style="text-decoration:none;">📞 কল করুন</a>`:""}<button onclick="copyDueMsg(${i})" class="btn bsm b-gray">📋 মেসেজ কপি</button>
+   ${isUserAdmin()?`<button onclick="collectFromDue(${i})" class="btn bsm b-gold">💵 জমা নিন</button>`:""}
    <button onclick="toggleDuePin(${i})" class="btn bsm ${_duePins().includes(r.key)?"b-gold":"b-gray"}">${_duePins().includes(r.key)?"📌 পিন করা (খুলতে চাপুন)":"📌 পিন করুন"}</button></div></div>`; }).join("")
  :`<div class="card tc mut t12">আলহামদুলিল্লাহ, এই মাসে কারো বকেয়া নেই।</div>`); }
 function printDues(){ const {rows,mo,yr,day,t}=computeDues(); const tot=rows.reduce((a,r)=>a+r.total,0);
@@ -2765,7 +2872,17 @@ function reportData(){ const {from,to,label}=reportRange(); const inP=v=>{const 
 function renderReport(){ const box=$("report-box"); if(!box||!appData) return;
  ["day","month","year","custom"].forEach(k=>{ const b=$("rep-"+k); if(b){b.classList.toggle("on",k===reportMode); b.className="btn bsm rep-tab "+(k===reportMode?"b-navy":"b-soft");} });
  const r=reportData(); const row=(t,v,c)=>`<div class="flex jcb p2" style="background:#f8fafc;border-radius:10px;"><span>${t}</span><b class="${c}">৳ ${bn(v)}</b></div>`;
- box.innerHTML=`<div class="t11 mut">${esc(r.label)} (অনুমোদিত জমা অনুযায়ী)</div>`+row("আয় (জমা)",r.inc,"green")+row("ব্যয়",r.exp,"red")+row("ডোনেশন আয়",r.donIn,"green")+row("ডোনেশন ব্যয়",r.donOut,"red")+row("নিট (আয় − ব্যয়)",r.inc-r.exp,r.inc-r.exp>=0?"navy":"red"); }
+ const oc=_openingClosing(r.from,r.to);
+ const catTot={}; r.exps.forEach(e=>{ const c=expCatOf(e.Title); catTot[c]=(catTot[c]||0)+Number(e.Amount||0); });
+ const catRows=Object.entries(catTot).sort((a,b)=>b[1]-a[1]).map(([c,v])=>row("🧾 ব্যয় খাত: "+esc(c),v,"red")).join("");
+ box.innerHTML=`<div class="t11 mut">${esc(r.label)} (অনুমোদিত জমা অনুযায়ী)</div>`
+ +row("প্রারম্ভিক জের (আগের এন্ট্রি অনুযায়ী)",oc.opening,"navy")
+ +row("+ আয় (জমা + ডোনেশন আয়)",oc.income,"green")
+ +row("− ব্যয় (ব্যয় + ডোনেশন ব্যয়)",oc.expense,"red")
+ +row("= সমাপনী জের",oc.closing,oc.closing>=0?"navy":"red")
+ +(oc.hasBefore?"":`<div class="t11 mut">আগের কোনো এন্ট্রি নেই, তাই প্রারম্ভিক জের ০ ধরা হয়েছে।</div>`)
+ +_splitBoxes(r.pays)
+ +row("আয় (জমা)",r.inc,"green")+row("ব্যয়",r.exp,"red")+row("ডোনেশন আয়",r.donIn,"green")+row("ডোনেশন ব্যয়",r.donOut,"red")+catRows; }
 function printReport(){ if(!appData) return; const r=reportData();
  const rows=[...r.pays.map(x=>[_d10(x.ApprovedAt||x.SubmittedAt),"আয় — "+(x.Name||"")+" ("+(x.Category||"")+")",Number(x.Amount||0),""]),
   ...r.exps.map(x=>[_d10(x.Date),"ব্যয় — "+(x.Title||""),"",Number(x.Amount||0)]),
@@ -2780,7 +2897,7 @@ function printReport(){ if(!appData) return; const r=reportData();
  <div style="margin-top:36px;display:flex;justify-content:space-between"><span>প্রস্তুতকারী: ____________</span><span>পরিচালক: ____________</span></div>`;
  $("report-print").classList.remove("hidden"); printTarget("report-print"); setTimeout(()=>$("report-print").classList.add("hidden"),600); }
 async function addSeparate(kind,e){ e.preventDefault(); if(kind!=="NOTICE"&&typeof guardMonth==="function"&&!guardMonth(bdDate())) return; showLoad("সংরক্ষণ হচ্ছে..."); let r;
-  if(kind==="EXPENSE") r=await api({action:"addOrEditExpense",authPhone:currentUser.WhatsApp,authToken,title:$("ex-tit").value.trim(),amount:$("ex-amt").value||0,note:$("ex-nt").value.trim()});
+  if(kind==="EXPENSE") r=await api({action:"addOrEditExpense",authPhone:currentUser.WhatsApp,authToken,title:"["+(($("ex-cat")||{}).value||"অন্যান্য")+"] "+$("ex-tit").value.trim(),amount:$("ex-amt").value||0,note:$("ex-nt").value.trim()});
   else if(kind==="NOTICE"){ const days=Number((($("nt-days")||{}).value)||5); const meta={days,hidden:false,createdAt:Date.now(),hideAfter:days>0?Date.now()+days*864e5:0};
     r=await api({action:"addCommunityPost",authPhone:currentUser.WhatsApp,authToken,type:"NOTICE",title:(($("nt-pri")||{}).value||"")+$("nt-tit").value.trim(),body:noticeBodyWithMeta((($("nt-body")||{}).value||"").trim(),meta),extraUrl:(($("nt-url")||{}).value||"").trim(),photoBase64:ntPhoto||""}); if(r.ok) ntPhoto=""; }
   else r=await api({action:"addDonation",authPhone:currentUser.WhatsApp,authToken,type:$("dn-type").value,donorOrReceiver:$("dn-tit").value.trim(),amount:$("dn-amt").value||0,reason:$("dn-nt").value.trim()});
@@ -3068,7 +3185,7 @@ function _setBadge(id,n){ const el=$(id); if(!el)return; el.textContent=bn(n); e
 function updateApprovalBadges(){
   if(!appData||!currentUser||!isUserAdmin()){ ["adm-pcnt","adm-nmcnt","adm-postcnt","inv-app-cnt","set-admin-badge"].forEach(id=>_setBadge(id,0)); document.querySelectorAll(".set-row .pend-badge").forEach(b=>b.classList.add("hidden")); return; }
   const c=pendingCounts();
-  _setBadge("adm-pcnt",c.pay); _setBadge("adm-nmcnt",c.mem); _setBadge("adm-postcnt",c.post); _setBadge("inv-app-cnt",c.inv); _setBadge("set-admin-badge",c.total);
+  _setBadge("adm-pcnt",c.pay); _setBadge("desk-badge",c.total); _setBadge("adm-nmcnt",c.mem); _setBadge("adm-postcnt",c.post); _setBadge("inv-app-cnt",c.inv); _setBadge("set-admin-badge",c.total);
   document.querySelectorAll("#set-home .set-row").forEach(r=>{ const b=r.querySelector(".pend-badge"); if(!b)return; const t=r.dataset.title||"";
     const n=t.includes("পেমেন্ট অনুমোদন")?c.pay:t.includes("নতুন সদস্য অনুমোদন")?c.mem:t.includes("পোস্ট অনুমোদন")?c.post:0;
     b.textContent=bn(n); b.classList.toggle("hidden",!(n>0)); });
@@ -3965,6 +4082,7 @@ const BOT_KB = [
  {k:["কে জমা তুলল","কে তুললেন","জমা তুলেছেন কে"],a:"👤 প্রতিটি এন্ট্রির পাশে <b>“জমা তুলেছেন: নাম (পদবি)”</b> লেখা থাকে। সদস্য নিজে দিলে লেখা থাকে “নিজে জমা দিয়েছেন”। দৈনিক রিপোর্টে কে কত তুললেন তাও দেখা যায়।"},
  {k:["ভুল টাকা","কম বেশি জমা","সংশোধন","ভুল এন্ট্রি ঠিক"],a:"✏️ ভুলে কম/বেশি টাকা উঠলে অ্যাডমিন সংশোধন করতে পারবেন: এন্ট্রির পাশে <b>✏️ সংশোধন করুন</b> → সঠিক টাকা বসান → কারণ লিখুন → আগের টাকা → নতুন টাকা দেখে নিশ্চিত করুন।"},
  {k:["ভাউচার","রশিদ","voucher","মাসের নাম ভাউচারে"],a:"🧾 ভাউচারে শুধু <b>সিলেক্ট করা মাসের</b> কিস্তিই আসে, বাড়তি মাস আসে না। একসাথে কয়েক মাস দিলে সেই মাসগুলোই আলাদা লাইনে আসে, শেষে মোট। অনুমোদনের পর ভাউচার পাওয়া যায়, WhatsApp/Gmail-এও পাঠানো যায়।"},
+ {k:["পরিচালনা ডেস্ক","অ্যাডমিন ডেস্ক","ক্যাশ বিকাশ হিসাব","হাতে নগদ কত","প্রারম্ভিক জের","সমাপনী জের","ব্যয়ের খাত","জমা নিন বাটন","আমার কিস্তি দেওয়া","এ মাসের কিস্তি","সমিতির বিকাশ নম্বর","পেমেন্ট নম্বর কপি"],a:"👑 <b>পরিচালনা ডেস্ক</b> ড্যাশবোর্ডেই আছে (অ্যাডমিনদের): হাতে জমা, অনুমোদন, ব্যয়, ডোনেশন, দৈনিক রিপোর্ট, মুরাবাহা এক জায়গায়। সেটিংস এখন গ্রুপে সাজানো: আমার অ্যাকাউন্ট, অ্যাপ ও পছন্দ, পরিচালনা ও অনুমোদন, হিসাব ও অডিট, সিস্টেম।<br>💵 দৈনিক ও মাসিক রিপোর্টে <b>হাতে নগদ</b> আর <b>বিকাশ/নগদ/ব্যাংক</b> আলাদা বাক্সে দেখায়, সাথে প্রারম্ভিক জের + আয় − ব্যয় = সমাপনী জের। ব্যয় যোগের সময় খাত বেছে নিতে হয়, রিপোর্টে খাতওয়ারি মোট আসে।<br>📌 বকেয়া তালিকা থেকে অ্যাডমিন <b>💵 জমা নিন</b> চাপলেই নাম-মাস-টাকা বসে যাবে। ড্যাশবোর্ডের উপরে নিজের এ মাসের কিস্তির অবস্থা দেখা যায়। জমা ফর্মে সমিতির বিকাশ/নগদ নম্বর থাকলে কপি বাটনে কপি করা যায়, আর আপনার আগের মাধ্যম/নম্বর মনে থাকে।"},
  {k:["দৈনিক রিপোর্ট","আজ কত জমা","প্রতিদিনের জমা","daily report"],a:"📅 <b>সেটিংস → পরিচালনা প্যানেল → 📅 দৈনিক জমার রিপোর্ট</b> (অ্যাডমিনদের জন্য)। আজ/আগের দিন কত জমা, সদস্য ফি, বিনিয়োগ কিস্তি, জরিমানা আলাদা আলাদা, কে কত তুললেন — সব দেখা যায়, প্রিন্ট/PDF-ও করা যায়। অনুমোদনের অপেক্ষায় থাকা টাকা হিসাবে ধরা হয় না, আলাদা দেখায়।"},
  {k:["পয়েন্ট কি","পয়েন্ট কিভাবে পাব","point কিভাবে","কি বাবদ পয়েন্ট"],a:"⭐ ভালো কাজে পয়েন্ট দেওয়া হয় — যেমন সময়মতো কিস্তি, নতুন সদস্য আনা, সভায় উপস্থিতি, সমিতির কাজে সাহায্য।<br>নিজের পয়েন্ট ও কি বাবদ পেলেন দেখতে: <b>ড্যাশবোর্ড → পাসবুক ও পয়েন্ট → 🏆 আমার পয়েন্ট</b>। প্রতিটি পয়েন্টের কারণ ও তারিখ লেখা থাকে।"},
  {k:["পয়েন্ট দেব","পয়েন্ট দিন","সবার পয়েন্ট"],a:"⭐ অ্যাডমিন পয়েন্ট দিতে: <b>ড্যাশবোর্ড → পাসবুক ও পয়েন্ট → ⭐ পয়েন্ট দিন</b> — সদস্য বেছে, পয়েন্টের পরিমাণ, কারণ লিখতেই হবে। ওখানেই সবার পয়েন্ট তালিকা, নামে চাপ দিলে কারণসহ পুরো হিসাব।"},
@@ -4213,11 +4331,20 @@ function buildSettingsPages(){
   const cards=[...view.querySelectorAll(".card-3d")];
   const home=document.createElement("div"); home.id="set-home";
   const pages=document.createElement("div"); pages.id="set-pages";
-  const gMine=document.createElement("div"); gMine.className="set-group";
-  gMine.innerHTML='<div class="set-group-title">আমার অ্যাকাউন্ট</div>';
-  const gAdmin=document.createElement("div"); gAdmin.className="set-group"; gAdmin.id="set-admin-group";
-  gAdmin.innerHTML='<div class="set-group-title">👑 পরিচালনা প্যানেল (শুধু অ্যাডমিন)<span id="set-admin-badge" class="pend-badge hidden"></span></div>';
-  home.append(gMine,gAdmin);
+  const _mkGroup=(t,admin)=>{ const g=document.createElement("div"); g.className="set-group"; if(admin)g.dataset.adminGroup="1";
+    g.innerHTML='<div class="set-group-title">'+t+'</div>'; home.appendChild(g); return g; };
+  const gMine=_mkGroup("👤 আমার অ্যাকাউন্ট");
+  const gPref=_mkGroup("⚙️ অ্যাপ ও পছন্দ");
+  const gAdmin=_mkGroup('👑 পরিচালনা ও অনুমোদন (শুধু অ্যাডমিন)<span id="set-admin-badge" class="pend-badge hidden"></span>',1);
+  gAdmin.id="set-admin-group";
+  const gAudit=_mkGroup("📊 হিসাব ও অডিট (শুধু অ্যাডমিন)",1);
+  const gSys=_mkGroup("🛠️ সিস্টেম ও যোগাযোগ (শুধু অ্যাডমিন)",1);
+  const _groupOf=title=>{
+    if(/ডিজিটাল কার্ড|পাসওয়ার্ড|আমার তথ্য/.test(title)) return gMine;
+    if(/নিয়ম/.test(title)) return gPref;
+    if(/দৈনিক জমার রিপোর্ট|হিসাব এডিট|মাস বন্ধ|এডিট \/ ডিলিট|অডিট/.test(title)) return gAudit;
+    if(/অ্যাডমিন নিয়ন্ত্রণ|অনুমতি|পদবি|সবাইকে মেসেজ|ব্র্যান্ডিং/.test(title)) return gSys;
+    return gAdmin; };
   const tools=$("set-tools"); tools.after(home); home.after(pages);
   let n=0;
   cards.forEach((c,i)=>{
@@ -4240,13 +4367,15 @@ function buildSettingsPages(){
     row.querySelector(".set-row-title").textContent=title.replace(/^[\u{1F300}-\u{1FAFF}\u2600-\u27BF️\s]+/u,"");
     row.querySelector(".set-row-sub").textContent=_setSub(title);
     row.onclick=()=>openSetting(id);
-    (isAdmin?gAdmin:gMine).appendChild(row);
+    (isAdmin?_groupOf(title):gMine).appendChild(row);
     const sync=()=>{row.style.display=c.classList.contains("hidden")?"none":"";};
     new MutationObserver(sync).observe(c,{attributes:true,attributeFilter:["class"]}); sync();
   });
   const hub=$("admin-hub"),hubHead=$("admin-hub-head");
   if(hub&&hub.firstElementChild){const hh=hub.firstElementChild;hh.style.padding="12px 15px";gAdmin.insertBefore(hh,gAdmin.children[1]||null);}
-  const syncAdmin=()=>{const off=!hub||hub.classList.contains("hidden");gAdmin.style.display=off?"none":"";if(hub)hub.style.display="none";if(hubHead)hubHead.style.display="none";};
+  const syncAdmin=()=>{const off=!hub||hub.classList.contains("hidden");
+    home.querySelectorAll("[data-admin-group]").forEach(g=>{ g.style.display=off?"none":""; });
+    if(hub)hub.style.display="none";if(hubHead)hubHead.style.display="none";};
   if(hub)new MutationObserver(syncAdmin).observe(hub,{attributes:true,attributeFilter:["class"]});
   if(hubHead)new MutationObserver(syncAdmin).observe(hubHead,{attributes:true,attributeFilter:["class"]});
   syncAdmin(); if(typeof updateApprovalBadges==="function")updateApprovalBadges();
