@@ -1,6 +1,6 @@
 {
-  "name": "AMIC — আল মিসবাহ ইসলামিক সোসাইটি",
-  "short_name": "AMIC App",
+  "name": "AMIS — আল মিসবাহ ইসলামিক সোসাইটি",
+  "short_name": "AMIS App",
   "description": "উম্মাহর স্বার্থে সততা নিষ্ঠার সাথে — অস্থায়ী কার্যালয়: ছোট কাইলাটি, নেত্রকোণা",
   "start_url": "./index.html",
   "display": "standalone",
