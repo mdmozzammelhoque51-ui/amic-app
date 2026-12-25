@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#0b4c84">
 <link rel="preconnect" href="https://script.google.com" crossorigin><link rel="dns-prefetch" href="https://script.google.com">
-<meta name="amic-version" content="2026.12.25-bot-info1">
+<meta name="amic-version" content="2026.12.25-partial-block1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AMIC App">
 <link rel="manifest" href="manifest.json">
@@ -634,9 +634,9 @@ body.quran-reading .q-page-nav .qbtn{padding:8px 13px;font-size:13px}
           <div><label class="lbl">সদস্যের নাম <span class="req">*</span></label><select id="ce-member" required onchange="cePrefill()" style="font-size:13px;"></select></div>
           <div class="grid c2 mc1 g2">
             <div><label class="lbl">খাত <span class="req">*</span></label><select id="ce-cat" onchange="cePrefill()"><option value="সদস্যদের মাসিক কিস্তি">সদস্য মাসিক কিস্তি</option><option value="বিনিয়োগ কিস্তি">বিনিয়োগ কিস্তি</option><option value="জরিমানা">জরিমানা</option><option value="অন্যান্য আয়">অন্যান্য আয়</option></select></div>
-            <div><label class="lbl">সাল <span class="req">*</span></label><select id="ce-year"></select></div>
+            <div><label class="lbl">সাল <span class="req">*</span></label><select id="ce-year" onchange="renderCeChips();cePrefill()"></select></div>
           </div>
-          <div><label class="lbl">মাস নির্বাচন (এক মাস বা একাধিক মাস একসাথে) <span class="req">*</span></label><div id="ce-mchips" class="grid c4 g1"></div><div class="t11 mut mt1">ভাউচারে শুধু সিলেক্ট করা মাসের কিস্তিই আসবে।</div></div>
+          <div><label class="lbl">মাস নির্বাচন (এক মাস বা একাধিক মাস একসাথে) <span class="req">*</span></label><div id="ce-mchips" class="grid c4 g1"></div><div class="t11 mut mt1">ভাউচারে শুধু সিলেক্ট করা মাসের কিস্তিই আসবে। 🔒 পরিশোধ মাস ব্লক থাকবে, আংশিক মাসে বকেয়া দেখাবে।</div></div>
           <div>
             <div><label class="lbl">কিস্তি / আয়ের টাকা (৳)</label><input type="number" id="ce-amt" min="0" placeholder="যেমন: ১০০০" style="font-weight:800;color:var(--navy);font-size:16px;"><div id="ce-hint" class="t11 mut mt1"></div></div>
           </div>
@@ -658,7 +658,7 @@ body.quran-reading .q-page-nav .qbtn{padding:8px 13px;font-size:13px}
             <label style="cursor:pointer;"><input type="radio" name="pcat" value="বিনিয়োগ কিস্তি" onchange="onPayCat()" class="hidden"><div id="pc2" class="p3 tc" style="border:2px solid #e2e8f0;border-radius:12px;"><div class="t14 b">বিনিয়োগ কিস্তি</div><div class="t11 mut">১৫ তারিখ / ৩০ তারিখ</div></div></label>
           </div>
           <div class="p3" style="background:#f8fafc;border-radius:12px;border:1px solid #e2e8f0;">
-            <div class="mb2"><label class="lbl">সাল <span class="req">*</span></label><select id="p-year" required></select></div>
+            <div class="mb2"><label class="lbl">সাল <span class="req">*</span></label><select id="p-year" required onchange="renderMChips();renderInvChips();onPayCat()"></select></div>
             <div id="p-mwrap"><label class="lbl">মাস নির্বাচন (একাধিক মাস দেওয়া যাবে) <span class="req">*</span></label><div id="p-mchips" class="grid c4 g1"></div></div>
             <div id="p-swrap" class="hidden grid c2 g2">
               <div><label class="lbl">তারিখ <span class="req">*</span></label><select id="p-slot"><option value="১৫ তারিখের কিস্তি">১৫ তারিখের কিস্তি</option><option value="৩০ তারিখের কিস্তি">৩০ তারিখের কিস্তি</option></select></div>
@@ -1902,29 +1902,153 @@ let ceMonths=[MONTHS_BN[new Date().getMonth()]], invMonths=[MONTHS_BN[new Date()
 function _sortMonths(a){ return [...a].sort((x,y)=>MONTHS_BN.indexOf(x)-MONTHS_BN.indexOf(y)); }
 function voucherMonths(detail){ const d=String(detail||""); const found=[]; MONTHS_BN.forEach(m=>{ const i=d.indexOf(m); if(i>=0) found.push([i,m]); }); return found.sort((a,b)=>a[0]-b[0]).map(x=>x[1]); }
 function voucherMonthText(detail,year){ const ms=voucherMonths(detail); return ms.length?ms.join(", ")+(year?" "+year:""):(String(detail||"")+(year?" "+year:"")); }
-function voucherMonthLines(detail,year,amount){ const ms=voucherMonths(detail); if(!ms.length) return ""; const amt=Number(amount||0); const per=ms.length&&amt%ms.length===0?amt/ms.length:0; return ms.map(m=>`<div class="flex jcb"><span>${esc(m)}${year?" "+esc(year):""} কিস্তি</span>${per?`<b>৳ ${bn(per)}</b>`:""}</div>`).join("")+(ms.length>1?`<div class="flex jcb mt1 pt1" style="border-top:1px dashed #86efac;"><span>মোট (${bn(ms.length)} মাস)</span><b>৳ ${bn(amt)}</b></div>`:""); }
-function renderMChips() { $("p-mchips").innerHTML = MONTHS_BN.map(m => `<button type="button" onclick="togChip('${m}')" class="chip ${selMonths.includes(m) ? "on" : ""}">${m}</button>`).join(""); }
-function renderCeChips(){ const b=$("ce-mchips"); if(b) b.innerHTML=MONTHS_BN.map(m=>`<button type="button" onclick="togCeChip('${m}')" class="chip ${ceMonths.includes(m)?"on":""}">${m}</button>`).join(""); }
-function togCeChip(m){ if(ceMonths.includes(m)){ if(ceMonths.length>1) ceMonths=ceMonths.filter(x=>x!==m); } else ceMonths.push(m); renderCeChips(); cePrefill(); }
-function renderInvChips(){ const b=$("p-imchips"); if(b) b.innerHTML=MONTHS_BN.map(m=>`<button type="button" onclick="togInvChip('${m}')" class="chip ${invMonths.includes(m)?"on":""}">${m}</button>`).join(""); }
-function togInvChip(m){ if(invMonths.includes(m)){ if(invMonths.length>1) invMonths=invMonths.filter(x=>x!==m); } else invMonths.push(m); renderInvChips(); }
-function togChip(m) { if (selMonths.includes(m)) { if (selMonths.length > 1) selMonths = selMonths.filter(x => x !== m); } else selMonths.push(m); renderMChips(); updateMAmt(); }
-function updateMAmt() { if (document.querySelector('input[name="pcat"]:checked').value === "সদস্যদের মাসিক কিস্তি" && currentUser) $("p-amt").value = (currentUser.Shares || 1) * 1000 * selMonths.length; }
+/* ===== মাসভিত্তিক কিস্তি অবস্থা: পরিশোধ হলে ঘর ব্লক 🔒, আংশিক হলে বকেয়া =====
+   হিসাব শুধু অনুমোদিত (PAID) এন্ট্রি থেকে; অপেক্ষায় থাকা টাকা পরিশোধ ধরা হয় না।
+   একাধিক মাসের এন্ট্রির টাকা মাসের ক্রমে ভাগ হয় (আগের মাস আগে পূর্ণ হয়)। */
+function _invOfMember(m){ return (appData&&appData.investments||[]).find(i=>i.Status!=="COMPLETED"&&Number(i.Months||0)>Number(i.PaidInstallments||0)&&(i.CustomerName===(m&&m.Name)||String(i.CustomerPhone||"")===String((m&&m.WhatsApp)||""))); }
+function _monthDue(m,cat){ if(!m) return 0; if(cat==="বিনিয়োগ কিস্তি"){ const inv=_invOfMember(m); return inv?Number(inv.MonthlyInstallment||0):0; } return Number(m.Shares||1)*1000; }
+function _allocMonths(months,amount,due,paidMap){ let left=Number(amount||0); const out={};
+  _sortMonths(months).forEach(mn=>{ if(left<=0){ out[mn]=0; return; }
+    const room=due>0?Math.max(0,due-(paidMap[mn]||0)):left;
+    const take=Math.min(left,room); out[mn]=take; paidMap[mn]=(paidMap[mn]||0)+take; left-=take; });
+  return {alloc:out,extra:left}; }
+function _monthStates(m,cat,year){
+  const due=_monthDue(m,cat), paidMap={}, pendMap={};
+  if(m&&appData){
+    const mine=(appData.payments||[]).filter(x=>(x.MemberID===m.MemberID||String(x.WhatsApp)===String(m.WhatsApp))&&x.Category===cat&&String(x.Year)===String(year)&&x.Status!=="REJECTED")
+      .sort((a,b)=>String(a.SubmittedAt||a.ApprovedAt||"").localeCompare(String(b.SubmittedAt||b.ApprovedAt||"")));
+    mine.filter(x=>x.Status==="PAID").forEach(x=>_allocMonths(voucherMonths(x.Detail),x.Amount,due,paidMap));
+    mine.filter(x=>x.Status!=="PAID").forEach(x=>_allocMonths(voucherMonths(x.Detail),x.Amount,due,pendMap));
+    if(cat!=="বিনিয়োগ কিস্তি") (m.savingsRecords||[]).filter(r=>String(r.Year)===String(year)).forEach(r=>{
+      if(MONTHS_BN.includes(r.Month)) paidMap[r.Month]=Math.max(paidMap[r.Month]||0,Math.min(due||1e12,Number(r.PaidAmount||0))); });
+  }
+  return MONTHS_BN.map(mn=>{ const paid=Math.min(paidMap[mn]||0,due||paidMap[mn]||0);
+    const remaining=due>0?Math.max(0,due-paid):0;
+    return {month:mn,due,paid,pending:pendMap[mn]||0,remaining,
+      state:due>0&&remaining<=0?"blocked":(paid>0?"partial":"unpaid")}; });
+}
+function _stateOf(m,cat,year,month){ return _monthStates(m,cat,year).find(x=>x.month===month); }
+function _selRemaining(m,cat,year,months){ const st=_monthStates(m,cat,year);
+  return months.reduce((a,mn)=>{ const x=st.find(y=>y.month===mn); return a+(x?x.remaining:0); },0); }
+/* এই পেমেন্টের পর কোন মাসে কত বকেয়া থাকবে (ভাউচার/নিশ্চিতকরণের জন্য) */
+function _afterPay(m,cat,year,months,amount){
+  const st=_monthStates(m,cat,year), due=_monthDue(m,cat), paidMap={};
+  st.forEach(x=>paidMap[x.month]=x.paid);
+  const r=_allocMonths(months,amount,due,paidMap);
+  return _sortMonths(months).map(mn=>({month:mn,due,paidNow:r.alloc[mn]||0,
+    remainingAfter:due>0?Math.max(0,due-(paidMap[mn]||0)):0})).concat(r.extra>0?[{extra:r.extra}]:[]);
+}
+function _bokeyaText(m,cat,year,months,amount){
+  if(!_monthDue(m,cat)) return "";
+  const rows=_afterPay(m,cat,year,months,amount).filter(r=>r.month);
+  const dueRows=rows.filter(r=>r.remainingAfter>0);
+  if(!dueRows.length) return "পরিশোধ সম্পূর্ণ ✅";
+  return "বকেয়া: "+dueRows.map(r=>r.month+" ৳"+bn(r.remainingAfter)).join(", ");
+}
+function voucherMonthLines(detail,year,amount,ctx){
+  const ms=voucherMonths(detail); if(!ms.length) return "";
+  const amt=Number(amount||0);
+  const m=ctx&&ctx.member, cat=ctx&&ctx.category;
+  if(m&&cat&&(cat==="সদস্যদের মাসিক কিস্তি"||cat==="বিনিয়োগ কিস্তি")&&_monthDue(m,cat)>0){
+    /* এই ভাউচারটা বাদ দিয়ে আগের অবস্থা, তারপর এবারের টাকা যোগ — বকেয়া ঠিকমতো বের হয় */
+    const _saved=appData.payments;
+    if(ctx.receiptNo) appData.payments=(_saved||[]).filter(x=>x.ReceiptNo!==ctx.receiptNo);
+    const rows=_afterPay(m,cat,year,ms,ctx.status==="PAID"?amt:0);
+    appData.payments=_saved;
+    return rows.filter(r=>r.month).map(r=>{
+      const rem=r.remainingAfter, done=rem<=0;
+      return `<div class="flex jcb"><span>${esc(r.month)}${year?" "+esc(year):""} কিস্তি <span class="mut">(কিস্তি ৳${bn(r.due)} • এবার দেওয়া)</span></span><b>৳ ${bn(r.paidNow||0)}</b></div>`
+        +`<div class="t11" style="color:${done?"#15803d":"#b91c1c"};font-weight:700;">${done?"পরিশোধ সম্পূর্ণ ✅":"বকেয়া: ৳"+bn(rem)}</div>`;
+    }).join("")+(ms.length>1?`<div class="flex jcb mt1 pt1" style="border-top:1px dashed #86efac;"><span>মোট (${bn(ms.length)} মাস)</span><b>৳ ${bn(amt)}</b></div>`:"");
+  }
+  const per=ms.length&&amt%ms.length===0?amt/ms.length:0;
+  return ms.map(mn=>`<div class="flex jcb"><span>${esc(mn)}${year?" "+esc(year):""} কিস্তি</span>${per?`<b>৳ ${bn(per)}</b>`:""}</div>`).join("")+(ms.length>1?`<div class="flex jcb mt1 pt1" style="border-top:1px dashed #86efac;"><span>মোট (${bn(ms.length)} মাস)</span><b>৳ ${bn(amt)}</b></div>`:"");
+}
+function voucherBokeyaPlain(v){
+  const m=(appData.members||[]).find(x=>String(x.WhatsApp)===String(v.whatsapp)||x.Name===v.name);
+  if(!m||!_monthDue(m,v.category)) return "";
+  const ms=voucherMonths(v.detail); if(!ms.length) return "";
+  const inList=(appData.payments||[]).some(x=>v.receiptNo&&x.ReceiptNo===v.receiptNo);
+  if(inList||v.status!=="PAID"){ const st=_monthStates(m,v.category,v.year);
+    const rows=ms.map(mn=>st.find(x=>x.month===mn)).filter(Boolean);
+    const dueRows=rows.filter(r=>r.remaining>0);
+    return dueRows.length?"\nবকেয়া: "+dueRows.map(r=>r.month+" ৳"+bn(r.remaining)).join(", "):"\nপরিশোধ সম্পূর্ণ ✅"; }
+  const t=_bokeyaText(m,v.category,v.year,ms,v.amount);
+  return t?"\n"+t:"";
+}
+function _chipHtml(mn,sel,fn,st){
+  const blocked=st&&st.state==="blocked", partial=st&&st.state==="partial";
+  const sub=blocked?`<div style="font-size:9.5px;color:#15803d;">🔒 ✅ পরিশোধ</div>`
+    :partial?`<div style="font-size:9.5px;color:${sel?"#fde68a":"#b45309"};">বকেয়া ৳${bn(st.remaining)}</div>`
+    :(st&&st.pending>0?`<div style="font-size:9.5px;color:${sel?"#fde68a":"#b45309"};">⏳ অপেক্ষায়</div>`:"");
+  const style=blocked?"background:#e7f6ec;border-color:#86efac;color:#64748b;opacity:.75;cursor:not-allowed;"
+    :partial&&!sel?"border-color:#f59e0b;background:#fffbeb;color:#92400e;":"";
+  return `<button type="button" onclick="${fn}('${mn}')" class="chip ${sel?"on":""}" style="${style}">${mn}${sub}</button>`;
+}
+function _pruneBlocked(sel,m,cat,year){ if(!m||!_monthDue(m,cat)) return sel;
+  const st=_monthStates(m,cat,year);
+  return sel.filter(mn=>{ const x=st.find(y=>y.month===mn); return !(x&&x.state==="blocked"); }); }
+function renderMChips() { const yr=($("p-year")||{}).value||new Date().getFullYear();
+  selMonths=_pruneBlocked(selMonths,currentUser,"সদস্যদের মাসিক কিস্তি",yr);
+  const st=currentUser?_monthStates(currentUser,"সদস্যদের মাসিক কিস্তি",yr):[];
+  $("p-mchips").innerHTML = MONTHS_BN.map(m => _chipHtml(m,selMonths.includes(m),"togChip",st.find(x=>x.month===m))).join(""); }
+function _ceMember(){ return (appData&&appData.members||[]).find(x=>x.MemberID===($("ce-member")||{}).value); }
+function renderCeChips(){ const b=$("ce-mchips"); if(!b) return;
+  const m=_ceMember(), cat=($("ce-cat")||{}).value||"", yr=($("ce-year")||{}).value||new Date().getFullYear();
+  const known=cat==="সদস্যদের মাসিক কিস্তি"||cat==="বিনিয়োগ কিস্তি";
+  if(known) ceMonths=_pruneBlocked(ceMonths,m,cat,yr);
+  const st=m&&known?_monthStates(m,cat,yr):[];
+  b.innerHTML=MONTHS_BN.map(mn=>_chipHtml(mn,ceMonths.includes(mn),"togCeChip",st.find(x=>x.month===mn))).join(""); }
+function togCeChip(m){ const mem=_ceMember(), cat=$("ce-cat").value, yr=$("ce-year").value;
+  const st=(cat==="সদস্যদের মাসিক কিস্তি"||cat==="বিনিয়োগ কিস্তি")?_stateOf(mem,cat,yr,m):null;
+  if(st&&st.state==="blocked") return toast("এই মাসের কিস্তি পরিশোধ হয়ে গেছে 🔒",true);
+  if(ceMonths.includes(m)){ if(ceMonths.length>1) ceMonths=ceMonths.filter(x=>x!==m); } else ceMonths.push(m);
+  renderCeChips(); cePrefill(); }
+function renderInvChips(){ const b=$("p-imchips"); if(!b) return;
+  const yr=($("p-year")||{}).value||new Date().getFullYear();
+  invMonths=_pruneBlocked(invMonths,currentUser,"বিনিয়োগ কিস্তি",yr);
+  const st=currentUser?_monthStates(currentUser,"বিনিয়োগ কিস্তি",yr):[];
+  b.innerHTML=MONTHS_BN.map(m=>_chipHtml(m,invMonths.includes(m),"togInvChip",st.find(x=>x.month===m))).join(""); }
+function togInvChip(m){ const yr=$("p-year").value;
+  const st=_stateOf(currentUser,"বিনিয়োগ কিস্তি",yr,m);
+  if(st&&st.state==="blocked") return toast("এই মাসের কিস্তি পরিশোধ হয়ে গেছে 🔒",true);
+  if(invMonths.includes(m)){ if(invMonths.length>1) invMonths=invMonths.filter(x=>x!==m); } else invMonths.push(m);
+  renderInvChips(); updateInvAmt(); }
+function updateInvAmt(){ if(currentUser&&_monthDue(currentUser,"বিনিয়োগ কিস্তি")>0)
+  $("p-amt").value=_selRemaining(currentUser,"বিনিয়োগ কিস্তি",$("p-year").value,invMonths)||""; }
+function togChip(m) { const yr=$("p-year").value;
+  const st=_stateOf(currentUser,"সদস্যদের মাসিক কিস্তি",yr,m);
+  if(st&&st.state==="blocked") return toast("এই মাসের কিস্তি পরিশোধ হয়ে গেছে 🔒",true);
+  if (selMonths.includes(m)) { if (selMonths.length > 1) selMonths = selMonths.filter(x => x !== m); } else selMonths.push(m);
+  renderMChips(); updateMAmt(); }
+function updateMAmt() { if (document.querySelector('input[name="pcat"]:checked').value === "সদস্যদের মাসিক কিস্তি" && currentUser)
+  $("p-amt").value = _selRemaining(currentUser,"সদস্যদের মাসিক কিস্তি",$("p-year").value,selMonths); }
 function onPayCat() {
   const isM = document.querySelector('input[name="pcat"]:checked').value === "সদস্যদের মাসিক কিস্তি";
   $("p-mwrap").classList.toggle("hidden", !isM); $("p-swrap").classList.toggle("hidden", isM);
   $("pc1").style.borderColor = isM ? "var(--navy)" : "#e2e8f0"; $("pc1").style.background = isM ? "#eff6ff" : "#fff";
   $("pc2").style.borderColor = !isM ? "var(--gold)" : "#e2e8f0"; $("pc2").style.background = !isM ? "#fffbeb" : "#fff";
-  if (isM) updateMAmt(); else $("p-amt").value = "";
+  if (isM) { renderMChips(); updateMAmt(); } else { renderInvChips(); if(_monthDue(currentUser,"বিনিয়োগ কিস্তি")>0) updateInvAmt(); else $("p-amt").value = ""; }
 }
 function onDeliv() { const v = $("p-deliv").value, need = v === "Gmail" || v.includes("উভয়ই"); $("p-email").required = need; $("p-ereq").classList.toggle("hidden", !need); }
 async function submitPayment(e) {
   e.preventDefault(); if (!payShot) return toast("পেমেন্ট স্ক্রিনশট আপলোড করা বাধ্যতামূলক!", true);
   const cat = document.querySelector('input[name="pcat"]:checked').value;
   const _months = cat === "সদস্যদের মাসিক কিস্তি" ? _sortMonths(selMonths) : _sortMonths(invMonths);
-  const detail = cat === "সদস্যদের মাসিক কিস্তি" ? _months.join(", ") : `${$("p-slot").value} (${_months.join(", ")})`;
-  const _dupM=_months.filter(mn=>(appData.payments||[]).some(x=>(x.MemberID===currentUser.MemberID||String(x.WhatsApp)===String(currentUser.WhatsApp))&&x.Category===cat&&String(x.Year)===String($("p-year").value)&&voucherMonths(x.Detail).includes(mn)&&x.Status!=="REJECTED"));
-  if(_dupM.length&&!confirm("সতর্কতা: "+_dupM.join(", ")+" "+$("p-year").value+"-এর "+cat+" আগেই এন্ট্রি আছে। তবুও আবার জমা দেবেন?")) return;
+  if(!_months.length) return toast("মাস সিলেক্ট করুন।", true);
+  const _amt=Number($("p-amt").value||0), _yr=$("p-year").value, _due=_monthDue(currentUser,cat);
+  if(_due>0){
+    const _st=_monthStates(currentUser,cat,_yr);
+    const _blocked=_months.filter(mn=>{ const x=_st.find(y=>y.month===mn); return x&&x.state==="blocked"; });
+    if(_blocked.length) return toast("এই মাসের কিস্তি পরিশোধ হয়ে গেছে 🔒 ("+_blocked.join(", ")+")", true);
+    const _rem=_selRemaining(currentUser,cat,_yr,_months);
+    if(_amt>_rem&&!confirm("⚠️ সিলেক্ট করা মাসের মোট বকেয়া ৳"+bn(_rem)+", কিন্তু আপনি দিচ্ছেন ৳"+bn(_amt)+" — বকেয়ার চেয়ে বেশি। তবুও জমা দেবেন?")) return;
+    if(_amt<_rem&&!confirm("আংশিক জমা হচ্ছে: ৳"+bn(_amt)+"\n"+_bokeyaText(currentUser,cat,_yr,_months,_amt)+"\n\nঅনুমোদনের পর ভাউচারে বকেয়া দেখাবে, ঘর ব্লক হবে না। জমা দেবেন?")) return;
+    const _pend=_months.filter(mn=>{ const x=_st.find(y=>y.month===mn); return x&&x.pending>0; });
+    if(_pend.length&&!confirm("সতর্কতা: "+_pend.join(", ")+" "+_yr+"-এর এন্ট্রি অনুমোদনের অপেক্ষায় আছে। তবুও আবার জমা দেবেন?")) return;
+  }
+  const _bk=_due>0?" — "+_bokeyaText(currentUser,cat,_yr,_months,_amt):"";
+  const detail = (cat === "সদস্যদের মাসিক কিস্তি" ? _months.join(", ") : `${$("p-slot").value} (${_months.join(", ")})`)+_bk;
   showLoad("স্ক্রিনশট ও তথ্য পাঠানো হচ্ছে...");
   const res = await api({
     action: "submitPayment", authPhone: currentUser.WhatsApp, authToken, memberId: currentUser.MemberID,
@@ -1942,14 +2066,20 @@ function cePrefill(){
   const m=(appData.members||[]).find(x=>x.MemberID===$("ce-member").value);
   const cat=$("ce-cat")?$("ce-cat").value:"";
   if(!m){ if(hint)hint.textContent=""; return; }
-  if(cat==="সদস্যদের মাসিক কিস্তি"){
-    const exp=Number(m.Shares||1)*1000, n=ceMonths.length; $("ce-amt").value=exp*n;
-    if(hint)hint.textContent=m.Name+" — "+bn(m.Shares||0)+" শেয়ার × ৳১,০০০ = মাসিক ৳"+bn(exp)+(n>1?" × "+bn(n)+" মাস ("+_sortMonths(ceMonths).join(", ")+") = ৳"+bn(exp*n):"")+" (বদলাতে পারবেন)";
-  } else if(cat==="বিনিয়োগ কিস্তি"){
-    const inv=(appData.investments||[]).find(i=>i.Status!=="COMPLETED"&&Number(i.Months||0)>Number(i.PaidInstallments||0)&&(i.CustomerName===m.Name||String(i.CustomerPhone||"")===String(m.WhatsApp||"")));
-    if(inv&&Number(inv.MonthlyInstallment)>0){ const n=ceMonths.length; $("ce-amt").value=Number(inv.MonthlyInstallment)*n;
-      if(hint)hint.textContent=m.Name+" — বিনিয়োগের মাসিক কিস্তি ৳"+bn(inv.MonthlyInstallment)+(n>1?" × "+bn(n)+" মাস ("+_sortMonths(ceMonths).join(", ")+") = ৳"+bn(Number(inv.MonthlyInstallment)*n):"")+" (বদলাতে পারবেন)"; }
-    else { $("ce-amt").value=""; if(hint)hint.textContent=m.Name+"-এর চলমান বিনিয়োগ পাওয়া যায়নি — টাকার পরিমাণ নিজে লিখুন।"; }
+  renderCeChips();
+  const yr=($("ce-year")||{}).value||new Date().getFullYear();
+  if(cat==="সদস্যদের মাসিক কিস্তি"||cat==="বিনিয়োগ কিস্তি"){
+    const due=_monthDue(m,cat);
+    if(due>0){
+      const rem=_selRemaining(m,cat,yr,ceMonths);
+      $("ce-amt").value=rem||"";
+      const st=_monthStates(m,cat,yr);
+      const parts=_sortMonths(ceMonths).map(mn=>{ const x=st.find(y=>y.month===mn);
+        return mn+(x&&x.state==="partial"?" (দেওয়া ৳"+bn(x.paid)+", বকেয়া ৳"+bn(x.remaining)+")":" ৳"+bn(x?x.remaining:due)); });
+      if(hint)hint.textContent=m.Name+" — "+(cat==="বিনিয়োগ কিস্তি"?"বিনিয়োগের মাসিক কিস্তি":"মাসিক কিস্তি")+" ৳"+bn(due)
+        +(ceMonths.length?" • "+parts.join(" + ")+" = মোট বকেয়া ৳"+bn(rem):" • মাস সিলেক্ট করুন")
+        +" (আংশিক তুললে বাকিটা বকেয়া থাকবে, পুরো হলে ঘর ব্লক 🔒)";
+    } else if(cat==="বিনিয়োগ কিস্তি"){ $("ce-amt").value=""; if(hint)hint.textContent=m.Name+"-এর চলমান বিনিয়োগ পাওয়া যায়নি — টাকার পরিমাণ নিজে লিখুন।"; }
   } else if(hint) hint.textContent="";
 }
 function renderCashEntry() {
@@ -1957,8 +2087,8 @@ function renderCashEntry() {
   const cur = sel.value;
   sel.innerHTML = (appData.members || []).filter(m=>m.Status!=="SUSPENDED").map((m,i) => `<option value="${esc(m.MemberID)}">${memberLabel(m,i)}</option>`).join("");
   if (cur) sel.value = cur;
-  renderCeChips();
   const _cy=$("ce-year").value; $("ce-year").innerHTML = yearOptions(_cy?Number(_cy):new Date().getFullYear());
+  renderCeChips();
   if ($("ce-date") && !$("ce-date").value) $("ce-date").value = new Date().toISOString().slice(0,10);
   renderCashToday(); cePrefill();
 }
@@ -2047,12 +2177,19 @@ async function submitCashEntry(e) {
   const amt = Number($("ce-amt").value || 0), fine = Number(($("ce-fine") && $("ce-fine").value) || 0);
   const entryDate = ($("ce-date") && $("ce-date").value) || new Date().toISOString().slice(0,10);
   if (amt < 0 || fine < 0 || (amt < 1 && fine < 1)) return toast("কিস্তির টাকা অথবা জরিমানার টাকা—অন্তত একটি দিন।", true);
-  if (amt >= 1 && (cat === "সদস্যদের মাসিক কিস্তি" || cat === "বিনিয়োগ কিস্তি")) {
-    const dupMonths = months.filter(mn => (appData.payments || []).some(x => (x.MemberID === m.MemberID || String(x.WhatsApp) === String(m.WhatsApp)) && x.Category === cat && String(x.Year) === String(year) && voucherMonths(x.Detail).includes(mn) && x.Status !== "REJECTED"));
-    if (dupMonths.length && !confirm(`সতর্কতা: ${m.Name}-এর ${dupMonths.join(", ")} ${year} ${cat} আগেই এন্ট্রি আছে। তবুও আবার এন্ট্রি করবেন?`)) return;
+  const _due=_monthDue(m,cat);
+  if (amt >= 1 && _due > 0) {
+    const _st=_monthStates(m,cat,year);
+    const _blocked=months.filter(mn=>{ const x=_st.find(y=>y.month===mn); return x&&x.state==="blocked"; });
+    if(_blocked.length) return toast("এই মাসের কিস্তি পরিশোধ হয়ে গেছে 🔒 ("+_blocked.join(", ")+")", true);
+    const _rem=_selRemaining(m,cat,year,months);
+    if(amt>_rem&&!confirm("⚠️ সিলেক্ট করা মাসের মোট বকেয়া ৳"+bn(_rem)+", কিন্তু তুলছেন ৳"+bn(amt)+" — বকেয়ার চেয়ে বেশি। তবুও এন্ট্রি করবেন?")) return;
+    const _pend=months.filter(mn=>{ const x=_st.find(y=>y.month===mn); return x&&x.pending>0; });
+    if(_pend.length&&!confirm(`সতর্কতা: ${m.Name}-এর ${_pend.join(", ")} ${year} এন্ট্রি অনুমোদনের অপেক্ষায় আছে। তবুও আবার এন্ট্রি করবেন?`)) return;
   }
   const _catLabel = cat==="সদস্যদের মাসিক কিস্তি" ? "সদস্য ফি (মাসিক কিস্তি)" : cat;
-  if(!confirm("হাতে জমা তুলবেন?\n\nসদস্য: "+m.Name+"\nখাত: "+_catLabel+"\nকিস্তির মাস: "+month+" "+year+(months.length>1?" ("+bn(months.length)+" মাস একসাথে)":"")+(amt>=1?"\nটাকা: ৳"+bn(amt):"")+(fine>=1?"\nজরিমানা: ৳"+bn(fine):"")+"\nতারিখ: "+entryDate+"\n\nভাউচারে শুধু এই মাসের কিস্তিই আসবে।")) return;
+  const _bkTxt=(amt>=1&&_due>0)?"\n"+_bokeyaText(m,cat,year,months,amt):"";
+  if(!confirm("হাতে জমা তুলবেন?\n\nসদস্য: "+m.Name+"\nখাত: "+_catLabel+"\nকিস্তির মাস: "+month+" "+year+(months.length>1?" ("+bn(months.length)+" মাস একসাথে)":"")+(amt>=1?"\nটাকা: ৳"+bn(amt):"")+_bkTxt+(fine>=1?"\nজরিমানা: ৳"+bn(fine):"")+"\nতারিখ: "+entryDate+"\n\nভাউচারে শুধু এই মাসের কিস্তিই আসবে।")) return;
   _ceBusy=true; const _ceb=$("ce-btn"); if(_ceb){_ceb.disabled=true;_ceb.textContent="জমা হচ্ছে...";}
   const _ceDone=()=>{ _ceBusy=false; if(_ceb){_ceb.disabled=false;_ceb.textContent="💵 হাতে জমা তুলুন →";} };
   const note = [$("ce-note").value.trim(), "কিস্তির মাস: " + month + " " + year, "জমার তারিখ: " + entryDate, "জমা তুলেছেন: " + collectorLabel()].filter(Boolean).join(" • ");
@@ -2065,7 +2202,7 @@ async function submitCashEntry(e) {
   showLoad("নগদ এন্ট্রি জমা হচ্ছে...");
   let done = [];
   const _jobs = [];
-  if (amt >= 1) _jobs.push(sendOne(cat, month, amt, {}).then(r=>({r,label:cat+" ৳"+bn(amt)})));
+  if (amt >= 1) _jobs.push(sendOne(cat, month+(_due>0?" — "+_bokeyaText(m,cat,year,months,amt):""), amt, {}).then(r=>({r,label:cat+" ৳"+bn(amt)})));
   if (fine >= 1) _jobs.push(sendOne("জরিমানা", month + " জরিমানা", fine, { isFine: true }).then(r=>({r,label:"জরিমানা ৳"+bn(fine)})));
   const _res = await Promise.all(_jobs);
   const _bad = _res.filter(x=>!x.r.ok);
@@ -2145,7 +2282,8 @@ function openVoucher(v) {
   $("v-no").textContent = v.receiptNo || "—"; $("v-dt").textContent = v.date || v.approvedAt || "";
   $("v-nm").textContent = v.name; $("v-wa").textContent = v.whatsapp;
   $("v-cat").textContent = v.category; $("v-months").textContent = voucherMonthText(v.detail, v.year);
-  const _ml=voucherMonthLines(v.detail, v.year, v.amount); $("v-mlines").innerHTML=_ml; $("v-mlines").classList.toggle("hidden",!_ml);
+  const _vm=(appData.members||[]).find(x=>String(x.WhatsApp)===String(v.whatsapp)||x.Name===v.name);
+  const _ml=voucherMonthLines(v.detail, v.year, v.amount, {member:_vm,category:v.category,status:v.status,receiptNo:v.receiptNo}); $("v-mlines").innerHTML=_ml; $("v-mlines").classList.toggle("hidden",!_ml);
   $("v-mth").textContent = `${v.method} (${v.senderNo})`;
   $("v-trx").textContent = v.trxId || "দেওয়া হয়নি"; $("v-amt").textContent = "৳ " + bn(v.amount);
   if (v.status === "REJECTED") { $("v-st").textContent = "✕ REJECTED"; $("v-st").className = "st-rej"; $("v-rbox").classList.remove("hidden"); $("v-rtxt").textContent = v.rejectReason || "বাতিল"; }
@@ -2158,7 +2296,8 @@ function openVoucher(v) {
 }
 function sendVoucherMsg(chan) {
   if (!activeVoucher) return; const v = activeVoucher;
-  const plain = v.pdfUrl ? `আসসালামু আলাইকুম ${v.name},\nআল মিসবাহ ইসলামিক সোসাইটি (AMIC)-এর অফিসিয়াল PDF ভাউচার (${v.receiptNo} — ${v.category}, কিস্তির মাস: ${voucherMonthText(v.detail,v.year)} — ৳${bn(v.amount)}):\n${v.pdfUrl}` : `আসসালামু আলাইকুম ${v.name}, AMIC রশিদ নং: ${v.receiptNo}, ${v.category}, কিস্তির মাস: ${voucherMonthText(v.detail,v.year)}, টাকা: ৳${bn(v.amount)} (${v.status})`;
+  const _bkP=voucherBokeyaPlain(v);
+  const plain = v.pdfUrl ? `আসসালামু আলাইকুম ${v.name},\nআল মিসবাহ ইসলামিক সোসাইটি (AMIC)-এর অফিসিয়াল PDF ভাউচার (${v.receiptNo} — ${v.category}, কিস্তির মাস: ${voucherMonthText(v.detail,v.year)} — ৳${bn(v.amount)}):${_bkP}\n${v.pdfUrl}` : `আসসালামু আলাইকুম ${v.name}, AMIC রশিদ নং: ${v.receiptNo}, ${v.category}, কিস্তির মাস: ${voucherMonthText(v.detail,v.year)}, টাকা: ৳${bn(v.amount)} (${v.status})${_bkP}`;
   if (chan === "GMAIL" || chan === "BOTH") {
     const em = v.email || ((appData.members || []).find(m => String(m.WhatsApp) === String(v.whatsapp)) || {}).Email || "";
     if (em) window.open(`mailto:${em}?subject=${encodeURIComponent("AMIC ভাউচার " + v.receiptNo)}&body=${encodeURIComponent(plain)}`, "_blank");
@@ -2284,9 +2423,7 @@ function openMem(mId) {
 let _dueRows=[];
 function _dueSel(){ const now=new Date(); const t=($("due-type")||{}).value||"MEMBER"; const day=t==="MEMBER"?"15":(($("due-day")||{}).value||"15");
  const mo=Number((($("due-month")||{}).value)||now.getMonth()); const yr=Number((($("due-year")||{}).value)||now.getFullYear()); return {t,day,mo,yr}; }
-function _memberPaid(m,mo,yr){ const rec=(m.savingsRecords||[]).filter(r=>String(r.Month)===MONTHS_BN[mo]&&String(r.Year)===String(yr)).reduce((a,r)=>a+Number(r.PaidAmount||0),0);
- if(rec>0) return rec;
- return (appData.payments||[]).filter(x=>x.Status==="PAID"&&(x.MemberID===m.MemberID||String(x.WhatsApp)===String(m.WhatsApp))&&String(x.Category||"").includes("মাসিক")&&String(x.Year)===String(yr)&&String(x.Detail||"").includes(MONTHS_BN[mo])).reduce((a,x)=>a+Number(x.Amount||0),0); }
+function _memberPaid(m,mo,yr){ const x=_monthStates(m,"সদস্যদের মাসিক কিস্তি",yr)[mo]; return x?x.paid:0; }
 function computeDues(){ const {t,day,mo,yr}=_dueSel(); const now=new Date(); const dueDate=new Date(yr,mo,Number(day)); const overdue=now>new Date(yr,mo,Number(day),23,59,59);
  let rows=[];
  if(t==="MEMBER"){ rows=(appData.members||[]).filter(m=>m.Status!=="SUSPENDED").map(m=>{ const exp=Number(m.Shares||1)*1000; const paid=_memberPaid(m,mo,yr); const unpaid=Math.max(0,exp-paid);
@@ -2482,7 +2619,24 @@ function renderKisti(){
   const totExp=rows.reduce((a,r)=>a+r.exp,0), totPaid=rows.reduce((a,r)=>a+Math.min(r.paid,r.exp),0), totRem=rows.reduce((a,r)=>a+r.unpaid,0), dueCnt=rows.filter(r=>r.unpaid>0).length;
   const _ov15=now>new Date(yr,mo,15,23,59,59), totFine=rows.reduce((a,r)=>a+_fineOf(r.unpaid,_ov15),0);
   box.innerHTML=`<div class="card-3d flex aic jcb wrap g2"><b class="t14 navy">📒 সদস্য কিস্তি — ${MONTHS_BN[mo]} ${bnY(yr)} (১৫ তারিখ)</b><span class="t12">আসার কথা <b class="navy">৳${bn(totExp)}</b> • এসেছে <b class="green">৳${bn(totPaid)}</b> • বাকি <b class="red">৳${bn(totRem)} (${bn(dueCnt)} জন)</b> • জরিমানা <b class="red">৳${bn(totFine)}</b></span></div>`+
-  rows.map(r=>`<div class="card p3 flex aic jcb g2" style="background:${r.unpaid>0?"#fff7ed":"#f0fdf4"};"><div><b class="t12">${bn(r.i+1)}. ${esc(r.m.Name||"")}</b><div class="t11 mut">${bn(r.m.Shares||0)} শেয়ার • কিস্তি ৳${bn(r.exp)} • দেওয়া ৳${bn(r.paid)}${r.unpaid>0&&_fineOf(r.unpaid,_ov15)?` • জরিমানা ৳${bn(_fineOf(r.unpaid,_ov15))} (বকেয়া ÷ ১০০০ × ৫)`:""}</div></div><span class="pill ${r.unpaid>0?"b-gray":"b-green"}">${r.unpaid>0?"বাকি ৳"+bn(r.unpaid+_fineOf(r.unpaid,_ov15))+( _fineOf(r.unpaid,_ov15)?" (জরিমানাসহ)":""):"✓ দেওয়া"}</span></div>`).join("");
+  rows.map(r=>{
+    const st=_monthStates(r.m,"সদস্যদের মাসিক কিস্তি",yr), cur=st[mo];
+    const pill=cur.state==="blocked"?`<span class="pill b-green">🔒 ✅ পরিশোধ</span>`
+      :cur.state==="partial"?`<span class="pill" style="background:#fef3c7;color:#b45309;">বকেয়া ৳${bn(cur.remaining+_fineOf(cur.remaining,_ov15))}${_fineOf(cur.remaining,_ov15)?" (জরিমানাসহ)":""}</span>`
+      :`<span class="pill b-gray">বাকি ৳${bn(r.unpaid+_fineOf(r.unpaid,_ov15))}${_fineOf(r.unpaid,_ov15)?" (জরিমানাসহ)":""}</span>`;
+    const cells=st.map(x=>{
+      const bg=x.state==="blocked"?"#e7f6ec;border:1px solid #86efac;color:#64748b"
+        :x.state==="partial"?"#fffbeb;border:1px solid #f59e0b;color:#92400e"
+        :"#fff;border:1px solid #e2e8f0;color:#475569";
+      const sub=x.state==="blocked"?"🔒 ✅ পরিশোধ"
+        :x.state==="partial"?"বকেয়া ৳"+bn(x.remaining)
+        :(x.pending>0?"⏳ অপেক্ষায়":"বাকি ৳"+bn(x.remaining));
+      return `<div class="tc" style="background:${bg};border-radius:8px;padding:4px 2px;"><div style="font-size:10.5px;font-weight:700;">${x.month}</div><div style="font-size:9.5px;font-weight:700;">${sub}</div></div>`;
+    }).join("");
+    return `<div class="card p3" style="background:${cur.state==="blocked"?"#f0fdf4":cur.state==="partial"?"#fffbeb":"#fff7ed"};">
+      <div class="flex aic jcb g2"><div><b class="t12">${bn(r.i+1)}. ${esc(r.m.Name||"")}</b><div class="t11 mut">${bn(r.m.Shares||0)} শেয়ার • কিস্তি ৳${bn(r.exp)} • দেওয়া ৳${bn(r.paid)}${cur.pending>0?` • ⏳ অপেক্ষায় ৳${bn(cur.pending)}`:""}${r.unpaid>0&&_fineOf(r.unpaid,_ov15)?` • জরিমানা ৳${bn(_fineOf(r.unpaid,_ov15))} (বকেয়া ÷ ১০০০ × ৫)`:""}</div></div>${pill}</div>
+      <div class="grid c4 g1 mt2">${cells}</div></div>`;
+  }).join("");
 }
 function swInv(s) { ["s15","s30","act","que","cal","due","app"].forEach(k => { const el = k === "act" ? $("ip-act-wrap") : k === "due" ? $("ip-due-wrap") : $("ip-" + k); if (el) el.classList.toggle("hidden", k !== s); if(k==="due" && $("ip-due")) $("ip-due").classList.toggle("hidden", k !== s); $("ib-" + k).className = "btn bsm " + (k === s ? "b-navy" : "b-gray") + (k === "cal" ? " inv-wide" : ""); }); }
 function renderInvestViews() { try{renderLedgerSummaries();}catch(e){}
@@ -3779,6 +3933,7 @@ const BOT_KB = [
  {k:["মাসিক কিস্তি কত","কিস্তি কত টাকা","কবে দিতে হয়","কিস্তির তারিখ","15 তারিখ","১৫ তারিখ"],a:"📅 সদস্যের মাসিক কিস্তি = <b>শেয়ার × ৳১,০০০</b>। প্রতি মাসের <b>১৫ তারিখের মধ্যে</b> দিতে হয়। দেরি হলে জরিমানা লাগে।"},
  {k:["জরিমানা","দেরি হলে","fine কত"],a:"⚠️ কিস্তি দেরি হলে বকেয়ার উপর জরিমানা: <b>প্রতি ৳১,০০০ বকেয়ায় ৳৫</b>। অ্যাপে হিসাবটা নিজে নিজে দেখা যায়। জরিমানার টাকা জমা দেওয়ার সময় আলাদা ঘরে লিখতে হয়।"},
  {k:["বকেয়া কত","বাকি কত","due কত","আমার বকেয়া"],a:"📌 নিজের বকেয়া দেখতে ড্যাশবোর্ডের <b>চলতি মাসের কিস্তি আদায়</b> অংশ আর কিস্তি লেজার দেখুন। অন্যের বকেয়া বট বলবে না — সেটা ব্যক্তিগত তথ্য।"},
+ {k:["আংশিক কিস্তি","কম টাকা দিলে","অর্ধেক কিস্তি","বকেয়া থাকলে","ঘর ব্লক","পরিশোধ হলে","partial payment","bokeya thakle","block hobe"],a:"🔒 কোনো মাসের <b>পুরো কিস্তি</b> পরিশোধ হলে সেই মাসের ঘর <b>ব্লক</b> হয়ে যায় — ওই মাসে আর জমা দেওয়া যায় না।<br>• <b>আংশিক</b> দিলে (যেমন কিস্তি ৳১,০০০, দিলেন ৳৮০০) ঘর ব্লক হয় না, <b>বকেয়া ৳২০০</b> লেখা থাকে — লেজারেও, ভাউচারেও।<br>• পরে বাকি ৳২০০ দিলে মাসটা <b>পরিশোধ সম্পূর্ণ ✅</b> হয়ে ঘর ব্লক হয়ে যাবে।<br>• অনুমোদনের অপেক্ষায় থাকা টাকা পরিশোধ ধরা হয় না, অনুমোদনের পর হিসাব বসে।"},
  {k:["টাকা জমা দেব","কিস্তি জমা","অনলাইনে জমা","বিকাশে জমা","নগদে জমা","payment কিভাবে"],a:"💸 টাকা জমা দিতে:<br>১. নিচে <b>টাকা জমা দিন</b> চাপ দিন<br>২. খাত, মাস (এক মাস বা কয়েক মাস), মাধ্যম বাছুন<br>৩. টাকার পরিমাণ ও স্ক্রিনশট দিন<br>৪. পরিচালক অনুমোদন দিলে ভাউচার/রশিদ পাবেন"},
  {k:["হাতে জমা","নগদ তুলবেন","পরিচালককে টাকা দিলে","ক্যাশ জমা","হাতে তুলুন"],a:"💵 পরিচালক/অ্যাডমিন হাতে টাকা নিলে তিনি নিজে এন্ট্রি করবেন:<br><b>টাকা জমা দিন → 💵 হাতে জমা তুলুন</b> — সদস্য বেছে, সদস্য ফি বা বিনিয়োগ কিস্তি বেছে, মাস সিলেক্ট করে জমা। সদস্য ফির টাকা শেয়ার × ৳১,০০০ নিজে বসে।"},
  {k:["কে জমা তুলল","কে তুললেন","জমা তুলেছেন কে"],a:"👤 প্রতিটি এন্ট্রির পাশে <b>“জমা তুলেছেন: নাম (পদবি)”</b> লেখা থাকে। সদস্য নিজে দিলে লেখা থাকে “নিজে জমা দিয়েছেন”। দৈনিক রিপোর্টে কে কত তুললেন তাও দেখা যায়।"},
