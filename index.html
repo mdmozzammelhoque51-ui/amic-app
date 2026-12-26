@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#0b4c84">
 <link rel="preconnect" href="https://script.google.com" crossorigin><link rel="dns-prefetch" href="https://script.google.com">
-<meta name="amic-version" content="2026.12.26-dues-list1">
+<meta name="amic-version" content="2026.12.26-member-statement1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AMIS App">
 <link rel="manifest" href="manifest.json">
@@ -883,6 +883,7 @@ body.quran-reading .q-page-nav .qbtn{padding:8px 13px;font-size:13px}
         <div id="pb-print" class="p3" style="border:1.5px solid #cbd5e1;border-radius:12px;"><div class="tc pb2 mb2" style="border-bottom:1.5px solid var(--navy);"><b class="t14 navy">আল মিসবাহ ইসলামিক সোসাইটি (AMIS)</b><div id="pb-user-hdr" class="t12 mut"></div></div><div id="pb-rows" class="flex col g1 t12"></div></div>
       </div>
       <div class="card-3d"><h3 class="t14 eb navy mb2">🥇 টপ রিওয়ার্ড পয়েন্ট লিডারবোর্ড</h3><div id="pb-leader" class="flex col g2"></div></div>
+      <button onclick="openStatement(currentUser.MemberID)" class="btn b-navy" style="width:100%;">📒 আমার সম্পূর্ণ হিসাব বিবরণী দেখুন</button>
       <div id="pb-points-reason" class="flex col g3"></div>
     </section>
 
@@ -954,6 +955,10 @@ body.quran-reading .q-page-nav .qbtn{padding:8px 13px;font-size:13px}
     <!-- VIEW 6D: একজন একজন করে বকেয়া মেসেজ (আলাদা স্ক্রিন) -->
     <section id="view-duesperson" class="hidden anim flex col g3">
       <div id="duesperson-box" class="flex col g2"></div>
+    </section>
+    <!-- VIEW 6E: সদস্যের সম্পূর্ণ হিসাব বিবরণী (2026-12-26) -->
+    <section id="view-statement" class="hidden anim flex col g3">
+      <div id="statement-box" class="flex col g2"></div>
     </section>
 
     <!-- VIEW 7: DONATION FUND & EXPENSES -->
@@ -1811,19 +1816,20 @@ const VIEW_TITLES = {
   passbook:"📒 পাসবুক ও রিওয়ার্ড পয়েন্ট", members:"👥 সদস্য তালিকা ও সার্চ",
   kisti:"📒 কিস্তি লেজার (সদস্য)", invest:"💼 বিনিয়োগ লেজার", funds:"🤲 ডোনেশন ফান্ড ও ব্যয়",
   community:"📣 কমিউনিটি ও কমিটি", blood:"🩸 রক্ত ও জরুরি সেবা", profile:"⚙️ সেটিংস ও কন্ট্রোল",
-  dueslist:"📌 বকেয়া তালিকা", duesperson:"✉️ একজন একজন করে মেসেজ"
+  dueslist:"📌 বকেয়া তালিকা", duesperson:"✉️ একজন একজন করে মেসেজ", statement:"📒 সম্পূর্ণ হিসাব বিবরণী"
 };
 function goView(v) {
   if(!_navRestoring && v!==curView) _navPush({view:v,modal:null,sub:(v==="islamic"?_curState.sub:null),settings:(v==="profile"?_curState.settings:null)});
   if(v!=="islamic")document.body.classList.remove("quran-reading");
   curView = v;
-  ["home","pay","islamic","passbook","members","kisti","invest","funds","community","blood","profile","dueslist","duesperson"].forEach(k => $("view-" + k).classList.add("hidden"));
+  ["home","pay","islamic","passbook","members","kisti","invest","funds","community","blood","profile","dueslist","duesperson","statement"].forEach(k => $("view-" + k).classList.add("hidden"));
   $("view-" + v).classList.remove("hidden");
   $("sub-nav").classList.toggle("hidden", ["home","pay","islamic","profile"].includes(v));
   $("sub-title").textContent = VIEW_TITLES[v] || "";
   ["home","pay","islamic","profile"].forEach(b => $("bn-" + b).classList.toggle("active", b === v));
   if(v==="dueslist"&&typeof renderDuesList==="function") renderDuesList();
   if(v==="duesperson"&&typeof renderDuePerson==="function") renderDuePerson();
+  if(v==="statement"&&typeof renderStatement==="function") renderStatement();
   if(_dirtyViews.has(v)) _renderView(v);
   if(v==="profile" && typeof applySettingsHash==="function") applySettingsHash(_curState.settings||null);
   if(!_navRestoring && !(v==="profile" && _curState.settings)) window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2813,7 +2819,7 @@ function renderMembers() {
     return `<div onclick="openMem('${esc(m.MemberID)}')" class="flex aic g3 p3" style="cursor:pointer;border-radius:16px;${isDir ? "background:linear-gradient(135deg,#041e38,#0b4c84);color:#fff;border:2px solid #fbbf24;" : "background:#fff;border:1px solid #e2e8f0;"}">
       <div class="avatar" style="width:48px;height:48px;border:2px solid ${isDir ? "#fbbf24" : "#bfdbfe"};">${av}</div>
       <div class="f1"><div class="flex aic g1 wrap">${isDir ? `<span class="pill" style="background:#fbbf24;color:#041e38;"><svg width="22" height="22" viewBox="0 0 24 24" fill="#92400e" stroke="#fff7ed" stroke-width="1" style="vertical-align:-3px"><path d="M3 18h18l-1.5-9L14 13l-2-7-2 7-5.5-4z"/><rect x="3" y="19" width="18" height="2"/></svg> পরিচালনায়</span>` : `<span class="pill" style="background:#eff6ff;color:var(--navy);">${esc(m.Designation)}</span>`}${m.Status === "SUSPENDED" ? `<span class="pill" style="background:#fee2e2;color:#dc2626;">🚫 রিমুভ/স্থগিত</span>` : ""}${String(m.Committee).toUpperCase() === "YES" && !isDir ? `<span class="pill" style="background:#dcfce7;color:#15803d;">🤝 কমিটি</span>` : ""}</div>
-      <div class="t14 b trunc mt1">${esc(m.Name)}</div><div class="t11" style="color:${isDir ? "#bfdbfe" : "#64748b"};">শেয়ার: ${bn(m.Shares)} ${m.Profession ? "• " + esc(m.Profession) : ""}</div></div></div>`;
+      <div class="t14 b trunc mt1">${esc(m.Name)}</div><div class="t11" style="color:${isDir ? "#bfdbfe" : "#64748b"};">শেয়ার: ${bn(m.Shares)} ${m.Profession ? "• " + esc(m.Profession) : ""}</div></div>${(isUserAdmin()||String(currentUser.MemberID)===String(m.MemberID))?`<button onclick="event.stopPropagation();openStatement('${esc(m.MemberID)}')" class="btn bsm b-navy" style="flex:none;">📒 হিসাব বিবরণী</button>`:""}</div>`;
   }).join("");
 }
 function openMem(mId) {
@@ -2829,11 +2835,146 @@ function openMem(mId) {
     ${!isDir && m.Registered === "YES" ? `<button onclick="admStatus('${esc(m.MemberID)}','UNLOCK_REG')" class="btn bsm b-gray">🔓 আনলক</button>` : ""}
     ${isDir ? `<span class="pill b-soft">🔒 মূল পরিচালক সুরক্ষিত</span>` : (isSuperDirector() && m.Status !== "SUSPENDED" ? `<button onclick="removeMember('${esc(m.MemberID)}')" class="btn bsm b-red">🚫 সদস্য রিমুভ করুন</button>` : "")}
   </div>${(!isDir || isSuperDirector()) ? `<div class="p2 flex col g1" style="background:#fff;border-radius:10px;"><label class="lbl">💎 শেয়ার সংখ্যা হাতে লিখুন (এখন ${bn(m.Shares)}টি • মাসিক কিস্তি ৳${bn(Number(m.Shares||0)*1000)})</label><div class="flex aic g1"><input type="number" inputmode="numeric" pattern="[0-9]*" placeholder="শেয়ার সংখ্যা হাতে লিখুন" id="sh-in-${esc(m.MemberID)}" value="${Number(m.Shares||1)}" min="1" max="100" step="1" style="text-align:center;"><button type="button" class="btn bsm b-gold" onclick="editShares('${esc(m.MemberID)}')">শেয়ার সেভ করুন</button></div></div>` : ""}</div>` : "";
-  $("m-mbody").innerHTML = `<div class="flex aic g3"><div class="avatar" style="width:70px;height:70px;border:3px solid ${isDir ? "#fbbf24" : "var(--navy)"};">${av}</div><div><span class="pill" style="background:${isDir ? "#fbbf24;color:#041e38" : "#eff6ff;color:var(--navy)"};">${isDir ? "👑 পরিচালনায়" : esc(m.Designation)}</span><h3 class="t16 eb mt1">${esc(m.Name)}</h3>${m.FatherName ? `<div class="t11 mut">পিতা: ${esc(m.FatherName)}</div>` : ""}${addr ? `<div class="t11 mut">📍 ${esc(addr)}</div>` : ""}${m.BloodGroup ? `<span class="pill mt1" style="background:#fee2e2;color:#dc2626;">🩸 ${esc(m.BloodGroup)}</span>` : ""}</div></div>${soc ? `<div class="flex wrap g2">${soc}</div>` : ""}${adm}${m.NomineeName ? `<div class="p2 t11" style="background:#f8fafc;border-radius:10px;">🛡️ <b>নমিনি:</b> ${esc(m.NomineeName)} (${esc(m.NomineeRelation)}) • ${esc(m.NomineePhone)}${m.NomineeAddress ? `<br>📍 নমিনির ঠিকানা: ${esc(m.NomineeAddress)}` : ""}${m.NomineeFacebookURL ? `<br>📘 <a href="${safeUrl(m.NomineeFacebookURL)}" target="_blank" rel="noopener noreferrer">নমিনির Facebook ID link</a>` : ""}${m.NomineeYouTubeURL ? `<br>▶️ <a href="${safeUrl(m.NomineeYouTubeURL)}" target="_blank" rel="noopener noreferrer">নমিনির YouTube link</a>` : ""}${m.NomineeWebsiteURL ? `<br>🌐 <a href="${safeUrl(m.NomineeWebsiteURL)}" target="_blank" rel="noopener noreferrer">নমিনির Website link</a>` : ""}</div>` : ""}<div class="grid c3 g2 tc p2" style="background:#f8fafc;border-radius:12px;"><div><div class="t11 mut">শেয়ার</div><b class="t12 navy">${bn(m.Shares)}টি</b></div><div><div class="t11 mut">লেভেল</div><b class="t12">লেভেল ${bn(m.points.level)}</b></div><div><div class="t11 mut">পয়েন্ট</div><b class="t12 green">${bn(totalPoints(m))}</b></div></div><div class="p3 t11" style="background:#f0fdf4;border-radius:12px;"><b class="green">পয়েন্ট আয় (${bn(m.points.earned)}):</b> সদস্য ${bn(b.member)} • কিস্তি ${bn(b.installment)} • এককালীন ${bn(b.onetime)} • গ্রাহক সংগ্রহ ${bn(b.collectCustomer)} • উকিল ${bn(b.wakeel)} • পরিচালনা ${bn(b.manageInvest)} • অর্থ সম্পাদক ${bn(b.financeSec)}<br><b class="red">ব্যয় (${bn(m.points.used)}):</b> পণ্যে ছাড় ${bn(b.discount)} • জরিমানা মাফ ${bn(b.fineWaiver)}</div>`;
+  $("m-mbody").innerHTML = `<div class="flex aic g3"><div class="avatar" style="width:70px;height:70px;border:3px solid ${isDir ? "#fbbf24" : "var(--navy)"};">${av}</div><div><span class="pill" style="background:${isDir ? "#fbbf24;color:#041e38" : "#eff6ff;color:var(--navy)"};">${isDir ? "👑 পরিচালনায়" : esc(m.Designation)}</span><h3 class="t16 eb mt1">${esc(m.Name)}</h3>${m.FatherName ? `<div class="t11 mut">পিতা: ${esc(m.FatherName)}</div>` : ""}${addr ? `<div class="t11 mut">📍 ${esc(addr)}</div>` : ""}${m.BloodGroup ? `<span class="pill mt1" style="background:#fee2e2;color:#dc2626;">🩸 ${esc(m.BloodGroup)}</span>` : ""}</div></div>${soc ? `<div class="flex wrap g2">${soc}</div>` : ""}${(isAdmin||String(currentUser.MemberID)===String(m.MemberID))?`<button onclick="openStatement('${esc(m.MemberID)}')" class="btn b-navy" style="width:100%;">📒 সম্পূর্ণ হিসাব বিবরণী দেখুন</button>`:""}${adm}${m.NomineeName ? `<div class="p2 t11" style="background:#f8fafc;border-radius:10px;">🛡️ <b>নমিনি:</b> ${esc(m.NomineeName)} (${esc(m.NomineeRelation)}) • ${esc(m.NomineePhone)}${m.NomineeAddress ? `<br>📍 নমিনির ঠিকানা: ${esc(m.NomineeAddress)}` : ""}${m.NomineeFacebookURL ? `<br>📘 <a href="${safeUrl(m.NomineeFacebookURL)}" target="_blank" rel="noopener noreferrer">নমিনির Facebook ID link</a>` : ""}${m.NomineeYouTubeURL ? `<br>▶️ <a href="${safeUrl(m.NomineeYouTubeURL)}" target="_blank" rel="noopener noreferrer">নমিনির YouTube link</a>` : ""}${m.NomineeWebsiteURL ? `<br>🌐 <a href="${safeUrl(m.NomineeWebsiteURL)}" target="_blank" rel="noopener noreferrer">নমিনির Website link</a>` : ""}</div>` : ""}<div class="grid c3 g2 tc p2" style="background:#f8fafc;border-radius:12px;"><div><div class="t11 mut">শেয়ার</div><b class="t12 navy">${bn(m.Shares)}টি</b></div><div><div class="t11 mut">লেভেল</div><b class="t12">লেভেল ${bn(m.points.level)}</b></div><div><div class="t11 mut">পয়েন্ট</div><b class="t12 green">${bn(totalPoints(m))}</b></div></div><div class="p3 t11" style="background:#f0fdf4;border-radius:12px;"><b class="green">পয়েন্ট আয় (${bn(m.points.earned)}):</b> সদস্য ${bn(b.member)} • কিস্তি ${bn(b.installment)} • এককালীন ${bn(b.onetime)} • গ্রাহক সংগ্রহ ${bn(b.collectCustomer)} • উকিল ${bn(b.wakeel)} • পরিচালনা ${bn(b.manageInvest)} • অর্থ সম্পাদক ${bn(b.financeSec)}<br><b class="red">ব্যয় (${bn(m.points.used)}):</b> পণ্যে ছাড় ${bn(b.discount)} • জরিমানা মাফ ${bn(b.fineWaiver)}</div>`;
   $("m-mbody").innerHTML += pointsHistoryHtml(m);
   openModal("m-modal");
 }
 
+
+
+/* ===== 📒 সদস্যের সম্পূর্ণ হিসাব বিবরণী (2026-12-26) =====
+   এক শিরোনামের অধীনে এক সদস্যের সব কার্যক্রম: সদস্য কিস্তি, বিনিয়োগ গ্রহণ,
+   বিনিয়োগ কিস্তি, জরিমানা, ডোনেশন, অন্যান্য জমা ও পয়েন্ট — প্রতিটা আলাদা
+   অংশে বিস্তারিতসহ। মোটে শুধু অনুমোদিত (PAID) টাকা; অপেক্ষায়/বাতিল আলাদা
+   চিহ্নিত, মোটে ধরা হয় না। এডিট শুধু অ্যাডমিন/পরিচালক, কারণ বাধ্যতামূলক,
+   পুরনো এন্ট্রি বাতিল + নতুন এন্ট্রি (editCashRow / editDonationRow)। */
+let _stmtMemberId="";
+function _stmtDigits(v){ return String(v||"").replace(/\D/g,"").slice(-11); }
+function _stmtIsMine(m,x){ if(!m||!x) return false;
+  if(x.MemberID&&m.MemberID&&String(x.MemberID)===String(m.MemberID)) return true;
+  const a=_stmtDigits(m.WhatsApp), b=_stmtDigits(x.WhatsApp||x.CustomerPhone);
+  return !!(a&&b&&a===b); }
+function memberStatement(m){
+  const pays=(appData.payments||[]).filter(x=>_stmtIsMine(m,x))
+    .slice().sort((a,b)=>String(b.SubmittedAt||b.ApprovedAt||b.Date||"").localeCompare(String(a.SubmittedAt||a.ApprovedAt||a.Date||"")));
+  const isFine=x=>String(x.Category||"").includes("জরিমানা")||!!x.isFine;
+  const memberKisti=pays.filter(x=>x.Category==="সদস্যদের মাসিক কিস্তি"&&!isFine(x));
+  const invKisti=pays.filter(x=>x.Category==="বিনিয়োগ কিস্তি"&&!isFine(x));
+  const fines=pays.filter(isFine);
+  const other=pays.filter(x=>!memberKisti.includes(x)&&!invKisti.includes(x)&&!fines.includes(x));
+  const sumPaid=list=>list.filter(x=>x.Status==="PAID").reduce((a,x)=>a+Number(x.Amount||0),0);
+  const cntPaid=list=>list.filter(x=>x.Status==="PAID").length;
+  /* পাসবুকের পুরনো রেকর্ড (savingsRecords) জমা এন্ট্রিতে না থাকলে মোটে হারাবে না:
+     লেজারের _monthStates-এর মতো মাসভিত্তিক বড়টাই ধরা হয়, ডাবল ধরা হয় না। */
+  let ledgerKisti=0; const years=new Set();
+  memberKisti.forEach(x=>{ if(x.Year) years.add(String(x.Year)); });
+  (m.savingsRecords||[]).forEach(r=>{ if(r.Year) years.add(String(r.Year)); });
+  years.forEach(y=>{ try{ ledgerKisti+=_monthStates(m,"সদস্যদের মাসিক কিস্তি",y).reduce((a,s)=>a+(s.paid||0),0); }catch(e){} });
+  const memberKistiTotal=Math.max(sumPaid(memberKisti),ledgerKisti);
+  const investments=(appData.investments||[]).filter(i=>i.CustomerName===m.Name||_stmtIsMine(m,i));
+  const invTaken=investments.reduce((a,i)=>a+Number(i.TotalSellPrice||i.PurchasePrice||0),0);
+  const invSchedulePaid=investments.reduce((a,i)=>a+Math.min(Number(i.TotalSellPrice||0)||1e12,Number(i.PaidInstallments||0)*Number(i.MonthlyInstallment||0)),0);
+  const donations=(appData.donations||[]).filter(d=>String(d.DonorOrReceiver||"").trim()===String(m.Name||"").trim())
+    .slice().sort((a,b)=>String(b.Date||"").localeCompare(String(a.Date||"")));
+  const donGiven=donations.filter(d=>d.Type!=="EXPENSE");
+  const donReceived=donations.filter(d=>d.Type==="EXPENSE");
+  return {memberKisti,invKisti,fines,other,investments,donations,donGiven,donReceived,
+    memberKistiTotal, memberKistiEntryTotal:sumPaid(memberKisti), memberKistiCount:cntPaid(memberKisti),
+    invTaken, invKistiTotal:sumPaid(invKisti), invKistiCount:cntPaid(invKisti), invSchedulePaid,
+    fineTotal:sumPaid(fines), fineCount:cntPaid(fines),
+    donationTotal:donGiven.reduce((a,d)=>a+Number(d.Amount||0),0),
+    donationReceivedTotal:donReceived.reduce((a,d)=>a+Number(d.Amount||0),0),
+    otherTotal:sumPaid(other), points:totalPoints(m),
+    pointEntries:_pointEntries().filter(x=>String(x.memberId)===String(m.MemberID)).slice().reverse()};
+}
+function openStatement(mId){
+  const m=(appData.members||[]).find(x=>String(x.MemberID)===String(mId));
+  if(!m) return toast("সদস্য পাওয়া যায়নি।",true);
+  if(!isUserAdmin()&&String(currentUser.MemberID)!==String(m.MemberID))
+    return toast("অন্য সদস্যের হিসাব বিবরণী দেখা যাবে না — শুধু নিজেরটা দেখতে পারবেন।",true);
+  _stmtMemberId=m.MemberID;
+  try{ closeModal("m-modal"); }catch(e){}
+  goView("statement");
+}
+function _stmtStatus(x){
+  if(x.Status==="PAID") return `<span class="pill" style="background:#dcfce7;color:#15803d;">✓ অনুমোদিত</span>`;
+  if(x.Status==="REJECTED") return `<span class="pill" style="background:#fee2e2;color:#dc2626;">✕ বাতিল</span>`;
+  return `<span class="pill" style="background:#fef3c7;color:#b45309;">⏳ অপেক্ষায়</span>`;
+}
+function _stmtPayRow(x){
+  const date=_d10(x.SubmittedAt||x.ApprovedAt||x.Date)||"";
+  const note=String(x.Note||x.note||"").trim();
+  const edit=isUserAdmin()&&x.ID&&x.Status!=="REJECTED"
+    ?`<button onclick="editCashRow('${esc(x.ID)}')" class="btn bsm b-soft" style="padding:2px 9px;">✏️ এডিট (কারণসহ)</button>`:"";
+  return `<div class="p2 flex col g1" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;">
+    <div class="flex aic jcb wrap g2"><span class="t12 b">${esc(x.Detail||x.Category||"—")}${x.Year?" "+bnY(x.Year):""}</span><span class="flex aic g2">${_stmtStatus(x)}<b class="t13 navy">৳ ${bn(x.Amount)}</b></span></div>
+    <div class="t11 mut">${date?esc(date)+" • ":""}${esc(x.Category||"")}${x.Method?" • "+esc(x.Method):""}${x.ReceiptNo?" • রশিদ "+esc(x.ReceiptNo):""}<br>👤 ${esc(collectorOf(x))}${note?`<br>📝 ${esc(note)}`:""}${x.RejectReason?`<br><span class="red">বাতিলের কারণ: ${esc(x.RejectReason)}</span>`:""}</div>
+    ${edit?`<div>${edit}</div>`:""}</div>`;
+}
+function _stmtSection(icon,title,totalText,bodyHtml,open){
+  return `<details class="card-3d" ${open?"open":""} style="padding:0;overflow:hidden;">
+    <summary class="flex aic jcb wrap g2" style="cursor:pointer;padding:14px;list-style:none;">
+      <b class="t14 navy">${icon} ${title}</b><b class="t13 green">${totalText}</b></summary>
+    <div class="flex col g2" style="padding:0 14px 14px;">${bodyHtml}</div></details>`;
+}
+function _stmtEmpty(){ return `<p class="t12 mut tc p2">কোনো রেকর্ড নেই।</p>`; }
+function renderStatement(){
+  const box=$("statement-box"); if(!box||!appData||!currentUser) return;
+  const m=(appData.members||[]).find(x=>String(x.MemberID)===String(_stmtMemberId))
+    ||(appData.members||[]).find(x=>String(x.MemberID)===String(currentUser.MemberID));
+  if(!m){ box.innerHTML=`<div class="card tc mut t12">সদস্য পাওয়া যায়নি।</div>`; return; }
+  if(!isUserAdmin()&&String(currentUser.MemberID)!==String(m.MemberID)){
+    box.innerHTML=`<div class="card tc mut t12">অন্য সদস্যের হিসাব বিবরণী দেখা যাবে না।</div>`; return; }
+  const s=memberStatement(m);
+  const card=(label,val,sub,color)=>`<div class="card p3 tc"><div class="t11 mut">${label}</div><b class="t15" style="color:${color||"var(--navy)"};">${val}</b>${sub?`<div class="t11 mut">${sub}</div>`:""}</div>`;
+  const payList=list=>list.length?list.map(_stmtPayRow).join(""):_stmtEmpty();
+  const invBody=s.investments.length?s.investments.map(i=>{
+      const rem=Math.max(0,Number(i.Months||0)-Number(i.PaidInstallments||0));
+      const paidByList=Math.min(Number(i.TotalSellPrice||0)||1e12,Number(i.PaidInstallments||0)*Number(i.MonthlyInstallment||0));
+      return `<div class="p2 flex col g1" style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;">
+      <div class="flex aic jcb wrap g2"><b class="t12">${esc(i.ProductName||"বিনিয়োগ")}${i.InvestID?` <span class="pill b-soft">${esc(i.InvestID)}</span>`:""}</b><b class="t13 navy">মোট ৳ ${bn(i.TotalSellPrice||i.PurchasePrice)}</b></div>
+      <div class="t11 mut">ক্রয়মূল্য ৳${bn(i.PurchasePrice)} • মেয়াদ ${bn(i.Months)} মাস • মাসিক কিস্তি ৳${bn(i.MonthlyInstallment)} • প্রতি মাসের ${esc(i.InstallmentDay||"—")} তারিখ<br>
+      পরিশোধ (তালিকা অনুযায়ী) ৳${bn(paidByList)} (${bn(i.PaidInstallments)}/${bn(i.Months)} কিস্তি) • বাকি ৳${bn(rem*Number(i.MonthlyInstallment||0))} (${bn(rem)}টি) • ${i.Status==="COMPLETED"?"সম্পন্ন ✅":"চলমান"}${i.Guarantor||i.GuarantorName?`<br>জামিনদার: ${esc(i.Guarantor||i.GuarantorName)}`:""}</div></div>`; }).join("")
+      +`<p class="t11 mut">বিনিয়োগের মূল তথ্য (পণ্য/মোট টাকা) এখান থেকে এডিট করা যায় না — ভুল থাকলে পরিচালককে জানান, বিনিয়োগ লেজার থেকে যাচাই করে ঠিক করা হবে। কিস্তির জমা এন্ট্রি নিচের অংশ থেকে কারণসহ এডিট করা যায়।</p>`
+    :_stmtEmpty();
+  const donBody=s.donations.length?s.donations.map(d=>{
+      const edit=isUserAdmin()&&d.ID?`<button onclick="editDonationRow('${esc(d.ID)}')" class="btn bsm b-soft" style="padding:2px 9px;">✏️ এডিট (কারণসহ)</button>`:"";
+      return `<div class="p2 flex col g1" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;">
+      <div class="flex aic jcb wrap g2"><span class="t12 b">${d.Type==="EXPENSE"?"🤲 ফান্ড থেকে পেয়েছেন":"🤲 ডোনেশন দিয়েছেন"}</span><b class="t13 ${d.Type==="EXPENSE"?"red":"green"}">৳ ${bn(d.Amount)}</b></div>
+      <div class="t11 mut">${esc(d.Date||"")} • কি বাবদ: ${esc(d.Reason||"কারণ লেখা নেই")}</div>${edit?`<div>${edit}</div>`:""}</div>`; }).join("")
+    :_stmtEmpty();
+  const ptsBody=(s.pointEntries.length?s.pointEntries.map(x=>`<div class="flex jcb g2 p2" style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;"><div><div class="t12 b">${esc(x.reason||"কারণ লেখা নেই")}</div><div class="t11 mut">${esc(x.date||"")}${x.by?` • দিয়েছেন: ${esc(x.by)}`:""}</div></div><b class="${x.points>0?"green":"red"}">${x.points>0?"+":""}${bn(x.points)}</b></div>`).join("")
+    :`<p class="t11 mut">কারণসহ পয়েন্ট এন্ট্রি নেই। আগের হিসাবের পয়েন্ট মোটের মধ্যে আছে।</p>`)
+    +(isUserAdmin()?`<p class="t11 mut">পয়েন্ট বদলাতে হলে পাসবুক থেকে কারণ লিখে + / − পয়েন্ট দিন — পুরনো এন্ট্রি মুছে বদলানো হয় না।</p>`:"");
+  box.innerHTML=`
+  <div class="card-3d flex col g2">
+    <div class="flex aic g2 wrap"><button onclick="history.back()" class="btn bsm b-gray">← ফিরে যান</button>
+    <h3 class="t16 eb navy">📒 সদস্যের সম্পূর্ণ হিসাব বিবরণী</h3></div>
+    <div class="flex aic jcb wrap g2"><div><b class="t15">${esc(m.Name)}</b>
+      <div class="t11 mut">সদস্য নং ${displayMemberId(m)} • শেয়ার ${bn(m.Shares)}টি (মাসিক কিস্তি ৳${bn(Number(m.Shares||0)*1000)}) • ${esc(m.Designation||"সদস্য")}${m.Status==="SUSPENDED"?" • 🚫 স্থগিত":""}</div></div>
+      <span class="pill b-soft">আজ পর্যন্ত সব হিসাব</span></div>
+    <p class="t11 mut">মোটে শুধু অনুমোদিত টাকা ধরা হয়েছে। ⏳ অপেক্ষায় আর ✕ বাতিল এন্ট্রি তালিকায় চিহ্নিত আছে, মোটে নেই।${isUserAdmin()?" এডিটে কারণ লেখা বাধ্যতামূলক — পুরনো এন্ট্রি বাতিল হয়ে নতুন এন্ট্রি হবে, আগের টাকা → নতুন টাকা ও কারণ রেকর্ডে থাকবে।":""}</p>
+    <div class="grid c2 g2">
+      ${card("মোট সদস্য কিস্তি জমা","৳ "+bn(s.memberKistiTotal),bn(s.memberKistiCount)+"টি অনুমোদিত এন্ট্রি","#15803d")}
+      ${card("মোট বিনিয়োগ গ্রহণ","৳ "+bn(s.invTaken),bn(s.investments.length)+"টি বিনিয়োগ")}
+      ${card("মোট বিনিয়োগ কিস্তি পরিশোধ","৳ "+bn(s.invKistiTotal),bn(s.invKistiCount)+"টি অনুমোদিত এন্ট্রি","#15803d")}
+      ${card("মোট জরিমানা দিয়েছেন","৳ "+bn(s.fineTotal),bn(s.fineCount)+" বার","#b91c1c")}
+      ${card("মোট ডোনেশন দিয়েছেন","৳ "+bn(s.donationTotal),s.donationReceivedTotal?"ফান্ড থেকে পেয়েছেন ৳ "+bn(s.donationReceivedTotal):"","#15803d")}
+      ${card("🏆 মোট পয়েন্ট",bn(s.points),"শেয়ার "+bn(m.Shares)+"টি","#b45309")}
+    </div>
+  </div>
+  ${_stmtSection("📒","সদস্য কিস্তি — আজ পর্যন্ত জমা","মোট ৳ "+bn(s.memberKistiTotal),
+     (s.memberKistiTotal>s.memberKistiEntryTotal?`<p class="t11 mut">পাসবুকের পুরনো রেকর্ডসহ মোট ধরা হয়েছে (জমা এন্ট্রি থেকে ৳${bn(s.memberKistiEntryTotal)}) — একই টাকা ডাবল ধরা হয়নি।</p>`:"")
+     +payList(s.memberKisti)
+     +((m.savingsRecords||[]).length?`<div class="t11 b navy mt1">পাসবুক রেকর্ড (মাসভিত্তিক)</div>`+(m.savingsRecords||[]).map(r=>`<div class="flex jcb p2 t12" style="background:#f8fafc;border-radius:8px;"><span>${bnY(r.Year)} • ${esc(r.Month)}</span><b>৳ ${bn(r.PaidAmount)}</b></div>`).join(""):""),true)}
+  ${_stmtSection("💼","বিনিয়োগ গ্রহণ — কি কি নিয়েছেন","মোট ৳ "+bn(s.invTaken),invBody,false)}
+  ${_stmtSection("💵","বিনিয়োগ কিস্তি পরিশোধ","মোট ৳ "+bn(s.invKistiTotal)+" • "+bn(s.invKistiCount)+"টি এন্ট্রি",
+     (s.invSchedulePaid>s.invKistiTotal?`<p class="t11 mut">বিনিয়োগ তালিকা অনুযায়ী পরিশোধ ৳${bn(s.invSchedulePaid)} — জমা এন্ট্রি থেকে অনুমোদিত ৳${bn(s.invKistiTotal)}। দুটো যোগ করা হয়নি (ডাবল হবে)।</p>`:"")+payList(s.invKisti),false)}
+  ${_stmtSection("⚠️","জরিমানা — কয়বার, কি বাবদ","মোট ৳ "+bn(s.fineTotal)+" • "+bn(s.fineCount)+" বার",payList(s.fines),false)}
+  ${_stmtSection("🤲","ডোনেশন — কি কি বাবদ","দিয়েছেন ৳ "+bn(s.donationTotal),donBody,false)}
+  ${_stmtSection("🧾","অন্যান্য জমা / কার্যক্রম","মোট ৳ "+bn(s.otherTotal),payList(s.other),false)}
+  ${_stmtSection("🏆","পয়েন্ট ও শেয়ার","পয়েন্ট "+bn(s.points)+" • শেয়ার "+bn(m.Shares)+"টি",ptsBody,false)}`;
+}
 
 // ===== বকেয়া তালিকা + বিনিয়োগ আবেদন =====
 let _dueRows=[];
@@ -4481,6 +4622,7 @@ const BOT_KB = [
  {k:["কারা বিনিয়োগ নিয়েছে","বিনিয়োগ তালিকা","বিনিয়োগ লেজার কি"],a:"👥 <b>বিনিয়োগ লেজার → কারা বিনিয়োগ নিয়েছেন</b> — কে কত নিয়েছেন, কত দিয়েছেন, কত বাকি, পণ্য, মেয়াদ, কিস্তির তারিখ, গ্যারান্টার — সব হিসাব ওখানে।"},
  {k:["কিস্তি লেজার","লেজার কি","ledger"],a:"📒 <b>কিস্তি লেজার</b>-এ সদস্যদের মাসিক কিস্তির হিসাব: এ মাসে কত আসার কথা, কত এসেছে, কত বাকি, কার বকেয়া কত, জরিমানাসহ। <b>বিনিয়োগ লেজার</b>-এ শুধু বিনিয়োগের হিসাব। দুটো আলাদা।"},
  {k:["বকেয়া তালিকা দেখুন","বকেয়া তালিকা","বকেয়া তালিকা পাঠাব","মেসেজ পাঠাব বকেয়া","কল করব বকেয়া","কার কত বকেয়া"],a:"📋 <b>কিস্তি লেজার</b> বা <b>বিনিয়োগ লেজার → বকেয়া ও মেসেজ</b> থেকে <b>বকেয়া তালিকা দেখুন</b> চাপলেই আলাদা স্ক্রিনে Excel-এর মতো তালিকা আসবে: ক্রমিক, নাম, শেয়ার, নির্ধারিত, জমা দিয়েছে, বাকি — নিচে সর্বমোট। আংশিক জমা দেওয়া মানুষও তালিকায় থাকে।<br>• উপরে <b>একসাথে মেসেজ পাঠান</b>: Gmail সবাইকে একসাথে (BCC), WhatsApp নামে নামে চাপ দিয়ে।<br>• <b>একজন একজন করে মেসেজ পাঠান</b>: প্রতিজনের নামের পাশে WhatsApp ও Gmail বাটন। মাস/সাল (বিনিয়োগে ১৫/৩০ তারিখও) বদলে অন্য মাসের তালিকাও দেখা যায়।"},
+ {k:["সম্পূর্ণ হিসাব বিবরণী","হিসাব বিবরণী","সদস্যের হিসাব","কার কত জরিমানা","কে কত ডোনেশন","আমার সব হিসাব","মোট কিস্তি দিলাম"],a:"📒 <b>সদস্যের সম্পূর্ণ হিসাব বিবরণী</b>: সদস্য তালিকায় প্রতিজনের পাশে <b>📒 হিসাব বিবরণী</b> বাটন (নিজেরটা পাসবুক থেকেও)। এক পেজে আলাদা আলাদা অংশে আজ পর্যন্ত সব: সদস্য কিস্তি মোট ও বিস্তারিত, বিনিয়োগ গ্রহণ, বিনিয়োগ কিস্তি পরিশোধ, জরিমানা কয়বার কি বাবদ, ডোনেশন কি বাবদ, অন্যান্য জমা, পয়েন্ট ও শেয়ার। মোটে শুধু অনুমোদিত টাকা; অপেক্ষায়/বাতিল আলাদা চিহ্নিত। অ্যাডমিন/পরিচালক যেকোনো সদস্যেরটা দেখতে ও কারণ লিখে এডিট করতে পারবেন (পুরনো এন্ট্রি বাতিল + নতুন এন্ট্রি); সাধারণ সদস্য শুধু নিজেরটা।"},
  // ---- অ্যাডমিন ----
  {k:["অ্যাডমিন বানাব","অ্যাডমিন তালিকা","অ্যাডমিন সরাব","সহ অ্যাডমিন"],a:"👑 <b>সেটিংস → পরিচালনা প্যানেল → অ্যাডমিন নিয়ন্ত্রণ</b>। অ্যাডমিন তালিকা ১, ২, ৩ নম্বর দিয়ে দেখায় — ১ নম্বরে পরিচালক, তাকে সরানো যায় না। বাকিদের পাশে <b>অ্যাডমিন থেকে সরান</b> বাটন আছে। শুধু মূল পরিচালক অ্যাডমিন বানাতে/সরাতে পারবেন।"},
  {k:["অনুমোদন কয়টা","অনুমোদন বাকি","লাল সংখ্যা","ব্যাজ সংখ্যা"],a:"🔴 কয়টা অনুমোদন বাকি, সেটিংসে <b>পরিচালনা প্যানেলের পাশে লাল গোল সংখ্যায়</b> দেখা যায়। পেমেন্ট, নতুন সদস্য, পোস্ট — প্রতিটার পাশেও আলাদা সংখ্যা থাকে। অনুমোদন দিলেই সংখ্যা কমে যায়।"},
@@ -4611,16 +4753,20 @@ async function editExpenseRow(id){ const e=(appData.expenses||[]).find(x=>String
   const note=prompt("মন্তব্য:",e.Note||""); if(note===null) return;
   showLoad("সেভ হচ্ছে..."); const r=await api({action:"addOrEditExpense",authPhone:currentUser.WhatsApp,authToken,id:e.ID,expenseId:e.ID,title,amount:Number(amount),note:note.trim()}); hideLoad();
   toast(r.message||r.error,!r.ok); if(r.ok) syncLive(true); }
-async function editDonationRow(id){ const d=(appData.donations||[]).find(x=>String(x.ID)===String(id)); if(!d) return;
+async function editDonationRow(id){ if(!isUserAdmin()) return toast("শুধু অ্যাডমিন/পরিচালক এডিট করতে পারবেন।",true);
+  const d=(appData.donations||[]).find(x=>String(x.ID)===String(id)); if(!d) return;
   const name=(prompt("দাতা / গ্রহীতার নাম:",d.DonorOrReceiver)||"").trim(); if(!name) return;
   const amount=prompt("টাকার পরিমাণ:",d.Amount); if(amount===null||amount==="") return;
-  const reason=prompt("কারণ / মন্তব্য:",d.Reason||""); if(reason===null) return;
-  if(!confirm("ডোনেশন এডিটে নতুন এন্ট্রি যোগ করে পুরনোটা ডিলিট করা হবে। ঠিক আছে?")) return;
-  showLoad("সেভ হচ্ছে..."); const r=await api({action:"addDonation",authPhone:currentUser.WhatsApp,authToken,type:d.Type,donorOrReceiver:name,amount:Number(amount),reason:reason.trim()});
+  const reason=prompt("কি বাবদ ডোনেশন — কারণ / মন্তব্য:",d.Reason||""); if(reason===null) return;
+  const editReason=(prompt("কেন এডিট করছেন? কারণ নিজে লিখুন (অডিটের জন্য, কমপক্ষে ৪ অক্ষর):","")||"").trim();
+  if(editReason.length<4) return toast("কারণ না লিখলে এডিট হবে না",true);
+  const fullReason=[reason.trim(),"সংশোধন: "+editReason+" (আগের ৳"+bn(d.Amount)+" → নতুন ৳"+bn(Number(amount))+")"].filter(Boolean).join(" • ");
+  if(!confirm("ডোনেশন এডিট নিশ্চিত করবেন?\n\nটাকা: ৳"+bn(d.Amount)+" → ৳"+bn(Number(amount))+"\nকারণ: "+editReason+"\n\nনতুন এন্ট্রি যোগ করে পুরনোটা ডিলিট করা হবে, কারণ রেকর্ডে থাকবে।")) return;
+  showLoad("সেভ হচ্ছে..."); const r=await api({action:"addDonation",authPhone:currentUser.WhatsApp,authToken,type:d.Type,donorOrReceiver:name,amount:Number(amount),reason:fullReason});
   if(!r.ok){ hideLoad(); return toast(r.error||"এডিট হয়নি",true); }
-  const r2=await api({action:"deleteDonation",authPhone:currentUser.WhatsApp,authToken,id:d.ID,reason:"এডিট করে নতুন এন্ট্রি করা হয়েছে"}); hideLoad();
+  const r2=await api({action:"deleteDonation",authPhone:currentUser.WhatsApp,authToken,id:d.ID,reason:"সংশোধন করা হয়েছে: "+editReason}); hideLoad();
   if(r2.ok){ toast("ডোনেশন এডিট হয়েছে!"); syncLive(true); }
-  else { syncLive(true); editRetryWarn("ডোনেশন এডিটের পুরনো এন্ট্রি ডিলিট হয়নি ("+d.DonorOrReceiver+" ৳"+bn(d.Amount)+")",async()=>{ const r=await api({action:"deleteDonation",authPhone:currentUser.WhatsApp,authToken,id:d.ID,reason:"এডিট করে নতুন এন্ট্রি করা হয়েছে"}); return !!r.ok; }); } }
+  else { syncLive(true); editRetryWarn("ডোনেশন এডিটের পুরনো এন্ট্রি ডিলিট হয়নি ("+d.DonorOrReceiver+" ৳"+bn(d.Amount)+")",async()=>{ const r=await api({action:"deleteDonation",authPhone:currentUser.WhatsApp,authToken,id:d.ID,reason:"সংশোধন করা হয়েছে: "+editReason}); return !!r.ok; }); } }
 let nePhoto="";
 function nePreview(src){ const box=$("ne-prev"); if(!box) return; box.innerHTML=src?`<img alt="পোস্টার" style="width:100%;max-height:220px;object-fit:contain;border-radius:12px;background:#f1f5f9;">`:""; const im=box.querySelector("img"); if(im) im.src=src; }
 function openNoticeEdit(c){
