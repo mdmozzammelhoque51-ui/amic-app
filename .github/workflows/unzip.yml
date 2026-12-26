@@ -10,7 +10,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Extract zip
         run: |
-          mkdir -p /tmp/x && unzip -o amic-member-statement-20261226.zip -d /tmp/x
+          mkdir -p /tmp/x && unzip -o amic-app.zip -d /tmp/x
           SRC=$(find /tmp/x -name index.html | head -n1); echo "SRC=$SRC"; cp "$SRC" ./index.html
           ls -l index.html; grep -n 'APP_VERSION\|version' index.html | head -n20
       - name: Commit extracted files
