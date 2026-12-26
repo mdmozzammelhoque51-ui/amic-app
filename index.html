@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#0b4c84">
 <link rel="preconnect" href="https://script.google.com" crossorigin><link rel="dns-prefetch" href="https://script.google.com">
-<meta name="amic-version" content="2026.12.25-instalment-rules2">
+<meta name="amic-version" content="2026.12.26-dues-list1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AMIS App">
 <link rel="manifest" href="manifest.json">
@@ -382,6 +382,18 @@ body.quran-reading .q-page-nav .qbtn{padding:8px 13px;font-size:13px}
 .set-row-sub{font-size:12px}
 .set-chev{width:28px;height:28px;flex:0 0 28px;border-radius:50%;background:#f1f5f9;display:flex;align-items:center;justify-content:center;font-size:19px;color:#64748b}
 .set-contact{border-radius:22px!important}
+
+/* ===== বকেয়া তালিকা স্ক্রিন (2026-12-26): Excel-এর মতো ছোট টেবিল, ফোনে কাটবে না ===== */
+.due-tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #e2e8f0;border-radius:12px;background:#fff;}
+.due-tbl{width:100%;border-collapse:collapse;font-size:11px;line-height:1.35;}
+.due-tbl th,.due-tbl td{padding:6px 4px;border-bottom:1px solid #eef2f7;text-align:right;white-space:nowrap;vertical-align:top;}
+.due-tbl th{position:sticky;top:0;background:#0b4c84;color:#fff;font-size:10.5px;font-weight:800;z-index:1;}
+.due-tbl td:first-child,.due-tbl th:first-child{text-align:center;width:30px;}
+.due-tbl td.due-name,.due-tbl th.due-name{text-align:left;white-space:normal;word-break:break-word;min-width:74px;font-weight:700;}
+.due-tbl td.due-share,.due-tbl th.due-share{text-align:center;}
+.due-tbl tr.due-tot td{background:#fef3c7;font-weight:900;border-top:2px solid #f59e0b;font-size:11.5px;}
+.due-tbl tr:nth-child(even) td{background:#f8fafc;}
+.due-tbl tr.due-tot td{background:#fef3c7;}
 </style>
 <link rel="preconnect" href="https://script.google.com" crossorigin><link rel="dns-prefetch" href="https://script.google.com"></head>
 <body>
@@ -933,6 +945,15 @@ body.quran-reading .q-page-nav .qbtn{padding:8px 13px;font-size:13px}
           <div class="flex jcb pt2" style="border-top:1px solid rgba(255,255,255,.2);"><span>মাসিক কিস্তি (<span id="cr-m">৬</span>টি):</span><b id="cr-i" class="t18" style="color:#fbbf24;">৳ ৯,৫৮৩</b></div>
         </div>
       </div>
+    </section>
+
+    <!-- VIEW 6C: বকেয়া তালিকা (আলাদা স্ক্রিন, 2026-12-26) -->
+    <section id="view-dueslist" class="hidden anim flex col g3">
+      <div id="dueslist-box" class="flex col g2"></div>
+    </section>
+    <!-- VIEW 6D: একজন একজন করে বকেয়া মেসেজ (আলাদা স্ক্রিন) -->
+    <section id="view-duesperson" class="hidden anim flex col g3">
+      <div id="duesperson-box" class="flex col g2"></div>
     </section>
 
     <!-- VIEW 7: DONATION FUND & EXPENSES -->
@@ -1789,17 +1810,20 @@ const VIEW_TITLES = {
   home:"🏠 মূল ড্যাশবোর্ড", pay:"💸 টাকা জমা ও রশিদ", islamic:"🕌 দ্বীনি আমল ও আল-কুরআন",
   passbook:"📒 পাসবুক ও রিওয়ার্ড পয়েন্ট", members:"👥 সদস্য তালিকা ও সার্চ",
   kisti:"📒 কিস্তি লেজার (সদস্য)", invest:"💼 বিনিয়োগ লেজার", funds:"🤲 ডোনেশন ফান্ড ও ব্যয়",
-  community:"📣 কমিউনিটি ও কমিটি", blood:"🩸 রক্ত ও জরুরি সেবা", profile:"⚙️ সেটিংস ও কন্ট্রোল"
+  community:"📣 কমিউনিটি ও কমিটি", blood:"🩸 রক্ত ও জরুরি সেবা", profile:"⚙️ সেটিংস ও কন্ট্রোল",
+  dueslist:"📌 বকেয়া তালিকা", duesperson:"✉️ একজন একজন করে মেসেজ"
 };
 function goView(v) {
   if(!_navRestoring && v!==curView) _navPush({view:v,modal:null,sub:(v==="islamic"?_curState.sub:null),settings:(v==="profile"?_curState.settings:null)});
   if(v!=="islamic")document.body.classList.remove("quran-reading");
   curView = v;
-  ["home","pay","islamic","passbook","members","kisti","invest","funds","community","blood","profile"].forEach(k => $("view-" + k).classList.add("hidden"));
+  ["home","pay","islamic","passbook","members","kisti","invest","funds","community","blood","profile","dueslist","duesperson"].forEach(k => $("view-" + k).classList.add("hidden"));
   $("view-" + v).classList.remove("hidden");
   $("sub-nav").classList.toggle("hidden", ["home","pay","islamic","profile"].includes(v));
   $("sub-title").textContent = VIEW_TITLES[v] || "";
   ["home","pay","islamic","profile"].forEach(b => $("bn-" + b).classList.toggle("active", b === v));
+  if(v==="dueslist"&&typeof renderDuesList==="function") renderDuesList();
+  if(v==="duesperson"&&typeof renderDuePerson==="function") renderDuePerson();
   if(_dirtyViews.has(v)) _renderView(v);
   if(v==="profile" && typeof applySettingsHash==="function") applySettingsHash(_curState.settings||null);
   if(!_navRestoring && !(v==="profile" && _curState.settings)) window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2816,18 +2840,30 @@ let _dueRows=[];
 function _dueSel(){ const now=new Date(); const t=($("due-type")||{}).value||"MEMBER"; const day=t==="MEMBER"?"15":(($("due-day")||{}).value||"15");
  const mo=Number((($("due-month")||{}).value)||now.getMonth()); const yr=Number((($("due-year")||{}).value)||now.getFullYear()); return {t,day,mo,yr}; }
 function _memberPaid(m,mo,yr){ const x=_monthStates(m,"সদস্যদের মাসিক কিস্তি",yr)[mo]; return x?x.paid:0; }
+function _memberOfInv(inv){ if(!inv||!appData) return null;
+ return (appData.members||[]).find(m=>m.Name===inv.CustomerName
+   ||(inv.CustomerPhone&&m.WhatsApp&&String(inv.CustomerPhone)===String(m.WhatsApp)))||null; }
 function computeDues(){ const {t,day,mo,yr}=_dueSel(); const now=new Date(); const dueDate=new Date(yr,mo,Number(day)); const overdue=now>new Date(yr,mo,Number(day),23,59,59);
  let rows=[];
- if(t==="MEMBER"){ rows=(appData.members||[]).filter(m=>m.Status!=="SUSPENDED").map(m=>{ const exp=Number(m.Shares||1)*1000; const paid=_memberPaid(m,mo,yr); const unpaid=Math.max(0,exp-paid);
+ if(t==="MEMBER"){ rows=(appData.members||[]).filter(m=>m.Status!=="SUSPENDED").map(m=>{ const exp=Number(m.Shares||1)*1000;
+   const _st=_monthStates(m,"সদস্যদের মাসিক কিস্তি",yr)[mo]||{paid:0,pending:0}; const paid=_st.paid; const unpaid=Math.max(0,exp-paid);
    const fine=overdue?Math.round(unpaid/1000*5):0;
-   return {key:"M:"+m.MemberID,kind:"সদস্য কিস্তি",name:m.Name,phone:m.WhatsApp||"",email:m.Email||m.Gmail||"",exp,paid,unpaid,fine,total:unpaid+fine,day:"15"}; }).filter(r=>r.unpaid>0); }
+   return {key:"M:"+m.MemberID,kind:"সদস্য কিস্তি",name:m.Name,phone:m.WhatsApp||"",email:m.Email||m.Gmail||"",shares:Number(m.Shares||0),exp,paid,pending:_st.pending||0,unpaid,fine,total:unpaid+fine,day:"15"}; }).filter(r=>r.unpaid>0); }
  else { const isCur=(mo===now.getMonth()&&yr===now.getFullYear());
+   /* বিনিয়োগেও আংশিক জমা ধরা হয়: অনুমোদিত (PAID) টাকা _monthStates থেকে,
+      অপেক্ষায় থাকা টাকা জমা ধরা হয় না, আলাদা দেখায়। লিংক সদস্য না মিললে পুরোটাই বাকি। */
+   const _invRow=(inv,exp,name,key)=>{ const mem=inv?_memberOfInv(inv):null;
+     const _st=(mem&&exp>0)?(_monthStates(mem,"বিনিয়োগ কিস্তি",yr,{inv})[mo]||{paid:0,pending:0}):{paid:0,pending:0};
+     const paid=Math.min(exp,_st.paid||0), unpaid=Math.max(0,exp-paid), fine=overdue?Math.round(unpaid/1000*5):0;
+     return {key,kind:"বিনিয়োগ কিস্তি",name,phone:(inv&&inv.CustomerPhone)||(mem&&mem.WhatsApp)||"",
+       email:(inv&&(inv.CustomerEmail||inv.Email))||(mem&&(mem.Email||mem.Gmail))||"",
+       shares:mem?Number(mem.Shares||0):null,exp,paid,pending:_st.pending||0,unpaid,fine,total:unpaid+fine,day}; };
    if(isCur && (appData.schedules||[]).some(x=>String(x.DayType)===day)){
      rows=(appData.schedules||[]).filter(x=>String(x.DayType)===day&&x.Status!=="PAID").map(x=>{ const inv=(appData.investments||[]).find(i=>String(x.Title||"").includes(i.CustomerName||"###"));
-       const _un=Number(x.Amount||0),_fn=overdue?Math.round(_un/1000*5):0; return {key:"I:"+(x.ID||x.Title),kind:"বিনিয়োগ কিস্তি",name:x.Title,phone:(inv&&inv.CustomerPhone)||"",email:(inv&&(inv.CustomerEmail||inv.Email))||"",exp:_un,paid:0,unpaid:_un,fine:_fn,total:_un+_fn,day}; });
+       return _invRow(inv,Number(x.Amount||0),(inv&&inv.CustomerName)||x.Title,"I:"+(x.ID||x.Title)); }).filter(r=>r.unpaid>0);
    } else {
      rows=(appData.investments||[]).filter(i=>i.Status!=="COMPLETED"&&_slotDayOf(i.InstallmentDay)===Number(day)&&Number(i.Months||0)>Number(i.PaidInstallments||0))
-       .map(i=>{const _un=Number(i.MonthlyInstallment||0),_fn=overdue?Math.round(_un/1000*5):0;return {key:"I:"+(i.InvestID||i.CustomerName),kind:"বিনিয়োগ কিস্তি",name:i.CustomerName,phone:i.CustomerPhone||"",email:i.CustomerEmail||i.Email||"",exp:_un,paid:0,unpaid:_un,fine:_fn,total:_un+_fn,day};});
+       .map(i=>_invRow(i,Number(i.MonthlyInstallment||0),i.CustomerName,"I:"+(i.InvestID||i.CustomerName))).filter(r=>r.unpaid>0);
    } }
  const pins=_duePins(); rows.sort((a,b)=>(pins.includes(b.key)?1:0)-(pins.includes(a.key)?1:0)); _dueRows=rows; return {rows,overdue,t,day,mo,yr}; }
 function _duePins(){ try{return JSON.parse(localStorage.getItem("amic_due_pins")||"[]");}catch(e){return[];} }
@@ -2852,6 +2888,7 @@ function renderDues(){ const box=$("ip-due"); if(!box||!appData) return; const n
   <div class="grid c3 mc1 g1"><label class="flex aic g1 t12 b p2" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;"><input type="radio" name="due-chan" value="GMAIL" style="width:auto;"> শুধু Gmail</label>
   <label class="flex aic g1 t12 b p2" style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;"><input type="radio" name="due-chan" value="WHATSAPP" style="width:auto;"> শুধু WhatsApp</label>
   <label class="flex aic g1 t12 b p2" style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;"><input type="radio" name="due-chan" value="BOTH" checked style="width:auto;"> Gmail + WhatsApp উভয়ই</label></div>
+  <button onclick="openDuesList()" class="btn b-navy" style="width:100%;">📋 বকেয়া তালিকা দেখুন</button>
   <div class="flex g2 wrap"><button onclick="printDues()" class="btn bsm b-navy">🖨️ বকেয়া তালিকা PDF / প্রিন্ট</button><button onclick="setReport('month');printReport()" class="btn bsm b-soft">🖨️ মাসিক রিপোর্ট PDF</button>
   <button onclick="msgAllDues()" class="btn bsm b-green">✉️ সবাইকে এক ক্লিকে মেসেজ</button></div>
   <div id="due-all-list" class="flex col g1"></div></div><div id="due-list" class="flex col g2"></div><div id="due-print" class="hidden"></div>`; }
@@ -2873,6 +2910,77 @@ function renderDues(){ const box=$("ip-due"); if(!box||!appData) return; const n
    ${isUserAdmin()?`<button onclick="collectFromDue(${i})" class="btn bsm b-gold">💵 জমা নিন</button>`:""}
    <button onclick="toggleDuePin(${i})" class="btn bsm ${_duePins().includes(r.key)?"b-gold":"b-gray"}">${_duePins().includes(r.key)?"📌 পিন করা (খুলতে চাপুন)":"📌 পিন করুন"}</button></div></div>`; }).join("")
  :`<div class="card tc mut t12">আলহামদুলিল্লাহ, এই মাসে কারো বকেয়া নেই।</div>`); }
+
+/* ===== বকেয়া তালিকা আলাদা স্ক্রিন + একজন একজন করে মেসেজ (2026-12-26) =====
+   সদস্য কিস্তি ও বিনিয়োগ কিস্তি দুটোতেই একই ইন্টারফেস। হিসাব computeDues থেকেই —
+   আংশিক জমা দেওয়া মানুষও আসে (বাকি > ০), পুরো পরিশোধ হলে আসে না। */
+function _duePeriodText(t,mo,yr,day){ return (t==="MEMBER"?"সদস্য কিস্তি":"বিনিয়োগ কিস্তি")+" — "+MONTHS_BN[mo]+" "+bnY(yr)+" ("+bn(day)+" তারিখ)"; }
+function openDuesList(kind,day){
+  if(kind) ledgerMode=kind==="kisti"?"kisti":"invest";
+  try{renderDues();}catch(e){} /* সিলেক্টরগুলো তৈরি/ঠিক থাকে */
+  if(day){ const ds=$("due-day"); if(ds) ds.value=String(day);
+    const now=new Date(); const ms=$("due-month"); if(ms) ms.value=String(now.getMonth());
+    const ys=$("due-year"); if(ys) ys.value=String(now.getFullYear()); }
+  try{renderDues();}catch(e){}
+  goView("dueslist");
+}
+function _dlSelChange(){
+  const d=$("dl-day"),m=$("dl-month"),y=$("dl-year");
+  if(d&&$("due-day"))$("due-day").value=d.value;
+  if(m&&$("due-month"))$("due-month").value=m.value;
+  if(y&&$("due-year"))$("due-year").value=y.value;
+  try{renderDues();}catch(e){}
+  renderDuesList();
+}
+function renderDuesList(){ const box=$("dueslist-box"); if(!box||!appData) return;
+  const {rows,overdue,mo,yr,day,t}=computeDues();
+  const now=new Date();
+  const totExp=rows.reduce((a,r)=>a+r.exp,0), totPaid=rows.reduce((a,r)=>a+r.paid,0),
+        totUnpaid=rows.reduce((a,r)=>a+r.unpaid,0), totFine=rows.reduce((a,r)=>a+r.fine,0),
+        totPend=rows.reduce((a,r)=>a+(r.pending||0),0);
+  const selOpts=(vals,cur,fmt)=>vals.map(v=>`<option value="${v}" ${String(v)===String(cur)?"selected":""}>${fmt(v)}</option>`).join("");
+  box.innerHTML=`<div class="card-3d flex col g2">
+  <div class="flex aic g2"><button onclick="history.back()" class="btn bsm b-gray">← ফিরে যান</button>
+  <h3 class="t16 eb navy">📋 বকেয়া তালিকা</h3></div>
+  <p class="t12 b" style="color:#b91c1c;">${_duePeriodText(t,mo,yr,day)} — বকেয়া ${bn(rows.length)} জন${overdue?"":" • মেয়াদ এখনো শেষ হয়নি"}</p>
+  <div class="grid ${t==="MEMBER"?"c2":"c3"} g2">
+  ${t==="MEMBER"?"":`<div><label class="lbl">তারিখ</label><select id="dl-day" onchange="_dlSelChange()">${selOpts([15,30],day,v=>bn(v)+" তারিখ")}</select></div>`}
+  <div><label class="lbl">মাস</label><select id="dl-month" onchange="_dlSelChange()">${selOpts(MONTHS_BN.map((_,i)=>i),mo,v=>MONTHS_BN[v])}</select></div>
+  <div><label class="lbl">সাল</label><select id="dl-year" onchange="_dlSelChange()">${selOpts([0,1,2,3].map(k=>now.getFullYear()-k),yr,v=>bnY(v))}</select></div></div>
+  <div class="flex g2 wrap">
+  <button onclick="msgAllDues('dl-bulk','BOTH')" class="btn b-green f1">✉️ একসাথে মেসেজ পাঠান</button>
+  <button onclick="goView('duesperson')" class="btn b-navy f1">👤 একজন একজন করে মেসেজ পাঠান</button></div>
+  <div id="dl-bulk" class="flex col g1"></div>
+  <p class="t11 mut">আংশিক জমা দেওয়া মানুষও তালিকায় আছে — নির্ধারিত, জমা দিয়েছে আর বাকি আলাদা ঘরে। অপেক্ষায় (⏳) থাকা টাকা জমা ধরা হয়নি।${totFine?` জরিমানা মোট ৳${bn(totFine)} (প্রতি ৳১,০০০-এ ৳৫) বাকির সঙ্গে যোগ হবে।`:""}</p>
+  </div>
+  <div class="due-tbl-wrap"><table class="due-tbl">
+  <thead><tr><th>ক্রমিক</th><th class="due-name">নাম</th><th class="due-share">শেয়ার</th><th>নির্ধারিত (৳)</th><th>জমা দিয়েছে (৳)</th><th>বাকি (৳)</th></tr></thead>
+  <tbody>${rows.length?rows.map((r,i)=>`<tr><td>${bn(i+1)}</td><td class="due-name">${esc(r.name)}${r.fine?`<div style="font-size:10px;color:#b91c1c;font-weight:700;">জরিমানা ৳${bn(r.fine)}সহ মোট ৳${bn(r.total)}</div>`:""}</td>
+  <td class="due-share">${r.shares==null?"—":bn(r.shares)}</td><td>${bn(r.exp)}</td>
+  <td>${bn(r.paid)}${r.pending?`<div style="font-size:10px;color:#b45309;">⏳ অপেক্ষায় ৳${bn(r.pending)}</div>`:""}</td>
+  <td style="color:#b91c1c;font-weight:900;">${bn(r.unpaid)}</td></tr>`).join("")
+  :`<tr><td colspan="6" style="text-align:center;padding:14px;">আলহামদুলিল্লাহ, এই মাসে কারো বকেয়া নেই।</td></tr>`}
+  <tr class="due-tot"><td colspan="3" style="text-align:left;">সর্বমোট (${bn(rows.length)} জন)</td><td>${bn(totExp)}</td><td>${bn(totPaid)}${totPend?`<div style="font-size:10px;color:#b45309;">⏳ ৳${bn(totPend)}</div>`:""}</td><td style="color:#b91c1c;">${bn(totUnpaid)}</td></tr>
+  </tbody></table></div>
+  <p class="t11 mut">সর্বমোট: নির্ধারিত ছিল ৳${bn(totExp)}, জমা হয়েছে ৳${bn(totPaid)}, এখনো বাকি ৳${bn(totUnpaid)}${totFine?` + জরিমানা ৳${bn(totFine)} = ৳${bn(totUnpaid+totFine)}`:""}।</p>`;
+}
+function renderDuePerson(){ const box=$("duesperson-box"); if(!box||!appData) return;
+  const {rows,mo,yr,day,t}=computeDues();
+  box.innerHTML=`<div class="card-3d flex col g2">
+  <div class="flex aic g2"><button onclick="history.back()" class="btn bsm b-gray">← ফিরে যান</button>
+  <h3 class="t16 eb navy">👤 একজন একজন করে মেসেজ</h3></div>
+  <p class="t12 b" style="color:#b91c1c;">${_duePeriodText(t,mo,yr,day)} — বকেয়া ${bn(rows.length)} জন</p>
+  <p class="t11 mut">নামের পাশে WhatsApp বা Gmail চাপলেই ওই জনের বকেয়ার মেসেজ তৈরি হয়ে খুলবে, তারপর পাঠিয়ে দিলেই হবে।</p></div>`+
+  (rows.length?rows.map((r,i)=>`<div class="card p3 flex col g1" style="background:#fff7ed;border:1px solid #fed7aa;">
+  <div class="flex jcb wrap g2"><b class="t13">${bn(i+1)}. ${esc(r.name)}</b><b class="t14 red">বাকি ৳ ${bn(r.total)}</b></div>
+  <div class="t11 mut">নির্ধারিত ৳${bn(r.exp)} • জমা দিয়েছে ৳${bn(r.paid)} • বাকি ৳${bn(r.unpaid)}${r.fine?` • জরিমানা ৳${bn(r.fine)}`:""}${r.pending?` • ⏳ অপেক্ষায় ৳${bn(r.pending)}`:""}</div>
+  <div class="flex g2 wrap">
+  <button onclick="sendDueMsg(${i},'WA')" class="btn bsm b-green f1" ${r.phone?"":"disabled style=\"opacity:.45;\""}>💬 WhatsApp${r.phone?"":" (নম্বর নেই)"}</button>
+  <button onclick="sendDueMsg(${i},'GMAIL')" class="btn bsm b-soft f1" ${r.email?"":"disabled style=\"opacity:.45;\""}>✉️ Gmail${r.email?"":" (Gmail নেই)"}</button>
+  ${isUserAdmin()?`<button onclick="collectFromDue(${i})" class="btn bsm b-gold">💵 জমা নিন</button>`:""}
+  </div></div>`).join("")
+  :`<div class="card tc mut t12">আলহামদুলিল্লাহ, এই মাসে কারো বকেয়া নেই।</div>`);
+}
 function printDues(){ const {rows,mo,yr,day,t}=computeDues(); const tot=rows.reduce((a,r)=>a+r.total,0);
  $("due-print").innerHTML=`<div style="text-align:center;border-bottom:2px solid #0b4c84;padding-bottom:8px;margin-bottom:10px"><h2 style="color:#0b4c84">আল মিসবাহ ইসলামিক সোসাইটি</h2><div>${t==="MEMBER"?"সদস্য":"বিনিয়োগ"} বকেয়া তালিকা — ${MONTHS_BN[mo]} ${bnY(yr)} (${bn(day)} তারিখ)</div><div style="font-size:11px">ছাপার তারিখ: ${new Date().toLocaleDateString("bn-BD")}</div></div>
  <table><thead><tr><th>ক্রম</th><th>নাম</th><th>মোবাইল</th><th>কিস্তি (৳)</th><th>দেওয়া (৳)</th><th>বকেয়া (৳)</th><th>জরিমানা (৳)</th><th>মোট (৳)</th></tr></thead><tbody>
@@ -2880,8 +2988,8 @@ function printDues(){ const {rows,mo,yr,day,t}=computeDues(); const tot=rows.red
  <tr><th colspan="7">সর্বমোট বকেয়া</th><th>৳ ${bn(tot)}</th></tr></tbody></table>
  <div style="margin-top:36px;display:flex;justify-content:space-between"><span>প্রস্তুতকারী: ____________</span><span>পরিচালক: ____________</span></div>`;
  $("due-print").classList.remove("hidden"); printTarget("due-print"); setTimeout(()=>$("due-print").classList.add("hidden"),600); }
-function msgAllDues(){ const {rows,mo,yr}=computeDues(); if(!rows.length) return toast("বকেয়া কেউ নেই।");
- const chan=(document.querySelector('input[name="due-chan"]:checked')||{}).value||"BOTH"; let html="";
+function msgAllDues(targetId,forceChan){ const {rows,mo,yr}=computeDues(); if(!rows.length) return toast("বকেয়া কেউ নেই।");
+ const chan=forceChan||(document.querySelector('input[name="due-chan"]:checked')||{}).value||"BOTH"; let html="";
  if(chan==="GMAIL"||chan==="BOTH"){ const emails=rows.map(r=>r.email).filter(Boolean);
    if(emails.length){ const body=rows.map(r=>`${r.name}: মোট বকেয়া ৳${bn(r.total)}`).join("\n");
      window._dueAllGmail="https://mail.google.com/mail/?view=cm&bcc="+encodeURIComponent(emails.join(","))+"&su="+encodeURIComponent("AMIS বকেয়া কিস্তি — "+MONTHS_BN[mo]+" "+bnY(yr))+"&body="+encodeURIComponent("আসসালামু আলাইকুম, অনুগ্রহ করে বকেয়া কিস্তি পরিশোধ করুন।\n"+body+"\n— আল মিসবাহ ইসলামিক সোসাইটি (AMIS)");
@@ -2889,7 +2997,7 @@ function msgAllDues(){ const {rows,mo,yr}=computeDues(); if(!rows.length) return
    else html+=`<p class="t11 mut">কারো Gmail সেভ নেই, Gmail-এ পাঠানো যাবে না।</p>`; }
  if(chan==="WHATSAPP"||chan==="BOTH"){ html+=`<p class="t12 b navy">💬 WhatsApp: প্রতিজনের নামে চাপ দিয়ে পাঠান (এক চাপে সবাইকে অটো পাঠানো যায় না)</p>`+
    rows.map((r,i)=>`<button onclick="sendDueMsg(${i},'WA')" class="btn bsm b-green" style="justify-content:flex-start;">💬 ${esc(r.name)} — ৳${bn(r.total)}${r.phone?"":" (নম্বর নেই—কপি হবে)"}</button>`).join(""); }
- $("due-all-list").innerHTML=html; toast("নিচে মেসেজের অপশন তৈরি হয়েছে।"); }
+ const _tgt=$(targetId||"due-all-list"); if(_tgt)_tgt.innerHTML=html; toast("নিচে মেসেজের অপশন তৈরি হয়েছে।"); }
 // ---- বিনিয়োগ আবেদন ----
 function _invApps(){ return (appData.community||[]).filter(c=>c.Type==="INVEST_APP").map(c=>{ let d={},st="PENDING";
   const m=String(c.Body||"").match(/__AMIC_INVAPP__:(\{[^\n]*\})/); if(m){ try{d=JSON.parse(m[1]);}catch(e){} }
@@ -2977,7 +3085,7 @@ function _summaryCard(title,sum,kind,day,color,bg){
    <div class="t12 flex jcb wrap g2"><span>জরিমানা (প্রতি ৳১,০০০-এ ৳৫${sum.overdue?", তারিখ পেরিয়েছে":" , তারিখ পেরোলে যোগ হবে"}): <b class="red">৳${bn(sum.fine)}</b></span>
    <span>বকেয়া + জরিমানা মোট: <b class="red">৳${bn(sum.total)}</b></span></div>
    ${sum.dueCnt?`<div class="flex g2 wrap"><button onclick="msgLedgerDues('${kind}','${day}')" class="btn bsm b-green f1">✉️ সব বকেয়াকে একসাথে মেসেজ</button>
-   <button onclick="openLedgerDues('${kind}','${day}')" class="btn bsm b-navy f1">📌 বকেয়া তালিকা — একজন একজন করে মেসেজ</button></div>`:""}
+   <button onclick="openDuesList('${kind}','${day}')" class="btn bsm b-navy f1">📋 বকেয়া তালিকা দেখুন</button></div>`:""}
   </div>`;
 }
 function renderLedgerSummaries(){
@@ -4372,7 +4480,7 @@ const BOT_KB = [
  {k:["ক্যালকুলেটর","হিসাব করে দেখব","মাসে কত দিতে হবে বিনিয়োগ"],a:"🧮 <b>বিনিয়োগ লেজার → 🧮 বিনিয়োগ ক্যালকুলেটর</b> — টাকার পরিমাণ ও মেয়াদ দিলে মাসিক কিস্তি কত হবে হিসাব করে দেখাবে।"},
  {k:["কারা বিনিয়োগ নিয়েছে","বিনিয়োগ তালিকা","বিনিয়োগ লেজার কি"],a:"👥 <b>বিনিয়োগ লেজার → কারা বিনিয়োগ নিয়েছেন</b> — কে কত নিয়েছেন, কত দিয়েছেন, কত বাকি, পণ্য, মেয়াদ, কিস্তির তারিখ, গ্যারান্টার — সব হিসাব ওখানে।"},
  {k:["কিস্তি লেজার","লেজার কি","ledger"],a:"📒 <b>কিস্তি লেজার</b>-এ সদস্যদের মাসিক কিস্তির হিসাব: এ মাসে কত আসার কথা, কত এসেছে, কত বাকি, কার বকেয়া কত, জরিমানাসহ। <b>বিনিয়োগ লেজার</b>-এ শুধু বিনিয়োগের হিসাব। দুটো আলাদা।"},
- {k:["বকেয়া তালিকা পাঠাব","মেসেজ পাঠাব বকেয়া","কল করব বকেয়া"],a:"📞 বকেয়া তালিকায় প্রতিজনের পাশে <b>কল / WhatsApp / Gmail / কপি</b> বাটন আছে। সবাইকে একসাথে Gmail পাঠানো যায়, WhatsApp একে একে চাপ দিয়ে পাঠাতে হয়। বকেয়া তালিকা প্রিন্টও করা যায়।"},
+ {k:["বকেয়া তালিকা দেখুন","বকেয়া তালিকা","বকেয়া তালিকা পাঠাব","মেসেজ পাঠাব বকেয়া","কল করব বকেয়া","কার কত বকেয়া"],a:"📋 <b>কিস্তি লেজার</b> বা <b>বিনিয়োগ লেজার → বকেয়া ও মেসেজ</b> থেকে <b>বকেয়া তালিকা দেখুন</b> চাপলেই আলাদা স্ক্রিনে Excel-এর মতো তালিকা আসবে: ক্রমিক, নাম, শেয়ার, নির্ধারিত, জমা দিয়েছে, বাকি — নিচে সর্বমোট। আংশিক জমা দেওয়া মানুষও তালিকায় থাকে।<br>• উপরে <b>একসাথে মেসেজ পাঠান</b>: Gmail সবাইকে একসাথে (BCC), WhatsApp নামে নামে চাপ দিয়ে।<br>• <b>একজন একজন করে মেসেজ পাঠান</b>: প্রতিজনের নামের পাশে WhatsApp ও Gmail বাটন। মাস/সাল (বিনিয়োগে ১৫/৩০ তারিখও) বদলে অন্য মাসের তালিকাও দেখা যায়।"},
  // ---- অ্যাডমিন ----
  {k:["অ্যাডমিন বানাব","অ্যাডমিন তালিকা","অ্যাডমিন সরাব","সহ অ্যাডমিন"],a:"👑 <b>সেটিংস → পরিচালনা প্যানেল → অ্যাডমিন নিয়ন্ত্রণ</b>। অ্যাডমিন তালিকা ১, ২, ৩ নম্বর দিয়ে দেখায় — ১ নম্বরে পরিচালক, তাকে সরানো যায় না। বাকিদের পাশে <b>অ্যাডমিন থেকে সরান</b> বাটন আছে। শুধু মূল পরিচালক অ্যাডমিন বানাতে/সরাতে পারবেন।"},
  {k:["অনুমোদন কয়টা","অনুমোদন বাকি","লাল সংখ্যা","ব্যাজ সংখ্যা"],a:"🔴 কয়টা অনুমোদন বাকি, সেটিংসে <b>পরিচালনা প্যানেলের পাশে লাল গোল সংখ্যায়</b> দেখা যায়। পেমেন্ট, নতুন সদস্য, পোস্ট — প্রতিটার পাশেও আলাদা সংখ্যা থাকে। অনুমোদন দিলেই সংখ্যা কমে যায়।"},
