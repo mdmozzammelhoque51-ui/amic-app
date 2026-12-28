@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#0b4c84">
 <link rel="preconnect" href="https://script.google.com" crossorigin><link rel="dns-prefetch" href="https://script.google.com">
-<meta name="amic-version" content="2026.12.28-members25-1">
+<meta name="amic-version" content="2026.12.28-members25-2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AMIS App">
 <link rel="manifest" href="manifest.json">
@@ -1802,10 +1802,10 @@ function fillRegDrop() {
   let h = `<option value="">— তালিকা থেকে আপনার নাম বেছে নিন —</option>`;
   list.forEach((m,i) => {
     const claimed = !unIds.has(m.MemberID);
-    h += `<option value="${esc(m.MemberID)}"${claimed ? " disabled" : ""}>${memberLabel(m,i)}${claimed ? " (অ্যাকাউন্ট আছে — লগইন করুন)" : ""}</option>`;
+    h += `<option value="${esc(m.MemberID)}">${memberLabel(m,i)}</option>`;
   });
   h += `<option value="__NEW__">➕ আমার নাম তালিকায় নেই (নতুন নাম লিখব)</option>`;
-  const prev = sel.value; sel.innerHTML = h; if (prev && [...sel.options].some(o => o.value === prev && !o.disabled)) sel.value = prev;
+  const prev = sel.value; sel.innerHTML = h; if (prev && [...sel.options].some(o => o.value === prev)) sel.value = prev;
 }
 function onRegPick() {
   const v = $("r-sel").value, isNew = v === "__NEW__";
