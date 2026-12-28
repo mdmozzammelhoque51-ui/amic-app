@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#0b4c84">
 <link rel="preconnect" href="https://script.google.com" crossorigin><link rel="dns-prefetch" href="https://script.google.com">
-<meta name="amic-version" content="2026.12.28-amis-name2">
+<meta name="amic-version" content="2026.12.29-dictation1-8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AMIS App">
 <link rel="manifest" href="manifest.json">
@@ -48,13 +48,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--navy);box-shadow:0 0 
 .gold-grad{background:linear-gradient(135deg,#92400e 0%,#d97706 50%,#fbbf24 100%);}
 .card-3d{background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);border-radius:22px;padding:15px;border:1px solid #fff;box-shadow:0 8px 20px -4px rgba(11,76,132,.11),0 2px 6px rgba(15,23,42,.05),inset 0 1px 0 #fff;}
 .glass-3d{background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.06));backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.26);box-shadow:0 8px 22px rgba(0,0,0,.22),inset 0 1px 1px rgba(255,255,255,.35);}
-.share-3d{background:linear-gradient(135deg,#064e3b 0%,#047857 52%,#10b981 100%);color:#fff;border-radius:22px;padding:15px;border:1.5px solid #6ee7b7;box-shadow:0 10px 25px -5px rgba(4,120,87,.4),inset 0 2px 4px rgba(255,255,255,.35);}
+.share-3d{background:linear-gradient(135deg,#052e22 0%,#065f46 45%,#0d9488 100%);color:#fff;border-radius:22px;padding:15px;border:1.5px solid #6ee7b7;box-shadow:0 10px 25px -5px rgba(4,120,87,.4),inset 0 2px 4px rgba(255,255,255,.35);}
 .card{background:var(--card);border-radius:18px;padding:14px;box-shadow:0 3px 12px rgba(15,23,42,.05);border:1px solid var(--bdr);}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 15px;border-radius:12px;font-weight:700;font-size:13.5px;transition:transform .12s;text-decoration:none;}
 .btn:active{transform:scale(.96);}
 .b-navy{background:linear-gradient(135deg,#041e38,#0b4c84,#1565c0);color:#fff;box-shadow:0 5px 14px rgba(11,76,132,.3);}
 .b-gold{background:linear-gradient(135deg,#b45309,#d97706,#f59e0b);color:#fff;box-shadow:0 5px 14px rgba(217,119,6,.3);}
-.b-green{background:linear-gradient(135deg,#15803d,#16a34a);color:#fff;box-shadow:0 4px 12px rgba(22,163,74,.25);}
+.b-green{background:linear-gradient(135deg,#064e3b 0%,#047857 55%,#0d9488 100%);color:#fff;box-shadow:0 4px 12px rgba(22,163,74,.25);}
 .b-red{background:linear-gradient(135deg,#b91c1c,#dc2626);color:#fff;}
 .b-soft{background:#eff6ff;color:var(--navy);border:1px solid #bfdbfe;}
 .b-gray{background:#e2e8f0;color:#334155;}
@@ -295,7 +295,7 @@ details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-st
 #view-islamic .btn,#view-islamic button{-webkit-tap-highlight-color:transparent;transition:transform .13s ease,background .18s ease,color .18s ease,box-shadow .18s ease,border-color .18s ease}
 #view-islamic .btn:active,#view-islamic button:active{transform:scale(.96)}
 #view-islamic [id^="isb-"]{border-radius:999px;padding:11px 16px;white-space:nowrap;border:1.5px solid #0b4c8426;background:linear-gradient(160deg,#ffffff,#e8f4ee);color:#0b3d5c;box-shadow:0 3px 10px rgba(11,76,132,.10)}
-#view-islamic [id^="isb-"].b-navy{background:linear-gradient(140deg,#065f46,#059669 60%,#0b7a5c);color:#fff;border-color:#d4af37;box-shadow:0 8px 20px rgba(5,150,105,.38),inset 0 1px 0 #ffffff55}
+#view-islamic [id^="isb-"].b-navy{background:linear-gradient(140deg,#052e22,#065f46 55%,#0d9488);color:#fff;border-color:#d4af37;box-shadow:0 8px 20px rgba(5,150,105,.38),inset 0 1px 0 #ffffff55}
 #view-islamic [id^="isb-"]:active{background:linear-gradient(140deg,#b45309,#f59e0b);color:#fff;border-color:#fde68a;box-shadow:0 6px 18px rgba(245,158,11,.5)}
 #view-islamic .card-3d{border:1px solid #d9eadf;box-shadow:0 10px 24px -8px rgba(6,78,59,.18),inset 0 1px 0 #fff}
 #view-islamic .qchip:active,#view-islamic .qtile:active{background:linear-gradient(150deg,#b45309,#f59e0b);color:#fff;border-color:#fde68a;box-shadow:0 8px 20px rgba(245,158,11,.45)}
@@ -400,11 +400,16 @@ body.quran-reading .q-page-nav .qbtn{padding:8px 13px;font-size:13px}
 .amis-ico{width:1.15em;height:1.15em;vertical-align:-0.22em;display:inline-block}
 .tile-ico .amis-ico{width:26px;height:26px}
 .tile-ico{background:#eef4f0!important}
-svg [stroke]{stroke:#14532d!important}
-svg [fill]:not([fill="none"]){fill:#14532d!important}
+svg [stroke]{stroke:currentColor!important}
+svg [fill]:not([fill="none"]){fill:currentColor!important}
+.amis-ico{color:inherit}
+.tile-ico,.set-ico,.set-row-ico{color:#14532d}
+.reaction-emoji{font-size:21px;line-height:1;display:inline-block;filter:none}
+.ghoshona-ico{color:#fbbf24!important;filter:drop-shadow(0 0 5px rgba(251,191,36,.85))}
+.shubhechha-ico{color:#b45309;background:linear-gradient(145deg,#fef3c7,#fff7ed);border:1px solid #fde68a;border-radius:9px;padding:3px;width:24px!important;height:24px!important}
 .set-ico{color:#14532d!important;background:#eef4f0!important}
 .bnav-btn{color:#5b6b60}
-.bnav-btn.active{color:#14532d}
+.bnav-btn.active{color:#fff;background:linear-gradient(135deg,#064e3b,#047857 60%,#0d9488);border-radius:14px;box-shadow:0 6px 16px rgba(4,120,87,.35)}
 .set-row-ico{background:#eef4f0!important;color:#14532d!important;box-shadow:none!important;border:1px solid #d7e5db}
 .crown-ico{filter:none!important}
 .wealth-ring svg circle[stroke="rgba(255,255,255,.12)"]{stroke:rgba(255,255,255,.12)!important}
@@ -537,7 +542,7 @@ svg [fill]:not([fill="none"]){fill:#14532d!important}
       </div>
     </div>
     <div id="notice-bar" class="notice-bar hidden">
-      <div class="wrap-box flex aic g2"><span class="pill" style="background:#041e38;color:#fbbf24;flex-shrink:0;"><svg class="amis-ico" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 14-5v12L3 13z"/><path d="M7 13v6a2 2 0 0 0 4 0v-4.5"/></svg> ঘোষণা</span><div class="f1" style="overflow:hidden;"><span id="notice-txt" class="marq"></span></div></div>
+      <div class="wrap-box flex aic g2"><span class="pill" style="background:#041e38;color:#fbbf24;flex-shrink:0;"><svg class="amis-ico ghoshona-ico" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 14-5v12L3 13z"/><path d="M7 13v6a2 2 0 0 0 4 0v-4.5"/></svg> ঘোষণা</span><div class="f1" style="overflow:hidden;"><span id="notice-txt" class="marq"></span></div></div>
     </div>
   </header>
 
@@ -685,7 +690,7 @@ svg [fill]:not([fill="none"]){fill:#14532d!important}
         <button onclick="markNotifsRead()" class="btn bsm b-soft mt2">সব পড়া হয়েছে</button>
       </div>
       <div id="home-spotlight" class="hidden flex col g2">
-        <div class="flex aic jcb"><h3 class="t14 eb navy"><svg class="amis-ico" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg> জরুরি চাকরি, শুভেচ্ছা ও বিজ্ঞাপন বোর্ড</h3><button onclick="goView('community')" class="t12 b navy">সব দেখুন →</button></div>
+        <div class="flex aic jcb"><h3 class="t14 eb navy"><svg class="amis-ico shubhechha-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8s-4.5.2-4.5-2.3C7.5 3.4 12 3.8 12 8zM12 8s4.5.2 4.5-2.3C16.5 3.4 12 3.8 12 8z"/></svg> জরুরি চাকরি, শুভেচ্ছা ও বিজ্ঞাপন বোর্ড</h3><button onclick="goView('community')" class="t12 b navy">সব দেখুন →</button></div>
         <div id="home-spot-list" class="flex col g2"></div>
       </div>
     </section>
@@ -693,7 +698,7 @@ svg [fill]:not([fill="none"]){fill:#14532d!important}
     <!-- VIEW 2: PAYMENT FORM & DIRECT PDF VOUCHERS -->
     <section id="view-pay" class="hidden anim flex col g3">
       <div id="cash-entry-card" class="card-3d hidden" style="border:2px solid #fbbf24;background:linear-gradient(145deg,#fffbeb,#fff);">
-        <h3 class="t16 eb gold mb1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2" style="vertical-align:-3px"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3.2"/><path d="M6 9h.01M18 15h.01M10.5 10h3M12 10v4"/></svg> <svg class="amis-ico" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.5M17.5 12H18"/></svg> হাতে জমা তুলুন — সদস্য ফি / বিনিয়োগ কিস্তি (অ্যাডমিন)</h3>
+        <h3 class="t16 eb gold mb1">হাতে জমা তুলুন — সদস্য ফি / বিনিয়োগ কিস্তি (অ্যাডমিন)</h3>
         <p class="t12 mut mb3">সদস্য নিজ হাতে টাকা দিলে এখানে তাঁর নাম বেছে জমা তুলুন—স্ক্রিনশট লাগবে না। সদস্য ফি (মাসিক কিস্তি) হলে শেয়ার অনুযায়ী টাকা নিজে বসবে, বিনিয়োগ কিস্তি হলে তাঁর মাসিক কিস্তির টাকা বসবে। এন্ট্রি অনুমোদনের অপেক্ষায় যাবে, রশিদ অনুমোদনের পর তৈরি হবে।</p>
         <form onsubmit="submitCashEntry(event)" class="flex col g2">
           <div><label class="lbl">সদস্যের নাম <span class="req">*</span></label><select id="ce-member" required onchange="cePrefill()" style="font-size:13px;"></select></div>
@@ -1249,7 +1254,7 @@ svg [fill]:not([fill="none"]){fill:#14532d!important}
                 <label class="flex aic g1 t12 b p2" style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;"><input type="radio" name="bc-chan" value="BOTH" checked style="width:auto;"> Gmail + WhatsApp উভয়ই</label>
               </div>
               <input type="text" id="bc-sub" required placeholder="বিষয় / শিরোনাম"><textarea id="bc-msg" rows="3" required placeholder="মেসেজ লিখুন..."></textarea>
-              <button type="submit" class="btn b-gold bsm"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>মেসেজ পাঠান</button>
+              <p class="t11 mut">Gmail: এক ক্লিকে সব সদস্যকে যাবে (যাদের Gmail সেভ আছে)। WhatsApp: অটো বাল্ক পাঠালে নম্বর ব্যান হতে পারে, তাই প্রতিজনের নামে চাপ দিয়ে পাঠাতে হয়।</p><button type="submit" class="btn b-gold bsm"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>মেসেজ পাঠান</button>
             </form>
             <div id="bc-wa-list" class="flex col g1 mt2"></div>
           </div>
@@ -1442,7 +1447,7 @@ let latestPrayerTimes = null, latestPrayerLoc = "নেত্রকোণা";
 const $ = id => document.getElementById(id);
 const bn = n => Number(n || 0).toLocaleString("bn-BD");
 const bnY = y => String(y == null ? "" : y).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]); // সাল: কমা ছাড়া
-function yearOptions(sel){ const cy=new Date().getFullYear(), end=Math.max(cy+30,2055); let h=""; for(let y=2025;y<=end;y++) h+=`<option value="${y}" ${y===(sel||cy)?"selected":""}>${bnY(y)} ইং</option>`; return h; }
+function yearOptions(sel){ const cy=Math.min(Math.max(new Date().getFullYear(),2025),2028); let h=""; for(let y=2025;y<=2028;y++) h+=`<option value="${y}" ${y===(sel||cy)?"selected":""}>${bnY(y)} ইং</option>`; return h; }
 function displayMemberId(m){ if(!m) return "—"; const n=parseInt(String(m.MemberID||"").replace(/\D/g,""),10); if(n>0) return bnY(2500+n); const i=(appData&&appData.members||[]).findIndex(x=>x.MemberID===m.MemberID); return i>=0?bnY(2501+i):"—"; }
 function memberLabel(m,i){ m=m||{}; return `${bn((i==null?0:i)+1)}. ${m.Name||m.name||"সদস্য"} — ${bn(m.Shares||m.shares||0)} শেয়ার`; }
 function goFunds(tab){ goView('funds'); setTimeout(()=>{ const id=tab==='expense'?'fn-exp-card':tab==='donation'?'fn-don-card':'fn-report-card'; const el=$(id); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); },80); }
@@ -3550,7 +3555,7 @@ function refreshPostLists(){
   try{ renderNotifBoard((appData.community||[]).filter(c=>c.Type==="NOTICE"&&c.Status==="ACTIVE")); }catch(e){}
   try{ renderCommunity(); }catch(e){}
   try{
-    const spots=(appData.community||[]).filter(c=>["JOB","GREETING","AD"].includes(c.Type)&&c.Status==="ACTIVE").slice(0,3);
+    const spots=(appData.community||[]).filter(c=>["JOB","GREETING","AD"].includes(c.Type)&&c.Status==="ACTIVE"&&!noticeMeta(c).hidden).slice(0,3);
     const wrap=$("home-spotlight"), list=$("home-spot-list");
     if(wrap&&list){ wrap.classList.toggle("hidden",spots.length===0); list.innerHTML=spots.map(c=>renderPostCard(c,false)).join(""); }
     const notices=(appData.community||[]).filter(c=>noticeOnDashboard(c));
@@ -3607,11 +3612,12 @@ function renderPostCard(c, compact = false, isNew = false) {
   const cleanBody=noticeBodyClean(c.Body); const mine=myReaction(c,cmtsAll);
   const counts=postReactions(c,cmtsAll);
   const photo=postPhotoUrl(c);
-  const reactionBtns=AMIC_REACTIONS.map(r=>`<button onclick="reactPost('${esc(c.ID)}','${r[0]}')" title="${r[2]}" aria-label="${r[2]}" aria-pressed="${mine===r[0]}" class="btn bsm ${mine===r[0]?"b-gold":"b-gray"}" style="min-width:44px;padding:6px 8px;font-size:16px;${mine===r[0]?"outline:2px solid #d97706;":""}">${r[1]}${counts[r[0]]?` <span class="t11 b">${bn(counts[r[0]])}</span>`:""}</button>`).join("");
+  const reactionBtns=AMIC_REACTIONS.map(r=>`<button onclick="reactPost('${esc(c.ID)}','${r[0]}')" title="${r[2]}" aria-label="${r[2]}" aria-pressed="${mine===r[0]}" class="btn bsm ${mine===r[0]?"b-gold":"b-gray"}" style="min-width:46px;padding:5px 7px;${mine===r[0]?"outline:2px solid #d97706;":""}"><span class="reaction-emoji">${r[1]}</span>${counts[r[0]]?` <span class="t11 b">${bn(counts[r[0]])}</span>`:""}</button>`).join("");
+  const postAdmin=(c.Type!=="NOTICE"&&typeof isUserAdmin==="function"&&isUserAdmin())?`<div class="flex wrap g1" style="border-top:1px dashed #cbd5e1;padding-top:8px;"><button onclick="editPostRow('${esc(c.ID)}')" class="btn bsm b-soft">✏️ এডিট</button><button onclick="delRow('deleteCommunityPost','${esc(c.ID)}')" class="btn bsm b-red">🗑️ ডিলিট</button>${noticeMeta(c).hidden?`<button onclick="setNoticeHidden('${esc(c.ID)}',false)" class="btn bsm b-green">👁️ আবার দেখান</button>`:`<button onclick="setNoticeHidden('${esc(c.ID)}',true)" class="btn bsm b-gray">🙈 হাইড</button>`}</div>`:"";
   const noticeAdmin=(c.Type==="NOTICE"&&typeof isUserAdmin==="function"&&isUserAdmin())?`<div class="flex wrap g1" style="border-top:1px dashed #cbd5e1;padding-top:8px;"><span class="pill b-soft">${noticeStateLabel(c)}${noticeHideAfter(c)?" • "+new Date(noticeHideAfter(c)).toLocaleDateString("bn-BD")+" পর্যন্ত":""}</span><button onclick="editPostRow('${esc(c.ID)}')" class="btn bsm b-soft">✏️ এডিট</button><button onclick="setNoticePinned('${esc(c.ID)}')" class="btn bsm ${noticePinned(c)?"b-gold":"b-soft"}">${noticePinned(c)?"📌 পিন করা (খুলতে চাপুন)":"📌 পিন করুন"}</button><button onclick="setNoticeDays('${esc(c.ID)}')" class="btn bsm b-soft">⏳ মেয়াদ</button>${noticeOnDashboard(c)?`<button onclick="setNoticeHidden('${esc(c.ID)}',true)" class="btn bsm b-gray">🙈 ড্যাশবোর্ড থেকে লুকান</button>`:`<button onclick="setNoticeHidden('${esc(c.ID)}',false)" class="btn bsm b-green">👁️ আবার দেখান</button>`}</div>`:"";
-  return `<div class="card-3d p3 flex col g2" style="${cols[c.Type] || ""}"><div class="flex aic jcb"><span class="pill b-soft">${tags[c.Type] || c.Type}</span><span class="flex aic g1">${noticePinned(c)?'<span class="pill" style="background:#f59e0b;color:#fff;">📌 পিন</span>':""}${isNew?'<span class="pill" style="background:#dc2626;color:#fff;">নতুন</span>':""}<span class="t11 mut">${esc(c.Date)} • ${esc(c.Author)}</span></span></div><div class="t14 eb">${esc(c.Title)}</div>${cleanBody ? `<p class="t12" style="white-space:pre-wrap;">${esc(cleanBody)}</p>` : ""}${photo ? `<img src="${safeUrl(photo)}" alt="${esc(c.Title||"পোস্টার")}" referrerpolicy="no-referrer" style="display:block;width:100%;max-height:420px;object-fit:contain;background:#f8fafc;border-radius:10px;" loading="lazy" onerror="this.style.display='none'">` : ""}<div class="flex wrap g1" style="border-top:1px solid #e2e8f0;padding-top:8px;">${reactionBtns}<button onclick="cmtPost('${esc(c.ID)}')" class="btn bsm b-soft">💬 কমেন্ট (${bn(cmts.length)})</button>${c.Phone ? `<a href="tel:${esc(c.Phone)}" class="btn bsm b-green">📞 ${esc(c.Phone)}</a>` : ""}${c.ExtraURL && c.ExtraURL!==photo ? `<a href="${safeUrl(c.ExtraURL)}" target="_blank" rel="noopener noreferrer" class="btn bsm b-soft">🔗 লিংক</a>` : ""}</div>${noticeAdmin}${cmts.length > 0 ? `<div class="p2 flex col g1 t11" style="background:rgba(255,255,255,.75);border-radius:8px;">${cmts.map(m => `<div><b>${esc(m.author)}:</b> ${esc(m.text)}</div>`).join("")}</div>` : ""}</div>`;
+  return `<div class="card-3d p3 flex col g2" style="${cols[c.Type] || ""}"><div class="flex aic jcb"><span class="pill b-soft">${tags[c.Type] || c.Type}</span><span class="flex aic g1">${noticePinned(c)?'<span class="pill" style="background:#f59e0b;color:#fff;">📌 পিন</span>':""}${isNew?'<span class="pill" style="background:#dc2626;color:#fff;">নতুন</span>':""}<span class="t11 mut">${esc(c.Date)} • ${esc(c.Author)}</span></span></div><div class="t14 eb">${esc(c.Title)}</div>${cleanBody ? `<p class="t12" style="white-space:pre-wrap;">${esc(cleanBody)}</p>` : ""}${photo ? `<img src="${safeUrl(photo)}" alt="${esc(c.Title||"পোস্টার")}" referrerpolicy="no-referrer" style="display:block;width:100%;max-height:420px;object-fit:contain;background:#f8fafc;border-radius:10px;" loading="lazy" onerror="this.style.display='none'">` : ""}<div class="flex wrap g1" style="border-top:1px solid #e2e8f0;padding-top:8px;">${reactionBtns}<button onclick="cmtPost('${esc(c.ID)}')" class="btn bsm b-soft">💬 কমেন্ট (${bn(cmts.length)})</button>${c.Phone ? `<a href="tel:${esc(c.Phone)}" class="btn bsm b-green">📞 ${esc(c.Phone)}</a>` : ""}${c.ExtraURL && c.ExtraURL!==photo ? `<a href="${safeUrl(c.ExtraURL)}" target="_blank" rel="noopener noreferrer" class="btn bsm b-soft">🔗 লিংক</a>` : ""}</div>${noticeAdmin}${postAdmin}${cmts.length > 0 ? `<div class="p2 flex col g1 t11" style="background:rgba(255,255,255,.75);border-radius:8px;">${cmts.map(m => `<div><b>${esc(m.author)}:</b> ${esc(m.text)}</div>`).join("")}</div>` : ""}</div>`;
 }
-function renderCommunity() { const list = (appData.community || []).filter(c => c.Status === "ACTIVE" && c.Type !== "NOTICE" && c.Type !== "INVEST_APP" && c.Type !== "POINTS"); $("cm-feed").innerHTML = list.length === 0 ? `<div class="card tc mut t12">এখনো কোনো পোস্ট নেই।</div>` : list.map(c => renderPostCard(c, false)).join(""); }
+function renderCommunity() { const list = (appData.community || []).filter(c => c.Status === "ACTIVE" && c.Type !== "NOTICE" && c.Type !== "INVEST_APP" && c.Type !== "POINTS" && !noticeMeta(c).hidden); $("cm-feed").innerHTML = list.length === 0 ? `<div class="card tc mut t12">এখনো কোনো পোস্ট নেই।</div>` : list.map(c => renderPostCard(c, false)).join(""); }
 async function submitCommunityPost(e) { e.preventDefault(); showLoad("পোস্ট যাচ্ছে..."); const r = await api({ action: "addCommunityPost", authPhone: currentUser.WhatsApp, authToken, type: $("cm-type").value, title: $("cm-title").value.trim(), body: $("cm-body").value.trim(), phone: $("cm-ph").value.trim(), extraUrl: $("cm-url").value.trim(), photoBase64: cmPhoto }); hideLoad(); if (!r.ok) return toast(r.error, true); e.target.reset(); cmPhoto = ""; toast(r.message); syncLive(true); }
 const _reactSending={}, _reactQueued={};
 function _applyMyReactionLocal(c,reaction){
@@ -3923,8 +3929,13 @@ async function sendBroadcast(e) {
     showLoad("Gmail-এ পাঠানো হচ্ছে...");
     const r = await api({ action: "sendEmailBroadcast", authPhone: currentUser.WhatsApp, authToken, target: tgt, subject: sub, message: msg, channel: chan });
     hideLoad(); gmailOk = !!r.ok;
-    toast(r.message || r.error, !r.ok);
-    if (!r.ok && chan === "GMAIL") return;
+    if(!r.ok){ // backend broadcast unavailable: one-click Gmail BCC compose fallback
+      let list=(appData.members||[]); if(tgt==="COMMITTEE") list=list.filter(m=>String(m.Committee).toUpperCase()==="YES"||(m.Designation&&m.Designation!=="সদস্য"));
+      const emails=[...new Set(list.map(m=>String(m.Email||m.Gmail||"").trim()).filter(x=>/@/.test(x)))];
+      if(emails.length){ window.open("https://mail.google.com/mail/?view=cm&bcc="+encodeURIComponent(emails.join(","))+"&su="+encodeURIComponent(sub)+"&body="+encodeURIComponent(msg+"\n— আল মিসবাহ ইসলামিক সোসাইটি (AMIS)"),"_blank"); toast("Gmail খুলেছে — "+bn(emails.length)+" জনকে BCC করে Send চাপ দিন"); gmailOk=true; }
+      else toast("কারো Gmail সেভ নেই — Gmail-এ পাঠানো যাবে না",true);
+      if(chan==="GMAIL") return;
+    } else toast(r.message || "Gmail পাঠানো হয়েছে");
   }
   if (chan === "WHATSAPP" || chan === "BOTH") {
     // WhatsApp-এ একসাথে সবাইকে অটো পাঠানো যায় না — প্রতিজনের বাটনে চাপ দিলে মেসেজসহ WhatsApp খুলবে
@@ -4446,9 +4457,10 @@ function qSetReaderMode(m){qReaderMode=m;localStorage.setItem("amic_q_rmode",m);
 function qBookmark(){const b=JSON.parse(localStorage.getItem("amic_q_bookmarks")||"[]");if(!b.some(x=>x.page===curHafeziPage))b.unshift({page:curHafeziPage,surah:qCurSurah});localStorage.setItem("amic_q_bookmarks",JSON.stringify(b));toast("বুকমার্ক সেভ হয়েছে 🔖");}
 function qDelBookmark(i){const b=JSON.parse(localStorage.getItem("amic_q_bookmarks")||"[]");b.splice(i,1);localStorage.setItem("amic_q_bookmarks",JSON.stringify(b));qView("bookmark");}
 function qShowReader(title){ if(!_navRestoring && _curState.sub!=="quran") _navPush({view:"islamic",isl:"quran",sub:"quran",modal:null}); document.body.classList.add("quran-reading");$("q-home").classList.add("hidden");$("q-panel").classList.add("hidden");$("q-reader-wrap").classList.remove("hidden");$("q-reader-title").textContent=title;$("q-page-label").textContent="পৃষ্ঠা "+bn(curHafeziPage)+" / ৬১১";qApplyTheme();qSyncReaderBtns();qInitZoom();$("q-reader-wrap").scrollIntoView({behavior:"smooth"});}
-async function loadSurah(num){num=Number(num);qCurSurah=num;$("q-audio").src=`https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/${num}.mp3`;qShowReader("সূরা "+Q_BN[num-1]);$("q-reader").innerHTML="লোড হচ্ছে...";try{const r=await fetch(`https://api.alquran.cloud/v1/surah/${num}/editions/quran-uthmani,bn.bengali`);const j=await r.json(),ar=j.data[0],bt=j.data[1];curHafeziPage=ar.ayahs[0].page;qSaveLast({page:curHafeziPage,surah:num,para:ar.ayahs[0].juz});$("q-page-label").textContent="পৃষ্ঠা "+bn(curHafeziPage)+" / ৬১১";$("q-reader").innerHTML=`<div class="tc mb2"><b class="qar">${ar.name}</b><div class="t11 mut">মোট আয়াত ${bn(ar.numberOfAyahs)}</div></div>`+ar.ayahs.map((a,i)=>`<div class="pb2 mb2" style="border-bottom:1px dashed #94a3b8"><div class="quran-ar">${a.text} <span style="color:#d97706">﴿${bn(a.numberInSurah)}﴾</span></div>${qTrans&&bt.ayahs[i]?`<div class="t12 mt1">${bt.ayahs[i].text}</div>`:""}</div>`).join("");qApplyTheme();}catch(e){$("q-reader").innerHTML="ইন্টারনেট সংযোগ চেক করুন।"}}
+async function loadSurah(num){num=Number(num);if(qReaderMode==="pdf"){qCurSurah=num;$("q-audio").src=`https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/${num}.mp3`;try{const r=await fetch(`https://api.alquran.cloud/v1/surah/${num}/quran-uthmani`);const j=await r.json();const a=j.data.ayahs[0];const pg=Math.max(1,Math.min(611,(PARA_START_PAGES[a.juz-1]||1)+(a.page-(PARA_START_PAGES[a.juz-1]||1))));qSaveLast({page:pg,surah:num,para:a.juz});qOpenPdfAt(pg,"সূরা "+Q_BN[num-1]+" — হাফেজী কুরআন");}catch(e){qOpenPdfAt(curHafeziPage||1,"সূরা "+Q_BN[num-1]);}return;}qCurSurah=num;$("q-audio").src=`https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/${num}.mp3`;qShowReader("সূরা "+Q_BN[num-1]);$("q-reader").innerHTML="লোড হচ্ছে...";try{const r=await fetch(`https://api.alquran.cloud/v1/surah/${num}/editions/quran-uthmani,bn.bengali`);const j=await r.json(),ar=j.data[0],bt=j.data[1];curHafeziPage=ar.ayahs[0].page;qSaveLast({page:curHafeziPage,surah:num,para:ar.ayahs[0].juz});$("q-page-label").textContent="পৃষ্ঠা "+bn(curHafeziPage)+" / ৬১১";$("q-reader").innerHTML=`<div class="tc mb2"><b class="qar">${ar.name}</b><div class="t11 mut">মোট আয়াত ${bn(ar.numberOfAyahs)}</div></div>`+ar.ayahs.map((a,i)=>`<div class="pb2 mb2" style="border-bottom:1px dashed #94a3b8"><div class="quran-ar">${a.text} <span style="color:#d97706">﴿${bn(a.numberInSurah)}﴾</span></div>${qTrans&&bt.ayahs[i]?`<div class="t12 mt1">${bt.ayahs[i].text}</div>`:""}</div>`).join("");qApplyTheme();}catch(e){$("q-reader").innerHTML="ইন্টারনেট সংযোগ চেক করুন।"}}
 async function qAyatulKursi(){qCurSurah=2;qShowReader("আয়াতুল কুরসী");$("q-reader").innerHTML="লোড হচ্ছে...";try{const r=await fetch("https://api.alquran.cloud/v1/ayah/2:255/editions/quran-uthmani,bn.bengali");const j=await r.json();curHafeziPage=j.data[0].page;qSaveLast({page:curHafeziPage,surah:2,para:j.data[0].juz});$("q-reader").innerHTML=`<div class="quran-ar">${j.data[0].text} ﴿২৫৫﴾</div><p class="t13 mt2">${j.data[1].text}</p><p class="t12 mut">ফজিলত: প্রতি ফরজ নামাজের পর পড়লে জান্নাতে প্রবেশে মৃত্যু ছাড়া বাধা থাকে না।</p>`;qApplyTheme();}catch(e){$("q-reader").innerHTML="ইন্টারনেট সংযোগ চেক করুন।"}}
-function jumpPara(idx){loadHafeziPage(PARA_START_PAGES[Number(idx)]||1)}
+async function qOpenPdfAt(pg,title){qReaderMode="pdf";localStorage.setItem("amic_q_rmode","pdf");qSyncReaderBtns();await loadHafeziPage(pg);if(title)$("q-reader-title").textContent=title;const w=$("q-reader-wrap");try{if(!document.fullscreenElement&&w.requestFullscreen)await w.requestFullscreen();else if(!document.fullscreenElement)w.classList.add("q-pseudo-fs");}catch(e){w.classList.add("q-pseudo-fs");}qAfterFs();}
+function jumpPara(idx){const pg=PARA_START_PAGES[Number(idx)]||1;if(qReaderMode==="pdf")qOpenPdfAt(pg,"পারা "+bn(Number(idx)+1)+" — হাফেজী কুরআন");else loadHafeziPage(pg)}
 function stepHafezi(d){qResetZoom();const r=$("q-reader");/* RTL Arabic: next page flips from left to right, prev opposite */r.style.setProperty("--qflip",d>0?"14deg":"-14deg");r.style.setProperty("--qshift",d>0?"-32px":"32px");r.style.setProperty("--qorigin",d>0?"100% 50%":"0% 50%");r.classList.remove("q-flip");void r.offsetWidth;r.classList.add("q-flip");loadHafeziPage(Math.max(1,Math.min(611,curHafeziPage+d)))}
 
 // Hafezi PDF inside app: quran.pdf (614 pages = cover + Quran 1-611 + dua + index). Quran page N = PDF page N+1 (verified: PDF2=Fatiha p1, PDF3=Baqarah p2, PDF612=Nas end p611)
