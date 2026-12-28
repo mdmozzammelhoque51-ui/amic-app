@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#0b4c84">
 <link rel="preconnect" href="https://script.google.com" crossorigin><link rel="dns-prefetch" href="https://script.google.com">
-<meta name="amic-version" content="2026.12.28-icon-stroke1">
+<meta name="amic-version" content="2026.12.28-members25-1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AMIS App">
 <link rel="manifest" href="manifest.json">
@@ -1791,13 +1791,21 @@ function doLogout() {
   $("app-screen").classList.add("hidden"); $("auth-screen").classList.remove("hidden"); $("l-pass").value = ""; warmPub(true);
 }
 function openRegister() { regPhoto = ""; $("r-pprev").innerHTML = "📷"; $("r-ptxt").textContent = "ছবি দেওয়া হয়নি"; $("r-newbox").classList.add("hidden"); openModal("reg-modal"); fillRegDrop(); warmPub(true); }
+const ALL_MEMBERS25 = [{"MemberID": "AM-01", "Name": "মুহা. আসাদুল্লাহ্", "Shares": 2}, {"MemberID": "AM-02", "Name": "মুহা. রবী উল্লাহ্", "Shares": 3}, {"MemberID": "AM-03", "Name": "মুহা. রফিকুল ইসলাম রুম্মান", "Shares": 3}, {"MemberID": "AM-04", "Name": "মোঃ আব্দুল আহাদ", "Shares": 2}, {"MemberID": "AM-05", "Name": "মুহা. শুআইব আহমাদ", "Shares": 1}, {"MemberID": "AM-06", "Name": "মুহা. আলমগীর হুসাইন", "Shares": 5}, {"MemberID": "AM-07", "Name": "মোজাম্মেল হক", "Shares": 2}, {"MemberID": "AM-08", "Name": "হুমায়ুন কবীর", "Shares": 3}, {"MemberID": "AM-09", "Name": "মুহা. মারুফ হাসান", "Shares": 3}, {"MemberID": "AM-10", "Name": "মুহা. আব্দুল্লাহ্", "Shares": 1}, {"MemberID": "AM-11", "Name": "মুহা. হাফিজুর রহমান", "Shares": 2}, {"MemberID": "AM-12", "Name": "এমদাদুল হক", "Shares": 1}, {"MemberID": "AM-13", "Name": "মুহা. শফিক আহমাদ", "Shares": 4}, {"MemberID": "AM-14", "Name": "মুহা. ইসমাঈল হুসাইন", "Shares": 1}, {"MemberID": "AM-15", "Name": "মুহা. মাহদী হাসান", "Shares": 1}, {"MemberID": "AM-16", "Name": "মুহা. ইয়াসিন আহমাদ", "Shares": 2}, {"MemberID": "AM-17", "Name": "মুহা. মাসুম বিল্লাহ", "Shares": 3}, {"MemberID": "AM-18", "Name": "মুহা. নোমান আহমদ", "Shares": 1}, {"MemberID": "AM-19", "Name": "মুহা. সারোয়ার হুসাইন", "Shares": 1}, {"MemberID": "AM-20", "Name": "মুহা. দিলোয়ার হুসাইন", "Shares": 2}, {"MemberID": "AM-21", "Name": "মুহা. আবু হানিফ", "Shares": 1}, {"MemberID": "AM-22", "Name": "মুহা. আশিকুর রহমান", "Shares": 1}, {"MemberID": "AM-23", "Name": "মুহা. সিবগাতুল্লাহ্", "Shares": 1}, {"MemberID": "AM-24", "Name": "মুহা. বাইজিদ", "Shares": 1}, {"MemberID": "AM-25", "Name": "মুহা. নাজমুস সাকিব", "Shares": 2}];
 function fillRegDrop() {
   const sel = $("r-sel"); if (!sel) return;
-  const list = (pubInfo && pubInfo.unclaimedMembers) || [];
+  const unclaimed = (pubInfo && pubInfo.unclaimedMembers) || [];
+  const unIds = new Set(unclaimed.map(m => m.MemberID));
+  const byId = {}; unclaimed.forEach(m => byId[m.MemberID] = m);
+  const list = ALL_MEMBERS25.map(m => byId[m.MemberID] || m);
+  unclaimed.forEach(m => { if (!list.some(x => x.MemberID === m.MemberID)) list.push(m); });
   let h = `<option value="">— তালিকা থেকে আপনার নাম বেছে নিন —</option>`;
-  list.forEach((m,i) => h += `<option value="${esc(m.MemberID)}">${memberLabel(m,i)}</option>`);
+  list.forEach((m,i) => {
+    const claimed = !unIds.has(m.MemberID);
+    h += `<option value="${esc(m.MemberID)}"${claimed ? " disabled" : ""}>${memberLabel(m,i)}${claimed ? " (অ্যাকাউন্ট আছে — লগইন করুন)" : ""}</option>`;
+  });
   h += `<option value="__NEW__">➕ আমার নাম তালিকায় নেই (নতুন নাম লিখব)</option>`;
-  const prev = sel.value; sel.innerHTML = h; if (prev && [...sel.options].some(o => o.value === prev)) sel.value = prev;
+  const prev = sel.value; sel.innerHTML = h; if (prev && [...sel.options].some(o => o.value === prev && !o.disabled)) sel.value = prev;
 }
 function onRegPick() {
   const v = $("r-sel").value, isNew = v === "__NEW__";
