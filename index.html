@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#0b4c84">
 <link rel="preconnect" href="https://script.google.com" crossorigin><link rel="dns-prefetch" href="https://script.google.com">
-<meta name="amic-version" content="2026.12.28-members25-2">
+<meta name="amic-version" content="2026.12.28-amis-name2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AMIS App">
 <link rel="manifest" href="manifest.json">
@@ -1406,7 +1406,7 @@ svg [fill]:not([fill="none"]){fill:#14532d!important}
 
 <div id="vr-modal" class="modal-bg hidden"><div class="modal p4 flex col g3">
   <div class="flex jcb aic"><h3 class="t16 eb navy"><svg class="amis-ico" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> আসল/নকল রশিদ যাচাই</h3><button onclick="closeModal('vr-modal')"><svg class="amis-ico" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div class="flex g2"><input type="text" id="vr-no" placeholder="রশিদ নং (যেমন: AMIC-2026-0001)" style="text-transform:uppercase;"><button onclick="runVerify()" class="btn b-navy bsm">যাচাই</button></div>
+  <div class="flex g2"><input type="text" id="vr-no" placeholder="রশিদ নং (যেমন: AMIS-2026-0001)" style="text-transform:uppercase;"><button onclick="runVerify()" class="btn b-navy bsm">যাচাই</button></div>
   <div id="vr-out"></div>
 </div></div>
 
@@ -2733,7 +2733,7 @@ function openVoucher(v) {
   else { $("v-st").textContent = "✓ PAID"; $("v-st").className = "st-paid"; $("v-rbox").classList.add("hidden"); }
   const pl = $("v-pdf-link"); if (v.pdfUrl) { pl.href = v.pdfUrl; pl.classList.remove("hidden"); } else pl.classList.add("hidden");
   const qr = $("v-qr"); qr.innerHTML = "";
-  const url = v.receiptNo && v.receiptNo !== "—" ? `${location.href.split("?")[0]}?verify=${encodeURIComponent(v.receiptNo)}` : `AMIC|${v.name}|${v.amount}`;
+  const url = v.receiptNo && v.receiptNo !== "—" ? `${location.href.split("?")[0]}?verify=${encodeURIComponent(v.receiptNo)}` : `AMIS|${v.name}|${v.amount}`;
   if (typeof QRCode !== "undefined") new QRCode(qr, { text: url, width: 60, height: 60, colorDark: "#0b4c84", colorLight: "#ffffff" });
   openModal("v-modal");
 }
