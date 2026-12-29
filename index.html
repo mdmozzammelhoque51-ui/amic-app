@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#0b4c84">
 <link rel="preconnect" href="https://script.google.com" crossorigin><link rel="dns-prefetch" href="https://script.google.com">
-<meta name="amic-version" content="2026.12.30-features2">
+<meta name="amic-version" content="2026.12.30-features3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AMIS App">
 <link rel="manifest" href="manifest.json">
@@ -5980,6 +5980,102 @@ window.feat2Html=function(sec){
  }catch(e){return '<div class="feat-row t12 mut">এই অংশটা এখন দেখানো যাচ্ছে না।</div>'}
  return "";
 };
+})();
+</script>
+
+<style id="amis-chat-css">
+.chat-box{background:linear-gradient(135deg,#eff6ff,#fff);border:1.5px solid #bfdbfe;border-radius:16px;padding:12px;margin:10px 0;max-width:100%;box-sizing:border-box}
+.chat-msgs{max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:7px;padding:8px 2px}
+.chat-m{max-width:82%;padding:8px 11px;border-radius:15px;font-size:13px;line-height:1.55;word-break:break-word;white-space:pre-wrap}
+.chat-m.me{align-self:flex-end;background:#14532d;color:#fff;border-bottom-right-radius:4px}
+.chat-m.other{align-self:flex-start;background:#fff;border:1px solid #e2e8f0;border-bottom-left-radius:4px}
+.chat-meta{font-size:10px;opacity:.75;margin-bottom:2px;font-weight:700}
+.chat-badge{background:#dc2626;color:#fff;border-radius:99px;padding:0 7px;font-size:11px;font-weight:800}
+.chat-send{display:flex;gap:7px;margin-top:8px}.chat-send input{flex:1;min-width:0}
+</style>
+<script id="amis-chat">
+(function(){
+var mode="",dmTo="",timer=null,draft="";
+function dig(v){return String(v||"").replace(/\D/g,"").slice(-11)}
+function md(c,k){var m=String(c.Body||"").match(new RegExp("__AMIC_"+k+"__:(\\{.*\\})"));if(!m)return null;try{return JSON.parse(m[1])}catch(e){return null}}
+function deleted(c){try{return JSON.parse(c.CommentsJSON||"[]").some(function(x){return String(x.text||x.comment||"").indexOf("__AMIC_CHAT_DEL__")>=0})}catch(e){return false}}
+function msgs(kind){return (appData.community||[]).filter(function(c){return c.Status==="ACTIVE"&&md(c,kind)&&!deleted(c)})
+ .map(function(c){return{c:c,d:md(c,kind)}}).sort(function(a,b){return (a.d.at||0)-(b.d.at||0)})}
+function myPh(){return dig(currentUser.WhatsApp)}
+function dmMsgs(){return msgs("DM").filter(function(x){return (dig(x.d.from)===myPh()&&dig(x.d.to)===dig(dmTo))||(dig(x.d.to)===myPh()&&dig(x.d.from)===dig(dmTo))})}
+function seenKey(){return "amic_chat_seen_"+myPh()}
+function seen(){try{return JSON.parse(localStorage.getItem(seenKey())||"{}")}catch(e){return{}}}
+function markSeen(){var s=seen(),now=Date.now();if(mode==="group")s.group=now;if(mode==="dm"&&dmTo)s["dm_"+dig(dmTo)]=now;try{localStorage.setItem(seenKey(),JSON.stringify(s))}catch(e){}}
+function unread(){if(!currentUser||!appData)return 0;var s=seen(),n=0;
+ msgs("CHAT").forEach(function(x){if(dig(x.d.from)!==myPh()&&(x.d.at||0)>(s.group||0))n++});
+ msgs("DM").forEach(function(x){if(dig(x.d.to)===myPh()&&(x.d.at||0)>(s["dm_"+dig(x.d.from)]||0))n++});return n}
+function fmt(at){var d=new Date(at||Date.now());return d.toLocaleDateString("bn-BD",{day:"numeric",month:"short"})+" "+d.toLocaleTimeString("bn-BD",{hour:"numeric",minute:"2-digit"})}
+function bubble(x){var me=dig(x.d.from)===myPh();var can=me||(typeof isUserAdmin==="function"&&isUserAdmin());
+ return '<div class="chat-m '+(me?"me":"other")+'"><div class="chat-meta">'+esc(me?"আমি":(x.d.by||"সদস্য"))+" • "+fmt(x.d.at)
+ +(can?' <button onclick="chatDel(\''+esc(x.c.ID)+'\')" style="background:none;border:0;cursor:pointer" title="মুছুন">🗑️</button>':"")
+ +'</div>'+esc(x.d.text)+'</div>'}
+function members(){return (appData.members||[]).filter(function(m){return m.WhatsApp&&dig(m.WhatsApp)!==myPh()})}
+window.chatOpen=function(m,to){mode=(mode===m&&(!to||to===dmTo))?"":m;if(to)dmTo=to;markSeen();renderChat();poll()};
+window.chatDmPick=function(v){dmTo=v;markSeen();renderChat()};
+function poll(){if(timer)clearInterval(timer);if(!mode)return;
+ timer=setInterval(function(){if(!mode){clearInterval(timer);return}
+  var inp=document.getElementById("chat-in");draft=inp?inp.value:draft;
+  try{syncLive(false)}catch(e){}
+  setTimeout(function(){markSeen();renderChat(true)},2500)},12000)}
+window.renderChat=function(keep){
+ if(!currentUser||!appData)return;
+ var host=document.getElementById("chat-hub");
+ if(!host){var meet=document.getElementById("meet-card");if(!meet)return;
+  host=document.createElement("div");host.id="chat-hub";meet.parentNode.insertBefore(host,meet)}
+ var inp=document.getElementById("chat-in");if(inp)draft=inp.value;
+ var u=unread(),body="";
+ if(mode==="group"){var g=msgs("CHAT").slice(-80);
+  body='<div class="chat-msgs" id="chat-msgs">'+(g.length?g.map(bubble).join(""):'<div class="t12 mut">এখনো কোনো মেসেজ নেই। প্রথম মেসেজটা আপনিই দিন।</div>')+'</div>'}
+ else if(mode==="dm"){
+  body='<select onchange="chatDmPick(this.value)" style="width:100%"><option value="">কাকে মেসেজ দেবেন বাছুন...</option>'
+   +members().map(function(m){return '<option value="'+esc(m.WhatsApp)+'"'+(dig(m.WhatsApp)===dig(dmTo)?" selected":"")+'>'+esc(m.Name)+'</option>'}).join("")+'</select>';
+  if(dmTo){var d=dmMsgs().slice(-80);
+   body+='<div class="chat-msgs" id="chat-msgs">'+(d.length?d.map(bubble).join(""):'<div class="t12 mut">এখনো কথা হয়নি। মেসেজ দিন।</div>')+'</div>'}}
+ if(mode&&(mode==="group"||dmTo))
+  body+='<div class="chat-send"><input id="chat-in" placeholder="মেসেজ লিখুন..." value="'+esc(draft)+'" onkeydown="if(event.key===\'Enter\')chatSend()"><button class="btn b-green" onclick="chatSend()">পাঠান ➤</button></div>';
+ host.innerHTML='<div class="chat-box"><div class="t14 eb" style="color:#1e3a8a;margin-bottom:8px">💬 সদস্যদের চ্যাট '+(u&&!mode?'<span class="chat-badge">'+u+'</span>':"")+'</div>'
+  +'<div class="feat-grid"><button class="feat-btn'+(mode==="group"?" on":"")+'" onclick="chatOpen(\'group\')">👥 গ্রুপ চ্যাট (সবাই)</button>'
+  +'<button class="feat-btn'+(mode==="dm"?" on":"")+'" onclick="chatOpen(\'dm\')">✉️ একজনকে মেসেজ</button></div>'
+  +(body?'<div style="margin-top:8px">'+body+'</div>':"")+'</div>';
+ var box=document.getElementById("chat-msgs");if(box)box.scrollTop=box.scrollHeight;
+ if(keep&&draft){var i2=document.getElementById("chat-in");if(i2){i2.focus();i2.setSelectionRange(i2.value.length,i2.value.length)}}
+};
+async function save(kind,data){
+ var body="__AMIC_"+kind+"__:"+JSON.stringify(data);
+ var r=await api({action:"addCommunityPost",authPhone:currentUser.WhatsApp,authToken:authToken,type:kind,title:kind==="CHAT"?"গ্রুপ চ্যাট":"ব্যক্তিগত মেসেজ",body:body});
+ if(!r.ok){var meta={days:0,hidden:true,createdAt:Date.now()};
+  r=await api({action:"addCommunityPost",authPhone:currentUser.WhatsApp,authToken:authToken,type:"NOTICE",title:"চ্যাট",body:body+"\n__AMIC_NOTICE_META__:"+JSON.stringify(meta)});}
+ return r}
+window.chatSend=async function(){
+ var inp=document.getElementById("chat-in");var t=(inp?inp.value:"").trim();if(!t)return;
+ if(mode==="dm"&&!dmTo)return toast("আগে কাকে মেসেজ দেবেন বাছুন",true);
+ draft="";if(inp)inp.value="";
+ var toM=members().find(function(m){return dig(m.WhatsApp)===dig(dmTo)});
+ var data={text:t.slice(0,1000),by:currentUser.Name,byId:currentUser.MemberID,from:currentUser.WhatsApp,at:Date.now()};
+ if(mode==="dm"){data.to=dmTo;data.toName=toM?toM.Name:""}
+ var r=await save(mode==="group"?"CHAT":"DM",data);
+ if(r.ok){markSeen();syncLive(true);setTimeout(function(){renderChat()},1500)}
+ else{draft=t;toast(r.error||"মেসেজ যায়নি, আবার চেষ্টা করুন",true);renderChat(true)}};
+window.chatDel=async function(id){
+ if(!confirm("এই মেসেজটা মুছে ফেলবেন?"))return;
+ var c=(appData.community||[]).find(function(x){return String(x.ID)===String(id)});
+ if(c){try{var a=JSON.parse(c.CommentsJSON||"[]");a.push({author:currentUser.Name,phone:currentUser.WhatsApp,text:"__AMIC_CHAT_DEL__",at:Date.now()});c.CommentsJSON=JSON.stringify(a)}catch(e){}}
+ renderChat();
+ var r=await api({action:"voteOrCommentPost",authPhone:currentUser.WhatsApp,authToken:authToken,id:id,comment:"__AMIC_CHAT_DEL__"});
+ if(typeof isUserAdmin==="function"&&isUserAdmin()){try{await api({action:"deleteCommunityPost",authPhone:currentUser.WhatsApp,authToken:authToken,id:id,reason:"চ্যাট মেসেজ মোছা হয়েছে"})}catch(e){}}
+ if(!r.ok)toast(r.error||"মোছা সেভ হয়নি",true);else toast("মেসেজ মোছা হয়েছে");
+ setTimeout(function(){syncLive(false)},3000)};
+var _h=renderHome;renderHome=function(){_h();try{renderChat()}catch(e){}};
+var _n=renderNotifBoard;renderNotifBoard=function(x){_n(x);try{renderChat()}catch(e){}};
+var _c=renderPostCard;renderPostCard=function(c,a,b){
+ if(c&&(md(c,"CHAT")||md(c,"DM")))return "";
+ return _c(c,a,b).replace(/__AMIC_(CHAT|DM)__:\{[^<]*\}/g,"")};
+window.chatTest=function(){return{group:msgs("CHAT").length,dm:msgs("DM").length,unread:unread()}};
 })();
 </script>
 
