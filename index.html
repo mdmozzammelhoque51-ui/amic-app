@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#0b4c84">
 <link rel="preconnect" href="https://script.google.com" crossorigin><link rel="dns-prefetch" href="https://script.google.com">
-<meta name="amic-version" content="2026.12.29-dictation1-9">
+<meta name="amic-version" content="2026.12.29-screenshot1-11">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AMIS App">
 <link rel="manifest" href="manifest.json">
@@ -412,6 +412,25 @@ svg [fill]:not([fill="none"]){fill:currentColor!important}
 .bnav-btn.active{color:#fff;background:linear-gradient(135deg,#064e3b,#047857 60%,#0d9488);border-radius:14px;box-shadow:0 6px 16px rgba(4,120,87,.35)}
 .set-row-ico{background:#eef4f0!important;color:#14532d!important;box-shadow:none!important;border:1px solid #d7e5db}
 .crown-ico{filter:none!important}
+.fb-react{width:27px;height:27px;display:inline-block;vertical-align:-7px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.28))}
+.gold-crown{width:36px;height:25px;display:block;margin:0 0 2px 1px;filter:drop-shadow(0 2px 4px rgba(245,158,11,.75))}
+#admin-desk .amis-ico{width:22px;height:22px;vertical-align:-5px}
+.isl-tabs .amis-ico{width:20px;height:20px;vertical-align:-4px}
+.pr-ico{width:23px;height:23px;vertical-align:-6px;display:inline-block}
+.dua-split{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dua-split.one{grid-template-columns:1fr}
+.dua-side{padding:11px 6px!important;font-size:13px!important;line-height:1.55;white-space:normal}
+.set-ico{color:#fff!important;background:linear-gradient(145deg,#059669,#0d9488)!important;box-shadow:0 4px 10px rgba(5,150,105,.35)!important}
+.set-row-ico{background:linear-gradient(145deg,#059669,#0d9488)!important;color:#fff!important;border:none!important;box-shadow:0 4px 10px rgba(5,150,105,.35)!important}
+.set-row-ico svg{width:20px;height:20px}
+.set-group>.set-row:nth-of-type(5n+2) .set-row-ico{background:linear-gradient(145deg,#2563eb,#0ea5e9)!important;box-shadow:0 4px 10px rgba(37,99,235,.35)!important}
+.set-group>.set-row:nth-of-type(5n+3) .set-row-ico{background:linear-gradient(145deg,#d97706,#f59e0b)!important;box-shadow:0 4px 10px rgba(217,119,6,.35)!important}
+.set-group>.set-row:nth-of-type(5n+4) .set-row-ico{background:linear-gradient(145deg,#e11d48,#f43f5e)!important;box-shadow:0 4px 10px rgba(225,29,72,.35)!important}
+.set-group>.set-row:nth-of-type(5n+5) .set-row-ico{background:linear-gradient(145deg,#7c3aed,#a855f7)!important;box-shadow:0 4px 10px rgba(124,58,237,.35)!important}
+.set-group-title .amis-ico{width:20px;height:20px;color:#059669;vertical-align:-4px}
+#bn-home{color:#2563eb}#bn-pay{color:#d97706}#bn-islamic{color:#0d9488}#bn-profile{color:#7c3aed}
+.bnav-btn svg{width:25px;height:25px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.22))}
+.bnav-btn.active{color:#fff!important}
 .wealth-ring svg circle[stroke="rgba(255,255,255,.12)"]{stroke:rgba(255,255,255,.12)!important}
 #ring-inc{stroke:#38bdf8!important}#ring-inv{stroke:#fbbf24!important}#ring-exp{stroke:#f43f5e!important}
 
@@ -564,7 +583,7 @@ svg [fill]:not([fill="none"]){fill:currentColor!important}
           <div class="dash-identity">
             <div id="h-photo" class="avatar dash-photo" aria-label="আপনার ছবি"><span>স</span></div>
             <div class="dash-id-txt">
-              <span id="h-name" class="t18 eb"></span>
+              <span id="h-crown" class="gold-crown-wrap hidden"><svg class="gold-crown" viewBox="0 0 48 34" aria-hidden="true"><defs><linearGradient id="gld1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" style="stop-color:#fff3b0"/><stop offset="45%" style="stop-color:#fbbf24"/><stop offset="100%" style="stop-color:#b45309"/></linearGradient></defs><path style="fill:url(#gld1);stroke:#92400e" stroke-width="1.4" d="M4 27 2 9l11 8L24 4l11 13 11-8-2 18z"/><rect x="4" y="27" width="40" height="5" rx="2" style="fill:url(#gld1);stroke:#92400e" stroke-width="1.2"/><circle cx="2" cy="7" r="3" style="fill:#fde68a;stroke:#b45309"/><circle cx="24" cy="3" r="3.4" style="fill:#fde68a;stroke:#b45309"/><circle cx="46" cy="7" r="3" style="fill:#fde68a;stroke:#b45309"/><circle cx="14" cy="23" r="2.4" style="fill:#e11d48"/><circle cx="24" cy="21" r="2.8" style="fill:#2563eb"/><circle cx="34" cy="23" r="2.4" style="fill:#059669"/></svg></span><span id="h-name" class="t18 eb"></span>
               <span id="h-badge">পদবি: সদস্য</span>
               <div id="h-meta" class="t11" style="color:#bfdbfe;"></div>
             </div>
@@ -616,16 +635,16 @@ svg [fill]:not([fill="none"]){fill:currentColor!important}
 
       <div id="own-status" class="hidden"></div>
       <div id="admin-desk" class="hidden card-3d" style="border:2px solid #f59e0b;background:linear-gradient(145deg,#fffbeb,#fff);">
-        <div class="flex aic jcb"><h3 class="t14 eb navy"><svg class="amis-ico" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18M4 18l-1-9 5 4 4-7 4 7 5-4-1 9z"/></svg> পরিচালনা ডেস্ক <span class="t11 mut">(প্রতিদিনের কাজ)</span></h3><span id="desk-badge" class="pend-badge hidden"></span></div>
+        <div class="flex aic jcb"><h3 class="t14 eb navy">পরিচালনা ডেস্ক <span class="t11 mut">(প্রতিদিনের কাজ)</span></h3><span id="desk-badge" class="pend-badge hidden"></span></div>
         <div class="grid c4 g1 mt2">
-          <button onclick="openCashCollect()" class="btn bsm b-gold"><svg class="amis-ico" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.5M17.5 12H18"/></svg> হাতে জমা</button>
-          <button onclick="deskGo('পেমেন্ট অনুমোদন')" class="btn bsm b-soft"><svg class="amis-ico" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9S7 16 7 21M17 3c0 5-10 5-10 9s10 4 10 9"/></svg> পেমেন্ট অনুমোদন</button>
-          <button onclick="deskGo('নতুন সদস্য অনুমোদন')" class="btn bsm b-soft"><svg class="amis-ico" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg> সদস্য অনুমোদন</button>
-          <button onclick="deskGo('পোস্ট অনুমোদন')" class="btn bsm b-soft"><svg class="amis-ico" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 14-5v12L3 13z"/><path d="M7 13v6a2 2 0 0 0 4 0v-4.5"/></svg> পোস্ট অনুমোদন</button>
-          <button onclick="deskGo('ব্যয়')" class="btn bsm b-soft"><svg class="amis-ico" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/></svg> ব্যয় যোগ</button>
-          <button onclick="deskGo('ডোনেশন')" class="btn bsm b-soft"><svg class="amis-ico" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 21v-6a5 5 0 0 1 5-5 5 5 0 0 1 5 5v6"/><path d="M7 21h10"/></svg> ডোনেশন</button>
-          <button onclick="deskGo('দৈনিক জমার রিপোর্ট')" class="btn bsm b-soft"><svg class="amis-ico" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> দৈনিক রিপোর্ট</button>
-          <button onclick="deskGo('মুরাবাহা')" class="btn bsm b-soft"><svg class="amis-ico" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 12 3.5 3.5a2 2 0 0 0 3 0L18 12"/><path d="M3 8l4-3 5 4 5-4 4 3-3 4"/></svg> মুরাবাহা</button>
+          <button onclick="openCashCollect()" class="btn bsm b-gold"><svg class="amis-ico" style="color:#059669" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15c2.5.2 4.5-.5 6-2l2.2-2.2a2 2 0 0 1 3 2.6L12 16"/><path d="M3 15v5h4l5.5-1.5c2.8-.8 5.5-2.6 7-5"/><circle cx="17.5" cy="6.5" r="4"/><path d="M17.5 4.2v4.6M15.8 5.4h3.4M15.8 7.6h3.4"/></svg> হাতে জমা</button>
+          <button onclick="deskGo('পেমেন্ট অনুমোদন')" class="btn bsm b-soft"><svg class="amis-ico" style="color:#2563eb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/><path d="m15.5 15.5 1.8 1.8 3.2-3.6"/></svg> পেমেন্ট অনুমোদন</button>
+          <button onclick="deskGo('নতুন সদস্য অনুমোদন')" class="btn bsm b-soft"><svg class="amis-ico" style="color:#0d9488" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="3.6"/><path d="M3.5 20c.7-3.4 3.2-5.2 6.5-5.2 1.4 0 2.7.3 3.8 1"/><path d="m15.5 17.5 2 2 3.8-4.2"/></svg> সদস্য অনুমোদন</button>
+          <button onclick="deskGo('পোস্ট অনুমোদন')" class="btn bsm b-soft"><svg class="amis-ico" style="color:#7c3aed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 13-5v12L3 13z"/><path d="M7 13.2V19a2 2 0 0 0 4 0v-4.4"/><path d="m17.5 15.5 1.6 1.6 3-3.4"/></svg> পোস্ট অনুমোদন</button>
+          <button onclick="deskGo('ব্যয়')" class="btn bsm b-soft"><svg class="amis-ico" style="color:#e11d48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9.5 9h5M9.5 13h5"/></svg> ব্যয় যোগ</button>
+          <button onclick="deskGo('ডোনেশন')" class="btn bsm b-soft"><svg class="amis-ico" style="color:#db2777" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14.5S6.5 11.2 6.5 7.8A3.1 3.1 0 0 1 12 6a3.1 3.1 0 0 1 5.5 1.8c0 3.4-5.5 6.7-5.5 6.7z"/><path d="M3 17.5c2.8.3 5-.4 6.8-2.2M21 17.5c-2.8.3-5-.4-6.8-2.2M5 21h14"/></svg> ডোনেশন</button>
+          <button onclick="deskGo('দৈনিক জমার রিপোর্ট')" class="btn bsm b-soft"><svg class="amis-ico" style="color:#d97706" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7.5 17.5v-3M12 17.5V13M16.5 17.5v-5"/></svg> দৈনিক রিপোর্ট</button>
+          <button onclick="deskGo('মুরাবাহা')" class="btn bsm b-soft"><svg class="amis-ico" style="color:#b45309" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="m9.5 15.5 2 2 3.5-4"/></svg> মুরাবাহা</button>
         </div>
       </div>
 
@@ -765,11 +784,11 @@ svg [fill]:not([fill="none"]){fill:currentColor!important}
     <!-- VIEW 3: DAILY ISLAMIC LIFE -->
     <section id="view-islamic" class="hidden anim flex col g3">
       <div class="isl-tabs">
-        <button onclick="swIsl('pray')" id="isb-pray" class="btn bsm b-navy"><svg class="amis-ico" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></svg> নামাজের সময়সূচি ও তাসবীহ</button>
-        <button onclick="swIsl('duas')" id="isb-duas" class="btn bsm b-gray"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-3px"><path d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm2 5h8v2H8zm0 4h8v2H8zm0 4h5v2H8z"/></svg> মাসনূন আমল</button>
-        <button onclick="swIsl('amal')" id="isb-amal" class="btn bsm b-gray"><svg class="amis-ico" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg> দৈনিক রুটিন</button>
-        <button onclick="swIsl('quran')" id="isb-quran" class="btn bsm b-gray"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-4px"><path d="M12 3c-2-1.8-4.7-2.6-8-2.6v11c3.3 0 6 .8 8 2.6 2-1.8 4.7-2.6 8-2.6V.4C16.7.4 14 1.2 12 3z" transform="translate(0 1)"/><path d="M4 16l8 5 8-5v3l-8 5-8-5z" transform="translate(0 -1)"/></svg> আল-কুরআন</button>
-        <button onclick="swIsl('books')" id="isb-books" class="btn bsm b-gray"><svg class="amis-ico" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4v16M9 4v16M5 4h4M5 20h4M9 4h4M9 20h4"/><path d="m14.5 5 3.8 1-4 14.5-3.8-1z"/></svg> ইসলামিক বই</button>
+        <button onclick="swIsl('pray')" id="isb-pray" class="btn bsm b-navy"><svg class="amis-ico" style="color:#f59e0b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="11" r="6.5"/><path d="M12 7.5V11l2.6 1.6"/><circle cx="12" cy="21" r="1.15"/><circle cx="6.4" cy="19.6" r="1.15"/><circle cx="17.6" cy="19.6" r="1.15"/><circle cx="3.4" cy="15.5" r="1.15"/><circle cx="20.6" cy="15.5" r="1.15"/></svg> নামাজের সময়সূচি ও তাসবীহ</button>
+        <button onclick="swIsl('duas')" id="isb-duas" class="btn bsm b-gray"><svg class="amis-ico" style="color:#0d9488" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="6.8" stroke-dasharray="0.1 3.55" stroke-width="3.1"/><path d="M12 16.8v3M9.8 21.5 12 19.8l2.2 1.7"/></svg> মাসনূন আমল</button>
+        <button onclick="swIsl('amal')" id="isb-amal" class="btn bsm b-gray"><svg class="amis-ico" style="color:#7c3aed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m8.5 15.5 2.4 2.4 4.6-5"/></svg> দৈনিক রুটিন</button>
+        <button onclick="swIsl('quran')" id="isb-quran" class="btn bsm b-gray"><svg class="amis-ico" style="color:#059669" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 4.5A6.5 6.5 0 1 0 13 11a5.2 5.2 0 0 1 7.5-6.5z"/><path d="M12 12.5c-1.8-1.4-4.2-1.9-7.5-1.9v7.5c3.3 0 5.7.5 7.5 1.9 1.8-1.4 4.2-1.9 7.5-1.9v-7.5c-3.3 0-5.7.5-7.5 1.9z"/><path d="M12 12.5V20M4 20.5l8 2.5 8-2.5"/></svg> আল-কুরআন</button>
+        <button onclick="swIsl('books')" id="isb-books" class="btn bsm b-gray"><svg class="amis-ico" style="color:#2563eb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.6-4.6-2.1-8-2.1v14.2c3.4 0 6 .5 8 2.1 2-1.6 4.6-2.1 8-2.1V3.9c-3.4 0-6 .5-8 2.1z"/><path d="M12 6v14.2"/></svg> ইসলামিক বই</button>
       </div>
 
       <div id="isp-pray" class="flex col g3">
@@ -792,7 +811,7 @@ svg [fill]:not([fill="none"]){fill:currentColor!important}
           </div>
           <div id="pr-active-waqt" class="p2 tc t12 eb mb2" style="background:rgba(251,191,36,.18);border:1px solid #fbbf24;border-radius:10px;color:#fde68a;"></div>
           <div id="pr-table" class="grid c2 mc1 g2 t12"></div>
-          <div class="grid c2 g2 mt2 pt2 t12 eb tc" style="border-top:1px dashed rgba(255,255,255,.2);color:#fff;"><div><svg class="amis-ico" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></svg> সেহরির শেষ: <b id="pr-sehri">--:--</b></div><div><svg class="amis-ico" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18a6 6 0 0 1 12 0"/><path d="M12 6V3M2 21h20M5 18h14"/></svg> ইফতারের সময়: <b id="pr-iftar">--:--</b></div></div>
+          <div class="grid c2 g2 mt2 pt2 t12 eb tc" style="border-top:1px dashed rgba(255,255,255,.2);color:#fff;"><div><svg class="pr-ico" style="color:#a5b4fc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 14.5A8 8 0 1 1 9.5 4.5a6.6 6.6 0 0 0 10 10z"/><path d="M17 17.5h4.5M19.2 15.3v4.4"/></svg> সেহরির শেষ: <b id="pr-sehri">--:--</b></div><div><svg class="pr-ico" style="color:#fb923c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19a7 7 0 0 1 14 0"/><path d="M12 8V5M12 5 9.8 7.2M12 5l2.2 2.2M2.5 19h19M5.5 22h13"/></svg> ইফতারের সময়: <b id="pr-iftar">--:--</b></div></div>
         </div>
 
         <div class="card-3d tc">
@@ -816,16 +835,16 @@ svg [fill]:not([fill="none"]){fill:currentColor!important}
       </div>
 
       <div id="isp-duas" class="hidden flex col g3">
-        <div class="card-3d" style="background:#fffbeb;border-color:#fde68a;"><h3 class="t14 eb gold"><svg class="amis-ico" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 21v-6a5 5 0 0 1 5-5 5 5 0 0 1 5 5v6"/><path d="M7 21h10"/></svg> সকাল-সন্ধ্যার যাচাইকৃত ৭টি মাসনূন আমল ও দুআ</h3><p class="t11 mut">বিশুদ্ধ আরবি হরকত, বাংলা অর্থ, হাদিসের দলীল ও গণনা বাটনসহ</p></div>
+        <div class="card-3d" style="background:#fffbeb;border-color:#fde68a;"><h3 class="t14 eb gold"><svg class="amis-ico" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 21v-6a5 5 0 0 1 5-5 5 5 0 0 1 5 5v6"/><path d="M7 21h10"/></svg> সকাল-সন্ধ্যার যাচাইকৃত ১৫টি মাসনূন আমল ও দুআ</h3><p class="t11 mut">বিশুদ্ধ আরবি হরকত, বাংলা অর্থ, হাদিসের দলীল ও গণনা বাটনসহ</p></div>
         <div id="duas-container" class="flex col g3"></div>
       </div>
 
       <div id="isp-amal" class="hidden flex col g3">
         <div class="card-3d">
-          <div class="flex aic jcb mb2"><div><h3 class="t16 eb navy"><svg class="amis-ico" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg> দৈনন্দিন আমল ও আত্মশুদ্ধি রুটিন</h3><p class="t11 mut">প্রতিদিন আপনার আমলগুলো টিক দিয়ে সাবমিট করুন</p></div><span id="amal-score-pill" class="pill b-green">আজ: ০%</span></div>
+          <div class="flex aic jcb mb2"><div><h3 class="t16 eb navy">দৈনন্দিন আমল ও আত্মশুদ্ধি রুটিন</h3><p class="t11 mut">প্রতিদিন আপনার আমলগুলো টিক দিয়ে সাবমিট করুন</p></div><span id="amal-score-pill" class="pill b-green">আজ: ০%</span></div>
           <div class="bar-bg mb3"><div id="amal-bar" class="bar-fill b-green" style="width:0%"></div></div>
           <div id="amal-checklist" class="flex col g2"></div>
-          <button onclick="submitDailyAmal()" class="btn b-gold w100 mt3"><svg class="amis-ico" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> আজকের আমল রুটিন সাবমিট করুন</button>
+          <button onclick="submitDailyAmal()" class="btn b-gold w100 mt3">আজকের আমল রুটিন সাবমিট করুন</button>
           <div id="amal-feedback" class="hidden mt3 p3 tc t12 b" style="background:#f0fdf4;border:2px solid #fbbf24;box-shadow:0 10px 30px rgba(22,163,74,.45);animation:pulseGlow 1.6s ease-in-out infinite;border-radius:14px;color:#166534;"></div>
         </div>
       </div>
@@ -1037,7 +1056,7 @@ svg [fill]:not([fill="none"]){fill:currentColor!important}
 
     <!-- VIEW 10: SETTINGS & ADMIN CONTROL -->
     <section id="view-profile" class="hidden anim flex col g3">
-      <div class="set-profile"><div class="sp-photo" id="sp-photo"><span>স</span></div><div style="min-width:0;"><div class="sp-name" id="sp-name">আমার অ্যাকাউন্ট</div><div class="sp-role" id="sp-role">সদস্য</div><div class="sp-meta" id="sp-meta">আল মিসবাহ ইসলামিক সোসাইটি (AMIS)</div></div></div>
+      <div class="set-profile"><div class="sp-photo" id="sp-photo"><span>স</span></div><div style="min-width:0;"><span id="sp-crown" class="gold-crown-wrap hidden"><svg class="gold-crown" viewBox="0 0 48 34" aria-hidden="true"><defs><linearGradient id="gld2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" style="stop-color:#fff3b0"/><stop offset="45%" style="stop-color:#fbbf24"/><stop offset="100%" style="stop-color:#b45309"/></linearGradient></defs><path style="fill:url(#gld2);stroke:#92400e" stroke-width="1.4" d="M4 27 2 9l11 8L24 4l11 13 11-8-2 18z"/><rect x="4" y="27" width="40" height="5" rx="2" style="fill:url(#gld2);stroke:#92400e" stroke-width="1.2"/><circle cx="2" cy="7" r="3" style="fill:#fde68a;stroke:#b45309"/><circle cx="24" cy="3" r="3.4" style="fill:#fde68a;stroke:#b45309"/><circle cx="46" cy="7" r="3" style="fill:#fde68a;stroke:#b45309"/><circle cx="14" cy="23" r="2.4" style="fill:#e11d48"/><circle cx="24" cy="21" r="2.8" style="fill:#2563eb"/><circle cx="34" cy="23" r="2.4" style="fill:#059669"/></svg></span><div class="sp-name" id="sp-name">আমার অ্যাকাউন্ট</div><div class="sp-role" id="sp-role">সদস্য</div><div class="sp-meta" id="sp-meta">আল মিসবাহ ইসলামিক সোসাইটি (AMIS)</div></div></div>
       <div class="card-3d flex col g2 set-contact" style="border-top:4px solid #22c55e;">
         <h3 class="t16 eb navy"><svg class="amis-ico" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg> যোগাযোগ করুন</h3>
         <p class="t12 mut">পরিচালক মোজাম্মেল হক — WhatsApp: <b class="green">01855748441</b></p>
@@ -1229,7 +1248,7 @@ svg [fill]:not([fill="none"]){fill:currentColor!important}
 
         <div class="grid c2 mc1 g3">
           <div class="card-3d">
-            <div class="flex aic jcb mb2"><h4 class="t14 eb navy"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h8l10 10-8 8L3 11z"/><circle cx="8" cy="8" r="1.6"/></svg></span>পদবি ও লিংক</h4><button onclick="$('desig-3dot-box').classList.toggle('hidden')" class="btn bsm b-soft">⋮ পদবি এডিট/ডিলিট</button></div>
+            <div class="flex aic jcb mb2"><h4 class="t14 eb navy"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="8" cy="11" r="2.2"/><path d="M5 17c.6-1.8 1.7-2.6 3-2.6s2.4.8 3 2.6M14.5 9.5H19M14.5 13H19"/></svg></span>পদবি ও লিংক</h4><button onclick="$('desig-3dot-box').classList.toggle('hidden')" class="btn bsm b-soft">⋮ পদবি এডিট/ডিলিট</button></div>
             <div class="flex g2 mb2"><input type="text" id="new-desig" placeholder="নতুন পদবি..."><button onclick="addDesig()" class="btn bsm b-navy">যোগ</button></div>
             <div id="desig-tags" class="flex wrap g1 mb2"></div>
             <div class="p2 mb2 flex col g2" style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;"><div class="t12 b navy">সদস্যকে পদবি দিন</div><div class="grid c2 mc1 g2"><select id="desig-mem"></select><select id="desig-val"></select></div><button onclick="assignDesig()" class="btn bsm b-navy">পদবি সেভ করুন</button></div>
@@ -1286,13 +1305,13 @@ svg [fill]:not([fill="none"]){fill:currentColor!important}
               <input type="tel" id="am-p" placeholder="মোবাইল (ঐচ্ছিক)"><button type="submit" class="btn b-navy bsm">সদস্য যুক্ত করুন</button>
             </form>
           </div>
-          <div class="card-3d"><h4 class="t14 eb red mb2">ব্যয়</h4><form onsubmit="addSeparate('EXPENSE',event)" class="flex col g2"><select id="ex-cat" required><option value="">— ব্যয়ের খাত বেছে নিন —</option><option>আপ্যায়ন</option><option>কাগজপত্র/ছাপা</option><option>অফিস খরচ</option><option>যাতায়াত</option><option>মোবাইল/ইন্টারনেট</option><option>সভা</option><option>সাহায্য/দান</option><option>মেরামত</option><option>বেতন/ভাতা</option><option>ব্যাংক চার্জ</option><option>প্রচার</option><option>অন্যান্য</option></select><input type="text" id="ex-tit" required placeholder="ব্যয়ের বিবরণ"><div class="grid c2 g2"><input type="number" id="ex-amt" min="0" required placeholder="টাকা"><input type="text" id="ex-nt" placeholder="মন্তব্য"></div><button class="btn b-green bsm">ব্যয় যোগ করুন</button></form></div>
-          <div class="card-3d"><h4 class="t14 eb green mb2">ডোনেশন</h4><form onsubmit="addSeparate('DONATION',event)" class="flex col g2"><select id="dn-type"><option value="INCOME">ডোনেশন আয়</option><option value="EXPENSE">ডোনেশন ব্যয়</option></select><input type="text" id="dn-tit" required placeholder="দাতা / গ্রহীতার নাম"><div class="grid c2 g2"><input type="number" id="dn-amt" min="0" required placeholder="টাকা"><input type="text" id="dn-nt" placeholder="কারণ / মন্তব্য"></div><button class="btn b-green bsm">ডোনেশন যোগ করুন</button></form></div>
+          <div class="card-3d"><h4 class="t14 eb red mb2"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9.5 9h5M9.5 13h5"/></svg></span>ব্যয়</h4><form onsubmit="addSeparate('EXPENSE',event)" class="flex col g2"><select id="ex-cat" required><option value="">— ব্যয়ের খাত বেছে নিন —</option><option>আপ্যায়ন</option><option>কাগজপত্র/ছাপা</option><option>অফিস খরচ</option><option>যাতায়াত</option><option>মোবাইল/ইন্টারনেট</option><option>সভা</option><option>সাহায্য/দান</option><option>মেরামত</option><option>বেতন/ভাতা</option><option>ব্যাংক চার্জ</option><option>প্রচার</option><option>অন্যান্য</option></select><input type="text" id="ex-tit" required placeholder="ব্যয়ের বিবরণ"><div class="grid c2 g2"><input type="number" id="ex-amt" min="0" required placeholder="টাকা"><input type="text" id="ex-nt" placeholder="মন্তব্য"></div><button class="btn b-green bsm">ব্যয় যোগ করুন</button></form></div>
+          <div class="card-3d"><h4 class="t14 eb green mb2"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14.5S6.5 11.2 6.5 7.8A3.1 3.1 0 0 1 12 6a3.1 3.1 0 0 1 5.5 1.8c0 3.4-5.5 6.7-5.5 6.7z"/><path d="M3 17.5c2.8.3 5-.4 6.8-2.2M21 17.5c-2.8.3-5-.4-6.8-2.2M5 21h14"/></svg></span>ডোনেশন</h4><form onsubmit="addSeparate('DONATION',event)" class="flex col g2"><select id="dn-type"><option value="INCOME">ডোনেশন আয়</option><option value="EXPENSE">ডোনেশন ব্যয়</option></select><input type="text" id="dn-tit" required placeholder="দাতা / গ্রহীতার নাম"><div class="grid c2 g2"><input type="number" id="dn-amt" min="0" required placeholder="টাকা"><input type="text" id="dn-nt" placeholder="কারণ / মন্তব্য"></div><button class="btn b-green bsm">ডোনেশন যোগ করুন</button></form></div>
           <div class="card-3d"><h4 class="t14 eb navy mb2"><svg class="amis-ico" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg> নোটিফিকেশন / নোটিশ বোর্ডে দিন</h4><form onsubmit="addSeparate('NOTICE',event)" class="flex col g2"><input type="text" id="nt-tit" required placeholder="শিরোনাম (হেডলাইন)"><textarea id="nt-body" rows="3" placeholder="বিস্তারিত লিখুন (সব সদস্য ড্যাশবোর্ডের বোর্ডে দেখবেন)"></textarea><input type="url" id="nt-url" placeholder="লিংক URL (ঐচ্ছিক)"><div><label class="lbl">পোস্টার ছবি (ঐচ্ছিক)</label><input type="file" id="nt-img" accept="image/*" onchange="readImg(event,b=>ntPhoto=b,1000)" style="padding:6px;"></div><div class="grid c2 g2"><select id="nt-pri"><option value="">সাধারণ</option><option value="<svg class="amis-ico" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg> জরুরি: "><svg class="amis-ico" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg> জরুরি</option><option value="<svg class="amis-ico" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg> গুরুত্বপূর্ণ: "><svg class="amis-ico" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg> গুরুত্বপূর্ণ</option></select><select id="nt-days"><option value="1">ড্যাশবোর্ডে ১ দিন</option><option value="2">ড্যাশবোর্ডে ২ দিন</option><option value="3">ড্যাশবোর্ডে ৩ দিন</option><option value="5" selected>ড্যাশবোর্ডে ৫ দিন</option><option value="7">ড্যাশবোর্ডে ৭ দিন</option><option value="15">ড্যাশবোর্ডে ১৫ দিন</option><option value="30">ড্যাশবোর্ডে ৩০ দিন</option><option value="0">মেয়াদ ছাড়া (লুকানো পর্যন্ত)</option></select></div><p class="t11 mut">মেয়াদ শেষ হলে ড্যাশবোর্ড থেকে নিজে নিজে লুকিয়ে যাবে, কিন্তু নোটিফিকেশন বোর্ডের হিস্টোরিতে সবার জন্য থেকে যাবে। পরে এডিট / লুকানো / আবার দেখানো যাবে।</p><button class="btn b-navy bsm">বোর্ডে প্রকাশ করুন</button></form></div>
         </div>
 
         <div class="card-3d">
-          <h4 class="t14 eb navy mb2"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 3 3 3-3 5 5"/></svg></span>ব্র্যান্ডিং</h4>
+          <h4 class="t14 eb navy mb2"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></span>ব্র্যান্ডিং</h4>
           <div class="grid c2 g2 mb2"><button onclick="openCrop('LOGO','')" class="btn bsm b-soft"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 3 3 3-3 5 5"/></svg></span>লোগো আপলোড</button><button onclick="openCrop('ADMIN_PHOTO',currentUser.MemberID)" class="btn bsm b-gold"><svg class="amis-ico" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18M4 18l-1-9 5 4 4-7 4 7 5-4-1 9z"/></svg> পরিচালকের ছবি</button></div>
           <div class="flex g2 mb2"><input type="text" id="st-jc" value="2025" placeholder="জয়েন কোড"><button onclick="saveRules()" class="btn bsm b-navy">সেটিংস সেভ</button></div>
           <textarea id="st-rl" rows="3"></textarea>
@@ -1304,7 +1323,7 @@ svg [fill]:not([fill="none"]){fill:currentColor!important}
           </div>
         </div>
 
-        <div class="card-3d"><h4 class="t14 eb mut mb2"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>অডিট লগ</h4><div id="audit-list" class="flex col g1 t11 mut" style="max-height:180px;overflow-y:auto;"></div></div>
+        <div class="card-3d"><h4 class="t14 eb mut mb2"><span class="set-ico "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 11h6M9 15h4"/><path d="m15.5 17.5 1.6 1.6 3-3.4"/></svg></span>অডিট লগ</h4><div id="audit-list" class="flex col g1 t11 mut" style="max-height:180px;overflow-y:auto;"></div></div>
       </div><button onclick="doLogout()" class="btn w100" style="background:#dc2626;color:#fff;">লগ আউট</button>
     </section>
   </main>
@@ -1315,7 +1334,7 @@ svg [fill]:not([fill="none"]){fill:currentColor!important}
       <button onclick="goView('home')" id="bn-home" class="bnav-btn active"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg><span>ড্যাশবোর্ড</span></button>
       <button onclick="goView('pay')" id="bn-pay" class="bnav-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M21 7H5a2 2 0 0 1 0-4h14v2H5v10h16a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1zm-4 6.5A1.5 1.5 0 1 1 18.5 12 1.5 1.5 0 0 1 17 13.5zM3 5v14a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-2V3a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z" transform="scale(.92)"/></svg><span>টাকা জমা দিন</span></button>
       <button onclick="goView('islamic')" id="bn-islamic" class="bnav-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20 12.5A8.5 8.5 0 1 1 11.5 4a7 7 0 0 0 8.5 8.5z"/><path d="M19 3l.6 1.8L21.4 5.4l-1.8.6L19 7.8l-.6-1.8-1.8-.6 1.8-.6z"/></svg><span>দ্বীনি আমল</span></button>
-      <button onclick="goView('profile')" id="bn-profile" class="bnav-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><span>সেটিংস</span><span id="bn-dot" class="bnav-dot hidden">0</span></button>
+      <button onclick="goView('profile')" id="bn-profile" class="bnav-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg><span>সেটিংস</span><span id="bn-dot" class="bnav-dot hidden">0</span></button>
     </div>
   </nav>
 </div>
@@ -1872,14 +1891,14 @@ function renderApp() {
   const _me = (appData.members || []).find(m => (currentUser.MemberID && m.MemberID === currentUser.MemberID) || (_digits(m.WhatsApp) && _digits(m.WhatsApp) === _digits(currentUser.WhatsApp))) || currentUser;
   const _pick = (...vs) => { for (const v of vs) { const t = String(v==null?"":v).trim(); if (t && t !== "সদস্যের নাম") return t; } return ""; };
   const _dname = _pick(_me.Name,_me.name,_me.FullName,currentUser.Name,currentUser.name,currentUser.FullName,(isAdmin && appData.publicInfo ? appData.publicInfo.adminName : "")) || (isSuperDirector() ? "মোজাম্মেল হক" : "সদস্য");
-  const _desig = (isSuperDirector() || isAdmin) ? "👑 পরিচালক" : (_pick(_me.Designation,_me.designation,currentUser.Designation,currentUser.designation) || "সদস্য");
+  const _desig = (isSuperDirector() || isAdmin) ? "পরিচালক" : ((_pick(_me.Designation,_me.designation,currentUser.Designation,currentUser.designation) || "সদস্য").replace(/👑/g,"").trim() || "সদস্য");
   $("h-name").textContent = _dname;
-  $("h-badge").innerHTML = "পদবি: " + (_desig.includes("👑") ? _desig.replace("👑",'<span class="crown-ico">👑</span>') : esc(_desig));
+  $("h-badge").textContent = "পদবি: " + _desig; const _hc=$("h-crown"); if(_hc)_hc.classList.toggle("hidden",!isSuperDirector()); const _sc=$("sp-crown"); if(_sc)_sc.classList.toggle("hidden",!isSuperDirector());
   let _photo = _pick(_me.PhotoURL,_me.Photo,_me.photoUrl,_me.photo,_me.ImageURL,currentUser.PhotoURL,currentUser.Photo,currentUser.photoUrl,currentUser.photo, ((isSuperDirector() || isAdmin) && appData.publicInfo ? appData.publicInfo.adminPhotoUrl : ""));
   const _dm = _photo.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?[^"']*id=)([\w-]{10,})/); if (_dm) _photo = "https://drive.google.com/thumbnail?id=" + _dm[1] + "&sz=w400";
   $("h-photo").innerHTML = `<span>${esc(_dname.slice(0, 1))}</span>` + (_photo ? `<img src="${esc(_photo)}" alt="${esc(_dname)}" referrerpolicy="no-referrer" onerror="this.remove()">` : "");
   if($("sp-name"))$("sp-name").textContent=_dname;
-  if($("sp-role"))$("sp-role").innerHTML=_desig.includes("👑")?_desig.replace("👑",'<span class="crown-ico">👑</span>'):esc(_desig);
+  if($("sp-role"))$("sp-role").textContent=_desig;
   if($("sp-photo"))$("sp-photo").innerHTML=`<span>${esc(_dname.slice(0,1))}</span>`+(_photo?`<img src="${esc(_photo)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:"");
   $("h-meta").textContent = `আইডি: ${displayMemberId(currentUser)} • শেয়ার: ${bn(currentUser.Shares)}টি (মাসিক ৳${bn(currentUser.Shares * 1000)})`;
 
@@ -3565,6 +3584,15 @@ function refreshPostLists(){
 }
 
 const AMIC_REACTIONS=[["LIKE","👍","লাইক"],["LOVE","❤️","লাভ"],["CARE","🥰","কেয়ার"],["HAHA","😂","হাহা"],["WOW","😮","ওয়াও"],["SAD","😢","দুঃখ"],["ANGRY","😡","রাগ"]];
+
+const FB_REACT_SVG={
+LIKE:'<svg class="fb-react" viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="fbl" cx="35%" cy="30%" r="80%"><stop offset="0%" style="stop-color:#5aa7ff"/><stop offset="100%" style="stop-color:#0b5ed7"/></radialGradient></defs><circle cx="24" cy="24" r="22" style="fill:url(#fbl)"/><path style="fill:#fff" d="M15 38V21h5v17zm6.5 0v-7.2l3.9-8.6c.4-1 1.4-1.6 2.5-1.4 1.3.2 2.2 1.4 2 2.7l-.7 4.2h6.1c1.4 0 2.4 1.3 2 2.6l-1.8 6.2c-.3 1-1.2 1.7-2.2 1.7z"/></svg>',
+LOVE:'<svg class="fb-react" viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="fbv" cx="35%" cy="28%" r="85%"><stop offset="0%" style="stop-color:#ff7a93"/><stop offset="100%" style="stop-color:#e8112d"/></radialGradient></defs><circle cx="24" cy="24" r="22" style="fill:url(#fbv)"/><path style="fill:#fff" d="M24 38.5S10.5 29.6 10.5 19.9A7.4 7.4 0 0 1 24 15a7.4 7.4 0 0 1 13.5 4.9c0 9.7-13.5 18.6-13.5 18.6z"/></svg>',
+CARE:'<svg class="fb-react" viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="fbc" cx="35%" cy="28%" r="85%"><stop offset="0%" style="stop-color:#ffe873"/><stop offset="100%" style="stop-color:#f5a623"/></radialGradient></defs><circle cx="24" cy="24" r="22" style="fill:url(#fbc)"/><circle cx="17" cy="19" r="2.2" style="fill:#5b3a00"/><circle cx="31" cy="19" r="2.2" style="fill:#5b3a00"/><path d="M17 25.5c2 2.4 4.4 3.6 7 3.6s5-1.2 7-3.6" fill="none" style="stroke:#5b3a00" stroke-width="2.4" stroke-linecap="round"/><path style="fill:#e8112d" d="M24 41s-6.8-4.5-6.8-9.4A3.9 3.9 0 0 1 24 29a3.9 3.9 0 0 1 6.8 2.6C30.8 36.5 24 41 24 41z"/><path d="M9 31c3 3.4 6.6 5.4 10.6 6M39 31c-3 3.4-6.6 5.4-10.6 6" fill="none" style="stroke:#e8890c" stroke-width="3" stroke-linecap="round"/></svg>',
+HAHA:'<svg class="fb-react" viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="fbh" cx="35%" cy="28%" r="85%"><stop offset="0%" style="stop-color:#ffe873"/><stop offset="100%" style="stop-color:#f5a623"/></radialGradient></defs><circle cx="24" cy="24" r="22" style="fill:url(#fbh)"/><path d="M12 17l6 3M36 17l-6 3" fill="none" style="stroke:#5b3a00" stroke-width="2.6" stroke-linecap="round"/><path style="fill:#7c2d12" d="M13 26h22c-.6 6.4-5.2 10.5-11 10.5S13.6 32.4 13 26z"/><path style="fill:#fff" d="M14.5 26.6h19c-.2 1.8-.8 3.2-1.8 4.4H16.3c-1-1.2-1.6-2.6-1.8-4.4z"/></svg>',
+WOW:'<svg class="fb-react" viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="fbw" cx="35%" cy="28%" r="85%"><stop offset="0%" style="stop-color:#ffe873"/><stop offset="100%" style="stop-color:#f5a623"/></radialGradient></defs><circle cx="24" cy="24" r="22" style="fill:url(#fbw)"/><path d="M13.5 14.5c1.8-1.6 4-1.8 6-.8M34.5 14.5c-1.8-1.6-4-1.8-6-.8" fill="none" style="stroke:#5b3a00" stroke-width="2.4" stroke-linecap="round"/><circle cx="17" cy="20" r="2.4" style="fill:#5b3a00"/><circle cx="31" cy="20" r="2.4" style="fill:#5b3a00"/><ellipse cx="24" cy="32" rx="4.6" ry="6" style="fill:#7c2d12"/></svg>',
+SAD:'<svg class="fb-react" viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="fbs" cx="35%" cy="28%" r="85%"><stop offset="0%" style="stop-color:#ffe873"/><stop offset="100%" style="stop-color:#f5a623"/></radialGradient></defs><circle cx="24" cy="24" r="22" style="fill:url(#fbs)"/><path d="M13 15.5l6 2.6M35 15.5l-6 2.6" fill="none" style="stroke:#5b3a00" stroke-width="2.4" stroke-linecap="round"/><circle cx="17" cy="21" r="2.3" style="fill:#5b3a00"/><circle cx="31" cy="21" r="2.3" style="fill:#5b3a00"/><path d="M16 36.5c2.4-2.8 5.1-4.2 8-4.2s5.6 1.4 8 4.2" fill="none" style="stroke:#5b3a00" stroke-width="2.6" stroke-linecap="round"/><path style="fill:#38bdf8" d="M11 24c2.2 3.2 3.4 5.4 3.4 7.2a3.4 3.4 0 1 1-6.8 0C7.6 29.4 8.8 27.2 11 24z"/></svg>',
+ANGRY:'<svg class="fb-react" viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="fba" cx="35%" cy="28%" r="85%"><stop offset="0%" style="stop-color:#ffb03a"/><stop offset="100%" style="stop-color:#e63b12"/></radialGradient></defs><circle cx="24" cy="24" r="22" style="fill:url(#fba)"/><path d="M11.5 15l8 4M36.5 15l-8 4" fill="none" style="stroke:#571c00" stroke-width="3" stroke-linecap="round"/><circle cx="17" cy="22.5" r="2.3" style="fill:#571c00"/><circle cx="31" cy="22.5" r="2.3" style="fill:#571c00"/><path d="M16.5 37c2.3-2.7 4.8-4 7.5-4s5.2 1.3 7.5 4" fill="none" style="stroke:#571c00" stroke-width="2.8" stroke-linecap="round"/></svg>'};
 function postPhotoUrl(c){
   let u=c.PhotoURL||c.PhotoUrl||c.ImageURL||c.ImageUrl||c.Image||c.Photo||c.PosterURL||c.Poster||"";
   if(!u && c.ExtraURL && /\.(png|jpe?g|webp|gif)(\?|$)/i.test(c.ExtraURL)) u=c.ExtraURL;
@@ -3612,7 +3640,7 @@ function renderPostCard(c, compact = false, isNew = false) {
   const cleanBody=noticeBodyClean(c.Body); const mine=myReaction(c,cmtsAll);
   const counts=postReactions(c,cmtsAll);
   const photo=postPhotoUrl(c);
-  const reactionBtns=AMIC_REACTIONS.map(r=>`<button onclick="reactPost('${esc(c.ID)}','${r[0]}')" title="${r[2]}" aria-label="${r[2]}" aria-pressed="${mine===r[0]}" class="btn bsm ${mine===r[0]?"b-gold":"b-gray"}" style="min-width:46px;padding:5px 7px;${mine===r[0]?"outline:2px solid #d97706;":""}"><span class="reaction-emoji">${r[1]}</span>${counts[r[0]]?` <span class="t11 b">${bn(counts[r[0]])}</span>`:""}</button>`).join("");
+  const reactionBtns=AMIC_REACTIONS.map(r=>`<button onclick="reactPost('${esc(c.ID)}','${r[0]}')" title="${r[2]}" aria-label="${r[2]}" aria-pressed="${mine===r[0]}" class="btn bsm ${mine===r[0]?"b-gold":"b-gray"}" style="min-width:54px;padding:5px 8px;${mine===r[0]?"outline:2px solid #d97706;":""}"><span class="reaction-emoji">${FB_REACT_SVG[r[0]]||r[1]}</span>${counts[r[0]]?` <span class="t11 b">${bn(counts[r[0]])}</span>`:""}</button>`).join("");
   const postAdmin=(c.Type!=="NOTICE"&&typeof isUserAdmin==="function"&&isUserAdmin())?`<div class="flex wrap g1" style="border-top:1px dashed #cbd5e1;padding-top:8px;"><button onclick="editPostRow('${esc(c.ID)}')" class="btn bsm b-soft">✏️ এডিট</button><button onclick="delRow('deleteCommunityPost','${esc(c.ID)}')" class="btn bsm b-red">🗑️ ডিলিট</button>${noticeMeta(c).hidden?`<button onclick="setNoticeHidden('${esc(c.ID)}',false)" class="btn bsm b-green">👁️ আবার দেখান</button>`:`<button onclick="setNoticeHidden('${esc(c.ID)}',true)" class="btn bsm b-gray">🙈 হাইড</button>`}</div>`:"";
   const noticeAdmin=(c.Type==="NOTICE"&&typeof isUserAdmin==="function"&&isUserAdmin())?`<div class="flex wrap g1" style="border-top:1px dashed #cbd5e1;padding-top:8px;"><span class="pill b-soft">${noticeStateLabel(c)}${noticeHideAfter(c)?" • "+new Date(noticeHideAfter(c)).toLocaleDateString("bn-BD")+" পর্যন্ত":""}</span><button onclick="editPostRow('${esc(c.ID)}')" class="btn bsm b-soft">✏️ এডিট</button><button onclick="setNoticePinned('${esc(c.ID)}')" class="btn bsm ${noticePinned(c)?"b-gold":"b-soft"}">${noticePinned(c)?"📌 পিন করা (খুলতে চাপুন)":"📌 পিন করুন"}</button><button onclick="setNoticeDays('${esc(c.ID)}')" class="btn bsm b-soft">⏳ মেয়াদ</button>${noticeOnDashboard(c)?`<button onclick="setNoticeHidden('${esc(c.ID)}',true)" class="btn bsm b-gray">🙈 ড্যাশবোর্ড থেকে লুকান</button>`:`<button onclick="setNoticeHidden('${esc(c.ID)}',false)" class="btn bsm b-green">👁️ আবার দেখান</button>`}</div>`:"";
   return `<div class="card-3d p3 flex col g2" style="${cols[c.Type] || ""}"><div class="flex aic jcb"><span class="pill b-soft">${tags[c.Type] || c.Type}</span><span class="flex aic g1">${noticePinned(c)?'<span class="pill" style="background:#f59e0b;color:#fff;">📌 পিন</span>':""}${isNew?'<span class="pill" style="background:#dc2626;color:#fff;">নতুন</span>':""}<span class="t11 mut">${esc(c.Date)} • ${esc(c.Author)}</span></span></div><div class="t14 eb">${esc(c.Title)}</div>${cleanBody ? `<p class="t12" style="white-space:pre-wrap;">${esc(cleanBody)}</p>` : ""}${photo ? `<img src="${safeUrl(photo)}" alt="${esc(c.Title||"পোস্টার")}" referrerpolicy="no-referrer" style="display:block;width:100%;max-height:420px;object-fit:contain;background:#f8fafc;border-radius:10px;" loading="lazy" onerror="this.style.display='none'">` : ""}<div class="flex wrap g1" style="border-top:1px solid #e2e8f0;padding-top:8px;">${reactionBtns}<button onclick="cmtPost('${esc(c.ID)}')" class="btn bsm b-soft">💬 কমেন্ট (${bn(cmts.length)})</button>${c.Phone ? `<a href="tel:${esc(c.Phone)}" class="btn bsm b-green">📞 ${esc(c.Phone)}</a>` : ""}${c.ExtraURL && c.ExtraURL!==photo ? `<a href="${safeUrl(c.ExtraURL)}" target="_blank" rel="noopener noreferrer" class="btn bsm b-soft">🔗 লিংক</a>` : ""}</div>${noticeAdmin}${postAdmin}${cmts.length > 0 ? `<div class="p2 flex col g1 t11" style="background:rgba(255,255,255,.75);border-radius:8px;">${cmts.map(m => `<div><b>${esc(m.author)}:</b> ${esc(m.text)}</div>`).join("")}</div>` : ""}</div>`;
@@ -4014,15 +4042,22 @@ if (!zTot && zBy.some(Boolean)) zTot = zBy.reduce((a,b)=>a+b,0);
 function renderTasbeehTotal(){ const t=$("tsb-tot"); if(t) t.textContent = bn(zTot) + " বার"; const b=$("tsb-break"); if(b) b.innerHTML = ZIKRS.map((z,i)=>`<span class="pill" style="background:rgba(255,255,255,.16);color:#ecfdf5">${z.bn.split(" (")[0]}: ${bn(zBy[i]||0)}</span>`).join(""); }
 
 const MASNOON_DUAS = [
-  { title:"১. আয়াতুল কুরসী (সূরা বাকারা: ২৫৫)", count:1, when:"প্রতি ফরজ নামাজের পর ও সকাল-সন্ধ্যায় ১ বার", ar:"اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ", bn:"প্রতি ফরজ নামাজের পর পাঠ করলে জান্নাতে প্রবেশে মৃত্যু ছাড়া আর কোনো বাধা থাকে না। (সুনানে নাসাঈ ৯৯২৮)" },
-  { title:"২. সূরা হাশরের শেষ ৩ আয়াত (২২–২৪)", count:1, when:"সকাল ও সন্ধ্যায় ১ বার (শুরুতে ৩ বার আউযুবিল্লাহিস সামীইল আলীমি...)", ar:"هُوَ اللَّهُ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ ۖ عَالِمُ الْغَيْبِ وَالشَّهَادَةِ ۖ هُوَ الرَّحْمَٰنُ الرَّحِيمُ ۝ هُوَ اللَّهُ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ الْمَلِكُ الْقُدُّوسُ السَّلَامُ الْمُؤْمِنُ الْمُهَيْمِنُ الْعَزِيزُ الْجَبَّارُ الْمُتَكَبِّرُ ۚ سُبْحَانَ اللَّهِ عَمَّا يُشْرِكُونَ ۝ هُوَ اللَّهُ الْخَالِقُ الْبَارِئُ الْمُصَوِّرُ ۖ لَهُ الْأَسْمَاءُ الْحُسْنَىٰ ۚ يُسَبِّحُ لَهُ مَا فِي السَّمَاوَاتِ وَالْأَرْضِ ۖ وَهُوَ الْعَزِيزُ الْحَكِيمُ", bn:"৭০ হাজার ফেরেশতা রহমতের দুআ করে ও সেদিন মারা গেলে শহীদের মর্যাদা পাওয়া যায়। (তিরমিযী ২৯২২)" },
-  { title:"৩. জাহান্নাম থেকে মুক্তির দুআ", count:7, when:"ফজর ও মাগরিবের পর ৭ বার", ar:"اللَّهُمَّ أَجِرْنِي مِنَ النَّارِ", bn:"হে আল্লাহ! আমাকে জাহান্নামের আগুন থেকে রক্ষা করুন। (আবু দাউদ ৫০৭৯)" },
-  { title:"৪. সকল বিপদ ও অনিষ্ট থেকে সুরক্ষার দুআ", count:3, when:"সকাল ও সন্ধ্যায় ৩ বার", ar:"بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ", bn:"কোনো কিছুই তার ক্ষতি করতে পারবে না এবং হঠাৎ কোনো বিপদ আসবে না। (সহীহ: আবু দাউদ ৫০৮৮, তিরমিযী ৩৩৮৮)" },
-  { title:"৫. আল্লাহর সন্তুষ্টি লাভের দুআ", count:3, when:"সকাল ও সন্ধ্যায় ৩ বার", ar:"رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا وَرَسُولًا", bn:"আমি আল্লাহকে রব, ইসলামকে দ্বীন এবং মুহাম্মাদ (সা.)-কে নবী ও রাসূল হিসেবে সন্তুষ্টচিত্তে মেনে নিলাম। (সহীহ মুসলিম ৩৮৬, তিরমিযী ৩৩৮৯)" },
-  { title:"৬. সাইয়্যিদুল ইস্তিগফার (শ্রেষ্ঠ ক্ষমা প্রার্থনা)", count:1, when:"সকাল ও সন্ধ্যায় ১ বার", ar:"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ", bn:"দৃঢ় বিশ্বাসে সকালে বা সন্ধ্যায় পড়ে মারা গেলে সে জান্নাতী। (সহীহ বুখারী ৬৩০৬)" },
-  { title:"৭. নবীজি (সা.)-এর প্রতি বিশেষ প্রতিদান দুআ", count:3, when:"সকাল-সন্ধ্যা বা যেকোনো সময় ১–৩ বার", ar:"جَزَى اللَّهُ عَنَّا مُحَمَّدًا صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ مَا هُوَ أَهْلُهُ", bn:"আল্লাহ তাআলা আমাদের পক্ষ থেকে মুহাম্মাদ (সা.)-কে উত্তম প্রতিদান দান করুন, যার তিনি যোগ্য। (তাবারানী ১১৫০৯)" }
+  { title:"১. আয়াতুল কুরসী (সূরা বাকারা: ২৫৫)", count:1, sides:"both", when:"প্রতি ফরজ নামাজের পর ও সকাল-সন্ধ্যায় ১ বার", ar:"اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ", bn:"প্রতি ফরজ নামাজের পর পাঠ করলে জান্নাতে প্রবেশে মৃত্যু ছাড়া আর কোনো বাধা থাকে না। (সুনানে নাসাঈ ৯৯২৮)" },
+  { title:"২. সূরা হাশরের শেষ ৩ আয়াত (২২–২৪)", count:1, sides:"both", when:"সকাল ও সন্ধ্যায় ১ বার (শুরুতে ৩ বার আউযুবিল্লাহিস সামীইল আলীমি...)", ar:"هُوَ اللَّهُ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ ۖ عَالِمُ الْغَيْبِ وَالشَّهَادَةِ ۖ هُوَ الرَّحْمَٰنُ الرَّحِيمُ ۝ هُوَ اللَّهُ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ الْمَلِكُ الْقُدُّوسُ السَّلَامُ الْمُؤْمِنُ الْمُهَيْمِنُ الْعَزِيزُ الْجَبَّارُ الْمُتَكَبِّرُ ۚ سُبْحَانَ اللَّهِ عَمَّا يُشْرِكُونَ ۝ هُوَ اللَّهُ الْخَالِقُ الْبَارِئُ الْمُصَوِّرُ ۖ لَهُ الْأَسْمَاءُ الْحُسْنَىٰ ۚ يُسَبِّحُ لَهُ مَا فِي السَّمَاوَاتِ وَالْأَرْضِ ۖ وَهُوَ الْعَزِيزُ الْحَكِيمُ", bn:"৭০ হাজার ফেরেশতা রহমতের দুআ করে ও সেদিন মারা গেলে শহীদের মর্যাদা পাওয়া যায়। (তিরমিযী ২৯২২)" },
+  { title:"৩. জাহান্নাম থেকে মুক্তির দুআ", count:7, sides:"both", when:"ফজর ও মাগরিবের পর ৭ বার", ar:"اللَّهُمَّ أَجِرْنِي مِنَ النَّارِ", bn:"হে আল্লাহ! আমাকে জাহান্নামের আগুন থেকে রক্ষা করুন। (আবু দাউদ ৫০৭৯)" },
+  { title:"৪. সকল বিপদ ও অনিষ্ট থেকে সুরক্ষার দুআ", count:3, sides:"both", when:"সকাল ও সন্ধ্যায় ৩ বার", ar:"بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ", bn:"কোনো কিছুই তার ক্ষতি করতে পারবে না এবং হঠাৎ কোনো বিপদ আসবে না। (সহীহ: আবু দাউদ ৫০৮৮, তিরমিযী ৩৩৮৮)" },
+  { title:"৫. আল্লাহর সন্তুষ্টি লাভের দুআ", count:3, sides:"both", when:"সকাল ও সন্ধ্যায় ৩ বার", ar:"رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا وَرَسُولًا", bn:"আমি আল্লাহকে রব, ইসলামকে দ্বীন এবং মুহাম্মাদ (সা.)-কে নবী ও রাসূল হিসেবে সন্তুষ্টচিত্তে মেনে নিলাম। (সহীহ মুসলিম ৩৮৬, তিরমিযী ৩৩৮৯)" },
+  { title:"৬. সাইয়্যিদুল ইস্তিগফার (শ্রেষ্ঠ ক্ষমা প্রার্থনা)", count:1, sides:"both", when:"সকাল ও সন্ধ্যায় ১ বার", ar:"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ", bn:"দৃঢ় বিশ্বাসে সকালে বা সন্ধ্যায় পড়ে মারা গেলে সে জান্নাতী। (সহীহ বুখারী ৬৩০৬)" },
+  { title:"৭. নবীজি (সা.)-এর প্রতি বিশেষ প্রতিদান দুআ", count:3, sides:"both", when:"সকাল-সন্ধ্যা বা যেকোনো সময় ১–৩ বার", ar:"جَزَى اللَّهُ عَنَّا مُحَمَّدًا صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ مَا هُوَ أَهْلُهُ", bn:"আল্লাহ তাআলা আমাদের পক্ষ থেকে মুহাম্মাদ (সা.)-কে উত্তম প্রতিদান দান করুন, যার তিনি যোগ্য। (তাবারানী ১১৫০৯)" },
+  { title:"৮. তিন কুল (সূরা ইখলাস, ফালাক, নাস)", count:3, sides:"both", when:"সকাল ও সন্ধ্যায় প্রতিটি সূরা ৩ বার করে", ar:"قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ ۝ قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ ۝ قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ", bn:"সকাল-সন্ধ্যায় ৩ বার করে পড়লে সবকিছুর জন্য যথেষ্ট হবে। (আবু দাউদ ৫০৮২, তিরমিযী ৩৫৭৫)" },
+  { title:"৯. সুবহানাল্লাহি ওয়া বিহামদিহি", count:100, sides:"both", when:"সকাল ও সন্ধ্যায় ১০০ বার", ar:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ", bn:"আল্লাহ পবিত্র এবং সকল প্রশংসা তাঁরই। সকাল-সন্ধ্যায় ১০০ বার পড়লে কিয়ামতের দিন তার চেয়ে উত্তম আমল নিয়ে কেউ আসবে না, যে সমান বা বেশি পড়েছে সে ছাড়া। (সহীহ মুসলিম ২৬৯২)" },
+  { title:"১০. লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু লা শারিকা লাহু", count:100, sides:"day", when:"দিনে ১০০ বার", ar:"لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ", bn:"আল্লাহ ছাড়া কোনো সত্য উপাস্য নেই, তিনি এক, তাঁর কোনো শরীক নেই; রাজত্ব ও প্রশংসা তাঁরই, তিনি সবকিছুর ওপর ক্ষমতাবান। দিনে ১০০ বার পড়লে ১০ গোলাম মুক্তির সওয়াব, ১০০ নেকি, ১০০ গুনাহ মাফ ও সেদিন শয়তান থেকে সুরক্ষা। (সহীহ বুখারী ৬৪০৩, সহীহ মুসলিম ২৬৯১)" },
+  { title:"১১. সুবহানাল্লাহি ওয়া বিহামদিহি আদাদা খালকিহি", count:3, sides:"morning", when:"সকালে ৩ বার", ar:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ", bn:"আল্লাহ পবিত্র ও তাঁর প্রশংসা — তাঁর সৃষ্টির সংখ্যা পরিমাণ, তাঁর সন্তুষ্টি পরিমাণ, তাঁর আরশের ওজন পরিমাণ ও তাঁর কালিমার কালি পরিমাণ। ৩ বার পড়া সারা সকালের যিকিরের চেয়ে ভারী। (সহীহ মুসলিম ২৭২৬)" },
+  { title:"১২. শরীর, কান ও চোখের সুস্থতার দুআ", count:3, sides:"both", when:"সকাল ও সন্ধ্যায় ৩ বার", ar:"اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَٰهَ إِلَّا أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَٰهَ إِلَّا أَنْتَ", bn:"হে আল্লাহ! আমার শরীরে, কানে ও চোখে সুস্থতা দিন; আপনি ছাড়া কোনো সত্য উপাস্য নেই। হে আল্লাহ! কুফর ও দারিদ্র্য থেকে এবং কবরের আযাব থেকে আপনার আশ্রয় চাই। (আবু দাউদ ৫০৯০)" },
+  { title:"১৩. উপকারী জ্ঞান, পবিত্র রিজিক ও কবুল আমলের দুআ", count:1, sides:"morning", when:"ফজরের নামাজের সালামের পর ১ বার (সকালে)", ar:"اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا", bn:"হে আল্লাহ! আমি আপনার কাছে উপকারী জ্ঞান, পবিত্র রিজিক ও কবুল হওয়া আমল চাই। (ইবনে মাজাহ ৯২৫, সহীহ)" },
+  { title:"১৪. সৃষ্টির অনিষ্ট থেকে আশ্রয়ের দুআ", count:3, sides:"evening", when:"সন্ধ্যায় ৩ বার", ar:"أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ", bn:"আল্লাহর পরিপূর্ণ কালিমাসমূহের আশ্রয় চাই, তিনি যা সৃষ্টি করেছেন তার অনিষ্ট থেকে। সন্ধ্যায় পড়লে রাতে কোনো বিষাক্ত প্রাণীর কামড় ক্ষতি করবে না। (সহীহ মুসলিম ২৭০৯; ৩ বার: তিরমিযী ৩৬০৪)" },
+  { title:"১৫. ক্ষমা ও সর্বাঙ্গীণ নিরাপত্তার দুআ", count:1, sides:"both", when:"সকাল ও সন্ধ্যায় ১ বার", ar:"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي، وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ، وَمِنْ خَلْفِي، وَعَنْ يَمِينِي، وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي", bn:"হে আল্লাহ! দুনিয়া ও আখিরাতে নিরাপত্তা চাই; আমার দ্বীন, দুনিয়া, পরিবার ও সম্পদে ক্ষমা ও নিরাপত্তা চাই। আমার দোষ ঢেকে দিন, ভয় দূর করুন; সামনে-পেছনে, ডানে-বামে ও ওপর থেকে আমাকে হেফাজত করুন এবং আপনার মহত্ত্বের আশ্রয় চাই নিচ থেকে আকস্মিক ধ্বংস থেকে। নবীজি (সা.) সকাল-সন্ধ্যায় এটি ছাড়তেন না। (আবু দাউদ ৫০৭৪)" }
 ];
-let duaCounts = MASNOON_DUAS.map(() => 0);
 
 const RIBA_HADITHS = [
   "📖 <b>আল-কুরআন (বাকারা ২৭৫):</b> “আল্লাহ ক্রয়-বিক্রয় হালাল করেছেন এবং সুদ হারাম করেছেন।”",
@@ -4034,16 +4069,29 @@ const RIBA_HADITHS = [
 ];
 
 const AMAL_ITEMS = [
-  "🌅 ফজরের নামাজ আদায় + সূরা ইয়াসিন তিলাওয়াত",
-  "☀️ যোহরের নামাজ আদায় + সূরা আল-ফাতহ তিলাওয়াত",
-  "🌤️ আসরের নামাজ আদায় + সূরা আন-নাবা তিলাওয়াত",
-  "🌇 মাগরিবের নামাজ আদায় + সূরা আল-ওয়াকিয়াহ তিলাওয়াত",
-  "🌙 এশার নামাজ আদায় + সূরা আল-মুলক তিলাওয়াত",
-  "🤲 সকাল ও সন্ধ্যার ৭টি মাসনূন দুআ পাঠ করেছি",
-  "📿 তাসবীহ (সুবহানাল্লাহ, আলহামদুলিল্লাহ, আল্লাহু আকবার)",
-  "💝 আজ কমপক্ষে ১টি ভালো কাজ / সদকা / মানুষের উপকার করেছি",
-  "🤐 আজ গীবত (পরনিন্দা) ও মিথ্যা কথা থেকে বেঁচে থেকেছি",
-  "🛡️ আজ হারাম ও গুনাহের কাজ থেকে নিজেকে বাঁচিয়ে রেখেছি"
+  "ফজরের নামাজ আদায় + সূরা ইয়াসিন তিলাওয়াত",
+  "যোহরের নামাজ আদায় + সূরা আল-ফাতহ তিলাওয়াত",
+  "আসরের নামাজ আদায় + সূরা আন-নাবা তিলাওয়াত",
+  "মাগরিবের নামাজ আদায় + সূরা আল-ওয়াকিয়াহ তিলাওয়াত",
+  "এশার নামাজ আদায় + সূরা আল-মুলক তিলাওয়াত",
+  "সকাল ও সন্ধ্যার ১৫টি মাসনূন আমল পাঠ করেছি",
+  "তাসবীহ (সুবহানাল্লাহ, আলহামদুলিল্লাহ, আল্লাহু আকবার)",
+  "আজ কমপক্ষে ১টি ভালো কাজ / সদকা / মানুষের উপকার করেছি",
+  "আজ গীবত (পরনিন্দা) ও মিথ্যা কথা থেকে বেঁচে থেকেছি",
+  "আজ হারাম ও গুনাহের কাজ থেকে নিজেকে বাঁচিয়ে রেখেছি",
+  "পাঁচ ওয়াক্ত নামাজ সময়মতো পড়েছি (জামাতে পড়ার চেষ্টা করেছি)",
+  "কুরআন তিলাওয়াত করেছি, অন্তত কিছু আয়াত অর্থ বুঝে পড়েছি",
+  "নবীজি (সা.)-এর প্রতি দরূদ শরীফ পাঠ করেছি",
+  "ইস্তিগফার পড়েছি (আস্তাগফিরুল্লাহ)",
+  "পিতা-মাতার খেদমত করেছি ও তাদের জন্য দুআ করেছি",
+  "আত্মীয়-স্বজনের খোঁজখবর নিয়েছি / সম্পর্ক রক্ষা করেছি",
+  "সত্য কথা বলেছি ও আমানত রক্ষা করেছি",
+  "দৃষ্টি হেফাজত করেছি ও পর্দার বিধান মেনেছি",
+  "ঘুমের আগে অজু করে আয়াতুল কুরসী পড়েছি",
+  "বিতর নামাজ পড়েছি (সম্ভব হলে তাহাজ্জুদও)",
+  "চাশতের (দুহা) নামাজ পড়েছি",
+  "মানুষকে সালাম দিয়েছি ও হাসিমুখে কথা বলেছি",
+  "হালাল উপার্জনের চেষ্টা করেছি, সুদ থেকে বেঁচে থেকেছি"
 ];
 
 const PARA_START_PAGES = [1,22,42,62,82,102,121,142,162,182,201,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582];
@@ -4316,10 +4364,17 @@ function to12h(hhmm) {
   return `${bn(h12)}:${String(m).padStart(2,"0").replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d])} ${ap}`;
 }
 
+
+const PRAYER_ICO={
+fajr:'<svg class="pr-ico" style="color:#fbbf24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M6 18a6 6 0 0 1 12 0"/><path d="M12 5V2.5M4.9 8.9 3.2 7.2M19.1 8.9l1.7-1.7M2.5 18h19M5 21.5h14"/></svg>',
+dhuhr:'<svg class="pr-ico" style="color:#fde047" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/></svg>',
+asr:'<svg class="pr-ico" style="color:#fb923c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="3.4"/><path d="M8.5 2.5v2M2.5 8.5h2M4.3 4.3l1.4 1.4M12.7 4.3l-1.4 1.4"/><path d="M10 20.5h8.5a3.8 3.8 0 0 0 .6-7.5A5.5 5.5 0 0 0 8.4 15 3.4 3.4 0 0 0 10 20.5z"/></svg>',
+maghrib:'<svg class="pr-ico" style="color:#f97316" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M6.5 15.5a5.5 5.5 0 0 1 11 0"/><path d="M12 4v4M12 8l-2.2-2.2M12 8l2.2-2.2M2.5 15.5h19M5 19h14M8 22h8"/></svg>',
+isha:'<svg class="pr-ico" style="color:#a5b4fc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 14.5A8 8 0 1 1 9.5 4.5a6.6 6.6 0 0 0 10 10z"/><path d="M18.5 3.5l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z"/></svg>'};
 function renderPrayerTable(t,label){
   latestPrayerTimes=t; if(label) latestPrayerLoc=label;
   const b=$("pr-loc-badge"); if(b&&label)b.textContent="📍 "+label;
-  const waqts=[["🌅 ফজর",t.Fajr,t.Sunrise],["☀️ যোহর",t.Dhuhr,t.Asr],["🌤️ আসর",t.Asr,t.Maghrib],["🌇 মাগরিব",t.Maghrib,t.Isha],["🌙 এশা",t.Isha,t.Fajr]];
+  const waqts=[[PRAYER_ICO.fajr+" ফজর",t.Fajr,t.Sunrise],[PRAYER_ICO.dhuhr+" যোহর",t.Dhuhr,t.Asr],[PRAYER_ICO.asr+" আসর",t.Asr,t.Maghrib],[PRAYER_ICO.maghrib+" মাগরিব",t.Maghrib,t.Isha],[PRAYER_ICO.isha+" এশা",t.Isha,t.Fajr]];
   const tbl=$("pr-table"); if(tbl)tbl.innerHTML=waqts.map(([nm,st,en])=>`<div class="p2 flex jcb aic" style="border-radius:12px;background:rgba(4,30,56,.55);border:1px solid rgba(251,191,36,.35);color:#fff;"><b style="color:#fff;">${nm}</b><span>শুরু: <b style="color:#fde68a;">${to12h(st)}</b> • শেষ: <b>${to12h(en)}</b></span></div>`).join("");
   if($("pr-sehri"))$("pr-sehri").textContent=to12h(t.Imsak||t.Fajr);
   if($("pr-iftar"))$("pr-iftar").textContent=to12h(t.Maghrib);
@@ -4341,11 +4396,11 @@ async function fetchPrayerTimes(lat, lng, label, method) { method = method || 1;
       $("pr-sehri").textContent = to12h(t.Imsak || t.Fajr);
       $("pr-iftar").textContent = to12h(t.Maghrib);
       const waqts = [
-        ["🌅 ফজর", t.Fajr, t.Sunrise],
-        ["☀️ যোহর", t.Dhuhr, t.Asr],
-        ["🌤️ আসর", t.Asr, t.Maghrib],
-        ["🌇 মাগরিব", t.Maghrib, t.Isha],
-        ["🌙 এশা", t.Isha, t.Fajr]
+        [PRAYER_ICO.fajr+" ফজর", t.Fajr, t.Sunrise],
+        [PRAYER_ICO.dhuhr+" যোহর", t.Dhuhr, t.Asr],
+        [PRAYER_ICO.asr+" আসর", t.Asr, t.Maghrib],
+        [PRAYER_ICO.maghrib+" মাগরিব", t.Maghrib, t.Isha],
+        [PRAYER_ICO.isha+" এশা", t.Isha, t.Fajr]
       ];
       $("pr-table").innerHTML = waqts.map(([nm, st, en]) => `<div class="p2 flex jcb aic" style="border-radius:12px;background:rgba(4,30,56,.55);border:1px solid rgba(251,191,36,.35);color:#fff;"><b style="color:#fff;">${nm}</b><span>শুরু: <b style="color:#fde68a;">${to12h(st)}</b> • শেষ: <b>${to12h(en)}</b></span></div>`).join("");
       highlightCurrentWaqt(t);
@@ -4385,21 +4440,38 @@ function tapTasbeeh() {
 }
 function resetTasbeeh() { zCur = 0; $("tsb-num").textContent = bn(0); }
 
+function duaKey(){ return "amic_dua_" + bdDate(); }
+function loadDuaCounts(){ try{ return JSON.parse(localStorage.getItem(duaKey()) || "{}") || {}; }catch(e){ return {}; } }
+function duaSideBtn(i, side, label){
+  const d = MASNOON_DUAS[i]; const all = loadDuaCounts();
+  const n = Math.min((all[i] && all[i][side]) || 0, d.count);
+  const done = n >= d.count;
+  return `<button onclick="tapDua(${i},'${side}')" id="dbtn-${i}-${side}" class="btn bsm dua-side ${done ? "b-green" : "b-soft"}">${done ? label + " ✓ আলহামদুলিল্লাহ সম্পূর্ণ করেছেন (" + bn(n) + "/" + bn(d.count) + ")" : label + " — পাঠ করেছি: " + bn(n) + "/" + bn(d.count) + " বার (ট্যাপ করুন)"}</button>`;
+}
 function renderDuas() {
-  $("duas-container").innerHTML = MASNOON_DUAS.map((d, i) => `
+  $("duas-container").innerHTML = MASNOON_DUAS.map((d, i) => {
+    const sides = d.sides === "morning" ? [["morning","সকাল"]] : d.sides === "evening" ? [["evening","সন্ধ্যা"]] : d.sides === "day" ? [["day","দিনে"]] : [["morning","সকাল"],["evening","সন্ধ্যা"]];
+    return `
     <div class="card-3d flex col g2">
       <div class="flex aic jcb g2"><b class="t14 navy">${d.title}</b><span class="pill" style="background:#fef3c7;color:#b45309;">${bn(d.count)} বার</span></div>
-      <div class="t11 green b">⏰ ${d.when}</div>
+      <div class="t11 green b">${d.when}</div>
       <div class="quran-ar p3" style="background:#fffdf5;border-radius:12px;border:1px solid #fde68a;">${d.ar}</div>
       <p class="t12 mut">${d.bn}</p>
-      <button onclick="tapDua(${i})" id="dbtn-${i}" class="btn bsm b-soft w100">পাঠ করেছি: ${bn(duaCounts[i])} / ${bn(d.count)} বার (ট্যাপ করুন)</button>
-    </div>`).join("");
+      <div class="dua-split${sides.length===1?" one":""}">${sides.map(x => duaSideBtn(i, x[0], x[1])).join("")}</div>
+    </div>`; }).join("");
 }
-function tapDua(i) {
-  duaCounts[i]++; const d = MASNOON_DUAS[i];
-  const btn = $("dbtn-" + i);
-  btn.textContent = duaCounts[i] >= d.count ? `✓ আলহামদুলিল্লাহ! ${bn(duaCounts[i])} বার সম্পন্ন` : `পাঠ করেছি: ${bn(duaCounts[i])} / ${bn(d.count)} বার (ট্যাপ করুন)`;
-  if (duaCounts[i] >= d.count) btn.className = "btn bsm b-green w100";
+function tapDua(i, side) {
+  const d = MASNOON_DUAS[i]; if (!d) return;
+  const all = loadDuaCounts(); all[i] = all[i] || {};
+  const cur = all[i][side] || 0;
+  if (cur >= d.count) return;
+  all[i][side] = Math.min(cur + 1, d.count);
+  try{ localStorage.setItem(duaKey(), JSON.stringify(all)); }catch(e){}
+  const label = side === "morning" ? "সকাল" : side === "evening" ? "সন্ধ্যা" : "দিনে";
+  const btn = $("dbtn-" + i + "-" + side); if (!btn) { renderDuas(); return; }
+  const n = all[i][side];
+  if (n >= d.count) { btn.className = "btn bsm dua-side b-green"; btn.textContent = label + " ✓ আলহামদুলিল্লাহ সম্পূর্ণ করেছেন (" + bn(n) + "/" + bn(d.count) + ")"; }
+  else btn.textContent = label + " — পাঠ করেছি: " + bn(n) + "/" + bn(d.count) + " বার (ট্যাপ করুন)";
 }
 
 function getAmalKey() { return "amic_amal_" + bdDate(); }
@@ -4553,7 +4625,7 @@ function renderBooks(){ const list=$("book-list"),cats=$("book-cats"); if(!list|
  list.innerHTML=(items.length?`<div class="t11 mut">${bn(items.length)}টি বই/সিরিজ • ⭐ পছন্দের • পড়ুন চাপলে অ্যাপের ভিতরেই খুলবে</div>`:"")+(items.map(b=>{const i=BOOKS.indexOf(b);return `<div class="card-3d flex aic jcb g2"><div><div class="t14 b navy">${esc(b.t)}</div><div class="t11 mut">${esc(b.s)} • ${bookKind(b)==="text"?"অ্যাপে টেক্সট":bookKind(b)==="pdf"?"অ্যাপে পড়ুন":bookKind(b)==="sum"?"অ্যাপে সারসংক্ষেপ":"অ্যাপে রিডার"}</div></div><span class="flex g1 aic"><button onclick="togBookFav('${esc(b.t).replace(/'/g,"\\'")}')" class="btn bsm ${favs.includes(b.t)?"b-gold":"b-soft"}" aria-label="পছন্দের">${favs.includes(b.t)?"⭐":"☆"}</button><button onclick="openBook(${i})" class="btn bsm b-gold">পড়ুন</button></span></div>`;}).join("")||'<div class="card-3d t12 mut tc">বই পাওয়া যায়নি</div>'); }
 function bookKind(b){ if(b.k) return b.k; if(/_djvu\.txt($|\?)/.test(b.u)) return "text"; if(/\/pdf\/|\.pdf($|\?)/i.test(b.u)) return "pdf"; return "web"; }
 function bookSummary(b){ if(b.d) return b.d; const cat=(BOOK_CATS.find(x=>x[0]===b.c)||[])[1]||"ইসলামিক জ্ঞান";
- return `এটি “${cat}” বিষয়ের ফ্রি বিতরণ/পাবলিক ডোমেইন উৎস (${b.s})। নিচে অ্যাপের ভিতরেই পড়ার চেষ্টা করা হচ্ছে; উৎস সাইট ভিতরে খুলতে না দিলে এখানেই সারসংক্ষেপ ও মূল লিংক দেখাবে—জোর করে বাইরে পাঠানো হবে না।`; }
+ return `এটি “${cat}” বিষয়ের ফ্রি বিতরণ/পাবলিক ডোমেইন উৎস (${b.s})। নিচে অ্যাপের ভিতরেই পড়ার চেষ্টা করা হচ্ছে; উৎস সাইট ভিতরে খুলতে না দিলে এখানেই সারসংক্ষেপ দেখাবে—জোর করে বাইরে পাঠানো হবে না।`; }
 let _bookText="", _bookPg=0, _bookFont=15; const BOOK_CHUNK=9000;
 function bookFont(d){ _bookFont=Math.max(13,Math.min(21,_bookFont+d)); const el=$("book-r-text"); if(el) el.style.fontSize=_bookFont+"px"; }
 function closeBook(){ if(!_navRestoring && _curState.sub==="book"){ history.back(); return; } $("book-reader").classList.add("hidden"); $("book-list").classList.remove("hidden"); const f=$("book-r-frame"); if(f) f.remove(); _bookText=""; }
@@ -4565,16 +4637,15 @@ async function openBook(i){ const b=BOOKS[i]; if(!b) return; const kind=bookKind
  $("book-list").classList.add("hidden"); $("book-reader").classList.remove("hidden");
  $("book-r-title").textContent=b.t; $("book-r-src").textContent=b.s; $("book-r-sum").textContent=bookSummary(b);
  $("book-r-nav").classList.add("hidden"); $("book-r-note").innerHTML="";
- const ext=b.u?`<a href="${esc(b.u)}" target="_blank" rel="noopener" class="btn bsm b-soft" style="text-decoration:none;">সরাসরি খুলুন ↗</a>`:"";
- if(kind==="sum"){ $("book-r-body").innerHTML=`<div class="t14" style="line-height:1.9;background:#fffdf5;border:1px solid #fde68a;border-radius:14px;padding:14px;">${esc(b.d||bookSummary(b))}</div>`; $("book-r-note").innerHTML="এই লেখা AMIS-এর নিজের সারসংক্ষেপ, কোনো অ্যাপ/বই থেকে কপি নয়। "+ext; return; }
+ if(kind==="sum"){ $("book-r-body").innerHTML=`<div class="t14" style="line-height:1.9;background:#fffdf5;border:1px solid #fde68a;border-radius:14px;padding:14px;">${esc(b.d||bookSummary(b))}</div>`; $("book-r-note").innerHTML="এই লেখা AMIS-এর নিজের সারসংক্ষেপ, কোনো অ্যাপ/বই থেকে কপি নয়।"; return; }
  if(kind==="text"){ $("book-r-body").innerHTML='<div class="tc p4"><div class="spinner" style="margin:auto;"></div><div class="t12 mut mt2">অ্যাপের ভিতরে বই লোড হচ্ছে...</div></div>';
    try{ const r=await fetch(b.u); if(!r.ok) throw 0; _bookText=(await r.text()).replace(/\n{3,}/g,"\n\n"); _bookPg=0; renderBookText();
-     $("book-r-note").innerHTML="পাবলিক ডোমেইন/পুরনো বইয়ের টেক্সট অ্যাপের ভিতরেই দেখাচ্ছে। "+ext;
-   }catch(e){ $("book-r-body").innerHTML='<div class="card t12 mut tc">টেক্সট ভিতরে লোড হয়নি। উপরের সারসংক্ষেপ পড়ুন, অথবা মূল লিংক ব্যবহার করুন।</div>'; $("book-r-note").innerHTML=ext; } return; }
+     $("book-r-note").innerHTML="পাবলিক ডোমেইন/পুরনো বইয়ের টেক্সট অ্যাপের ভিতরেই দেখাচ্ছে।";
+   }catch(e){ $("book-r-body").innerHTML='<div class="card t12 mut tc">টেক্সট ভিতরে লোড হয়নি। উপরের সারসংক্ষেপ পড়ুন।</div>'; $("book-r-note").innerHTML=""; } return; }
  // pdf / web: embedded viewer inside app
  const src = kind==="pdf" ? b.u : b.u;
  $("book-r-body").innerHTML=`<iframe id="book-r-frame" src="${esc(src)}" title="${esc(b.t)}" style="width:100%;height:68vh;border:1px solid #cbd5e1;border-radius:14px;background:#fff;" loading="lazy" referrerpolicy="no-referrer"></iframe>`;
- $("book-r-note").innerHTML="বইটি অ্যাপের ভিতরেই খুলেছে—অন্য ওয়েবসাইটে যেতে হবে না। "+ext;
+ $("book-r-note").innerHTML="বইটি অ্যাপের ভিতরেই খুলেছে—অন্য ওয়েবসাইটে যেতে হবে না।";
  window.scrollTo(0,0); }
 
 // ==================== AMIS CHATBOT: FULL APP KNOWLEDGE (offline, rule-based) ====================
@@ -4922,7 +4993,7 @@ function buildSettingsPages(){
     page.appendChild(head); page.appendChild(c); pages.appendChild(page);
     const row=document.createElement("button"); row.type="button"; row.className="set-row"; row.id="set-row-"+id;
     row.dataset.search=title+" "+page.textContent;
-    const ico=h.querySelector(".set-ico");
+    const ico=h.querySelector(".set-ico, svg");
     row.dataset.title=title; row.innerHTML='<span class="set-row-ico"></span><span class="set-row-main"><span class="set-row-title"></span><span class="set-row-sub"></span></span><span class="pend-badge hidden"></span><span class="set-chev">›</span>';
     if(ico)row.querySelector(".set-row-ico").appendChild(ico.cloneNode(true));
     else row.querySelector(".set-row-ico").textContent=(title.match(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u)||["⚙️"])[0];
@@ -5226,7 +5297,7 @@ function swap(root){
   if(!root||root.nodeType!==1&&root.nodeType!==9)return;
   var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
     if(!n.nodeValue||!re.test(n.nodeValue))return NodeFilter.FILTER_REJECT;
-    var p=n.parentNode; if(p&&(p.tagName==='SCRIPT'||p.tagName==='STYLE'||p.tagName==='TEXTAREA'||p.tagName==='INPUT'))return NodeFilter.FILTER_REJECT;
+    var p=n.parentNode; if(p&&p.closest&&p.closest('.reaction-emoji,.gold-crown-wrap,.fb-react'))return NodeFilter.FILTER_REJECT; if(p&&(p.tagName==='SCRIPT'||p.tagName==='STYLE'||p.tagName==='TEXTAREA'||p.tagName==='INPUT'))return NodeFilter.FILTER_REJECT;
     return NodeFilter.FILTER_ACCEPT;}});
   var nodes=[]; while(walker.nextNode())nodes.push(walker.currentNode);
   nodes.forEach(function(n){
