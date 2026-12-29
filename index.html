@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#0b4c84">
 <link rel="preconnect" href="https://script.google.com" crossorigin><link rel="dns-prefetch" href="https://script.google.com">
-<meta name="amic-version" content="2026.12.30-poll-meet2">
+<meta name="amic-version" content="2026.12.30-features1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AMIS App">
 <link rel="manifest" href="manifest.json">
@@ -5536,5 +5536,173 @@ renderCommunity=function(){
 pollToggle();
 })();
 </script>
+<style id="amis-features-css">
+.feat-box{background:linear-gradient(180deg,#f0fdf4,#fffbeb);border:1.5px solid #bbf7d0;border-radius:16px;padding:14px;max-width:100%;box-sizing:border-box;margin-bottom:12px}
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:420px){.feat-grid{grid-template-columns:1fr 1fr}}
+.feat-btn{border:1.5px solid #cbd5e1;background:#fff;border-radius:12px;padding:12px 8px;font-family:inherit;font-weight:800;color:#14532d;cursor:pointer;font-size:13px;max-width:100%}
+.feat-btn.on{border-color:#d97706;background:#fef3c7}
+.feat-sec{margin-top:12px;max-width:100%;box-sizing:border-box}
+.feat-row{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px;margin:7px 0;max-width:100%;box-sizing:border-box;word-break:break-word}
+.feat-banner{background:linear-gradient(135deg,#fef2f2,#fff7ed);border:1.5px solid #fca5a5;border-radius:12px;padding:12px;margin-bottom:10px;color:#991b1b;font-weight:700;font-size:13px}
+</style>
+<script id="amis-features">
+(function(){
+var sec="",featMid="";
+function dig(v){return String(v||"").replace(/\D/g,"").slice(-11)}
+function mine(p){return currentUser&&(String(p.MemberID||"")===String(currentUser.MemberID||"")||(dig(p.WhatsApp)&&dig(p.WhatsApp)===dig(currentUser.WhatsApp))||p.Name===currentUser.Name)}
+function markerData(c,kind){var m=String(c.Body||"").match(new RegExp("__AMIC_"+kind+"__:(\\{.*\\})"));if(!m)return null;try{return JSON.parse(m[1])}catch(e){return null}}
+function markers(kind){return (appData.community||[]).filter(function(c){return c.Status==="ACTIVE"&&markerData(c,kind)}).map(function(c){return{c:c,d:markerData(c,kind)}})}
+function profileExtras(){var out={};markers("PROFILE_EXTRA").forEach(function(x){if(x.d.memberId)out[x.d.memberId]=x.d});return out}
+function memberExtra(m,ex){ex=ex||profileExtras();var e=ex[m.MemberID]||{};
+ return{birth:e.birth||m.BirthDate||m.DateOfBirth||m.DOB||m.Birthday||"",anniv:e.anniv||m.Anniversary||m.WeddingAnniversary||m.MarriageDate||"",
+ blood:e.blood||m.BloodGroup||"",emName:e.emName||m.EmergencyName||m.NomineeName||"",emPhone:e.emPhone||m.EmergencyPhone||m.NomineePhone||"",emRel:e.emRel||m.NomineeRelation||""}}
+async function saveMarker(type,kind,title,data){
+ var body="__AMIC_"+kind+"__:"+JSON.stringify(data);
+ var r=await api({action:"addCommunityPost",authPhone:currentUser.WhatsApp,authToken:authToken,type:type,title:title,body:body});
+ if(!r.ok){ /* backend may reject new type: store as hidden notice */
+   var meta={days:0,hidden:true,createdAt:Date.now()};
+   var b=body+"\n__AMIC_NOTICE_META__:"+JSON.stringify(meta);
+   r=await api({action:"addCommunityPost",authPhone:currentUser.WhatsApp,authToken:authToken,type:"NOTICE",title:title,body:b});
+ }
+ return r;
+}
+function nextDays(dateStr){if(!dateStr)return 9999;var p=String(dateStr).slice(0,10).split("-");if(p.length<3)return 9999;
+ var now=new Date();var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ var next=new Date(now.getFullYear(),Number(p[1])-1,Number(p[2]));if(next<today)next=new Date(now.getFullYear()+1,Number(p[1])-1,Number(p[2]));
+ return Math.round((next-today)/864e5)}
+function fmtDate(s){if(!s)return"—";var p=String(s).slice(0,10).split("-");if(p.length<3)return esc(s);
+ return bn(Number(p[2]))+" "+(MONTHS_BN[Number(p[1])-1]||"")}
+window.featToggle=function(s){sec=(sec===s?"":s);renderFeatures()};
+window.featReceiptShare=function(i){var p=(appData.payments||[])[i];if(!p)return;
+ var t="আসসালামু আলাইকুম, AMIS রশিদ "+(p.ReceiptNo||"")+" — "+p.Name+", "+p.Category+" "+(p.Detail||"")+" "+(p.Year||"")+", ৳"+bn(p.Amount)+(p.PDFURL?"\n"+p.PDFURL:"");
+ if(navigator.share)navigator.share({title:"AMIS রশিদ",text:t}).catch(function(){});
+ else if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){toast("রশিদের তথ্য কপি হয়েছে")});};
+window.featMonthlyPrint=function(){try{setReport("month")}catch(e){} goFunds("report");setTimeout(function(){try{printReport()}catch(e){}},450)};
+window.featSaveProfile=async function(){
+ var sel=document.getElementById("feat-mem");var mid=sel?sel.value:currentUser.MemberID;
+ var m=(appData.members||[]).find(function(x){return x.MemberID===mid})||currentUser;
+ var data={memberId:mid,birth:document.getElementById("feat-birth").value,anniv:document.getElementById("feat-anniv").value,
+  blood:document.getElementById("feat-blood").value,emName:document.getElementById("feat-emname").value.trim(),
+  emPhone:document.getElementById("feat-emphone").value.trim(),emRel:document.getElementById("feat-emrel").value.trim()};
+ showLoad("সেভ হচ্ছে...");var r=await saveMarker("PROFILE_EXTRA","PROFILE_EXTRA","সদস্য তথ্য: "+m.Name,data);hideLoad();
+ toast(r.ok?"তথ্য সেভ হয়েছে, সবার কাছে দেখাবে":(r.error||"সেভ হয়নি"),!r.ok);if(r.ok)syncLive(true);};
+window.featSaveDecision=async function(){
+ var title=document.getElementById("feat-dec-title").value.trim(),body=document.getElementById("feat-dec-body").value.trim(),date=document.getElementById("feat-dec-date").value;
+ if(!title||!body)return toast("শিরোনাম ও সিদ্ধান্ত লিখুন",true);
+ showLoad("সিদ্ধান্ত সেভ হচ্ছে...");
+ var r=await saveMarker("DECISION","DECISION","সভার সিদ্ধান্ত: "+title,{title:title,body:body,date:date||bdDate(),by:currentUser.Name});
+ hideLoad();toast(r.ok?"সিদ্ধান্ত সেভ হয়েছে":(r.error||"সেভ হয়নি"),!r.ok);if(r.ok)syncLive(true);};
+window.featSearch=function(){renderFeatures(true)};
+function receiptsHtml(){
+ var list=(appData.payments||[]).map(function(p,i){return{p:p,i:i}}).filter(function(x){return mine(x.p)&&x.p.Status==="PAID"}).slice(-10).reverse();
+ if(!list.length)return '<div class="feat-row t12 mut">আপনার অনুমোদিত জমার রশিদ এখনো নেই।</div>';
+ return list.map(function(x){var p=x.p;return '<div class="feat-row"><div class="flex jcb wrap g1"><b>'+esc(p.ReceiptNo||"রশিদ")+'</b><b class="navy">৳ '+bn(p.Amount)+'</b></div>'
+ +'<div class="t11 mut">'+esc(p.Category)+" • "+esc(p.Detail||"")+" "+esc(p.Year||"")+" • "+esc(p.Method||"")+'</div>'
+ +'<div class="flex wrap g1 mt1"><button class="btn bsm b-navy" onclick="openVIdx('+x.i+')">🧾 রশিদ দেখুন / PDF প্রিন্ট</button>'
+ +(p.PDFURL?'<a class="btn bsm b-gold" href="'+safeUrl(p.PDFURL)+'" target="_blank" rel="noopener noreferrer">⬇️ PDF ডাউনলোড</a>':"")
+ +'<button class="btn bsm b-green" onclick="featReceiptShare('+x.i+')">↗️ শেয়ার</button></div></div>'}).join("");
+}
+function duesHtml(){
+ var now=new Date(),yr=now.getFullYear(),mo=now.getMonth();
+ var me=(appData.members||[]).find(function(m){return m.MemberID===currentUser.MemberID})||currentUser;
+ var st={};try{st=_monthStates(me,"সদস্যদের মাসিক কিস্তি",yr)[mo]||{}}catch(e){}
+ var exp=Number(me.Shares||currentUser.Shares||1)*1000,paid=st.paid||0,due=Math.max(0,exp-paid);
+ var h=due>0?'<div class="feat-banner">⏰ আপনার '+MONTHS_BN[mo]+' মাসের বকেয়া ৳'+bn(due)+' (নির্ধারিত ৳'+bn(exp)+', দেওয়া ৳'+bn(paid)+')। অনুগ্রহ করে দ্রুত জমা দিন। <button class="btn bsm b-red" onclick="goView(\'pay\')">💸 এখনই জমা দিন</button></div>'
+  :'<div class="feat-row t12" style="color:#15803d;font-weight:700">✅ আলহামদুলিল্লাহ, এই মাসে আপনার বকেয়া নেই।</div>';
+ if(isUserAdmin())h+='<div class="feat-row"><b class="t13 navy">অ্যাডমিন: বকেয়াদের মনে করিয়ে দিন</b><div class="t11 mut">এক ট্যাপে WhatsApp / Gmail মেসেজের তালিকা খুলবে।</div><div class="flex wrap g1 mt1"><button class="btn bsm b-green" onclick="openDuesList(\'kisti\')">💬 বকেয়া তালিকা ও মেসেজ</button><button class="btn bsm b-soft" onclick="openDuesList(\'invest\')">বিনিয়োগ বকেয়া</button></div></div>';
+ return h;
+}
+function monthlyHtml(){
+ var r={inc:0,exp:0,donIn:0,donOut:0};try{var old=reportMode;reportMode="month";r=reportData();reportMode=old}catch(e){}
+ var now=new Date(),expTot=0,gotTot=0;
+ (appData.members||[]).filter(function(m){return m.Status!=="SUSPENDED"}).forEach(function(m){expTot+=Number(m.Shares||1)*1000;
+  try{gotTot+=(_monthStates(m,"সদস্যদের মাসিক কিস্তি",now.getFullYear())[now.getMonth()]||{}).paid||0}catch(e){}});
+ var row=function(t,v,c){return '<div class="flex jcb p2" style="background:#fff;border-radius:10px;margin:5px 0"><span>'+t+'</span><b class="'+c+'">৳ '+bn(v)+'</b></div>'};
+ return '<div class="t12 mut">'+MONTHS_BN[now.getMonth()]+" "+bnY(now.getFullYear())+' মাসের হিসাব</div>'
+ +row("আয় (অনুমোদিত জমা)",r.inc,"green")+row("ব্যয়",r.exp,"red")+row("ডোনেশন আয়",r.donIn,"green")+row("ডোনেশন ব্যয়",r.donOut,"red")
+ +row("কিস্তি আসার কথা",expTot,"navy")+row("কিস্তি এসেছে",gotTot,"green")+row("কিস্তি বকেয়া",Math.max(0,expTot-gotTot),"red")
+ +'<button class="btn b-navy w100 mt1" onclick="featMonthlyPrint()">🖨️ এক বাটনে মাসিক রিপোর্ট PDF / প্রিন্ট</button>';
+}
+function profileFormHtml(){
+ var admin=isUserAdmin(),ex=profileExtras();
+ var me=(appData.members||[]).find(function(m){return m.MemberID===(featMid||currentUser.MemberID)})||currentUser;
+ var e=memberExtra(me,ex);
+ var sel=admin?'<label class="lbl">কোন সদস্যের তথ্য</label><select id="feat-mem" onchange="featToggle(\'dates\');featToggle(\'dates\')">'+(appData.members||[]).map(function(m,i){return '<option value="'+esc(m.MemberID)+'"'+(m.MemberID===(featMid||currentUser.MemberID)?" selected":"")+'>'+esc(memberLabel(m,i))+'</option>'}).join("")+'</select>'
+  :'<input type="hidden" id="feat-mem" value="'+esc(currentUser.MemberID)+'">';
+ return '<div class="feat-row"><b class="t13 navy">🎂 জন্মদিন / বিবাহবার্ষিকী / জরুরি তথ্য সেভ</b><div class="flex col g1 mt1">'+sel
+ +'<div class="grid c2 g1"><div><label class="lbl">জন্মদিন</label><input type="date" id="feat-birth" value="'+esc(String(e.birth).slice(0,10))+'"></div>'
+ +'<div><label class="lbl">বিবাহবার্ষিকী</label><input type="date" id="feat-anniv" value="'+esc(String(e.anniv).slice(0,10))+'"></div></div>'
+ +'<div class="grid c2 g1"><div><label class="lbl">রক্তের গ্রুপ</label><select id="feat-blood"><option value="">—</option>'+["A+","A-","B+","B-","O+","O-","AB+","AB-"].map(function(b){return '<option'+(e.blood===b?" selected":"")+'>'+b+'</option>'}).join("")+'</select></div>'
+ +'<div><label class="lbl">জরুরি যোগাযোগের নাম</label><input id="feat-emname" value="'+esc(e.emName)+'" placeholder="নাম"></div></div>'
+ +'<div class="grid c2 g1"><div><label class="lbl">জরুরি মোবাইল</label><input id="feat-emphone" type="tel" value="'+esc(e.emPhone)+'" placeholder="01XXXXXXXXX"></div>'
+ +'<div><label class="lbl">সম্পর্ক</label><input id="feat-emrel" value="'+esc(e.emRel)+'" placeholder="স্ত্রী / বাবা / ভাই"></div></div>'
+ +'<button class="btn b-green" onclick="featSaveProfile()">💾 সেভ করুন</button></div></div>';
+}
+function datesHtml(){
+ var ex=profileExtras(),items=[];
+ (appData.members||[]).forEach(function(m){var e=memberExtra(m,ex);
+  if(e.birth)items.push({name:m.Name,kind:"🎂 জন্মদিন",date:e.birth,days:nextDays(e.birth)});
+  if(e.anniv)items.push({name:m.Name,kind:"💍 বিবাহবার্ষিকী",date:e.anniv,days:nextDays(e.anniv)});});
+ items.sort(function(a,b){return a.days-b.days});
+ var h=items.length?items.slice(0,30).map(function(x){return '<div class="feat-row flex jcb wrap g1"><span><b>'+esc(x.name)+'</b> <span class="t11 mut">'+x.kind+" • "+fmtDate(x.date)+'</span></span><b style="color:'+(x.days===0?"#dc2626":"#14532d")+'">'+(x.days===0?"আজই! 🎉":bn(x.days)+" দিন বাকি")+'</b></div>'}).join("")
+  :'<div class="feat-row t12 mut">এখনো কারো জন্মদিন/বিবাহবার্ষিকী সেভ নেই। নিচে সেভ করুন।</div>';
+ return h+profileFormHtml();
+}
+function emergencyHtml(keep){
+ var qEl=document.getElementById("feat-q"),gEl=document.getElementById("feat-grp");
+ var q=keep&&qEl?qEl.value:"",g=keep&&gEl?gEl.value:"";
+ var ex=profileExtras();
+ var list=(appData.members||[]).map(function(m){return{m:m,e:memberExtra(m,ex)}}).filter(function(x){
+   return (!g||x.e.blood===g)&&(!q||(x.m.Name+" "+x.e.blood+" "+x.e.emName+" "+(x.m.Thana||"")).toLowerCase().indexOf(q.toLowerCase())>=0)});
+ var h='<div class="grid c2 g1"><input id="feat-q" placeholder="নাম / গ্রুপ / থানা খুঁজুন..." value="'+esc(q)+'" oninput="featSearch()">'
+ +'<select id="feat-grp" onchange="featSearch()"><option value="">সব রক্তের গ্রুপ</option>'+["A+","A-","B+","B-","O+","O-","AB+","AB-"].map(function(b){return '<option'+(g===b?" selected":"")+'>'+b+'</option>'}).join("")+'</select></div>';
+ h+=list.length?list.map(function(x){var m=x.m,e=x.e;return '<div class="feat-row"><div class="flex jcb wrap g1"><b>'+esc(m.Name)+'</b>'+(e.blood?'<span class="pill" style="background:#fee2e2;color:#dc2626">🩸 '+esc(e.blood)+'</span>':"")+'</div>'
+  +'<div class="t11 mut">'+(m.Thana?"📍 "+esc(m.Thana)+" ":"")+(e.emName?"• জরুরি: "+esc(e.emName)+(e.emRel?" ("+esc(e.emRel)+")":""):"")+'</div>'
+  +'<div class="flex wrap g1 mt1">'+(m.WhatsApp?'<a class="btn bsm b-green" href="tel:'+esc(m.WhatsApp)+'">📞 সদস্যকে কল</a>':"")
+  +(e.emPhone?'<a class="btn bsm b-red" href="tel:'+esc(e.emPhone)+'">🚨 জরুরি কল</a><a class="btn bsm b-soft" href="https://wa.me/88'+esc(dig(e.emPhone))+'" target="_blank" rel="noopener noreferrer">WhatsApp</a>':"")
+  +'</div></div>'}).join(""):'<div class="feat-row t12 mut">কাউকে পাওয়া যায়নি।</div>';
+ return h+profileFormHtml();
+}
+function decisionsHtml(){
+ var list=markers("DECISION").sort(function(a,b){return String(b.d.date||"").localeCompare(String(a.d.date||""))});
+ var h=list.length?list.map(function(x){return '<div class="feat-row"><div class="flex jcb wrap g1"><b>📌 '+esc(x.d.title)+'</b><span class="t11 mut">'+esc(x.d.date||"")+'</span></div><div class="t12" style="white-space:pre-wrap;line-height:1.7">'+esc(x.d.body)+'</div>'+(x.d.by?'<div class="t11 mut">— '+esc(x.d.by)+'</div>':"")+'</div>'}).join("")
+  :'<div class="feat-row t12 mut">এখনো কোনো সভার সিদ্ধান্ত লেখা নেই।</div>';
+ if(isUserAdmin())h+='<div class="feat-row"><b class="t13 navy">✍️ নতুন সিদ্ধান্ত লিখুন (অ্যাডমিন)</b><div class="flex col g1 mt1">'
+  +'<input id="feat-dec-title" placeholder="সভার শিরোনাম"><input id="feat-dec-date" type="date" value="'+bdDate()+'">'
+  +'<textarea id="feat-dec-body" rows="4" placeholder="সিদ্ধান্তগুলো পয়েন্ট করে লিখুন..."></textarea>'
+  +'<button class="btn b-green" onclick="featSaveDecision()">💾 সিদ্ধান্ত সেভ করুন</button></div></div>';
+ return h;
+}
+window.renderFeatures=function(keep){
+ if(!currentUser||!appData)return;
+ var host=document.getElementById("features-hub");
+ if(!host){var meet=document.getElementById("meet-card");if(!meet)return;
+  host=document.createElement("div");host.id="features-hub";meet.parentNode.insertBefore(host,meet);}
+ var btns=[["receipts","🧾 আমার রশিদ"],["dues","⏰ বকেয়া মনে করানো"],["monthly","📊 মাসিক রিপোর্ট"],["dates","🎂 জন্মদিন ও বার্ষিকী"],["emergency","🚨 জরুরি ও রক্ত"],["decisions","📌 সভার সিদ্ধান্ত"]];
+ var body="";
+ if(sec==="receipts")body=receiptsHtml();else if(sec==="dues")body=duesHtml();else if(sec==="monthly")body=monthlyHtml();
+ else if(sec==="dates")body=datesHtml();else if(sec==="emergency")body=emergencyHtml(keep);else if(sec==="decisions")body=decisionsHtml();
+ host.innerHTML='<div class="feat-box"><div class="t14 eb" style="color:#14532d;margin-bottom:8px">✨ নতুন সুবিধা</div>'
+  +'<div class="feat-grid">'+btns.map(function(b){return '<button class="feat-btn'+(sec===b[0]?" on":"")+'" onclick="featToggle(\''+b[0]+'\')">'+b[1]+'</button>'}).join("")+'</div>'
+  +(body?'<div class="feat-sec">'+body+'</div>':"")+'</div>';
+ if(keep){var q=document.getElementById("feat-q");if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}}
+};
+// dues banner visible without opening section: prepend into hub when due
+var _origHome=renderHome;
+renderHome=function(){_origHome();try{renderFeatures()}catch(e){}};
+var _origNotif2=renderNotifBoard;
+renderNotifBoard=function(n){_origNotif2(n);try{renderFeatures()}catch(e){}};
+// hide marker-only posts from feeds, strip markers elsewhere
+var _origCard2=renderPostCard;
+renderPostCard=function(c,compact,isNew){
+ if(c&&(markerData(c,"DECISION")||markerData(c,"PROFILE_EXTRA")))return "";
+ var html=_origCard2(c,compact,isNew);
+ return html.replace(/__AMIC_(DECISION|PROFILE_EXTRA)__:\{[^<]*\}/g,"");
+};
+window.featPctTest=function(){return[nextDays(bdDate()),profileExtras()]};
+})();
+</script>
+
 </body>
 </html>
