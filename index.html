@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#0b4c84">
 <link rel="preconnect" href="https://script.google.com" crossorigin><link rel="dns-prefetch" href="https://script.google.com">
-<meta name="amic-version" content="2026.12.30-features9">
+<meta name="amic-version" content="2026.12.30-features10">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -5549,22 +5549,25 @@ pollToggle();
 })();
 </script>
 <style id="amis-features-css">
-.feat-box{background:linear-gradient(160deg,#ecfdf5,#fff 55%,#fffbeb);border:1.5px solid #a7f3d0;border-radius:22px;padding:16px 14px;max-width:100%;box-sizing:border-box;margin-bottom:12px;box-shadow:0 12px 28px rgba(20,83,45,.12)}
-.svc-head{text-align:center;margin-bottom:14px}
-.svc-head .svc-title{font-size:19px;font-weight:900;color:#14532d;letter-spacing:.2px}
-.svc-head .svc-sub{font-size:11.5px;color:#78716c;margin-top:3px;font-weight:600}
-.svc-head .svc-line{width:64px;height:3px;border-radius:99px;margin:9px auto 0;background:linear-gradient(90deg,#059669,#f59e0b)}
-.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.svc-card{display:flex;align-items:center;gap:10px;text-align:left;background:#fff;border:1px solid #e7e5e4;border-radius:18px;padding:12px 11px;font-family:inherit;cursor:pointer;max-width:100%;box-sizing:border-box;box-shadow:0 5px 14px rgba(15,23,42,.08);transition:transform .15s,box-shadow .15s}
-.svc-card:active{transform:scale(.97)}
-.svc-card.on{border-color:#d97706;background:linear-gradient(160deg,#fffbeb,#fef3c7);box-shadow:0 8px 20px rgba(217,119,6,.22)}
-.svc-ic{flex:0 0 auto;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;box-shadow:0 6px 14px rgba(15,23,42,.22),inset 0 2px 4px rgba(255,255,255,.45)}
+.feat-box{background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:16px;padding:12px;max-width:100%;box-sizing:border-box;margin-bottom:12px}
+.svc-head{text-align:center;margin-bottom:10px}
+.svc-head .svc-title{font-size:16px;font-weight:900;color:#14532d}
+.svc-head .svc-sub{font-size:11px;color:#78716c;margin-top:2px;font-weight:600}
+.svc-head .svc-line{width:48px;height:3px;border-radius:99px;margin:7px auto 0;background:#059669}
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.svc-card{display:flex;align-items:center;gap:8px;text-align:left;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:9px 8px;font-family:inherit;cursor:pointer;max-width:100%;box-sizing:border-box;box-shadow:0 2px 6px rgba(15,23,42,.05)}
+.svc-card:active{transform:scale(.98)}
+.svc-ic{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px}
 .svc-tx{min-width:0}
-.svc-tt{display:block;font-size:13.5px;font-weight:900;color:#1c1917;line-height:1.35}
-.svc-st{display:block;font-size:10.5px;font-weight:600;color:#78716c;line-height:1.4;margin-top:2px}
-.feat-btn{border:1.5px solid #cbd5e1;background:#fff;border-radius:14px;padding:12px 8px;font-family:inherit;font-weight:800;color:#14532d;cursor:pointer;font-size:13px;max-width:100%;box-shadow:0 4px 10px rgba(15,23,42,.07)}
-.feat-btn.on{border-color:#d97706;background:#fef3c7}
-.feat-sec{margin-top:12px;max-width:100%;box-sizing:border-box}
+.svc-tt{display:block;font-size:12.5px;font-weight:800;color:#14532d;line-height:1.35}
+.feat-btn{border:1.5px solid #cbd5e1;background:#fff;border-radius:12px;padding:11px 8px;font-family:inherit;font-weight:800;color:#14532d;cursor:pointer;font-size:13px;max-width:100%}
+.feat-btn.on{border-color:#059669;background:#dcfce7;color:#14532d}
+.svc-page{position:fixed;inset:0;z-index:45;background:#f8fafc;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.svc-page-head{position:sticky;top:0;z-index:2;background:#14532d;color:#fff;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 12px;box-shadow:0 4px 14px rgba(20,83,45,.25)}
+.svc-back{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:20px;line-height:1;cursor:pointer;font-family:inherit}
+.svc-page-title{font-size:16px;font-weight:900}
+.svc-page-body{max-width:640px;margin:0 auto;padding:14px 12px calc(40px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
+.feat-sec{margin-top:0;max-width:100%;box-sizing:border-box}
 .feat-row{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px;margin:7px 0;max-width:100%;box-sizing:border-box;word-break:break-word}
 .feat-banner{background:linear-gradient(135deg,#fef2f2,#fff7ed);border:1.5px solid #fca5a5;border-radius:12px;padding:12px;margin-bottom:10px;color:#991b1b;font-weight:700;font-size:13px}
 </style>
@@ -5595,12 +5598,47 @@ function nextDays(dateStr){if(!dateStr)return 9999;var p=String(dateStr).slice(0
  return Math.round((next-today)/864e5)}
 function fmtDate(s){if(!s)return"—";var p=String(s).slice(0,10).split("-");if(p.length<3)return esc(s);
  return bn(Number(p[2]))+" "+(MONTHS_BN[Number(p[1])-1]||"")}
-window.featToggle=function(s){sec=(sec===s?"":s);renderFeatures()};
+var pageOpen=false;
+var SVC_BTNS=[["receipts","🧾","আমার রশিদ","#dcfce7"],["dues","⏰","বকেয়া মনে করানো","#fef3c7"],["monthly","📊","মাসিক রিপোর্ট","#dbeafe"],["dates","🎂","জন্মদিন ও বার্ষিকী","#fce7f3"],["emergency","🚨","জরুরি ও রক্ত","#fee2e2"],["decisions","📌","সভার সিদ্ধান্ত","#ede9fe"],["gallery","🖼️","সদস্যদের গ্যালারি","#cffafe"],["dua","🤲","দোয়ার আবেদন","#d1fae5"],["zakat","🕌","যাকাত হিসাব","#ccfbf1"],["prayrem","🔔","নামাজের রিমাইন্ডার","#ffedd5"],["memcard","🪪","আমার সদস্য কার্ড","#fef9c3"],["expense","🧾","খরচের রশিদ জমা","#e2e8f0"]];
+function svcBodyHtml(keep){
+ if(sec==="receipts")return receiptsHtml();if(sec==="dues")return duesHtml();if(sec==="monthly")return monthlyHtml();
+ if(sec==="dates")return datesHtml();if(sec==="emergency")return emergencyHtml(keep);if(sec==="decisions")return decisionsHtml();
+ if(window.feat2Html)return window.feat2Html(sec);return "";}
+function svcEnsurePage(){
+ var p=document.getElementById("svc-page");if(p)return p;
+ p=document.createElement("div");p.id="svc-page";p.className="svc-page hidden";
+ p.innerHTML='<div class="svc-page-head"><button class="svc-back" onclick="featBack()" aria-label="ফিরে যান">←</button><div class="svc-page-title" id="svc-page-title"></div></div><div class="svc-page-body" id="svc-page-body"></div>';
+ document.body.appendChild(p);return p;}
+function svcRenderPage(keep){
+ var body=document.getElementById("svc-page-body");if(!body)return;
+ var saved={};body.querySelectorAll("input[id],textarea[id],select[id]").forEach(function(el){if(el.type!=="file")saved[el.id]=el.type==="checkbox"?el.checked:el.value});
+ var b=SVC_BTNS.find(function(x){return x[0]===sec});
+ document.getElementById("svc-page-title").textContent=b?b[1]+" "+b[2]:"সদস্য সেবা কেন্দ্র";
+ body.innerHTML=svcBodyHtml(keep);
+ Object.keys(saved).forEach(function(id){var el=document.getElementById(id);if(el&&el.type!=="file"){if(el.type==="checkbox")el.checked=saved[id];else if(el.value!==saved[id])el.value=saved[id]}});
+ if(keep){var q=document.getElementById("feat-q");if(q){q.focus();try{q.setSelectionRange(q.value.length,q.value.length)}catch(e){}}}}
+function svcShowPage(push){
+ var p=svcEnsurePage();var was=p.classList.contains("hidden");
+ p.classList.remove("hidden");pageOpen=true;document.documentElement.style.overflow="hidden";
+ if(was)p.scrollTop=0;
+ svcRenderPage(false);
+ if(push&&typeof _navPush==="function"&&_curState.sub!=="svc:"+sec)_navPush({view:"home",sub:"svc:"+sec,modal:null});}
+function svcHidePage(){
+ var p=document.getElementById("svc-page");if(p)p.classList.add("hidden");
+ pageOpen=false;document.documentElement.style.overflow="";}
+window.svcHidePage=svcHidePage;
+window.featToggle=function(s){sec=s;svcShowPage(true)};
+window.featBack=function(){
+ if(typeof _curState!=="undefined"&&_curState.sub==="svc:"+sec)history.back();else svcHidePage();};
+window.addEventListener("popstate",function(e){
+ var sub=e.state&&e.state.sub;
+ if(sub&&sub.indexOf("svc:")===0){sec=sub.slice(4);svcShowPage(false)}
+ else if(pageOpen)svcHidePage();});
 window.featReceiptShare=function(i){var p=(appData.payments||[])[i];if(!p)return;
  var t="আসসালামু আলাইকুম, AMIS রশিদ "+(p.ReceiptNo||"")+" — "+p.Name+", "+p.Category+" "+(p.Detail||"")+" "+(p.Year||"")+", ৳"+bn(p.Amount)+(p.PDFURL?"\n"+p.PDFURL:"");
  if(navigator.share)navigator.share({title:"AMIS রশিদ",text:t}).catch(function(){});
  else if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){toast("রশিদের তথ্য কপি হয়েছে")});};
-window.featMonthlyPrint=function(){try{setReport("month")}catch(e){} goFunds("report");setTimeout(function(){try{printReport()}catch(e){}},450)};
+window.featMonthlyPrint=function(){svcHidePage();try{setReport("month")}catch(e){} goFunds("report");setTimeout(function(){try{printReport()}catch(e){}},450)};
 window.featSaveProfile=async function(){
  var sel=document.getElementById("feat-mem");var mid=sel?sel.value:currentUser.MemberID;
  var m=(appData.members||[]).find(function(x){return x.MemberID===mid})||currentUser;
@@ -5630,9 +5668,9 @@ function duesHtml(){
  var me=(appData.members||[]).find(function(m){return m.MemberID===currentUser.MemberID})||currentUser;
  var st={};try{st=_monthStates(me,"সদস্যদের মাসিক কিস্তি",yr)[mo]||{}}catch(e){}
  var exp=Number(me.Shares||currentUser.Shares||1)*1000,paid=st.paid||0,due=Math.max(0,exp-paid);
- var h=due>0?'<div class="feat-banner">⏰ আপনার '+MONTHS_BN[mo]+' মাসের বকেয়া ৳'+bn(due)+' (নির্ধারিত ৳'+bn(exp)+', দেওয়া ৳'+bn(paid)+')। অনুগ্রহ করে দ্রুত জমা দিন। <button class="btn bsm b-red" onclick="goView(\'pay\')">💸 এখনই জমা দিন</button></div>'
+ var h=due>0?'<div class="feat-banner">⏰ আপনার '+MONTHS_BN[mo]+' মাসের বকেয়া ৳'+bn(due)+' (নির্ধারিত ৳'+bn(exp)+', দেওয়া ৳'+bn(paid)+')। অনুগ্রহ করে দ্রুত জমা দিন। <button class="btn bsm b-red" onclick="svcHidePage();goView(\'pay\')">💸 এখনই জমা দিন</button></div>'
   :'<div class="feat-row t12" style="color:#15803d;font-weight:700">✅ আলহামদুলিল্লাহ, এই মাসে আপনার বকেয়া নেই।</div>';
- if(isUserAdmin())h+='<div class="feat-row"><b class="t13 navy">অ্যাডমিন: বকেয়াদের মনে করিয়ে দিন</b><div class="t11 mut">এক ট্যাপে WhatsApp / Gmail মেসেজের তালিকা খুলবে।</div><div class="flex wrap g1 mt1"><button class="btn bsm b-green" onclick="openDuesList(\'kisti\')">💬 বকেয়া তালিকা ও মেসেজ</button><button class="btn bsm b-soft" onclick="openDuesList(\'invest\')">বিনিয়োগ বকেয়া</button></div></div>';
+ if(isUserAdmin())h+='<div class="feat-row"><b class="t13 navy">অ্যাডমিন: বকেয়াদের মনে করিয়ে দিন</b><div class="t11 mut">এক ট্যাপে WhatsApp / Gmail মেসেজের তালিকা খুলবে।</div><div class="flex wrap g1 mt1"><button class="btn bsm b-green" onclick="svcHidePage();openDuesList(\'kisti\')">💬 বকেয়া তালিকা ও মেসেজ</button><button class="btn bsm b-soft" onclick="svcHidePage();openDuesList(\'invest\')">বিনিয়োগ বকেয়া</button></div></div>';
  return h;
 }
 function monthlyHtml(){
@@ -5650,7 +5688,7 @@ function profileFormHtml(){
  var admin=isUserAdmin(),ex=profileExtras();
  var me=(appData.members||[]).find(function(m){return m.MemberID===(featMid||currentUser.MemberID)})||currentUser;
  var e=memberExtra(me,ex);
- var sel=admin?'<label class="lbl">কোন সদস্যের তথ্য</label><select id="feat-mem" onchange="featToggle(\'dates\');featToggle(\'dates\')">'+(appData.members||[]).map(function(m,i){return '<option value="'+esc(m.MemberID)+'"'+(m.MemberID===(featMid||currentUser.MemberID)?" selected":"")+'>'+esc(memberLabel(m,i))+'</option>'}).join("")+'</select>'
+ var sel=admin?'<label class="lbl">কোন সদস্যের তথ্য</label><select id="feat-mem" onchange="featMid=this.value;renderFeatures()">'+(appData.members||[]).map(function(m,i){return '<option value="'+esc(m.MemberID)+'"'+(m.MemberID===(featMid||currentUser.MemberID)?" selected":"")+'>'+esc(memberLabel(m,i))+'</option>'}).join("")+'</select>'
   :'<input type="hidden" id="feat-mem" value="'+esc(currentUser.MemberID)+'">';
  return '<div class="feat-row"><b class="t13 navy">🎂 জন্মদিন / বিবাহবার্ষিকী / জরুরি তথ্য সেভ</b><div class="flex col g1 mt1">'+sel
  +'<div class="grid c2 g1"><div><label class="lbl">জন্মদিন</label><input type="date" id="feat-birth" value="'+esc(String(e.birth).slice(0,10))+'"></div>'
@@ -5701,14 +5739,9 @@ window.renderFeatures=function(keep){
  var host=document.getElementById("features-hub");
  if(!host){var meet=document.getElementById("meet-card");if(!meet)return;
   host=document.createElement("div");host.id="features-hub";meet.parentNode.insertBefore(host,meet);}
- var btns=[["receipts","🧾","আমার রশিদ","জমার রশিদ ও PDF","linear-gradient(135deg,#059669,#047857)"],["dues","⏰","বকেয়া মনে করানো","বকেয়া দেখুন ও জানান","linear-gradient(135deg,#f59e0b,#d97706)"],["monthly","📊","মাসিক রিপোর্ট","আয়-ব্যয়ের হিসাব","linear-gradient(135deg,#2563eb,#1d4ed8)"],["dates","🎂","জন্মদিন ও বার্ষিকী","আসন্ন শুভ দিনগুলো","linear-gradient(135deg,#ec4899,#be185d)"],["emergency","🚨","জরুরি ও রক্ত","রক্তের গ্রুপ ও জরুরি কল","linear-gradient(135deg,#ef4444,#b91c1c)"],["decisions","📌","সভার সিদ্ধান্ত","সভায় নেওয়া সিদ্ধান্ত","linear-gradient(135deg,#7c3aed,#5b21b6)"],["gallery","🖼️","সদস্যদের গ্যালারি","সবার ছবি একসাথে","linear-gradient(135deg,#06b6d4,#0e7490)"],["dua","🤲","দোয়ার আবেদন","দোয়া চান, আমিন বলুন","linear-gradient(135deg,#10b981,#065f46)"],["zakat","🕌","যাকাত হিসাব","সহজে যাকাত বের করুন","linear-gradient(135deg,#0f766e,#134e4a)"],["prayrem","🔔","নামাজের রিমাইন্ডার","ওয়াক্তের আগে মনে করিয়ে দেবে","linear-gradient(135deg,#f97316,#c2410c)"],["memcard","🪪","আমার সদস্য কার্ড","পরিচয় ও বকেয়ার অবস্থা","linear-gradient(135deg,#b45309,#92400e)"],["expense","🧾","খরচের রশিদ জমা","রশিদের ছবি পাঠান","linear-gradient(135deg,#475569,#1e293b)"]];
- var body="";
- if(sec==="receipts")body=receiptsHtml();else if(sec==="dues")body=duesHtml();else if(sec==="monthly")body=monthlyHtml();
- else if(sec==="dates")body=datesHtml();else if(sec==="emergency")body=emergencyHtml(keep);else if(sec==="decisions")body=decisionsHtml();else if(window.feat2Html)body=window.feat2Html(sec);
  host.innerHTML='<div class="feat-box"><div class="svc-head"><div class="svc-title">🌿 সদস্য সেবা কেন্দ্র</div><div class="svc-sub">আপনার সব সেবা এক জায়গায়</div><div class="svc-line"></div></div>'
-  +'<div class="feat-grid">'+btns.map(function(b){return '<button class="svc-card'+(sec===b[0]?" on":"")+'" onclick="featToggle(\''+b[0]+'\')"><span class="svc-ic" style="background:'+b[4]+'">'+b[1]+'</span><span class="svc-tx"><span class="svc-tt">'+b[2]+'</span><span class="svc-st">'+b[3]+'</span></span></button>'}).join("")+'</div>'
-  +(body?'<div class="feat-sec">'+body+'</div>':"")+'</div>';
- if(keep){var q=document.getElementById("feat-q");if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}}
+  +'<div class="feat-grid">'+SVC_BTNS.map(function(b){return '<button class="svc-card" onclick="featToggle(\''+b[0]+'\')"><span class="svc-ic" style="background:'+b[3]+'">'+b[1]+'</span><span class="svc-tx"><span class="svc-tt">'+b[2]+'</span></span></button>'}).join("")+'</div></div>';
+ if(pageOpen)svcRenderPage(keep);
 };
 // dues banner visible without opening section: prepend into hub when due
 var _origHome=renderHome;
@@ -6037,10 +6070,30 @@ function bubble(x){var me=dig(x.d.from)===myPh();var can=me||(typeof isUserAdmin
  +(can?' <button onclick="chatDel(\''+esc(x.c.ID)+'\')" style="background:none;border:0;cursor:pointer" title="মুছুন">🗑️</button>':"")
  +'</div>'+esc(x.d.text)+'</div>'}
 function members(){return (appData.members||[]).filter(function(m){return m.WhatsApp&&dig(m.WhatsApp)!==myPh()})}
-window.chatOpen=function(m,to){mode=(mode===m&&(!to||to===dmTo))?"":m;if(to)dmTo=to;markSeen();renderChat();poll()};
+var chatPageOpen=false;
+function chatEnsurePage(){
+ var p=document.getElementById("chat-page");if(p)return p;
+ p=document.createElement("div");p.id="chat-page";p.className="svc-page hidden";
+ p.innerHTML='<div class="svc-page-head"><button class="svc-back" onclick="chatBack()" aria-label="ফিরে যান">←</button><div class="svc-page-title">💬 সদস্যদের চ্যাট</div></div><div class="svc-page-body" id="chat-page-body"></div>';
+ document.body.appendChild(p);return p;}
+function chatHidePage(){
+ var p=document.getElementById("chat-page");if(p)p.classList.add("hidden");
+ chatPageOpen=false;document.documentElement.style.overflow="";if(timer)clearInterval(timer);}
+window.chatBack=function(){
+ if(typeof _curState!=="undefined"&&_curState.sub&&_curState.sub.indexOf("chat:")===0)history.back();else chatHidePage();};
+window.addEventListener("popstate",function(e){
+ var sub=e.state&&e.state.sub;
+ if(sub&&sub.indexOf("chat:")===0){mode=sub.slice(5);chatPageOpen=true;chatEnsurePage().classList.remove("hidden");document.documentElement.style.overflow="hidden";markSeen();renderChat();poll()}
+ else if(chatPageOpen)chatHidePage();});
+window.chatOpen=function(m,to){
+ var wasOpen=chatPageOpen;mode=m;if(to)dmTo=to;markSeen();
+ var p=chatEnsurePage();p.classList.remove("hidden");chatPageOpen=true;document.documentElement.style.overflow="hidden";
+ if(!wasOpen&&typeof _navPush==="function"&&_curState.sub!=="chat:"+m)_navPush({view:"home",sub:"chat:"+m,modal:null});
+ else if(wasOpen&&typeof _curState!=="undefined"){try{_curState={..._curState,sub:"chat:"+m};history.replaceState({..._curState},"",location.href)}catch(e){}}
+ renderChat();poll()};
 window.chatDmPick=function(v){dmTo=v;markSeen();renderChat()};
 function poll(){if(timer)clearInterval(timer);if(!mode)return;
- timer=setInterval(function(){if(!mode){clearInterval(timer);return}
+ timer=setInterval(function(){if(!mode||!chatPageOpen){clearInterval(timer);return}
   var inp=document.getElementById("chat-in");draft=inp?inp.value:draft;
   try{syncLive(false)}catch(e){}
   setTimeout(function(){markSeen();renderChat(true)},2500)},12000)}
@@ -6050,7 +6103,12 @@ window.renderChat=function(keep){
  if(!host){var meet=document.getElementById("meet-card");if(!meet)return;
   host=document.createElement("div");host.id="chat-hub";meet.parentNode.insertBefore(host,meet)}
  var inp=document.getElementById("chat-in");if(inp)draft=inp.value;
- var u=unread(),body="";
+ var u=unread();
+ host.innerHTML='<div class="chat-box"><div class="t14 eb" style="color:#1e3a8a;margin-bottom:8px">💬 সদস্যদের চ্যাট '+(u?'<span class="chat-badge">'+u+'</span>':"")+'</div>'
+  +'<div class="feat-grid"><button class="feat-btn" onclick="chatOpen(\'group\')">👥 গ্রুপ চ্যাট (সবাই)</button>'
+  +'<button class="feat-btn" onclick="chatOpen(\'dm\')">✉️ একজনকে মেসেজ</button></div></div>';
+ if(!chatPageOpen)return;
+ var body="";
  if(mode==="group"){var g=msgs("CHAT").slice(-80);
   body='<div class="chat-msgs" id="chat-msgs">'+(g.length?g.map(bubble).join(""):'<div class="t12 mut">এখনো কোনো মেসেজ নেই। প্রথম মেসেজটা আপনিই দিন।</div>')+'</div>'}
  else if(mode==="dm"){
@@ -6060,10 +6118,10 @@ window.renderChat=function(keep){
    body+='<div class="chat-msgs" id="chat-msgs">'+(d.length?d.map(bubble).join(""):'<div class="t12 mut">এখনো কথা হয়নি। মেসেজ দিন।</div>')+'</div>'}}
  if(mode&&(mode==="group"||dmTo))
   body+='<div class="chat-send"><input id="chat-in" placeholder="মেসেজ লিখুন..." value="'+esc(draft)+'" onkeydown="if(event.key===\'Enter\')chatSend()"><button class="btn b-green" onclick="chatSend()">পাঠান ➤</button></div>';
- host.innerHTML='<div class="chat-box"><div class="t14 eb" style="color:#1e3a8a;margin-bottom:8px">💬 সদস্যদের চ্যাট '+(u&&!mode?'<span class="chat-badge">'+u+'</span>':"")+'</div>'
-  +'<div class="feat-grid"><button class="feat-btn'+(mode==="group"?" on":"")+'" onclick="chatOpen(\'group\')">👥 গ্রুপ চ্যাট (সবাই)</button>'
-  +'<button class="feat-btn'+(mode==="dm"?" on":"")+'" onclick="chatOpen(\'dm\')">✉️ একজনকে মেসেজ</button></div>'
-  +(body?'<div style="margin-top:8px">'+body+'</div>':"")+'</div>';
+ chatEnsurePage();
+ document.getElementById("chat-page-body").innerHTML=
+  '<div class="feat-grid" style="margin-bottom:10px"><button class="feat-btn'+(mode==="group"?" on":"")+'" onclick="chatOpen(\'group\')">👥 গ্রুপ চ্যাট (সবাই)</button>'
+  +'<button class="feat-btn'+(mode==="dm"?" on":"")+'" onclick="chatOpen(\'dm\')">✉️ একজনকে মেসেজ</button></div>'+body;
  var box=document.getElementById("chat-msgs");if(box)box.scrollTop=box.scrollHeight;
  if(keep&&draft){var i2=document.getElementById("chat-in");if(i2){i2.focus();i2.setSelectionRange(i2.value.length,i2.value.length)}}
 };
