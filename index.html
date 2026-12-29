@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#0b4c84">
 <link rel="preconnect" href="https://script.google.com" crossorigin><link rel="dns-prefetch" href="https://script.google.com">
-<meta name="amic-version" content="2026.12.30-features3">
+<meta name="amic-version" content="2026.12.30-features4-scrollfix">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AMIS App">
 <link rel="manifest" href="manifest.json">
@@ -131,9 +131,9 @@ body.loc-search-active .float-dock,body:has(#loc-search:focus) .float-dock,body:
 .seal{border:2px solid var(--navy);color:var(--navy);background:rgba(11,76,132,.04);padding:5px 9px;border-radius:6px;text-align:center;line-height:1.25;transform:rotate(-2deg);}
 .switch-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #e2e8f0;font-size:13px;}
 @page{size:A4;margin:12mm}@media print{body *{visibility:hidden!important;}#report-print{font-size:12px;color:#000}#report-print table{width:100%;border-collapse:collapse}#report-print th,#report-print td{border:1px solid #94a3b8;padding:5px 7px;text-align:left}#report-print th{background:#e2e8f0}.print-me,.print-me *{visibility:visible!important;}.print-me{position:fixed!important;left:0!important;top:0!important;width:100%!important;max-width:100%!important;margin:0!important;box-shadow:none!important;}.no-print{display:none!important;}}
-details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-style:none}details.card-3d>summary::-webkit-details-marker{display:none}details.card-3d>summary:after{content:" ▾";float:left}html,body{overscroll-behavior-y:none}@keyframes pulseGlow{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
+details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-style:none}details.card-3d>summary::-webkit-details-marker{display:none}details.card-3d>summary:after{content:" ▾";float:left}html,body{overscroll-behavior-y:auto}@keyframes pulseGlow{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
 /* ===== AMIS login one-page fit: clock pill -> dua/Ameen, no scroll/cut ===== */
-#auth-screen{height:100vh;height:100svh;height:100dvh;width:100%;max-width:100vw;overflow:hidden;overscroll-behavior:none;padding:clamp(4px,1dvh,10px) clamp(8px,3.5vw,14px) calc(clamp(4px,1dvh,10px) + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:center;box-sizing:border-box;}
+#auth-screen{height:100vh;height:100svh;height:100dvh;width:100%;max-width:100vw;overflow:hidden;overscroll-behavior:auto;padding:clamp(4px,1dvh,10px) clamp(8px,3.5vw,14px) calc(clamp(4px,1dvh,10px) + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:center;box-sizing:border-box;}
 #auth-screen .auth-wrap{width:100%;max-width:min(435px,100%);height:auto;min-height:min(100%,900px);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(3px,.9dvh,9px);box-sizing:border-box;}
 #auth-screen .auth-wrap>*{flex:0 1 auto;min-height:0;min-width:0;margin-bottom:0!important;}
 #auth-screen .auth-clock-pill{padding:clamp(3px,.7dvh,7px) 10px!important;font-size:clamp(10px,1.7dvh,11.5px)!important;line-height:1.3;text-align:center;overflow-wrap:anywhere;}
@@ -437,7 +437,7 @@ svg [fill]:not([fill="none"]){fill:currentColor!important}
 </style>
 <style id="amis-mobilefix1">
 /* 2026.12.30 mobilefix: page must not slide sideways; bottom nav flush */
-html,body{overflow-x:hidden!important;max-width:100%!important;width:100%;overscroll-behavior-x:none}
+html,body{max-width:100%!important;width:100%;height:auto!important;min-height:100%;overflow-y:auto!important;overflow-x:clip;overscroll-behavior:auto!important;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 *,*::before,*::after{box-sizing:border-box}
 img,svg,video,iframe,table{max-width:100%}
 #app-screen,#auth-screen,.wrap-box,.bottom-nav{max-width:100%!important;overflow-x:clip}
@@ -446,6 +446,16 @@ img,svg,video,iframe,table{max-width:100%}
 .bottom-nav{bottom:0!important;left:0!important;right:0!important;padding-bottom:env(safe-area-inset-bottom,0px)}
 #app-screen{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))!important}
 body{margin:0!important;padding-bottom:0!important}
+</style>
+<style id="amis-scrollfix">
+/* 2026.12.30 scrollfix: vertical drag must always work; horizontal clip only on wrappers */
+html{overflow-y:auto!important;overflow-x:clip;height:auto!important}
+body{overflow-y:auto!important;overflow-x:clip;height:auto!important;min-height:100dvh;overscroll-behavior:auto!important;-webkit-overflow-scrolling:touch;touch-action:pan-y;position:static!important}
+#app-screen{height:auto!important;min-height:100dvh;max-height:none!important;overflow-y:visible!important;overflow-x:clip;touch-action:pan-y}
+#auth-screen{overflow-x:clip}
+.wrap-box,.bottom-nav{overflow-x:clip}
+#amic-splash{pointer-events:none!important}
+.modal-bg{touch-action:pan-y;-webkit-overflow-scrolling:touch}
 </style>
 </head>
 <body>
