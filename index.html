@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#0b4c84">
 <link rel="preconnect" href="https://script.google.com" crossorigin><link rel="dns-prefetch" href="https://script.google.com">
-<meta name="amic-version" content="2026.12.30-features5-icons">
+<meta name="amic-version" content="2026.12.30-features6-crown">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AMIS App">
 <link rel="manifest" href="manifest.json">
@@ -413,7 +413,8 @@ svg [fill]:not([fill="none"]){fill:currentColor!important}
 .set-row-ico{background:#eef4f0!important;color:#14532d!important;box-shadow:none!important;border:1px solid #d7e5db}
 .crown-ico{filter:none!important}
 .fb-react{width:36px;height:36px;display:inline-block;vertical-align:-7px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.28))}
-.gold-crown-badge{display:inline-flex;align-items:center;justify-content:center;font-size:30px;line-height:1;margin:0 0 2px 0;background:none;border:none;box-shadow:none;filter:drop-shadow(0 2px 3px rgba(245,158,11,.55))}
+.gold-crown-badge{display:inline-flex;align-items:center;justify-content:center;font-size:20px;line-height:1;margin:0 2px 0 0;background:none;border:none;box-shadow:none;vertical-align:-4px;filter:drop-shadow(0 2px 3px rgba(245,158,11,.55))}
+.crown-role-row{display:flex;align-items:center;gap:2px}
 #admin-desk .amis-ico{width:22px;height:22px;vertical-align:-5px}
 .isl-tabs .amis-ico{width:20px;height:20px;vertical-align:-4px}
 .isl-tabs .amis-ico-lg{width:26px;height:26px;vertical-align:-7px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
@@ -511,7 +512,7 @@ body{overflow-y:auto!important;overflow-x:clip;height:auto!important;min-height:
     <div class="glass-3d auth-director" style="border:1.5px solid rgba(251,191,36,.6);">
       <div class="flex aic g3">
         <div id="auth-dir-photo" class="avatar" style="width:52px;height:52px;border:2.5px solid #fbbf24;background:#0b4c84;color:#fbbf24;font-size:26px;text-shadow:0 3px 8px rgba(251,191,36,.8);box-shadow:0 6px 18px rgba(251,191,36,.45);"><svg class="amis-ico" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18M4 18l-1-9 5 4 4-7 4 7 5-4-1 9z"/></svg></div>
-        <div><span class="pill" style="background:#fbbf24;color:#062646;"><svg width="22" height="22" viewBox="0 0 24 24" fill="#92400e" stroke="#fff7ed" stroke-width="1" style="vertical-align:-3px"><path d="M3 18h18l-1.5-9L14 13l-2-7-2 7-5.5-4z"/><rect x="3" y="19" width="18" height="2"/></svg> পরিচালনায়</span><div class="t16 eb mt1" style="color:#fff;"><span style="filter:drop-shadow(0 2px 4px rgba(251,191,36,.9));"><svg class="amis-ico" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18M4 18l-1-9 5 4 4-7 4 7 5-4-1 9z"/></svg></span> মোজাম্মেল হক</div></div>
+        <div><span class="pill" style="background:#fbbf24;color:#062646;"><svg width="22" height="22" viewBox="0 0 24 24" fill="#92400e" stroke="#fff7ed" stroke-width="1" style="vertical-align:-3px"><path d="M3 18h18l-1.5-9L14 13l-2-7-2 7-5.5-4z"/><rect x="3" y="19" width="18" height="2"/></svg> পরিচালনায়</span><div class="t16 eb mt1" style="color:#fff;">মোজাম্মেল হক</div></div>
       </div>
       <div class="mt2 pt2 tc auth-dua" style="border-top:1px dashed rgba(251,191,36,.35);">
         <div class="auth-dua-ar" style="font-family:'Amiri',serif;color:#fde68a;" dir="rtl">تَقَبَّلَ اللَّهُ سَعْيَهُ، وَغَفَرَ لَهُ، وَجَزَاهُ خَيْرًا، وَوَفَّقَهُ فِي الدُّنْيَا وَالْآخِرَةِ</div>
@@ -607,8 +608,8 @@ body{overflow-y:auto!important;overflow-x:clip;height:auto!important;min-height:
           <div class="dash-identity">
             <div id="h-photo" class="avatar dash-photo" aria-label="আপনার ছবি"><span>স</span></div>
             <div class="dash-id-txt">
-              <span id="h-crown" class="gold-crown-wrap hidden"><span class="gold-crown-badge" aria-hidden="true">👑</span></span><span id="h-name" class="t18 eb"></span>
-              <span id="h-badge">পদবি: সদস্য</span>
+              <span id="h-name" class="t18 eb"></span>
+              <span id="h-badge"><span>পদবি:</span><span id="h-crown" class="gold-crown-wrap hidden"><span class="gold-crown-badge" aria-hidden="true">👑</span></span><span id="h-desig">সদস্য</span></span>
               <div id="h-meta" class="t11" style="color:#bfdbfe;"></div>
             </div>
           </div>
@@ -1090,7 +1091,7 @@ body{overflow-y:auto!important;overflow-x:clip;height:auto!important;min-height:
 
     <!-- VIEW 10: SETTINGS & ADMIN CONTROL -->
     <section id="view-profile" class="hidden anim flex col g3">
-      <div class="set-profile"><div class="sp-photo" id="sp-photo"><span>স</span></div><div style="min-width:0;"><span id="sp-crown" class="gold-crown-wrap hidden"><span class="gold-crown-badge" aria-hidden="true">👑</span></span><div class="sp-name" id="sp-name">আমার অ্যাকাউন্ট</div><div class="sp-role" id="sp-role">সদস্য</div><div class="sp-meta" id="sp-meta">আল মিসবাহ ইসলামিক সোসাইটি (AMIS)</div></div></div>
+      <div class="set-profile"><div class="sp-photo" id="sp-photo"><span>স</span></div><div style="min-width:0;"><div class="sp-name" id="sp-name">আমার অ্যাকাউন্ট</div><div class="crown-role-row"><span id="sp-crown" class="gold-crown-wrap hidden"><span class="gold-crown-badge" aria-hidden="true">👑</span></span><div class="sp-role" id="sp-role">সদস্য</div></div><div class="sp-meta" id="sp-meta">আল মিসবাহ ইসলামিক সোসাইটি (AMIS)</div></div></div>
       <div class="card-3d flex col g2 set-contact" style="border-top:4px solid #22c55e;">
         <h3 class="t16 eb navy"><svg class="amis-ico" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg> যোগাযোগ করুন</h3>
         <p class="t12 mut">পরিচালক মোজাম্মেল হক — WhatsApp: <b class="green">01855748441</b></p>
@@ -1927,7 +1928,7 @@ function renderApp() {
   const _dname = _pick(_me.Name,_me.name,_me.FullName,currentUser.Name,currentUser.name,currentUser.FullName,(isAdmin && appData.publicInfo ? appData.publicInfo.adminName : "")) || (isSuperDirector() ? "মোজাম্মেল হক" : "সদস্য");
   const _desig = (isSuperDirector() || isAdmin) ? "পরিচালক" : ((_pick(_me.Designation,_me.designation,currentUser.Designation,currentUser.designation) || "সদস্য").replace(/👑/g,"").trim() || "সদস্য");
   $("h-name").textContent = _dname;
-  $("h-badge").textContent = "পদবি: " + _desig; const _hc=$("h-crown"); if(_hc)_hc.classList.toggle("hidden",!isSuperDirector()); const _sc=$("sp-crown"); if(_sc)_sc.classList.toggle("hidden",!isSuperDirector());
+  const _hd=$("h-desig"); if(_hd)_hd.textContent=_desig; const _hc=$("h-crown"); if(_hc)_hc.classList.toggle("hidden",!isSuperDirector()); const _sc=$("sp-crown"); if(_sc)_sc.classList.toggle("hidden",!isSuperDirector());
   let _photo = _pick(_me.PhotoURL,_me.Photo,_me.photoUrl,_me.photo,_me.ImageURL,currentUser.PhotoURL,currentUser.Photo,currentUser.photoUrl,currentUser.photo, ((isSuperDirector() || isAdmin) && appData.publicInfo ? appData.publicInfo.adminPhotoUrl : ""));
   const _dm = _photo.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?[^"']*id=)([\w-]{10,})/); if (_dm) _photo = "https://drive.google.com/thumbnail?id=" + _dm[1] + "&sz=w400";
   $("h-photo").innerHTML = `<span>${esc(_dname.slice(0, 1))}</span>` + (_photo ? `<img src="${esc(_photo)}" alt="${esc(_dname)}" referrerpolicy="no-referrer" onerror="this.remove()">` : "");
