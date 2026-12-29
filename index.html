@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#0b4c84">
 <link rel="preconnect" href="https://script.google.com" crossorigin><link rel="dns-prefetch" href="https://script.google.com">
-<meta name="amic-version" content="2026.12.30-features8-scroll2">
+<meta name="amic-version" content="2026.12.30-features9">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -5549,10 +5549,20 @@ pollToggle();
 })();
 </script>
 <style id="amis-features-css">
-.feat-box{background:linear-gradient(180deg,#f0fdf4,#fffbeb);border:1.5px solid #bbf7d0;border-radius:16px;padding:14px;max-width:100%;box-sizing:border-box;margin-bottom:12px}
-.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-@media(max-width:420px){.feat-grid{grid-template-columns:1fr 1fr}}
-.feat-btn{border:1.5px solid #cbd5e1;background:#fff;border-radius:12px;padding:12px 8px;font-family:inherit;font-weight:800;color:#14532d;cursor:pointer;font-size:13px;max-width:100%}
+.feat-box{background:linear-gradient(160deg,#ecfdf5,#fff 55%,#fffbeb);border:1.5px solid #a7f3d0;border-radius:22px;padding:16px 14px;max-width:100%;box-sizing:border-box;margin-bottom:12px;box-shadow:0 12px 28px rgba(20,83,45,.12)}
+.svc-head{text-align:center;margin-bottom:14px}
+.svc-head .svc-title{font-size:19px;font-weight:900;color:#14532d;letter-spacing:.2px}
+.svc-head .svc-sub{font-size:11.5px;color:#78716c;margin-top:3px;font-weight:600}
+.svc-head .svc-line{width:64px;height:3px;border-radius:99px;margin:9px auto 0;background:linear-gradient(90deg,#059669,#f59e0b)}
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.svc-card{display:flex;align-items:center;gap:10px;text-align:left;background:#fff;border:1px solid #e7e5e4;border-radius:18px;padding:12px 11px;font-family:inherit;cursor:pointer;max-width:100%;box-sizing:border-box;box-shadow:0 5px 14px rgba(15,23,42,.08);transition:transform .15s,box-shadow .15s}
+.svc-card:active{transform:scale(.97)}
+.svc-card.on{border-color:#d97706;background:linear-gradient(160deg,#fffbeb,#fef3c7);box-shadow:0 8px 20px rgba(217,119,6,.22)}
+.svc-ic{flex:0 0 auto;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;box-shadow:0 6px 14px rgba(15,23,42,.22),inset 0 2px 4px rgba(255,255,255,.45)}
+.svc-tx{min-width:0}
+.svc-tt{display:block;font-size:13.5px;font-weight:900;color:#1c1917;line-height:1.35}
+.svc-st{display:block;font-size:10.5px;font-weight:600;color:#78716c;line-height:1.4;margin-top:2px}
+.feat-btn{border:1.5px solid #cbd5e1;background:#fff;border-radius:14px;padding:12px 8px;font-family:inherit;font-weight:800;color:#14532d;cursor:pointer;font-size:13px;max-width:100%;box-shadow:0 4px 10px rgba(15,23,42,.07)}
 .feat-btn.on{border-color:#d97706;background:#fef3c7}
 .feat-sec{margin-top:12px;max-width:100%;box-sizing:border-box}
 .feat-row{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px;margin:7px 0;max-width:100%;box-sizing:border-box;word-break:break-word}
@@ -5691,12 +5701,12 @@ window.renderFeatures=function(keep){
  var host=document.getElementById("features-hub");
  if(!host){var meet=document.getElementById("meet-card");if(!meet)return;
   host=document.createElement("div");host.id="features-hub";meet.parentNode.insertBefore(host,meet);}
- var btns=[["receipts","🧾 আমার রশিদ"],["dues","⏰ বকেয়া মনে করানো"],["monthly","📊 মাসিক রিপোর্ট"],["dates","🎂 জন্মদিন ও বার্ষিকী"],["emergency","🚨 জরুরি ও রক্ত"],["decisions","📌 সভার সিদ্ধান্ত"],["gallery","🖼️ সদস্যদের গ্যালারি"],["dua","🤲 দোয়ার আবেদন"],["zakat","🕌 যাকাত হিসাব"],["prayrem","🔔 নামাজের রিমাইন্ডার"],["memcard","🪪 আমার সদস্য কার্ড"],["expense","🧾 খরচের রশিদ জমা"]];
+ var btns=[["receipts","🧾","আমার রশিদ","জমার রশিদ ও PDF","linear-gradient(135deg,#059669,#047857)"],["dues","⏰","বকেয়া মনে করানো","বকেয়া দেখুন ও জানান","linear-gradient(135deg,#f59e0b,#d97706)"],["monthly","📊","মাসিক রিপোর্ট","আয়-ব্যয়ের হিসাব","linear-gradient(135deg,#2563eb,#1d4ed8)"],["dates","🎂","জন্মদিন ও বার্ষিকী","আসন্ন শুভ দিনগুলো","linear-gradient(135deg,#ec4899,#be185d)"],["emergency","🚨","জরুরি ও রক্ত","রক্তের গ্রুপ ও জরুরি কল","linear-gradient(135deg,#ef4444,#b91c1c)"],["decisions","📌","সভার সিদ্ধান্ত","সভায় নেওয়া সিদ্ধান্ত","linear-gradient(135deg,#7c3aed,#5b21b6)"],["gallery","🖼️","সদস্যদের গ্যালারি","সবার ছবি একসাথে","linear-gradient(135deg,#06b6d4,#0e7490)"],["dua","🤲","দোয়ার আবেদন","দোয়া চান, আমিন বলুন","linear-gradient(135deg,#10b981,#065f46)"],["zakat","🕌","যাকাত হিসাব","সহজে যাকাত বের করুন","linear-gradient(135deg,#0f766e,#134e4a)"],["prayrem","🔔","নামাজের রিমাইন্ডার","ওয়াক্তের আগে মনে করিয়ে দেবে","linear-gradient(135deg,#f97316,#c2410c)"],["memcard","🪪","আমার সদস্য কার্ড","পরিচয় ও বকেয়ার অবস্থা","linear-gradient(135deg,#b45309,#92400e)"],["expense","🧾","খরচের রশিদ জমা","রশিদের ছবি পাঠান","linear-gradient(135deg,#475569,#1e293b)"]];
  var body="";
  if(sec==="receipts")body=receiptsHtml();else if(sec==="dues")body=duesHtml();else if(sec==="monthly")body=monthlyHtml();
  else if(sec==="dates")body=datesHtml();else if(sec==="emergency")body=emergencyHtml(keep);else if(sec==="decisions")body=decisionsHtml();else if(window.feat2Html)body=window.feat2Html(sec);
- host.innerHTML='<div class="feat-box"><div class="t14 eb" style="color:#14532d;margin-bottom:8px">✨ নতুন সুবিধা</div>'
-  +'<div class="feat-grid">'+btns.map(function(b){return '<button class="feat-btn'+(sec===b[0]?" on":"")+'" onclick="featToggle(\''+b[0]+'\')">'+b[1]+'</button>'}).join("")+'</div>'
+ host.innerHTML='<div class="feat-box"><div class="svc-head"><div class="svc-title">🌿 সদস্য সেবা কেন্দ্র</div><div class="svc-sub">আপনার সব সেবা এক জায়গায়</div><div class="svc-line"></div></div>'
+  +'<div class="feat-grid">'+btns.map(function(b){return '<button class="svc-card'+(sec===b[0]?" on":"")+'" onclick="featToggle(\''+b[0]+'\')"><span class="svc-ic" style="background:'+b[4]+'">'+b[1]+'</span><span class="svc-tx"><span class="svc-tt">'+b[2]+'</span><span class="svc-st">'+b[3]+'</span></span></button>'}).join("")+'</div>'
   +(body?'<div class="feat-sec">'+body+'</div>':"")+'</div>';
  if(keep){var q=document.getElementById("feat-q");if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}}
 };
