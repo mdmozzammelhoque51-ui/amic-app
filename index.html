@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#0b4c84">
 <link rel="preconnect" href="https://script.google.com" crossorigin><link rel="dns-prefetch" href="https://script.google.com">
-<meta name="amic-version" content="2026.12.30-features7">
+<meta name="amic-version" content="2026.12.30-features8-scroll2">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AMIS App">
 <link rel="manifest" href="manifest.json">
@@ -20,7 +23,7 @@
 <style>
 :root{--navy-d:#041e38;--navy:#0b4c84;--navy-l:#1565c0;--gold:#d97706;--gold-b:#fbbf24;--red:#b91c1c;--green:#15803d;--bg:#eef2f7;--card:#ffffff;--txt:#0f172a;--mut:#475569;--bdr:#dbe3ee;}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
-body{font-family:'Noto Sans Bengali',system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.55;font-variant-numeric:tabular-nums;overflow-x:hidden;}
+body{font-family:'Noto Sans Bengali',system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.55;font-variant-numeric:tabular-nums;}
 button,input,select,textarea{font-family:inherit;}
 button{cursor:pointer;border:none;background:none;}
 input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:14px;font-weight:500;background:#fff;color:var(--txt);outline:none;transition:.18s;}
@@ -133,7 +136,7 @@ body.loc-search-active .float-dock,body:has(#loc-search:focus) .float-dock,body:
 @page{size:A4;margin:12mm}@media print{body *{visibility:hidden!important;}#report-print{font-size:12px;color:#000}#report-print table{width:100%;border-collapse:collapse}#report-print th,#report-print td{border:1px solid #94a3b8;padding:5px 7px;text-align:left}#report-print th{background:#e2e8f0}.print-me,.print-me *{visibility:visible!important;}.print-me{position:fixed!important;left:0!important;top:0!important;width:100%!important;max-width:100%!important;margin:0!important;box-shadow:none!important;}.no-print{display:none!important;}}
 details.card-3d>summary{cursor:pointer;font-weight:800;color:var(--navy);list-style:none}details.card-3d>summary::-webkit-details-marker{display:none}details.card-3d>summary:after{content:" ▾";float:left}html,body{overscroll-behavior-y:auto}@keyframes pulseGlow{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
 /* ===== AMIS login one-page fit: clock pill -> dua/Ameen, no scroll/cut ===== */
-#auth-screen{height:100vh;height:100svh;height:100dvh;width:100%;max-width:100vw;overflow:hidden;overscroll-behavior:auto;padding:clamp(4px,1dvh,10px) clamp(8px,3.5vw,14px) calc(clamp(4px,1dvh,10px) + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:center;box-sizing:border-box;}
+#auth-screen{min-height:100vh;min-height:100svh;min-height:100dvh;width:100%;max-width:100vw;overflow:visible;overscroll-behavior:auto;padding:clamp(4px,1dvh,10px) clamp(8px,3.5vw,14px) calc(clamp(4px,1dvh,10px) + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:center;box-sizing:border-box;}
 #auth-screen .auth-wrap{width:100%;max-width:min(435px,100%);height:auto;min-height:min(100%,900px);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(3px,.9dvh,9px);box-sizing:border-box;}
 #auth-screen .auth-wrap>*{flex:0 1 auto;min-height:0;min-width:0;margin-bottom:0!important;}
 #auth-screen .auth-clock-pill{padding:clamp(3px,.7dvh,7px) 10px!important;font-size:clamp(10px,1.7dvh,11.5px)!important;line-height:1.3;text-align:center;overflow-wrap:anywhere;}
@@ -438,38 +441,29 @@ svg [fill]:not([fill="none"]){fill:currentColor!important}
 #ring-inc{stroke:#38bdf8!important}#ring-inv{stroke:#fbbf24!important}#ring-exp{stroke:#f43f5e!important}
 
 </style>
-<style id="amis-mobilefix1">
-/* 2026.12.30 mobilefix: page must not slide sideways; bottom nav flush */
-html,body{max-width:100%!important;width:100%;height:auto!important;min-height:100%;overflow-y:auto!important;overflow-x:clip;overscroll-behavior:auto!important;-webkit-overflow-scrolling:touch;touch-action:pan-y}
-*,*::before,*::after{box-sizing:border-box}
+<style id="amis-scroll2">
+/* 2026.12.30 scroll2: html/body সম্পূর্ণ স্বাভাবিক flow — কোনো overflow/touch-action নেই, যাতে মোবাইলে টান দিয়ে স্ক্রল সবসময় হয়। পাশে সরে যাওয়া আটকানো শুধু ভিতরের wrapper-এ। */
+html,body{height:auto!important;min-height:0!important;overflow:visible!important;position:static!important;touch-action:auto!important;overscroll-behavior:auto!important;-webkit-overflow-scrolling:touch}
+#app-screen{position:static!important;display:block;height:auto!important;min-height:0!important;max-height:none!important;overflow-x:clip;overflow-y:visible!important;touch-action:auto!important;padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))!important}
+#app-screen.hidden{display:none!important}
+.wrap-box{overflow-x:clip}
 img,svg,video,iframe,table{max-width:100%}
-#app-screen,#auth-screen,.wrap-box,.bottom-nav{max-width:100%!important;overflow-x:clip}
 .notice-bar{overflow:hidden!important;max-width:100%}
-.marq{max-width:none}
 .bottom-nav{bottom:0!important;left:0!important;right:0!important;padding-bottom:env(safe-area-inset-bottom,0px)}
-#app-screen{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))!important}
 body{margin:0!important;padding-bottom:0!important}
-</style>
-<style id="amis-scrollfix">
-/* 2026.12.30 scrollfix: vertical drag must always work; horizontal clip only on wrappers */
-html{overflow-y:auto!important;overflow-x:clip;height:auto!important}
-body{overflow-y:auto!important;overflow-x:clip;height:auto!important;min-height:100dvh;overscroll-behavior:auto!important;-webkit-overflow-scrolling:touch;touch-action:pan-y;position:static!important}
-#app-screen{height:auto!important;min-height:100dvh;max-height:none!important;overflow-y:visible!important;overflow-x:clip;touch-action:pan-y}
-#auth-screen{overflow-x:clip}
-.wrap-box,.bottom-nav{overflow-x:clip}
 #amic-splash{pointer-events:none!important}
-.modal-bg{touch-action:pan-y;-webkit-overflow-scrolling:touch}
+.modal-bg{touch-action:auto;-webkit-overflow-scrolling:touch}
 </style>
 <style id="amis-features7">.auth-card h2 svg,.auth-card h2 .amis-ico,.auth-card button[type="submit"] svg,.auth-card button[type="submit"] .amis-ico{display:none!important}</style>
 </head>
 <body>
-<div id="amic-splash" style="position:fixed;inset:0;z-index:99999;background:linear-gradient(160deg,#062646,#0b4c84);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .6s ease,visibility .6s">
+<div id="amic-splash" style="pointer-events:none;position:fixed;inset:0;z-index:99999;background:linear-gradient(160deg,#062646,#0b4c84);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .6s ease,visibility .6s">
 <img src="logo.png" alt="AMIS" style="width:170px;height:170px;object-fit:contain;border-radius:28px;background:#fff;padding:14px;box-sizing:border-box;box-shadow:0 0 0 0 rgba(255,201,60,.55);animation:amicPop 1.1s cubic-bezier(.2,1.4,.4,1) both,amicRing 1.6s ease-out .35s both">
 <div style="color:#fff;font-size:26px;font-weight:700;letter-spacing:.5px;animation:amicUp .8s ease .35s both">আল মিসবাহ ইসলামিক সোসাইটি</div>
 <div style="width:180px;height:5px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden"><div style="height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ffc93c,#ff8a3c);animation:amicBar 1.7s ease .2s both"></div></div>
 <style>@keyframes amicPop{from{transform:scale(.4) rotate(-10deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}@keyframes amicRing{from{box-shadow:0 0 0 0 rgba(255,201,60,.55)}to{box-shadow:0 0 0 46px rgba(255,201,60,0)}}@keyframes amicUp{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}@keyframes amicBar{from{width:0}to{width:100%}}</style>
 </div>
-<script>setTimeout(function(){var e=document.getElementById('amic-splash');if(e){e.style.opacity='0';e.style.visibility='hidden';setTimeout(function(){e.remove()},700)}},2100)</script>
+<script>setTimeout(function(){var e=document.getElementById('amic-splash');if(e){e.style.opacity='0';e.style.visibility='hidden';setTimeout(function(){e.remove()},700)}},1600)</script>
 
 
 <div id="loader" class="loader-bg hidden"><div class="spinner"></div><p id="l-txt" class="mt3 t14" style="color:#fde68a;">অপেক্ষা করুন...</p></div>
@@ -1702,22 +1696,26 @@ function amicApplyUpdate(tag){ if(_amicReloading) return; try{ if(sessionStorage
 async function amicCheckUpdate(){ if(_amicChecking || _amicReloading || navigator.onLine===false) return; _amicChecking=true;
   try{ const r = await fetch(location.pathname, {method:"HEAD", cache:"no-store"});
     if(r.ok){ const etag = r.headers.get("etag")||r.headers.get("last-modified")||"";
-      if(etag && _amicEtag && etag!==_amicEtag){
-        // changed on server: one full fetch to read the new version tag
+      if(!_amicEtag || (etag && etag!==_amicEtag)){
+        // first check too: stale cached page must compare version, not just store etag
         try{ const r2 = await fetch(location.pathname+"?amic_check="+Date.now(), {cache:"no-store"});
           const html = await r2.text(); const m = html.match(/name="amic-version" content="([^"]+)"/); const ver = m?m[1]:"";
-          if(ver && ver!==AMIC_VERSION) amicApplyUpdate(ver); else _amicEtag=etag;
-        }catch(e){ _amicEtag=etag; }
-      } else if(etag) _amicEtag=etag; }
+          if(ver && ver!==AMIC_VERSION) amicApplyUpdate(ver); else _amicEtag=etag||"checked";
+        }catch(e){ _amicEtag=etag||"checked"; }
+      } }
   }catch(e){} _amicChecking=false; }
+/* scroll2: পুরোনো service worker ক্যাশ থেকে পুরোনো index.html দিচ্ছিল বলে আপডেট/স্ক্রল-ফিক্স ফোনে পৌঁছাচ্ছিল না।
+   SW সম্পূর্ণ বন্ধ: সব registration unregister + সব cache মুছে ফেলা (version প্রতি একবার)। */
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("sw.js?v="+encodeURIComponent(AMIC_VERSION), {updateViaCache:"none"}).then(reg=>{
-    reg.update().catch(()=>{}); setInterval(()=>reg.update().catch(()=>{}),60000);
-    reg.addEventListener("updatefound",()=>{ const w=reg.installing; if(w) w.addEventListener("statechange",()=>{ if(w.state==="installed" && navigator.serviceWorker.controller) w.postMessage("SKIP_WAITING"); }); });
-  }).catch(()=>{});
-  let _swReloaded=false; navigator.serviceWorker.addEventListener("controllerchange",()=>{ if(_swReloaded) return; _swReloaded=true; amicCheckUpdate(); });
+  try{
+    if(localStorage.getItem("amic_sw_killed_for")!==AMIC_VERSION){
+      navigator.serviceWorker.getRegistrations().then(regs=>{ regs.forEach(r=>r.unregister().catch(()=>{})); }).catch(()=>{});
+      if(window.caches && caches.keys) caches.keys().then(keys=>{ keys.forEach(k=>caches.delete(k).catch(()=>{})); }).catch(()=>{});
+      localStorage.setItem("amic_sw_killed_for",AMIC_VERSION);
+    }
+  }catch(e){}
 }
-setTimeout(amicCheckUpdate, 15000); setInterval(amicCheckUpdate, 60000);
+setTimeout(amicCheckUpdate, 3000); setInterval(amicCheckUpdate, 60000);
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden) amicCheckUpdate(); });
 window.addEventListener("online", amicCheckUpdate);
 if(!window.matchMedia("(display-mode: standalone)").matches && !localStorage.getItem("amicInstalled")){$("install-banner").classList.remove("hidden");} window.addEventListener("appinstalled",()=>{localStorage.setItem("amicInstalled","1");$("install-banner").classList.add("hidden");}); window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; $("install-banner").classList.remove("hidden"); });
