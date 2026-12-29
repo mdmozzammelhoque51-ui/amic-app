@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#0b4c84">
 <link rel="preconnect" href="https://script.google.com" crossorigin><link rel="dns-prefetch" href="https://script.google.com">
-<meta name="amic-version" content="2026.12.30-features6-crown">
+<meta name="amic-version" content="2026.12.30-features7">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AMIS App">
 <link rel="manifest" href="manifest.json">
@@ -460,6 +460,7 @@ body{overflow-y:auto!important;overflow-x:clip;height:auto!important;min-height:
 #amic-splash{pointer-events:none!important}
 .modal-bg{touch-action:pan-y;-webkit-overflow-scrolling:touch}
 </style>
+<style id="amis-features7">.auth-card h2 svg,.auth-card h2 .amis-ico,.auth-card button[type="submit"] svg,.auth-card button[type="submit"] .amis-ico{display:none!important}</style>
 </head>
 <body>
 <div id="amic-splash" style="position:fixed;inset:0;z-index:99999;background:linear-gradient(160deg,#062646,#0b4c84);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .6s ease,visibility .6s">
@@ -1770,7 +1771,7 @@ async function submitLogin(e) {
   /* পাসওয়ার্ড দিয়ে লগইনে সার্ভার যাচাইয়ের আগে ক্যাশ ড্যাশবোর্ড দেখানো হয় না —
      ভুল পাসওয়ার্ডে অন্যের হিসাব ঝলক দেখা যাবে না। দ্রুত খোলা শুধু আগের
      বৈধ সেশনে অ্যাপ আবার খুললে (পাসওয়ার্ড ছাড়া) থাকে। */
-  if(btn){ btn.disabled=true; btn.innerHTML="⏳ লগইন হচ্ছে..."; }
+  if(btn){ btn.disabled=true; btn.innerHTML="লগইন হচ্ছে..."; }
   try {
     let res; try { res = await api({ action: "login", whatsapp: phone, password: pass }); } catch(e1) { await new Promise(r=>setTimeout(r,300)); res = await api({ action: "login", whatsapp: phone, password: pass }); }
     hideLoad(); if (!res.ok) { if(optimistic) doLogout(); return toast(res.error, true); }
