@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#0b4c84">
 <link rel="preconnect" href="https://script.google.com" crossorigin><link rel="dns-prefetch" href="https://script.google.com">
-<meta name="amic-version" content="2026.12.30-mobilefix2">
+<meta name="amic-version" content="2026.12.30-poll-meet1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AMIS App">
 <link rel="manifest" href="manifest.json">
@@ -715,6 +715,7 @@ body{margin:0!important;padding-bottom:0!important}
         <a href="tel:+8801855748441" class="tile" style="text-decoration:none;"><div class="tile-ico" style="background:linear-gradient(135deg,#dcfce7,#f0fdf4);"><svg width="24" height="24" viewBox="0 0 24 24" fill="#16a34a"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></div><span class="tile-txt">পরিচালককে কল</span></a>
       </div>
 
+      <div id="meet-card"></div>
       <div id="notif-board" class="card-3d" style="border-top:4px solid #f59e0b;">
         <div class="flex aic jcb mb2"><h3 class="t14 eb navy"><svg class="amis-ico" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg> নোটিফিকেশন বোর্ড</h3><span id="notif-badge" class="pill hidden" style="background:#dc2626;color:#fff;"></span></div>
         <div id="notif-list" class="flex col g2"></div>
@@ -1036,6 +1037,15 @@ body{margin:0!important;padding-bottom:0!important}
           <select id="cm-type"><option value="JOB"><svg class="amis-ico" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg> চাকরির প্রয়োজন / নিয়োগ বিজ্ঞপ্তি</option><option value="GREETING"><svg class="amis-ico" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21 8 10l6 6z"/><path d="M14 4l.5 2M19 6l-2 .5M17 11l2-.5"/></svg> বিবাহ বার্ষিকী / বিশেষ শুভেচ্ছা</option><option value="AD"><svg class="amis-ico" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 14-5v12L3 13z"/><path d="M7 13v6a2 2 0 0 0 4 0v-4.5"/></svg> ব্যবসা / সাধারণ বিজ্ঞাপন</option><option value="POLL"><svg class="amis-ico" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v8H4z"/><path d="M8 12V5h8v7M10 8.5l1.5 1.5L15 6.5"/></svg>️ সদস্য মতামত জরিপ (ভোট)</option><option value="HELP_REQUEST"><svg class="amis-ico" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 21v-6a5 5 0 0 1 5-5 5 5 0 0 1 5 5v6"/><path d="M7 21h10"/></svg> গোপন কর্জে হাসানা / সাহায্য আবেদন</option><option id="cm-opt-talk" value="COMMITTEE_TALK" class="hidden"><svg class="amis-ico" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 12 3.5 3.5a2 2 0 0 0 3 0L18 12"/><path d="M3 8l4-3 5 4 5-4 4 3-3 4"/></svg> কমিটির গোপন পরামর্শ বোর্ড</option></select>
           <input type="text" id="cm-title" required placeholder="শিরোনাম লিখুন...">
           <textarea id="cm-body" rows="2" placeholder="বিস্তারিত বিবরণ লিখুন..."></textarea>
+          <div id="poll-builder" class="hidden" style="background:linear-gradient(180deg,#ecfdf5,#fffbeb);border:1.5px solid #a7f3d0;border-radius:14px;padding:12px;">
+            <div class="t13 eb" style="color:#14532d;">🗳️ পোল সাজান</div>
+            <label class="lbl">আলোচনার পয়েন্ট (প্রতি লাইনে একটি, ঐচ্ছিক)</label>
+            <textarea id="poll-points" rows="3" placeholder="১. প্রথম পয়েন্ট&#10;২. দ্বিতীয় পয়েন্ট"></textarea>
+            <label class="lbl">ভোটের অপশন (কমপক্ষে ২টি)</label>
+            <div id="poll-opts" class="flex col g1"></div>
+            <button type="button" class="btn bsm b-soft mt1" onclick="pollAddOptField()">＋ আরেকটি অপশন</button>
+            <label class="flex aic g1 t12 mt1" style="cursor:pointer;"><input type="checkbox" id="poll-allow-add" checked style="width:auto;"> সদস্যরা চাইলে নতুন অপশন যোগ করতে পারবেন</label>
+          </div>
           <div class="grid c2 mc1 g2"><input type="tel" id="cm-ph" placeholder="যোগাযোগের নম্বর (ঐচ্ছিক)"><input type="url" id="cm-url" placeholder="লিংক URL (ঐচ্ছিক)"></div>
           <div><label class="lbl">ছবি যুক্ত করুন (ঐচ্ছিক)</label><input type="file" id="cm-img" accept="image/*" onchange="readImg(event,b=>cmPhoto=b,800)" style="padding:6px;"></div>
           <button type="submit" class="btn b-navy bsm w100">পোস্ট পাঠান</button>
@@ -3648,7 +3658,7 @@ function renderPostCard(c, compact = false, isNew = false) {
   const tags = { NOTICE:"🔔 নোটিশ", JOB:"🔴 চাকরি / জরুরি", GREETING:"🎉 শুভেচ্ছা", AD:"📣 বিজ্ঞাপন", POLL:"🗳️ ভোট", HELP_REQUEST:"🤲 গোপন সাহায্য", COMMITTEE_TALK:"🤝 কমিটি পরামর্শ" };
   let cmtsAll = []; try { cmtsAll = JSON.parse(c.CommentsJSON || "[]"); } catch (e) {}
   if(!Array.isArray(cmtsAll)) cmtsAll=[];
-  const cmts=cmtsAll.filter(m=>!/^__AMIC_(REACTION|NOTICE_META)__:/.test(String((m&&m.text)||"")));
+  const cmts=cmtsAll.filter(m=>!/^__AMIC_(REACTION|NOTICE_META|POLL_VOTE|POLL_OPTION|POLL|MEET)__:/.test(String((m&&m.text)||"")));
   const cleanBody=noticeBodyClean(c.Body); const mine=myReaction(c,cmtsAll);
   const counts=postReactions(c,cmtsAll);
   const photo=postPhotoUrl(c);
@@ -5322,6 +5332,208 @@ function run(){swap(document.body)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 var pending=false;
 new MutationObserver(function(){if(pending)return;pending=true;requestAnimationFrame(function(){pending=false;run()})}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+})();
+</script>
+
+<style id="amis-poll-meet-css">
+.poll-box{background:linear-gradient(180deg,#f0fdf4,#fffbeb);border:1.5px solid #bbf7d0;border-radius:16px;padding:14px;max-width:100%;box-sizing:border-box}
+.poll-points{margin:6px 0 10px;padding-left:20px;font-size:13px;line-height:1.7;color:#334155}
+.poll-opt{position:relative;display:block;width:100%;text-align:left;border:1.5px solid #cbd5e1;background:#fff;border-radius:12px;padding:10px 12px;margin:7px 0;cursor:pointer;overflow:hidden;box-sizing:border-box;font-family:inherit}
+.poll-opt .fill{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#bbf7d0,#fde68a);opacity:.85;transition:width .5s ease}
+.poll-opt.mine{border-color:#d97706;outline:2px solid #f59e0b}
+.poll-opt .row{position:relative;display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px;font-weight:700;color:#14532d}
+.poll-voters{position:relative;font-size:11px;color:#475569;margin-top:4px;line-height:1.6;word-break:break-word}
+.meet-box{background:linear-gradient(135deg,#14532d,#0f766e 60%,#b45309);color:#fff;border-radius:16px;padding:16px;margin-bottom:12px;max-width:100%;box-sizing:border-box;box-shadow:0 8px 20px rgba(20,83,45,.25)}
+.meet-join{display:inline-block;background:#fff;color:#14532d;font-weight:800;border-radius:999px;padding:10px 22px;text-decoration:none;font-size:14px}
+</style>
+<script id="amis-poll-meet">
+(function(){
+function cmtsOf(c){try{var a=JSON.parse(c.CommentsJSON||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+function pollData(c){var m=String(c.Body||"").match(/__AMIC_POLL__:(\{.*\})/);if(!m)return null;try{return JSON.parse(m[1])}catch(e){return null}}
+window.pollPct=function(n,total){return total?Math.round(n*100/total):0};
+function pollState(c){
+  var d=pollData(c); if(!d)return null;
+  var opts=(d.options||[]).slice(), seen={}; opts.forEach(function(o){seen[o.id]=1});
+  var votes={}, order=[];
+  cmtsOf(c).forEach(function(m){
+    var t=String((m&&m.text)||"");
+    var om=t.match(/^__AMIC_POLL_OPTION__:(\{.*\})$/);
+    if(om){try{var o=JSON.parse(om[1]);if(o.id&&o.text&&!seen[o.id]){seen[o.id]=1;opts.push(o)}}catch(e){}}
+    var vm=t.match(/^__AMIC_POLL_VOTE__:([A-Za-z0-9_-]+)$/);
+    if(vm){var k=String((m.phone||m.author||"")).replace(/\D/g,"").slice(-11)||String(m.author||"").trim();
+      if(k){if(!votes[k])order.push(k);votes[k]={opt:vm[1],name:String(m.author||"সদস্য")}}}
+  });
+  var byOpt={}; opts.forEach(function(o){byOpt[o.id]=[]});
+  order.forEach(function(k){var v=votes[k]; if(byOpt[v.opt])byOpt[v.opt].push(v.name)});
+  var total=Object.keys(byOpt).reduce(function(a,id){return a+byOpt[id].length},0);
+  var meKey=String((currentUser&&currentUser.WhatsApp)||"").replace(/\D/g,"").slice(-11)||String((currentUser&&currentUser.Name)||"").trim();
+  return {d:d,opts:opts,byOpt:byOpt,total:total,myOpt:(votes[meKey]||{}).opt||""};
+}
+function pollHtml(c){
+  var st=pollState(c); if(!st)return "";
+  var pts=(st.d.points||[]).filter(Boolean);
+  var h='<div class="poll-box"><div class="t13 eb" style="color:#14532d;">🗳️ মতামত জরিপ</div>';
+  if(pts.length)h+='<ol class="poll-points">'+pts.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ol>";
+  h+=st.opts.map(function(o){
+    var voters=st.byOpt[o.id]||[], pct=pollPct(voters.length,st.total), mine=st.myOpt===o.id;
+    return '<button type="button" class="poll-opt'+(mine?" mine":"")+'" onclick="pollVote(\''+esc(c.ID)+'\',\''+esc(o.id)+'\')" aria-pressed="'+mine+'">'
+      +'<span class="fill" style="width:'+pct+'%"></span>'
+      +'<span class="row"><span>'+(mine?"✅ ":"○ ")+esc(o.text)+'</span><span>'+bn(pct)+'% • '+bn(voters.length)+' ভোট</span></span>'
+      +(voters.length?'<span class="poll-voters">👥 '+voters.map(esc).join(", ")+"</span>":"")
+      +"</button>";
+  }).join("");
+  h+='<div class="t11" style="color:#475569;margin-top:6px;">মোট ভোট দিয়েছেন: <b>'+bn(st.total)+' জন</b>'+(st.myOpt?" • আপনার ভোট দেওয়া আছে, বদলাতে অন্য অপশনে চাপ দিন":" • ভোট দিতে অপশনে চাপ দিন")+"</div>";
+  if(st.d.allowAdd)h+='<div class="flex g1 mt1"><input type="text" id="poll-new-'+esc(c.ID)+'" placeholder="নতুন অপশন লিখুন..." style="flex:1;min-width:0;"><button type="button" class="btn bsm b-green" onclick="pollAddOption(\''+esc(c.ID)+'\')">যোগ করুন</button></div>';
+  return h+"</div>";
+}
+function findPost(id){return (appData.community||[]).find(function(x){return String(x.ID)===String(id)})}
+function refreshPollViews(){try{renderCommunity()}catch(e){} try{renderNotifBoard((appData.community||[]).filter(function(c){return c.Type==="NOTICE"&&c.Status==="ACTIVE"}))}catch(e){}}
+function pushLocal(c,text){var a=cmtsOf(c);a.push({author:currentUser.Name,phone:currentUser.WhatsApp,text:text,at:Date.now()});c.CommentsJSON=JSON.stringify(a)}
+window.pollVote=async function(id,opt){
+  var c=findPost(id); if(!c)return;
+  pushLocal(c,"__AMIC_POLL_VOTE__:"+opt); refreshPollViews();
+  var r=await api({action:"voteOrCommentPost",authPhone:currentUser.WhatsApp,authToken:authToken,id:id,comment:"__AMIC_POLL_VOTE__:"+opt});
+  if(!r.ok)toast(r.error||"ভোট সেভ হয়নি, আবার চাপ দিন",true); else setTimeout(function(){syncLive(false)},4000);
+};
+window.pollAddOption=async function(id){
+  var inp=document.getElementById("poll-new-"+id), txt=(inp&&inp.value||"").trim(); if(!txt)return toast("অপশন লিখুন",true);
+  var c=findPost(id); if(!c)return;
+  var oid="o"+Date.now().toString(36);
+  var marker="__AMIC_POLL_OPTION__:"+JSON.stringify({id:oid,text:txt});
+  pushLocal(c,marker); pushLocal(c,"__AMIC_POLL_VOTE__:"+oid); refreshPollViews();
+  var r=await api({action:"voteOrCommentPost",authPhone:currentUser.WhatsApp,authToken:authToken,id:id,comment:marker});
+  if(r.ok)r=await api({action:"voteOrCommentPost",authPhone:currentUser.WhatsApp,authToken:authToken,id:id,comment:"__AMIC_POLL_VOTE__:"+oid});
+  if(!r.ok)toast(r.error||"অপশন সেভ হয়নি",true); else setTimeout(function(){syncLive(false)},4000);
+};
+// wrap renderPostCard: inject poll box + hide marker body
+var _origCard=renderPostCard;
+renderPostCard=function(c,compact,isNew){
+  var html=_origCard(c,compact,isNew);
+  html=html.replace(/__AMIC_(POLL|MEET)__:\{[^<]*\}/g,"");
+  if(c&&c.Type==="POLL"&&pollData(c)){
+    var box=pollHtml(c);
+    var idx=html.indexOf('style="border-top:1px solid #e2e8f0');
+    if(idx>0){var divStart=html.lastIndexOf("<div",idx); html=html.slice(0,divStart)+box+html.slice(divStart);}
+    else html+=box;
+  }
+  return html;
+};
+// composer
+window.pollAddOptField=function(val){
+  var wrap=document.getElementById("poll-opts"); if(!wrap)return;
+  var row=document.createElement("div"); row.className="flex g1";
+  row.innerHTML='<input type="text" class="poll-opt-in" placeholder="অপশন লিখুন..." style="flex:1;min-width:0;"><button type="button" class="btn bsm b-red" onclick="this.parentNode.remove()">✕</button>';
+  if(val)row.querySelector("input").value=val;
+  wrap.appendChild(row);
+};
+function pollToggle(){var t=document.getElementById("cm-type"),b=document.getElementById("poll-builder");if(!t||!b)return;
+  var on=t.value==="POLL"; b.classList.toggle("hidden",!on);
+  if(on&&!document.querySelector(".poll-opt-in")){pollAddOptField("");pollAddOptField("");}}
+document.addEventListener("change",function(e){if(e.target&&e.target.id==="cm-type")pollToggle()});
+var _origSubmit=submitCommunityPost;
+submitCommunityPost=async function(e){
+  var t=document.getElementById("cm-type");
+  if(t&&t.value==="POLL"){
+    var opts=[].map.call(document.querySelectorAll(".poll-opt-in"),function(i){return i.value.trim()}).filter(Boolean);
+    if(opts.length<2){e.preventDefault();return toast("পোলে কমপক্ষে ২টি অপশন দিন",true);}
+    var points=(document.getElementById("poll-points").value||"").split("\n").map(function(x){return x.replace(/^\s*[0-9০-৯]+[.)।]\s*/,"").trim()}).filter(Boolean);
+    var bodyEl=document.getElementById("cm-body");
+    var desc=bodyEl.value.trim();
+    var data={points:points,options:opts.map(function(x,i){return{id:"o"+(i+1),text:x}}),allowAdd:document.getElementById("poll-allow-add").checked};
+    bodyEl.value=(desc?desc+"\n":"")+"__AMIC_POLL__:"+JSON.stringify(data);
+    await _origSubmit(e);
+    var wrap=document.getElementById("poll-opts"); if(wrap)wrap.innerHTML=""; pollToggle();
+    return;
+  }
+  return _origSubmit(e);
+};
+window.openPollComposer=function(){goView("community");var t=document.getElementById("cm-type");if(t){t.value="POLL";pollToggle();}setTimeout(function(){var el=document.getElementById("cm-title");if(el)el.focus()},200)};
+// ---- Google Meet ----
+function meetData(){
+  var list=(appData.community||[]).filter(function(c){return c.Type==="MEET"&&c.Status==="ACTIVE"});
+  if(!list.length)return null;
+  list.sort(function(a,b){return (Date.parse(b.Date)||0)-(Date.parse(a.Date)||0)});
+  var c=list[0], m=String(c.Body||"").match(/__AMIC_MEET__:(\{.*\})/);
+  var d={}; if(m){try{d=JSON.parse(m[1])}catch(e){}}
+  return {title:c.Title||"গ্রুপ মিটিং",url:d.url||c.ExtraURL||"",when:d.when||"",note:d.note||""};
+}
+var AMIS_JITSI_ROOM="AMIS-AlMisbah-63860efd";
+window.openJitsi=function(audioOnly){
+  var d=meetData();
+  var room=(d&&d.room)||AMIS_JITSI_ROOM;
+  var name=encodeURIComponent((currentUser&&currentUser.Name)||"সদস্য");
+  var cfg="config.prejoinPageEnabled=true&config.startWithAudioMuted=false&config.startWithVideoMuted="+(audioOnly?"true":"false")
+    +"&config.disableDeepLinking=true&interfaceConfig.TOOLBAR_BUTTONS="+encodeURIComponent(JSON.stringify(["microphone","camera","chat","raisehand","participants-pane","tileview","fullscreen","hangup","settings","select-background"]));
+  var src="https://meet.jit.si/"+room+"#userInfo.displayName=%22"+name+"%22&"+cfg;
+  var ov=document.createElement("div"); ov.id="jitsi-ov";
+  ov.style.cssText="position:fixed;inset:0;z-index:9999;background:#062e1b;display:flex;flex-direction:column";
+  ov.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;color:#fff"><b>🎥 AMIS গ্রুপ মিটিং</b><button type="button" class="btn bsm b-red" onclick="document.getElementById(\'jitsi-ov\').remove()">✕ মিটিং থেকে বের হোন</button></div>'
+    +'<iframe src="'+src+'" allow="camera; microphone; fullscreen; display-capture; autoplay" style="flex:1;width:100%;border:0"></iframe>'
+    +'<div style="color:#d1fae5;font-size:11px;padding:6px 12px">চ্যাট 💬, হাত তোলা ✋, রিঅ্যাকশন, নিজেকে মিউট — সব মিটিংয়ের ভিতরেই আছে। সবার আগে ঢুকলে তিনিই মডারেটর (সবাইকে মিউট করতে পারবেন)।</div>';
+  document.body.appendChild(ov);
+};
+window.renderMeet=function(){
+  var el=document.getElementById("meet-card"); if(!el||!currentUser)return;
+  var d=meetData(), admin=typeof isUserAdmin==="function"&&isUserAdmin();
+  var h="";
+  var title=(d&&d.title&&d.url)?d.title:"AMIS গ্রুপ মিটিং";
+  h='<div class="meet-box"><div class="t14 eb">🎥 '+esc(title)+'</div>'
+    +'<div class="t12" style="opacity:.92;margin:4px 0;">ভিডিও / অডিও, চ্যাট, হাত তোলা ✋, রিঅ্যাকশন — সময়ের সীমা নেই, সম্পূর্ণ ফ্রি</div>'
+    +(d&&d.when?'<div class="t12" style="opacity:.92;margin:4px 0;">🕐 '+esc(d.when)+"</div>":"")
+    +(d&&d.note?'<div class="t12" style="opacity:.92;margin:4px 0;">'+esc(d.note)+"</div>":"")
+    +'<div class="flex wrap g1 mt1"><button type="button" class="meet-join" style="border:0;cursor:pointer" onclick="openJitsi(false)">▶ ভিডিও মিটিংয়ে জয়েন</button>'
+    +'<button type="button" class="meet-join" style="border:0;cursor:pointer;background:#fde68a" onclick="openJitsi(true)">🎙️ শুধু অডিওতে জয়েন</button>'
+    +(d&&d.url?'<a class="meet-join" style="background:#e0f2fe" href="'+safeUrl(d.url)+'" target="_blank" rel="noopener noreferrer">🔗 অ্যাডমিনের লিংক</a>':"")
+    +"</div></div>";
+  if(admin){
+    h+='<div class="card-3d mb2" style="border-top:4px solid #0f766e;"><div class="t13 eb navy">🎥 মিটিং সেটিং (অ্যাডমিন) — নিজের লিংক দিলে বাড়তি বাটন আসবে</div>'
+      +'<div class="flex col g1 mt1"><input type="text" id="meet-title" placeholder="মিটিংয়ের শিরোনাম" value="'+esc(d?d.title:"")+'">'
+      +'<input type="url" id="meet-url" placeholder="নিজের মিটিং লিংক (ঐচ্ছিক, https://...)" value="'+esc(d?d.url:"")+'">'
+      +'<input type="text" id="meet-when" placeholder="সময় (যেমন: আজ রাত ৯টা)" value="'+esc(d?d.when:"")+'">'
+      +'<div class="flex g1"><button type="button" class="btn bsm b-green" onclick="saveMeet()">মিটিং লিংক দিন</button>'
+      +(d&&d.url?'<button type="button" class="btn bsm b-red" onclick="clearMeet()">লিংক সরান</button>':"")
+      +"</div></div></div>";
+  }
+  el.innerHTML=h;
+};
+window.saveMeet=async function(){
+  var url=(document.getElementById("meet-url").value||"").trim();
+  if(!/^https:\/\//i.test(url))return toast("সঠিক https লিংক দিন",true);
+  var title=(document.getElementById("meet-title").value||"").trim()||"গ্রুপ মিটিং";
+  var when=(document.getElementById("meet-when").value||"").trim();
+  showLoad("মিটিং লিংক যাচ্ছে...");
+  var r=await api({action:"addCommunityPost",authPhone:currentUser.WhatsApp,authToken:authToken,type:"MEET",title:title,body:"__AMIC_MEET__:"+JSON.stringify({url:url,when:when}),extraUrl:url});
+  hideLoad(); toast(r.message||r.error,!r.ok); if(r.ok)syncLive(true);
+};
+window.clearMeet=async function(){
+  showLoad("লিংক সরানো হচ্ছে...");
+  var r=await api({action:"addCommunityPost",authPhone:currentUser.WhatsApp,authToken:authToken,type:"MEET",title:"মিটিং শেষ",body:"__AMIC_MEET__:"+JSON.stringify({url:""}),extraUrl:""});
+  hideLoad(); toast(r.message||r.error,!r.ok); if(r.ok)syncLive(true);
+};
+// notif board: also show polls + poll create button + meet card refresh
+var _origNotif=renderNotifBoard;
+renderNotifBoard=function(notices){
+  _origNotif(notices);
+  try{renderMeet()}catch(e){}
+  var list=document.getElementById("notif-list"); if(!list)return;
+  var polls=(appData.community||[]).filter(function(c){return c.Type==="POLL"&&c.Status==="ACTIVE"&&pollData(c)&&!(typeof noticeMeta==="function"&&noticeMeta(c).hidden)});
+  var extra='<div class="flex wrap g1 mt1"><button type="button" class="btn bsm b-green" onclick="openPollComposer()">🗳️ নতুন পোল তৈরি করুন</button></div>';
+  if(polls.length)extra+='<div class="flex col g2 mt2">'+polls.slice(0,5).map(function(c){return renderPostCard(c,false,false)}).join("")+"</div>";
+  list.insertAdjacentHTML("beforeend",extra);
+};
+// keep MEET posts out of community feed
+var _origCommunity=renderCommunity;
+renderCommunity=function(){
+  _origCommunity();
+  var feed=document.getElementById("cm-feed"); if(!feed)return;
+  // MEET cards have no poll box; remove by re-render filtering is complex, so hide via marker check on data:
+  var meets=(appData.community||[]).filter(function(c){return c.Type==="MEET"});
+  if(meets.length){ /* feed already excludes NOTICE/INVEST/POINTS only; rebuild without MEET */
+    var list=(appData.community||[]).filter(function(c){return c.Status==="ACTIVE"&&c.Type!=="NOTICE"&&c.Type!=="INVEST_APP"&&c.Type!=="POINTS"&&c.Type!=="MEET"&&!noticeMeta(c).hidden});
+    feed.innerHTML=list.length?list.map(function(c){return renderPostCard(c,false)}).join(""):'<div class="card tc mut t12">এখনো কোনো পোস্ট নেই।</div>';
+  }
+};
+pollToggle();
 })();
 </script>
 </body>
