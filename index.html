@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-visual">
 <meta name="theme-color" content="#0b4c84">
 <link rel="preconnect" href="https://script.google.com" crossorigin><link rel="dns-prefetch" href="https://script.google.com">
-<meta name="amic-version" content="2026.12.30-features1">
+<meta name="amic-version" content="2026.12.30-features2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AMIS App">
 <link rel="manifest" href="manifest.json">
@@ -3658,7 +3658,7 @@ function renderPostCard(c, compact = false, isNew = false) {
   const tags = { NOTICE:"🔔 নোটিশ", JOB:"🔴 চাকরি / জরুরি", GREETING:"🎉 শুভেচ্ছা", AD:"📣 বিজ্ঞাপন", POLL:"🗳️ ভোট", HELP_REQUEST:"🤲 গোপন সাহায্য", COMMITTEE_TALK:"🤝 কমিটি পরামর্শ" };
   let cmtsAll = []; try { cmtsAll = JSON.parse(c.CommentsJSON || "[]"); } catch (e) {}
   if(!Array.isArray(cmtsAll)) cmtsAll=[];
-  const cmts=cmtsAll.filter(m=>!/^__AMIC_(REACTION|NOTICE_META|POLL_VOTE|POLL_OPTION|POLL|MEET)__:/.test(String((m&&m.text)||"")));
+  const cmts=cmtsAll.filter(m=>!/^__AMIC_(REACTION|NOTICE_META|POLL_VOTE|POLL_OPTION|POLL|MEET|AMIN|EXPENSE_STATUS)__:/.test(String((m&&m.text)||"")));
   const cleanBody=noticeBodyClean(c.Body); const mine=myReaction(c,cmtsAll);
   const counts=postReactions(c,cmtsAll);
   const photo=postPhotoUrl(c);
@@ -5679,10 +5679,10 @@ window.renderFeatures=function(keep){
  var host=document.getElementById("features-hub");
  if(!host){var meet=document.getElementById("meet-card");if(!meet)return;
   host=document.createElement("div");host.id="features-hub";meet.parentNode.insertBefore(host,meet);}
- var btns=[["receipts","🧾 আমার রশিদ"],["dues","⏰ বকেয়া মনে করানো"],["monthly","📊 মাসিক রিপোর্ট"],["dates","🎂 জন্মদিন ও বার্ষিকী"],["emergency","🚨 জরুরি ও রক্ত"],["decisions","📌 সভার সিদ্ধান্ত"]];
+ var btns=[["receipts","🧾 আমার রশিদ"],["dues","⏰ বকেয়া মনে করানো"],["monthly","📊 মাসিক রিপোর্ট"],["dates","🎂 জন্মদিন ও বার্ষিকী"],["emergency","🚨 জরুরি ও রক্ত"],["decisions","📌 সভার সিদ্ধান্ত"],["gallery","🖼️ সদস্যদের গ্যালারি"],["dua","🤲 দোয়ার আবেদন"],["zakat","🕌 যাকাত হিসাব"],["prayrem","🔔 নামাজের রিমাইন্ডার"],["memcard","🪪 আমার সদস্য কার্ড"],["expense","🧾 খরচের রশিদ জমা"]];
  var body="";
  if(sec==="receipts")body=receiptsHtml();else if(sec==="dues")body=duesHtml();else if(sec==="monthly")body=monthlyHtml();
- else if(sec==="dates")body=datesHtml();else if(sec==="emergency")body=emergencyHtml(keep);else if(sec==="decisions")body=decisionsHtml();
+ else if(sec==="dates")body=datesHtml();else if(sec==="emergency")body=emergencyHtml(keep);else if(sec==="decisions")body=decisionsHtml();else if(window.feat2Html)body=window.feat2Html(sec);
  host.innerHTML='<div class="feat-box"><div class="t14 eb" style="color:#14532d;margin-bottom:8px">✨ নতুন সুবিধা</div>'
   +'<div class="feat-grid">'+btns.map(function(b){return '<button class="feat-btn'+(sec===b[0]?" on":"")+'" onclick="featToggle(\''+b[0]+'\')">'+b[1]+'</button>'}).join("")+'</div>'
   +(body?'<div class="feat-sec">'+body+'</div>':"")+'</div>';
@@ -5696,11 +5696,290 @@ renderNotifBoard=function(n){_origNotif2(n);try{renderFeatures()}catch(e){}};
 // hide marker-only posts from feeds, strip markers elsewhere
 var _origCard2=renderPostCard;
 renderPostCard=function(c,compact,isNew){
- if(c&&(markerData(c,"DECISION")||markerData(c,"PROFILE_EXTRA")))return "";
+ if(c&&(markerData(c,"DECISION")||markerData(c,"PROFILE_EXTRA")||markerData(c,"DUA")||markerData(c,"EXPENSE")))return "";
  var html=_origCard2(c,compact,isNew);
- return html.replace(/__AMIC_(DECISION|PROFILE_EXTRA)__:\{[^<]*\}/g,"");
+ return html.replace(/__AMIC_(DECISION|PROFILE_EXTRA|DUA|EXPENSE)__:\{[^<]*\}/g,"");
 };
 window.featPctTest=function(){return[nextDays(bdDate()),profileExtras()]};
+})();
+</script>
+
+<style id="amis-features2-css">
+.gal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:100%}
+.gal-item{background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;text-align:center}
+.gal-item img{width:100%;height:96px;object-fit:cover;object-position:center 18%;display:block;background:#f1f5f9}
+.gal-cap{font-size:11px;font-weight:700;color:#14532d;padding:5px 3px;word-break:break-word}
+.mem-card{background:linear-gradient(135deg,#14532d,#0f766e 60%,#b45309);color:#fff;border-radius:18px;padding:18px;max-width:100%;box-sizing:border-box;box-shadow:0 10px 24px rgba(20,83,45,.3)}
+.mem-card img.ph{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:center 18%;border:3px solid #fbbf24;background:#fff}
+.pray-banner{position:fixed;left:10px;right:10px;top:10px;z-index:9998;background:linear-gradient(135deg,#14532d,#b45309);color:#fff;border-radius:16px;padding:16px;box-shadow:0 12px 30px rgba(0,0,0,.35);text-align:center}
+</style>
+<script id="amis-features2">
+(function(){
+var expPhoto="";
+function dig(v){return String(v||"").replace(/\D/g,"").slice(-11)}
+function cmtsOf(c){try{var a=JSON.parse(c.CommentsJSON||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+function markerData(c,kind){var m=String(c.Body||"").match(new RegExp("__AMIC_"+kind+"__:(\\{.*\\})"));if(!m)return null;try{return JSON.parse(m[1])}catch(e){return null}}
+function markers(kind){return (appData.community||[]).filter(function(c){return c.Status==="ACTIVE"&&markerData(c,kind)}).map(function(c){return{c:c,d:markerData(c,kind)}})}
+async function saveMarker(type,kind,title,data){
+ var body="__AMIC_"+kind+"__:"+JSON.stringify(data);
+ var r=await api({action:"addCommunityPost",authPhone:currentUser.WhatsApp,authToken:authToken,type:type,title:title,body:body});
+ if(!r.ok){var meta={days:0,hidden:true,createdAt:Date.now()};
+  r=await api({action:"addCommunityPost",authPhone:currentUser.WhatsApp,authToken:authToken,type:"NOTICE",title:title,body:body+"\n__AMIC_NOTICE_META__:"+JSON.stringify(meta)});}
+ return r;
+}
+function photoOf(m){var u=(m&&(m.PhotoURL||m.Photo||m.photoUrl||m.photo||m.ImageURL))||"";
+ var dm=String(u).match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?[^"']*id=)([\w-]{10,})/);
+ if(dm)u="https://drive.google.com/thumbnail?id="+dm[1]+"&sz=w400";return u}
+function meMember(){return (appData.members||[]).find(function(m){return m.MemberID===currentUser.MemberID})||currentUser}
+function desigOf(m){if(m&&(m.MemberID==="AM-07"||String(m.Role||"").toUpperCase()==="ADMIN"))return "পরিচালক";
+ return String((m&&m.Designation)||"সদস্য").replace(/👑/g,"").trim()||"সদস্য"}
+// ---------- 7 gallery ----------
+function galleryHtml(){
+ var items=[];
+ (appData.members||[]).forEach(function(m){var u=photoOf(m);if(u)items.push({u:u,cap:m.Name+" • "+desigOf(m)})});
+ (appData.community||[]).forEach(function(c){if(c.Status!=="ACTIVE")return;
+   var u="";try{u=postPhotoUrl(c)}catch(e){}
+   if(u&&(c.Type==="GALLERY"||c.Type==="GREETING"))items.push({u:u,cap:(c.Title||"ছবি")+" • "+(c.Author||"")});});
+ var h=items.length?'<div class="gal-grid">'+items.map(function(x){
+   return '<a class="gal-item" href="'+safeUrl(x.u)+'" target="_blank" rel="noopener noreferrer" style="text-decoration:none"><img src="'+esc(x.u)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.style.display=\'none\'" alt=""><div class="gal-cap">'+esc(x.cap)+'</div></a>'}).join("")+'</div>'
+  :'<div class="feat-row t12 mut">এখনো ছবি নেই।</div>';
+ h+='<div class="feat-row"><b class="t13 navy">📷 গ্যালারিতে ছবি দিন</b><div class="flex col g1 mt1">'
+  +'<input id="gal-title" placeholder="ছবির শিরোনাম (যেমন: সভার ছবি)">'
+  +'<input type="file" accept="image/*" onchange="readImg(event,function(b){window._galPhoto=b},900)" style="padding:6px">'
+  +'<button class="btn b-green" onclick="feat2GalleryAdd()">ছবি যোগ করুন</button></div></div>';
+ return h;
+}
+window.feat2GalleryAdd=async function(){
+ if(!window._galPhoto)return toast("আগে ছবি বেছে নিন",true);
+ var title=(document.getElementById("gal-title").value||"").trim()||"গ্যালারির ছবি";
+ showLoad("ছবি যাচ্ছে...");
+ var r=await api({action:"addCommunityPost",authPhone:currentUser.WhatsApp,authToken:authToken,type:"GALLERY",title:title,body:"",photoBase64:window._galPhoto});
+ hideLoad();window._galPhoto="";
+ toast(r.ok?"ছবি গ্যালারিতে যোগ হয়েছে":(r.error||"ছবি যায়নি"),!r.ok);if(r.ok)syncLive(true);
+};
+// ---------- 8 dua ----------
+function aminState(c){var seen={},names=[];
+ cmtsOf(c).forEach(function(m){if(/^__AMIC_AMIN__$/.test(String(m.text||""))){
+  var k=dig(m.phone)||String(m.author||"").trim();if(k&&!seen[k]){seen[k]=1;names.push(m.author||"সদস্য")}}});
+ var meKey=dig(currentUser&&currentUser.WhatsApp)||String((currentUser&&currentUser.Name)||"").trim();
+ return{count:names.length,names:names,mine:!!seen[meKey]}}
+function duaHtml(){
+ var list=markers("DUA").sort(function(a,b){return String(b.d.date||"").localeCompare(String(a.d.date||""))});
+ var h='<div class="feat-row"><b class="t13 navy">🤲 দোয়ার আবেদন করুন</b><div class="flex col g1 mt1">'
+  +'<input id="dua-title" placeholder="শিরোনাম (যেমন: বাবার সুস্থতার জন্য দোয়া)">'
+  +'<textarea id="dua-body" rows="3" placeholder="বিস্তারিত লিখুন..."></textarea>'
+  +'<button class="btn b-green" onclick="feat2DuaAdd()">আবেদন পাঠান</button></div></div>';
+ h+=list.length?list.map(function(x){var a=aminState(x.c);
+   return '<div class="feat-row"><div class="flex jcb wrap g1"><b>🤲 '+esc(x.d.title)+'</b><span class="t11 mut">'+esc(x.d.date||"")+'</span></div>'
+   +'<div class="t12" style="white-space:pre-wrap;line-height:1.7">'+esc(x.d.body||"")+'</div>'
+   +'<div class="t11 mut">— '+esc(x.d.by||x.c.Author||"")+'</div>'
+   +'<div class="flex wrap g1 mt1"><button class="btn bsm '+(a.mine?"b-gold":"b-green")+'" onclick="feat2Amin(\''+esc(x.c.ID)+'\')">🤲 আমিন ('+bn(a.count)+')</button>'
+   +(a.names.length?'<span class="t11 mut">আমিন বলেছেন: '+a.names.map(esc).join(", ")+'</span>':"")+'</div></div>'}).join("")
+  :'<div class="feat-row t12 mut">এখনো কোনো দোয়ার আবেদন নেই।</div>';
+ return h;
+}
+window.feat2DuaAdd=async function(){
+ var title=document.getElementById("dua-title").value.trim(),body=document.getElementById("dua-body").value.trim();
+ if(!title)return toast("শিরোনাম লিখুন",true);
+ showLoad("আবেদন যাচ্ছে...");
+ var r=await saveMarker("DUA","DUA","দোয়ার আবেদন: "+title,{title:title,body:body,by:currentUser.Name,date:bdDate()});
+ hideLoad();toast(r.ok?"দোয়ার আবেদন পাঠানো হয়েছে":(r.error||"যায়নি"),!r.ok);if(r.ok)syncLive(true);
+};
+window.feat2Amin=async function(id){
+ var c=(appData.community||[]).find(function(x){return String(x.ID)===String(id)});if(!c)return;
+ if(aminState(c).mine)return toast("আপনি আগেই আমিন বলেছেন 🤲");
+ var a=cmtsOf(c);a.push({author:currentUser.Name,phone:currentUser.WhatsApp,text:"__AMIC_AMIN__",at:Date.now()});
+ c.CommentsJSON=JSON.stringify(a);renderFeatures();
+ var r=await api({action:"voteOrCommentPost",authPhone:currentUser.WhatsApp,authToken:authToken,id:id,comment:"__AMIC_AMIN__"});
+ if(!r.ok)toast(r.error||"আমিন সেভ হয়নি, আবার চাপ দিন",true);else setTimeout(function(){syncLive(false)},4000);
+};
+// ---------- 9 zakat ----------
+window.zakatCalc=function(cash,gold,silver,business,other,debts,nisab){
+ var assets=(+cash||0)+(+gold||0)+(+silver||0)+(+business||0)+(+other||0);
+ var net=Math.max(0,assets-(+debts||0));
+ var due=(nisab>0&&net<nisab)?0:net*0.025;
+ return{assets:assets,net:net,due:Math.round(due),belowNisab:!!(nisab>0&&net<nisab)};
+};
+function zakatHtml(){
+ var f=function(id,label,ph){return '<div><label class="lbl">'+label+'</label><input id="'+id+'" type="number" min="0" inputmode="numeric" placeholder="'+ph+'" oninput="feat2Zakat()"></div>'};
+ return '<div class="feat-row"><b class="t13 navy">🕌 যাকাত হিসাব (২.৫%)</b>'
+ +'<div class="t11 mut" style="line-height:1.7">নিসাব: সোনা ৮৭.৪৮ গ্রাম / রুপা ৬১২.৩৬ গ্রামের দাম। আজকের দামে নিসাবের টাকার পরিমাণ নিচে বসান। সম্পদ এক বছর (হাওল) থাকলে যাকাত ফরজ হয় — নিশ্চিত হতে আলেমের কাছে জিজ্ঞেস করুন।</div>'
+ +'<div class="grid c2 g1 mt1">'+f("zk-cash","নগদ টাকা ও ব্যাংক (৳)","0")+f("zk-gold","সোনার দাম (৳)","0")
+ +f("zk-silver","রুপার দাম (৳)","0")+f("zk-biz","ব্যবসার মাল (৳)","0")
+ +f("zk-other","অন্যান্য যাকাতযোগ্য সম্পদ (৳)","0")+f("zk-debt","ঋণ বাদ (৳)","0")
+ +f("zk-nisab","নিসাবের পরিমাণ (৳)","যেমন: ৯০০০০")+'</div>'
+ +'<div id="zk-out" class="feat-row" style="background:#f0fdf4"></div></div>';
+}
+window.feat2Zakat=function(){
+ var v=function(id){var e=document.getElementById(id);return e?Number(e.value||0):0};
+ var r=zakatCalc(v("zk-cash"),v("zk-gold"),v("zk-silver"),v("zk-biz"),v("zk-other"),v("zk-debt"),v("zk-nisab"));
+ var out=document.getElementById("zk-out");if(!out)return;
+ out.innerHTML='<div class="t12">মোট সম্পদ: <b>৳ '+bn(r.assets)+'</b> • ঋণ বাদে: <b>৳ '+bn(r.net)+'</b></div>'
+  +(r.belowNisab?'<div class="t13" style="color:#15803d;font-weight:800">নিসাবের নিচে — যাকাত ফরজ নয় (সদকা দিতে পারেন)।</div>'
+    :'<div class="t14 eb" style="color:#14532d">আপনার যাকাত: ৳ '+bn(r.due)+' (২.৫%)</div>');
+};
+// ---------- 10 prayer reminder ----------
+var WAQTS=[["Fajr","ফজর"],["Dhuhr","যোহর"],["Asr","আসর"],["Maghrib","মাগরিব"],["Isha","এশা"]];
+function prayerTimes(){if(typeof latestPrayerTimes!=="undefined"&&latestPrayerTimes)return latestPrayerTimes;
+ try{var c=JSON.parse(localStorage.getItem("amic_prayer_cache")||"null");if(c&&c.t)return c.t}catch(e){}
+ return{Fajr:"05:12",Dhuhr:"11:58",Asr:"15:12",Maghrib:"17:24",Isha:"18:42"}}
+function toMin(s){var p=String(s||"").split(" ")[0].split(":");return (+p[0])*60+(+p[1]||0)}
+function nextPrayer(){var t=prayerTimes(),now=new Date(),cur=now.getHours()*60+now.getMinutes();
+ for(var i=0;i<WAQTS.length;i++){if(toMin(t[WAQTS[i][0]])>cur)return{name:WAQTS[i][1],time:t[WAQTS[i][0]],left:toMin(t[WAQTS[i][0]])-cur}}
+ return{name:"ফজর (আগামীকাল)",time:t.Fajr,left:toMin(t.Fajr)+1440-cur}}
+function prayBanner(name,time){
+ var old=document.getElementById("pray-banner");if(old)old.remove();
+ var d=document.createElement("div");d.id="pray-banner";d.className="pray-banner";
+ d.innerHTML='<div style="font-size:17px;font-weight:800">🕌 এখন '+esc(name)+'র সময়</div>'
+  +'<div style="font-size:13px;opacity:.95">চলুন নামাজ পড়ি • '+esc(String(time).split(" ")[0])+'</div>'
+  +'<button class="btn bsm" style="background:#fff;color:#14532d;margin-top:8px" onclick="document.getElementById(\'pray-banner\').remove()">ঠিক আছে</button>';
+ document.body.appendChild(d);setTimeout(function(){if(d.parentNode)d.remove()},120000);
+}
+function prayCheck(){
+ if(localStorage.getItem("amis_prayer_remind")!=="1")return;
+ var t=prayerTimes(),now=new Date(),cur=now.getHours()*60+now.getMinutes();
+ WAQTS.forEach(function(w){if(toMin(t[w[0]])===cur){
+   var key="amis_prayed_"+now.toDateString()+"_"+w[0];
+   if(localStorage.getItem(key))return;localStorage.setItem(key,"1");
+   prayBanner(w[1],t[w[0]]);
+   try{if(window.Notification&&Notification.permission==="granted")
+     new Notification("🕌 এখন "+w[1]+"র সময়",{body:"চলুন নামাজ পড়ি — AMIS"});}catch(e){}
+ }});
+}
+setInterval(prayCheck,30000);
+window.feat2PrayerToggle=async function(){
+ var on=localStorage.getItem("amis_prayer_remind")==="1";
+ if(on){localStorage.setItem("amis_prayer_remind","0");toast("নামাজের রিমাইন্ডার বন্ধ করা হয়েছে");}
+ else{localStorage.setItem("amis_prayer_remind","1");
+   try{if(window.Notification&&Notification.permission==="default")await Notification.requestPermission();}catch(e){}
+   toast("নামাজের রিমাইন্ডার চালু হয়েছে 🔔");prayCheck();}
+ renderFeatures();
+};
+function prayHtml(){
+ var on=localStorage.getItem("amis_prayer_remind")==="1",n=nextPrayer(),t=prayerTimes();
+ var perm=(window.Notification?Notification.permission:"unsupported");
+ return '<div class="feat-row"><b class="t13 navy">🔔 নামাজের রিমাইন্ডার</b>'
+ +'<div class="t12" style="line-height:1.8">পরের ওয়াক্ত: <b>'+esc(n.name)+'</b> • '+esc(String(n.time).split(" ")[0])+' (আর '+bn(Math.floor(n.left/60))+' ঘণ্টা '+bn(n.left%60)+' মিনিট)<br>'
+ +WAQTS.map(function(w){return w[1]+" "+esc(String(t[w[0]]||"").split(" ")[0])}).join(" • ")+'</div>'
+ +'<button class="btn '+(on?"b-red":"b-green")+' w100 mt1" onclick="feat2PrayerToggle()">'+(on?"🔕 রিমাইন্ডার বন্ধ করুন":"🔔 রিমাইন্ডার চালু করুন")+'</button>'
+ +'<div class="t11 mut mt1" style="line-height:1.7">সত্যি কথা: ওয়াক্তের সময় অ্যাপ খোলা থাকলে স্ক্রিনে ব্যানার আসবে'+(perm==="granted"?" ও ফোনে নোটিফিকেশনও আসবে।":perm==="denied"?"। ফোনের নোটিফিকেশন বন্ধ করা আছে, তাই শুধু অ্যাপের ভিতরে ব্যানার আসবে।":"। চালু করলে ফোন নোটিফিকেশনের অনুমতি চাইবে, Allow করলে ফোনেও আসবে।")+' অ্যাপ পুরোপুরি বন্ধ থাকলে ওয়েব অ্যাপ থেকে সবসময় নোটিফিকেশন পাঠানো যায় না।</div></div>';
+}
+// ---------- 11 member card ----------
+function memCardHtml(){
+ var m=meMember(),u=photoOf(m)||photoOf(currentUser);
+ if(!u&&isUserAdmin()&&appData.publicInfo)u=appData.publicInfo.adminPhotoUrl||"";
+ var now=new Date(),st={};try{st=_monthStates(m,"সদস্যদের মাসিক কিস্তি",now.getFullYear())[now.getMonth()]||{}}catch(e){}
+ var exp=Number(m.Shares||currentUser.Shares||1)*1000,due=Math.max(0,exp-(st.paid||0));
+ var card='<div class="mem-card" id="mem-card"><div class="flex aic g2">'
+  +(u?'<img class="ph" src="'+esc(u)+'" referrerpolicy="no-referrer" onerror="this.remove()" alt="">'
+     :'<div style="width:84px;height:84px;border-radius:50%;background:#fff;color:#14532d;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;border:3px solid #fbbf24">'+esc(String(m.Name||"স").slice(0,1))+'</div>')
+  +'<div style="min-width:0"><div class="t11" style="opacity:.9">আল মিসবাহ ইসলামিক সোসাইটি (AMIS)</div>'
+  +'<div style="font-size:20px;font-weight:800">'+esc(m.Name||currentUser.Name)+'</div>'
+  +'<div class="t12">'+esc(desigOf(m))+' • আইডি: '+esc(displayMemberId(m))+'</div>'
+  +'<div class="t12">শেয়ার: '+bn(m.Shares||currentUser.Shares||0)+'টি • '+(due>0?'<b style="color:#fde68a">এই মাসে বকেয়া ৳'+bn(due)+'</b>':'<b>এই মাসে বকেয়া নেই ✅</b>')+'</div>'
+  +'</div></div></div>';
+ return card+'<div class="flex wrap g1 mt1"><button class="btn bsm b-navy" onclick="feat2CardPrint()">🖨️ কার্ড প্রিন্ট / PDF</button>'
+  +'<button class="btn bsm b-green" onclick="feat2CardShare()">↗️ শেয়ার</button></div>'
+  +'<div class="t11 mut mt1">এটা অ্যাপের ভিতরের সদস্য কার্ড — সেটিংসের আইডি কার্ডের পাশাপাশি এখানে বকেয়ার অবস্থাও দেখায়।</div>';
+}
+window.feat2CardPrint=function(){
+ var el=document.getElementById("mem-card");if(!el)return;
+ var w=window.open("","_blank");if(!w)return toast("পপআপ বন্ধ আছে, অনুমতি দিন",true);
+ w.document.write("<html><head><title>AMIS সদস্য কার্ড</title><meta charset='utf-8'></head><body style='font-family:sans-serif;padding:20px'>"
+  +"<style>.mem-card{background:linear-gradient(135deg,#14532d,#0f766e 60%,#b45309);color:#fff;border-radius:18px;padding:18px;max-width:480px}.mem-card img.ph{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid #fbbf24}.flex{display:flex}.aic{align-items:center}.g2{gap:12px}.t11{font-size:11px}.t12{font-size:12px}</style>"
+  +el.outerHTML+"<script>window.onload=function(){window.print()}<\/script></body></html>");
+ w.document.close();
+};
+window.feat2CardShare=function(){
+ var m=meMember();
+ var t="AMIS সদস্য কার্ড\n"+(m.Name||"")+" • "+desigOf(m)+"\nআইডি: "+displayMemberId(m)+" • শেয়ার: "+(m.Shares||0)+"টি";
+ if(navigator.share)navigator.share({title:"AMIS সদস্য কার্ড",text:t}).catch(function(){});
+ else if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){toast("কার্ডের তথ্য কপি হয়েছে")});
+};
+// ---------- 12 expense receipt ----------
+window.feat2ExpPhoto=function(ev){
+ var file=ev.target.files&&ev.target.files[0];if(!file)return;
+ var img=new Image(),url=URL.createObjectURL(file);
+ img.onload=function(){
+   var dims=[800,640,520,420,340],qs=[0.62,0.55,0.48,0.42,0.36],out="";
+   for(var i=0;i<dims.length;i++){
+     var scale=Math.min(1,dims[i]/Math.max(img.width,img.height));
+     var cv=document.createElement("canvas");
+     cv.width=Math.round(img.width*scale);cv.height=Math.round(img.height*scale);
+     cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+     out=cv.toDataURL("image/jpeg",qs[i]);
+     if(out.length<=42000)break;
+   }
+   URL.revokeObjectURL(url);
+   if(out.length>45000){expPhoto="";return toast("ছবিটা অনেক বড়, আরেকটু কাছ থেকে/ছোট করে তুলে দিন",true);}
+   expPhoto=out;
+   var pv=document.getElementById("exp-prev");
+   if(pv)pv.innerHTML='<img src="'+out+'" style="width:100%;max-height:220px;object-fit:contain;border-radius:10px;background:#f8fafc"><div class="t11 mut">ছবি তৈরি ('+bn(Math.round(out.length/1024))+' KB)</div>';
+ };
+ img.onerror=function(){toast("ছবি পড়া যায়নি",true)};
+ img.src=url;
+};
+function expStatus(c){var st="PENDING";
+ cmtsOf(c).forEach(function(m){var mm=String(m.text||"").match(/^__AMIC_EXPENSE_STATUS__:(APPROVED|REJECTED)$/);if(mm)st=mm[1]});
+ return st}
+function expenseHtml(){
+ var admin=isUserAdmin();
+ var list=markers("EXPENSE").filter(function(x){return admin||x.d.byId===currentUser.MemberID||x.d.by===currentUser.Name})
+  .sort(function(a,b){return String(b.d.date||"").localeCompare(String(a.d.date||""))});
+ var h='<div class="feat-row"><b class="t13 navy">🧾 খরচের রশিদ জমা দিন</b>'
+  +'<div class="t11 mut">রশিদের ছবি তুলে দিন, অ্যাডমিন দেখে অনুমোদন করবেন। ছবি নিজে নিজে ছোট হয়ে যাবে (সর্বোচ্চ প্রায় ৩৩ KB) — লেখা পড়া যায় এমন কাছ থেকে তুলুন।</div>'
+  +'<div class="flex col g1 mt1"><div class="grid c2 g1">'
+  +'<div><label class="lbl">খরচের পরিমাণ (৳)</label><input id="exp-amt" type="number" min="0" inputmode="numeric"></div>'
+  +'<div><label class="lbl">তারিখ</label><input id="exp-date" type="date" value="'+bdDate()+'"></div></div>'
+  +'<input id="exp-purpose" placeholder="কীসের খরচ (যেমন: মসজিদের ফ্যান মেরামত)">'
+  +'<input type="file" accept="image/*" onchange="feat2ExpPhoto(event)" style="padding:6px">'
+  +'<div id="exp-prev"></div>'
+  +'<button class="btn b-green" onclick="feat2ExpAdd()">রশিদ জমা দিন</button></div></div>';
+ h+='<div class="t13 eb navy mt1">'+(admin?"সব রশিদ (অ্যাডমিন)":"আমার জমা দেওয়া রশিদ")+'</div>';
+ h+=list.length?list.map(function(x){var st=expStatus(x.c);
+   var label=st==="APPROVED"?'<span class="pill" style="background:#dcfce7;color:#15803d">✅ অনুমোদিত</span>'
+     :st==="REJECTED"?'<span class="pill" style="background:#fee2e2;color:#dc2626">❌ বাতিল</span>'
+     :'<span class="pill" style="background:#fef3c7;color:#b45309">⏳ অপেক্ষায়</span>';
+   return '<div class="feat-row"><div class="flex jcb wrap g1"><b>'+esc(x.d.purpose||"খরচ")+'</b><b class="navy">৳ '+bn(x.d.amount||0)+'</b></div>'
+   +'<div class="t11 mut">'+esc(x.d.date||"")+' • '+esc(x.d.by||"")+' '+label+'</div>'
+   +(x.d.photo?'<a href="'+x.d.photo+'" target="_blank" rel="noopener noreferrer"><img src="'+x.d.photo+'" style="width:100%;max-height:240px;object-fit:contain;border-radius:10px;background:#f8fafc;margin-top:6px"></a>':"")
+   +(admin?'<div class="flex wrap g1 mt1"><button class="btn bsm b-green" onclick="feat2ExpDecide(\''+esc(x.c.ID)+'\',\'APPROVED\')">✅ অনুমোদন</button>'
+     +'<button class="btn bsm b-red" onclick="feat2ExpDecide(\''+esc(x.c.ID)+'\',\'REJECTED\')">❌ বাতিল</button></div>':"")
+   +'</div>'}).join("")
+  :'<div class="feat-row t12 mut">এখনো কোনো রশিদ জমা হয়নি।</div>';
+ return h;
+}
+window.feat2ExpAdd=async function(){
+ var amt=Number(document.getElementById("exp-amt").value||0);
+ var purpose=document.getElementById("exp-purpose").value.trim();
+ var date=document.getElementById("exp-date").value||bdDate();
+ if(!amt||!purpose)return toast("পরিমাণ ও খরচের বিবরণ দিন",true);
+ if(!expPhoto)return toast("রশিদের ছবি দিন",true);
+ showLoad("রশিদ যাচ্ছে...");
+ var r=await saveMarker("EXPENSE","EXPENSE","খরচের রশিদ: "+purpose,
+   {amount:amt,purpose:purpose,date:date,by:currentUser.Name,byId:currentUser.MemberID,photo:expPhoto});
+ hideLoad();
+ if(r.ok){expPhoto="";toast("রশিদ জমা হয়েছে, অ্যাডমিন দেখবেন");syncLive(true);}
+ else toast(r.error||"রশিদ যায়নি — ছবি আরও ছোট করে আবার দিন",true);
+};
+window.feat2ExpDecide=async function(id,st){
+ var c=(appData.community||[]).find(function(x){return String(x.ID)===String(id)});if(!c)return;
+ var a=cmtsOf(c);a.push({author:currentUser.Name,phone:currentUser.WhatsApp,text:"__AMIC_EXPENSE_STATUS__:"+st,at:Date.now()});
+ c.CommentsJSON=JSON.stringify(a);renderFeatures();
+ var r=await api({action:"voteOrCommentPost",authPhone:currentUser.WhatsApp,authToken:authToken,id:id,comment:"__AMIC_EXPENSE_STATUS__:"+st});
+ if(!r.ok)toast(r.error||"সিদ্ধান্ত সেভ হয়নি",true);else{toast(st==="APPROVED"?"রশিদ অনুমোদিত হয়েছে":"রশিদ বাতিল করা হয়েছে");setTimeout(function(){syncLive(false)},4000);}
+};
+window.feat2Html=function(sec){
+ try{
+  if(sec==="gallery")return galleryHtml();
+  if(sec==="dua")return duaHtml();
+  if(sec==="zakat"){setTimeout(function(){if(window.feat2Zakat)feat2Zakat()},50);return zakatHtml();}
+  if(sec==="prayrem")return prayHtml();
+  if(sec==="memcard")return memCardHtml();
+  if(sec==="expense")return expenseHtml();
+ }catch(e){return '<div class="feat-row t12 mut">এই অংশটা এখন দেখানো যাচ্ছে না।</div>'}
+ return "";
+};
 })();
 </script>
 
