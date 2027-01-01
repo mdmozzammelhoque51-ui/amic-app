@@ -3312,7 +3312,7 @@ function openKistiBib(mId){
   if(!isUserAdmin()&&String(currentUser.MemberID)!==String(m.MemberID))
     return toast("অন্য সদস্যের কিস্তি বিবরণী দেখা যাবে না — শুধু নিজেরটা দেখতে পারবেন।",true);
   _kbMemberId=m.MemberID; _kbStep="years"; _kbYear=null; _kbMonth=null;
-  try{ closeModal("m-modal"); }catch(e){}
+  try{ $("m-modal").classList.add("hidden"); }catch(e){}
   goView("kistibib");
 }
 function _kbPickYear(y){ _kbYear=y; _kbMonth=null; _kbStep="months"; renderKistiBib(); }
